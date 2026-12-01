@@ -13,7 +13,20 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (153 days old)"
+      "exclusion_reason": "aged >120d (154 days old)"
+    },
+    {
+      "date": "01 Dec 2026",
+      "headline": "Axis Bank Limited has informed the Exchange regarding Allotment of 502694  Shares.",
+      "source_url": "https://nsearchives.nseindia.in/corporate/Kapil_01122026205502_SE01122026.pdf",
+      "source_label": "NSE",
+      "event_type": "",
+      "source_kind": "Filing",
+      "event_tags": [
+        "Filing"
+      ],
+      "confidence": "M",
+      "status": "counted"
     },
     {
       "date": "18 Nov 2026",
@@ -55,6 +68,20 @@
       "status": "counted"
     },
     {
+      "date": "Tue, 01 Dec 2026 10:05:29 +0530",
+      "headline": "Axis Bank Share Price Highlights: Axis Bank Stock Price History",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-stock-price-today-live-01-dec-2026/liveblog/136313942.cms",
+      "source_label": "Economic Times",
+      "event_type": "",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-stock-price-today-live-01-dec-2026/liveblog/136313942.cms"
+    },
+    {
       "date": "Fri, 27 Nov 2026 10:04:50 +0530",
       "headline": "Axis Bank Share Price Highlights: Axis Bank Stock Price History",
       "source_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-share-price-live-27-nov-2026/liveblog/136209157.cms",
@@ -65,8 +92,9 @@
         "Markets news"
       ],
       "confidence": "M",
-      "status": "counted",
-      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-share-price-live-27-nov-2026/liveblog/136209157.cms"
+      "status": "merged",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-share-price-live-27-nov-2026/liveblog/136209157.cms",
+      "exclusion_reason": "merged: duplicate phrasing of “Axis Bank Share Price Highlights: Axis Bank Stock Price Hist”"
     },
     {
       "date": "Thu, 26 Nov 2026 10:06:23 +0530",
