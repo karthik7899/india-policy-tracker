@@ -13,7 +13,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (159 days old)"
+      "exclusion_reason": "aged >120d (161 days old)"
     },
     {
       "date": "Tue, 30 Jun 2026 01:50:43 GMT",
@@ -27,7 +27,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (154 days old)"
+      "exclusion_reason": "aged >120d (156 days old)"
     },
     {
       "date": "30 Nov 2026",
@@ -199,6 +199,20 @@
       "status": "counted"
     },
     {
+      "date": "Wed, 02 Dec 2026 12:19:04 +0530",
+      "headline": "HDFC Bank Share Price Live Updates: HDFC Bank Stock Price History",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-live-updates-02-dec-2026/liveblog/136363142.cms",
+      "source_label": "Economic Times",
+      "event_type": "",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-live-updates-02-dec-2026/liveblog/136363142.cms"
+    },
+    {
       "date": "Tue, 01 Dec 2026 11:24:35 +0530",
       "headline": "HDFC Bank to Max Healthcare: 10 Nifty 50 stocks that stole the show with up to 26% gains in November",
       "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/hdfc-bank-to-max-healthcare-10-nifty-50-stocks-that-stole-the-show-with-up-to-26-gains-in-november/slideshow/136316135.cms",
@@ -312,8 +326,9 @@
         "Markets news"
       ],
       "confidence": "M",
-      "status": "counted",
-      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-live-26-nov-2026/liveblog/136181934.cms"
+      "status": "merged",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-live-26-nov-2026/liveblog/136181934.cms",
+      "exclusion_reason": "merged: duplicate phrasing of “HDFC Bank Share Price Live Updates: HDFC Bank Stock Price Hi”"
     },
     {
       "date": "Fri, 27 Nov 2026 12:00:33 +0530",

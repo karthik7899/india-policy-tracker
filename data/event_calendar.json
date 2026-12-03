@@ -1,9 +1,21 @@
 {
   "value": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-03",
     "ahead_days": 45,
     "back_days": 14,
-    "upcoming": [],
+    "upcoming": [
+      {
+        "ticker": "FORTIS",
+        "date": "2026-12-07",
+        "kind": "fund_raising",
+        "title": "Board meeting: Fund Raising/Other business matters",
+        "detail": "To consider and approve the Proposal(s) for raising of funds and Issuance of Postal Ballot Notice.",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Fortis Healthcare",
+        "sector": "healthcare_hospitals"
+      }
+    ],
     "recent": [
       {
         "ticker": "TECHM",
@@ -15,25 +27,14 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
         "name": "Tech Mahindra",
         "sector": "midcap_it"
-      },
-      {
-        "ticker": "PAGEIND",
-        "date": "2026-11-18",
-        "kind": "dividend",
-        "title": "Ex-date: Interim Dividend - Rs 150 Per Share",
-        "detail": "record date 2026-11-18",
-        "source": "NSE corporate actions",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-        "name": "Page Industries",
-        "sector": "sports_athleisure"
       }
     ],
     "macro": [],
     "next_results": {},
     "sources": {
       "nse": {
-        "event_calendar": 86,
-        "corporate_actions": 48
+        "event_calendar": 85,
+        "corporate_actions": 31
       },
       "nse_errors": [],
       "filings": 1,
