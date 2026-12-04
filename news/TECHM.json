@@ -92,7 +92,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (261 days old)"
+      "exclusion_reason": "aged >120d (262 days old)"
     },
     {
       "date": "Fri, 20 Feb 2026 08:00:00 GMT",
@@ -106,7 +106,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (286 days old)"
+      "exclusion_reason": "aged >120d (287 days old)"
     },
     {
       "date": "23 Nov 2026",
@@ -159,7 +159,35 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (322 days old)"
+      "exclusion_reason": "aged >120d (323 days old)"
+    },
+    {
+      "date": "Thu, 03 Dec 2026 16:10:14 GMT",
+      "headline": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQWt3aFVZUFB2THZ5MFhKWTB5bjBIZEhjY2tVM3ZsSmF4UmdrcGR4QzRpY1BWbW9WUEpONXo5QUxsdmdEWXYxdG1ab2hqaW5jZ2k1andTWElQRldNeGphWFBNT3puT2tOZFNNeGgwRnJpU05jNUt5V2E4S0RPeVVSYnI5ZEFwb0xBOEZQVDZuZjBGeGwxNkgtRWluZnFWbUNhS1NNUVZ2Z3pfYW9HU1ZXTFRQck9kZTMwR2d0RVVEWHNicE0tcFRzcms5T2hrV2ZVRGotQUR2WWV1Zw?oc=5",
+      "source_label": "CXOToday.com",
+      "event_type": "tie_up",
+      "source_kind": "Global",
+      "event_tags": [
+        "tie_up",
+        "Global"
+      ],
+      "confidence": "L",
+      "status": "counted"
+    },
+    {
+      "date": "Thu, 03 Dec 2026 12:22:01 +0530",
+      "headline": "Tech Mahindra Share Price Live Updates: Tech Mahindra Stock Price History",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tech-mahindra-share-price-live-03-dec-2026/liveblog/136405827.cms",
+      "source_label": "Economic Times",
+      "event_type": "",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tech-mahindra-share-price-live-03-dec-2026/liveblog/136405827.cms"
     },
     {
       "date": "Tue, 01 Dec 2026 10:05:41 +0530",
@@ -363,6 +391,21 @@
       "status": "counted",
       "article_url": "https://economictimes.indiatimes.com/markets/stocks/news/infosys-techm-tcs-other-it-stocks-plunge-up-to-5-extend-losses-as-global-ai-trade-rebounds-what-lies-ahead/articleshow/135255322.cms",
       "summary": "Indian IT stocks fell sharply on Wednsday as renewed optimism around the global AI trade weighed on sentiment. Strong earnings from SK Hynix and Anthropic’s IPO filing fuelled gains in AI-linked stocks globally. However, concerns over an AI bubble persist, with analysts highlighting a potential advantage for Indian IT services firms."
+    },
+    {
+      "date": "2026-12-03",
+      "headline": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQWt3aFVZUFB2THZ5MFhKWTB5bjBIZEhjY2tVM3ZsSmF4UmdrcGR4QzRpY1BWbW9WUEpONXo5QUxsdmdEWXYxdG1ab2hqaW5jZ2k1andTWElQRldNeGphWFBNT3puT2tOZFNNeGgwRnJpU05jNUt5V2E4S0RPeVVSYnI5ZEFwb0xBOEZQVDZuZjBGeGwxNkgtRWluZnFWbUNhS1NNUVZ2Z3pfYW9HU1ZXTFRQck9kZTMwR2d0RVVEWHNicE0tcFRzcms5T2hrV2ZVRGotQUR2WWV1Zw?oc=5",
+      "source_label": "CXOToday.com",
+      "event_type": "tie_up",
+      "source_kind": "Event",
+      "event_tags": [
+        "tie_up",
+        "Event"
+      ],
+      "confidence": "H",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “Tech Mahindra and Google Cloud Expand Strategic Partnership ”"
     },
     {
       "date": "2026-11-25",

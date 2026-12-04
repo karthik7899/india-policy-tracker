@@ -1,6 +1,6 @@
 {
   "value": {
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
@@ -13,32 +13,21 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Fortis Healthcare",
-        "sector": "healthcare_hospitals"
+        "sector": "healthcare_hospitals",
+        "carried": true
       }
     ],
-    "recent": [
-      {
-        "ticker": "TECHM",
-        "date": "2026-11-30",
-        "kind": "bonus",
-        "title": "Ex-date: Bonus 1:1",
-        "detail": "record date 2026-11-30",
-        "source": "NSE corporate actions",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-        "name": "Tech Mahindra",
-        "sector": "midcap_it"
-      }
-    ],
+    "recent": [],
     "macro": [],
     "next_results": {},
     "sources": {
-      "nse": {
-        "event_calendar": 85,
-        "corporate_actions": 31
-      },
-      "nse_errors": [],
-      "filings": 1,
-      "carried": 0
+      "nse": {},
+      "nse_errors": [
+        "event_calendar: NSEBlockedError: HTTP 403 for https://www.nseindia.in/api/event-calendar?index=equities&from_date=20-11-2026&to_date=02-02-2027. This is the bot filter, not a bad query.",
+        "corporate_actions: NSEBlockedError: HTTP 403 for https://www.nseindia.in/api/corporates-corporateActions?index=equities&from_date=20-11-2026&to_date=02-02-2027. This is the bot filter, not a bad q"
+      ],
+      "filings": 0,
+      "carried": 1
     }
   }
 }
