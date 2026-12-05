@@ -1,10 +1,51 @@
 {
   "value": [
     {
-      "headline": "GScale Energy, Schneider Electric sign MoU to manufacture AI data centre power systems",
+      "headline": "‘No more wafers’: TSMC CEO's joking remark flags AI chip supply crunch as company adds $100 billion to US investments",
+      "event_type": "supply_disruption",
+      "phrase": "supply crunch",
+      "certainty": "completed",
+      "domains": [
+        "semiconductors_equipment"
+      ],
+      "actors": [],
+      "external": [
+        "TSMC"
+      ],
+      "direction": "risk",
+      "date": "2026-12-05",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQMzRVbldhdjJZTXlwMFdoSmhlbmo3TFdrUTY0Rjk1dW9fQWtpZHlTRlBXbUdtMjlmMmhzNVktNnZjSmJpVFlNazJxZ1JHMUwxbThZLUZ6MlVhRVhlamZjajFkTlg3ODh0OE9xdGtWZVE5emFwNEtPLVRiSFdZSUQ2QVFzSXZQTlc2a3J5clRGRjJub3BWNVEtTDBjWVFpdGhrX3FlZ2xvaTJFX3ltbTVieFBwYldoZm13ekcyTjYwbE04QW1Kc1VOVE1wQy1rNFhQWC1DQ1BxQ1dSRV9LWjFtYUIyYkcySmpQc3NlbGxHY1F6emRySzJDX204ZTlyQVlSSWfSAYcCQVVfeXFMTVBYS2NTaXNYa1JmWHVpa3A3TDRpOTc2VE5VRVpKZHFrbDEzX0Q0QTdJQmI1emxwYnY0eEQ3U0lDTHgybmhIOTgyZHh2LTVEWkY1UVczdXNLSGNVRUotX2NxNHFzcVZyem5iM25RWF9DcU5icHZJb0JWbENKSjNKdmJEOURUTDVHSmJoejJJVzNqekpsdmZkb2wtSmk4ZmJKczhyQ2dLMHVaX2JvZ3hCWjJuMlFpZ19jSFdjczg5eWEyLUtQS3ZnSlRlT3BTaHlXTGpGY2pKM2FvMGswX1pOZk54S05BVkdzN2ZEOUhRSnlhSFBlaUZwQnMzbXVIT2l0SUtRX2NKZmc?oc=5",
+      "source": "Livemint",
+      "corroborated": true,
+      "amount_cr": 830000.0
+    },
+    {
+      "headline": "U.S. export curbs speed China chip self-reliance as CXMT invests in edge AI chip design",
+      "event_type": "supply_disruption",
+      "phrase": "export curb",
+      "certainty": "completed",
+      "domains": [],
+      "actors": [],
+      "external": [
+        "CXMT"
+      ],
+      "direction": "risk",
+      "date": "2026-12-05",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQXF6bWVIUTB4eVdEc1J5Vk9fVUs4el9LQ3gwYTAxQU9BRmxZa18wQl9tQkdSX1pOYzFwLWZoRG0xdTFkbXVHSlZzR3QwTzU0VEo5RUdESncwRHU4S3g2aVdsdnFmTVV4aXlCMmV6ei1ORHctVVNPaF9ieW9Cbl9hVEFfN2xfVXdtWTZLa1hkTGhOS2xPRzV5a05ITml4MlBabmt4YU1nX0UwS1VhQzk0ckkyQ21tQnBBa3QwZHlJV2FJSXRiT3g0?oc=5",
+      "source": "디지털투데이",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "none",
+        "actors": []
+      }
+    },
+    {
+      "headline": "Veolia partners with Schneider Electric on data center cooling services",
       "event_type": "tie_up",
-      "phrase": "sign mou",
-      "certainty": "announced",
+      "phrase": "partners with",
+      "certainty": "completed",
       "domains": [
         "data_center_support"
       ],
@@ -12,16 +53,177 @@
       "external": [],
       "counterparties": [],
       "direction": "opportunity",
-      "date": "2026-12-03",
-      "first_seen": "2026-12-04",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYzNzMTYzS2ZSUGVBXzcxYTBYS2NuMkFyNm1henVFSmcycVRncHFvU2xjdklsUlFyLXczMFRTOTNxXzZhdWJWTXhGTjllX2gwaDBzalhxQUt5TGhMZi12Nm5vN3c2OGNPWUxMX05na2JvNXk3MEg1b2VhUU50V0NGTW1aWXpzZUQ1Y3BQaVB4WE4yRkN5WTdmX2N0UEQtNE9YSm8tUlFRZm94XzVlSEZ0UThyTTJUaFlBeUpZTXJScFU4dThrRnZRRFZHWGo4eHRFMXNBLTd0eTJkcnRFS21ncUlJcGLSAeoBQVVfeXFMTlJucXY2VHRBdEoxMkZyeDRpQXQ0bVFqYWZ6eUV6ell1OENSdTBPS2MxY1djZzNVbVJxazlSMi1UN0dXaWotZjg3SXp1V1RlVmRCQ2dpamdkeE42MF9VRmtGenN5TFR0UnhKOEJiVnA0eHJRZlg4d2FtSW4tRnNuRzdzRW5penAwU0lTaHcxbWxqdG1OZ2FxOEJLVE5XdzczbUV3RDhZQy1aZWlveGNaRDhJNmhNaHhXX05qenFnUUJQZU1sOFk0aWd0TTE3czdERDI0Nm9QMmc0Q0duLTg1eGVjdE8yTWlNVXd3?oc=5",
-      "source": "ET EnergyWorld",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQm02Rmk4bm0xLWtYR19Xc3hQemhad3lBSC1ZdkdacU14OWZZUXQ0X3JyY2xNYm1Rd1FrSkFCRFdBai1iM0hwVElJSEVzNUFNYlhuSl9SUTg3VWN5LWRzSFZLVVJXWGgwY2pDN2xmdmFTQVRBQjN3VFRHcmJCb3FSanRkZlY5eXNGWS1EOUl6YlBPOVZWdWtEbWxrTWlMMUt3QUh4eUVrNDNBNUpLdzl0dXlR?oc=5",
+      "source": "Waste Today -",
       "corroborated": true
     },
     {
-      "headline": "Amazon's mega-order from Blue Origin: 120 New Glenn launches",
+      "headline": "Zetwerk Acquires OGO Energy India for ₹8 Crore to Expand Battery Storage Business; Shares Fall 1.53%",
+      "event_type": "acquisition",
+      "phrase": "acquires",
+      "certainty": "completed",
+      "domains": [
+        "clean_energy"
+      ],
+      "actors": [
+        "ZETWERK"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5SUzhKNTZPbFBXWk1RMmhxQ0lxWFFlWUF4cHExMUs3SVFUUTQ3akc2WE9PQkFwMEZjX1lqZk9MUmR0bGlsTXF4YThPeXlxLVBjN2N3dklsd1EtV293SUFBNVM5eUpObjFycXc3cVN3?oc=5",
+      "source": "HDFC Sky",
+      "corroborated": true,
+      "amount_cr": 8.0,
+      "materiality": {
+        "ZETWERK": {
+          "pct_of_revenue": 0.05,
+          "band": "immaterial"
+        }
+      },
+      "story": "Zetwerk Acquires OGO Energy India for ₹8 Crore to Expand Battery Storage Business; Shares Fall 1.53%",
+      "reports": 2
+    },
+    {
+      "headline": "Zetwerk to acquire Ogo India for Rs 8 Cr",
+      "event_type": "acquisition",
+      "phrase": "to acquire",
+      "certainty": "announced",
+      "domains": [],
+      "actors": [
+        "ZETWERK"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcmY0bC1TYUtyRlNsajBxSElIb2hETjlQNzFTd1UtbDdEVm5xNTA3WVZ0VXluWnNXZ2FxY0x4bElpQUtuNFpiVmFEaXpmZjdvbnRjRW5MWC1lbzNrUjgwMzBjaXhnckVhVWhFYmhndFoyV3NqZ01VUk11UlhsSFNzc0VBRVJhZ9IBhgFBVV95cUxNcmY0bC1TYUtyRlNsajBxSElIb2hETjlQNzFTd1UtbDdEVm5xNTA3WVZ0VXluWnNXZ2FxY0x4bElpQUtuNFpiVmFEaXpmZjdvbnRjRW5MWC1lbzNrUjgwMzBjaXhnckVhVWhFYmhndFoyV3NqZ01VUk11UlhsSFNzc0VBRVJhZw?oc=5",
+      "source": "Entrackr",
+      "corroborated": true,
+      "amount_cr": 8.0,
+      "materiality": {
+        "ZETWERK": {
+          "pct_of_revenue": 0.05,
+          "band": "immaterial"
+        }
+      },
+      "story": "Zetwerk Acquires OGO Energy India for ₹8 Crore to Expand Battery Storage Business; Shares Fall 1.53%",
+      "reports": 2
+    },
+    {
+      "headline": "Samsung Electronics Nears $15 Billion Deal for Modexus Solutions",
+      "event_type": "capacity_add",
+      "phrase": "billion deal",
+      "certainty": "announced",
+      "domains": [],
+      "actors": [],
+      "external": [
+        "Samsung"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTm9iMmRTNGhqZnN2LWItMTRFVkhEQmhtMHd0NDE0YmFOenk3cjd2bk5UcDRaZlRrdkRrS0pVNGl5ZDZueXR2aTlMUURxOUN3SXNnS3QycWprMDNGLWZ0bHpEbUFmSG9iVEJjYU90TzhfWndaZWVSNmRSR09pWFdJRTB6SU9mZzZGajFVbnpJZ0RQQjk1Z0d3VFdUOEo3STRfTDZxemx2NkNYT1lRbjRkRmhwMzEweHJrWWpTbWNMWlhELWxj?oc=5",
+      "source": "TradingView",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "acquisition",
+        "actors": []
+      },
+      "amount_cr": 124500.0
+    },
+    {
+      "headline": "Lemon Tree Signs McLeodganj and Madurai Hotels",
+      "event_type": "tie_up",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "LEMONTREE"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "reader": "llm",
+      "corroborated": false,
+      "counterparties": [],
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5aVUQtSnFRdzhqWWMzT0hWS21fb21aWExyemdCTGVfTURYaldyRjNQWTVGT2JHbXYzOWNneWZlWk1mT09FZkQzSlEzWER5YjlaajNsRnVFLWlncTJkVFE0cVo5VWNzZUV3eXprUUVwU1VMNXlBQ0pCRVQ1dw?oc=5",
+      "source": "https://safariindia.com/",
+      "story": "Lemon Tree Signs McLeodganj and Madurai Hotels",
+      "reports": 1
+    },
+    {
+      "headline": "Tata Power (NSE:TATAPOWER) Gets 330 MW Award for Bhivpuri Pumped Storage",
+      "event_type": "order_win",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "TATAPOWER"
+      ],
+      "external": [
+        "Tata Power"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "reader": "llm",
+      "corroborated": false,
+      "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQNjZJWlFHemtyWWV6NFFaSlppNUJuZC1GY0Z2NGFEOU9KQmREdkt4YTNFNEZvbll3U2cwc1FUQ242MnA5UmtvMjNsa1l2ZDRMY2pHNTEtNnV2ZUx4QnQ5QVRmTl95eFJ1LUtoT3ZKaWoxMWVSTTAtS3FZN3p4eXZENkFYTTB2NnJiU3V1Nnc0MkxyTjlrR3l1MGJaLTJhLTh4cGxwRzVvVkY2d1ZGbFpNN3VtS2o3OWdySUZ2eW50LUExMER0MlU1NmFfQmE5dzBiUm9PNEpNbUxhcHJrZ1VXc0E5SEs4a0NweVZROXB6YXgtelFwQjkyUTBwV2hPUXNfRjJkcml5akI1WWswYmtDcjJZQWlnQTlZZWs2SXNB?oc=5",
+      "source": "Kalkine India",
+      "story": "Tata Power (NSE:TATAPOWER) Gets 330 MW Award for Bhivpuri Pumped Storage",
+      "reports": 1
+    },
+    {
+      "headline": "Tech Mahindra, Google Cloud expand partnership to scale agentic AI across global enterprises",
+      "event_type": "tie_up",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "TECHM"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "reader": "llm",
+      "corroborated": false,
+      "counterparties": [
+        "Google Cloud"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZnlabWhBZkc1RXUwd2hrZWk2Y2Jvd2tmZG5zeFk0MWpNRklGdExUNm1PbktMSVNRV2V1UXZBZzRlb21vT1BvQ3diNmVOSHBsWkxZVFRyRFQtS0xKVUl4Mm9yMmIwUFQ5UUFZbGM5VlRQaVF6V0xqQ3hwVS1MRTdUUlM4YkZoc2FDYVlVTWJfajZaS2l2Q0dCanpTVGFvQzAxNzFSajR0em91UkUtRXpURnppYVlfRmdheFc1dUdmLWRicDRrenZ2MlI5aDVXM0hmS2RTdm1tZEttcUZJeVRxX2cxeW14NjA?oc=5",
+      "source": "People Matters - HR News",
+      "story": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+      "reports": 4
+    },
+    {
+      "headline": "Tech Mahindra Deepens Google Cloud Partnership To Scale Gemini",
+      "event_type": "tie_up",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "TECHM"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-04",
+      "reader": "llm",
+      "corroborated": false,
+      "counterparties": [
+        "Google Cloud"
+      ],
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcExTcWZudTd5VjZWaVdteVpzQVBOeWtxZXU0d0xYMVVpXzZaYmRZbURmZWphT0dJRVllZXFPa3VCRG5NampLWDdrU0J4ZVRFZGhmTGJaT0kxQWVIYUUyenZEd2J6bmd5MlBrR281aWJldTJpWk9VcjRJZjNuWjVrZmFFR2tRNnB6dWdQNHlIYzd1N1BqYThZYi1CYXg2V3lscG54VUFrSUNtam4wZVlz?oc=5",
+      "source": "BW Marketing World",
+      "story": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+      "reports": 4
+    },
+    {
+      "headline": "Amazon unveils open-weight AI model Ergo and new custom silicon chip",
       "event_type": "product_launch",
-      "phrase": "launches",
+      "phrase": "unveils",
       "certainty": "completed",
       "domains": [],
       "actors": [],
@@ -30,14 +232,32 @@
       ],
       "direction": "opportunity",
       "date": "2026-12-03",
-      "first_seen": "2026-12-04",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYm0yNVdqZGtYcWdCSlpxVlR4aVhtaDhXZDhUWjdhNGs0Q21CVm5VZnJKZm03cVprdTJleUVlZmNiTjNZcDBFZFBFZUdQdGZYeGY3ZnV2c2oydnAwRVRIZmJOdzJFeUhtUFRKV2lqNnZXb0h4QkNNVzA1blNlZF9PMWQzSUMySy1xcGh6MEpvZmR1RnVlLWpTQnpaM2pMSmdMcC1FU2tOa25vRmdFb2MxNURpWQ?oc=5",
-      "source": "The Register",
-      "corroborated": false,
-      "llm_reading": {
-        "event_type": "order_win",
-        "actors": []
-      }
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMjdvd3JCT2ZqRDBwX1g2bmQtVHNGNG5HbkFrUG5JRWZ5SEczUlctQ29pRVZlTFl3VzRvLVV3YkxiN2xYYXpFMzdqWVd6MkRWNDUyamhGQ1JGZWFWQ3J3UWpHVU1jQ1lhVU5SZVZHUU9uS0hDR3BZU05xcV84VzExTm04SmRRWmxCWEJ2eTFFdm1HNTVtTDAtTW9iQlFGeW9pSHRnemRrOVQ2UdIBrwFBVV95cUxPdzlfcmJ3UkxzXzY2OGUyTzRMY0xHVFROa3pzeTVMVm9KZ3EyZUZQR1ZvZlJOWkQtTnEwbmNTcFNTclpxeW5tVXVZUl9rVjRjZUV6V0dNcGtURDdjbC03c0Zxd2haRzV1Y3NNZ2owdV9lRnJzeXE5b2JTSWxJejhDMmMyZW1kQk8xM293aGE4dkxNTWNuUHpuWDY2dDNuMGxHZzlPRVdGZ1dmTkZnX2Zj?oc=5",
+      "source": "TechGig",
+      "corroborated": true
+    },
+    {
+      "headline": "Tech Mahindra, Google Cloud expand strategic partnership to scale enterprise Gemini adoption",
+      "event_type": "tie_up",
+      "phrase": "strategic partnership",
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "TECHM"
+      ],
+      "external": [],
+      "counterparties": [
+        "Google Cloud"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNX2ZUU01Fd1F4THAweWhWQXRldm51aHo1bjE4UDhCTlhQandDaWUxbTB3ZTk3UjhOUTRnaTVTdEpRMDFwa2hmNG9VYWQ0UzFNLVEtblZ1dDlQQU5ydVNUcDdEaXFkUWpGQmx1cmtjTU13a3k0X3NBQTJUbG9CcWNyWWxqSWJIUUVIMlkxRmtLeHItTGFCMjNhQ2hFMXpWMm9hU0lFQ01pZXhXRDItd3RNdDFxTFA4QjJZbDgzN0owRHJoVEZwTHFadlBHNkhiaXNvSGUzOXRSRmw4QQ?oc=5",
+      "source": "ANI News",
+      "corroborated": true,
+      "story": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+      "reports": 4
     },
     {
       "headline": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
@@ -54,33 +274,12 @@
       ],
       "direction": "opportunity",
       "date": "2026-12-03",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-12-05",
       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQWt3aFVZUFB2THZ5MFhKWTB5bjBIZEhjY2tVM3ZsSmF4UmdrcGR4QzRpY1BWbW9WUEpONXo5QUxsdmdEWXYxdG1ab2hqaW5jZ2k1andTWElQRldNeGphWFBNT3puT2tOZFNNeGgwRnJpU05jNUt5V2E4S0RPeVVSYnI5ZEFwb0xBOEZQVDZuZjBGeGwxNkgtRWluZnFWbUNhS1NNUVZ2Z3pfYW9HU1ZXTFRQck9kZTMwR2d0RVVEWHNicE0tcFRzcms5T2hrV2ZVRGotQUR2WWV1Zw?oc=5",
       "source": "CXOToday.com",
       "corroborated": true,
       "story": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
-      "reports": 1
-    },
-    {
-      "headline": "Maharashtra Introduces New Rules for Spas and Massage Centres; CCTV, Consent Made Mandatory",
-      "event_type": "product_launch",
-      "phrase": "introduces",
-      "certainty": "completed",
-      "domains": [
-        "surveillance_security"
-      ],
-      "actors": [],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-12-03",
-      "first_seen": "2026-12-04",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQN1Jaam5pVXhmNDNjTFhTODIyRDdtNlBXZXVCWHFUOC1YTGhESmkwb0hMcFNDSVg1dGV3Q21IeVNVVEl1Z3pDblhnZXl1YW51TlJjbDNCMDFPRjF1RVZ3aWh5Z2hfbmRtdU51VWdTcms1S083eVZnR21HMjBlRi1JTVJWY3F3czZMTERBRVpSMkdFcnJRbjItVWdVSWNFbm44ZWZaSVFvLXdFZHFMeTlsTnk3OUQ5dmV4a0RlY0NzU2xnNTNwSXc?oc=5",
-      "source": "The Live Nagpur",
-      "corroborated": false,
-      "llm_reading": {
-        "event_type": "none",
-        "actors": []
-      }
+      "reports": 4
     },
     {
       "headline": "Campus Activewear seeks vote on ₹2.88 crore consultancy re-appointment",
@@ -121,6 +320,87 @@
       "reports": 1
     },
     {
+      "headline": "Tata Power Secures 330 MW Pumped Hydro Storage Project From SJVN; Shares Fall 0.18%",
+      "event_type": "order_win",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "TATAPOWER"
+      ],
+      "external": [
+        "Tata Power"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-03",
+      "reader": "llm",
+      "corroborated": false,
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05RjhnMXhxNklIcEstUGpGRFdSZmJ6Ul9rWVNoUWdZdEFOOFBRUkJVRnVRZm92czdyVGpGakpZZFhQYThEZ2E2amQ5Ym1CQlpsZlVtQzVCMW5oRXZOU3hpbFN3OUN2d2FPY0JsQ1FnOXIwWDZ6RWJFcw?oc=5",
+      "source": "HDFC Sky",
+      "story": "Tata Power Secures 330 MW Pumped Hydro Storage Project From SJVN; Shares Fall 0.18%",
+      "reports": 1
+    },
+    {
+      "headline": "GScale Energy, Schneider Electric sign MoU to manufacture AI data centre power systems",
+      "event_type": "tie_up",
+      "phrase": "sign mou",
+      "certainty": "announced",
+      "domains": [
+        "data_center_support"
+      ],
+      "actors": [],
+      "external": [],
+      "counterparties": [],
+      "direction": "opportunity",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYzNzMTYzS2ZSUGVBXzcxYTBYS2NuMkFyNm1henVFSmcycVRncHFvU2xjdklsUlFyLXczMFRTOTNxXzZhdWJWTXhGTjllX2gwaDBzalhxQUt5TGhMZi12Nm5vN3c2OGNPWUxMX05na2JvNXk3MEg1b2VhUU50V0NGTW1aWXpzZUQ1Y3BQaVB4WE4yRkN5WTdmX2N0UEQtNE9YSm8tUlFRZm94XzVlSEZ0UThyTTJUaFlBeUpZTXJScFU4dThrRnZRRFZHWGo4eHRFMXNBLTd0eTJkcnRFS21ncUlJcGLSAeoBQVVfeXFMTlJucXY2VHRBdEoxMkZyeDRpQXQ0bVFqYWZ6eUV6ell1OENSdTBPS2MxY1djZzNVbVJxazlSMi1UN0dXaWotZjg3SXp1V1RlVmRCQ2dpamdkeE42MF9VRmtGenN5TFR0UnhKOEJiVnA0eHJRZlg4d2FtSW4tRnNuRzdzRW5penAwU0lTaHcxbWxqdG1OZ2FxOEJLVE5XdzczbUV3RDhZQy1aZWlveGNaRDhJNmhNaHhXX05qenFnUUJQZU1sOFk0aWd0TTE3czdERDI0Nm9QMmc0Q0duLTg1eGVjdE8yTWlNVXd3?oc=5",
+      "source": "ET EnergyWorld",
+      "corroborated": true
+    },
+    {
+      "headline": "Amazon's mega-order from Blue Origin: 120 New Glenn launches",
+      "event_type": "product_launch",
+      "phrase": "launches",
+      "certainty": "completed",
+      "domains": [],
+      "actors": [],
+      "external": [
+        "Amazon"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYm0yNVdqZGtYcWdCSlpxVlR4aVhtaDhXZDhUWjdhNGs0Q21CVm5VZnJKZm03cVprdTJleUVlZmNiTjNZcDBFZFBFZUdQdGZYeGY3ZnV2c2oydnAwRVRIZmJOdzJFeUhtUFRKV2lqNnZXb0h4QkNNVzA1blNlZF9PMWQzSUMySy1xcGh6MEpvZmR1RnVlLWpTQnpaM2pMSmdMcC1FU2tOa25vRmdFb2MxNURpWQ?oc=5",
+      "source": "The Register",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "order_win",
+        "actors": []
+      }
+    },
+    {
+      "headline": "Maharashtra Introduces New Rules for Spas and Massage Centres; CCTV, Consent Made Mandatory",
+      "event_type": "product_launch",
+      "phrase": "introduces",
+      "certainty": "completed",
+      "domains": [
+        "surveillance_security"
+      ],
+      "actors": [],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQN1Jaam5pVXhmNDNjTFhTODIyRDdtNlBXZXVCWHFUOC1YTGhESmkwb0hMcFNDSVg1dGV3Q21IeVNVVEl1Z3pDblhnZXl1YW51TlJjbDNCMDFPRjF1RVZ3aWh5Z2hfbmRtdU51VWdTcms1S083eVZnR21HMjBlRi1JTVJWY3F3czZMTERBRVpSMkdFcnJRbjItVWdVSWNFbm44ZWZaSVFvLXdFZHFMeTlsTnk3OUQ5dmV4a0RlY0NzU2xnNTNwSXc?oc=5",
+      "source": "The Live Nagpur",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "none",
+        "actors": []
+      }
+    },
+    {
       "headline": "| Arvind's 3D weaving roll-out: Is apparel manufacturing changing?",
       "event_type": "product_launch",
       "phrase": null,
@@ -153,7 +433,7 @@
       "external": [],
       "direction": "opportunity",
       "date": "2026-12-02",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-12-05",
       "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOdzg1UkJCdkhlRWg3M1lsbWR4X3N6ZDV1Q0dXM2hUclJQcUg5MjBOR0h6M24zeGJXOWVQaklIN2w5b3p1cGQwaG5WYlBJWjl5UG02TVc5QVZrekkzR09zYlNiUUlhVV95ZDg3NElsdnVUOURwaVFaR1dvT0NMeGd3X1c5MHYzUWtGZldTSEg5YVg1UU1EMExNdU9GVmsyNDBRbUd2WU1CR0RncUNONzlxV20taU1PRlN2eW5ualJmQlZMclhCN0g3TnBfQ05fc1RaNWlDX3drNC1wQmRtNENTcVNGbHYxZHd6VDdTM0JsQXBaUmstQ3ZhaA?oc=5",
       "source": "TradingView",
       "corroborated": true,
@@ -179,7 +459,7 @@
       "external": [],
       "direction": "opportunity",
       "date": "2026-12-02",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-12-05",
       "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdXVNQno4eDNqajVJRUpOeVg5cWptUWFfaVVacG1hZ2l5ek15d2Fqc1hDVllFckl0RzNRcnEwVTJaSm9GNlgyRXVwa1JMdEFMWU5vSTJLUkMwak9QMTZmQ01jalNfYm0xRFhPVlJCVmJxdG9XQUdQN0tZS3VSbGxKazBGYW9XQy1WZGlYYWMxdEgwMnY3bkJjM2hRLTVqQlUyZ092RFNhM1phUElGek55TE44V25Ca2kxRmJvOA?oc=5",
       "source": "scanx.trade",
       "corroborated": true,
@@ -259,7 +539,7 @@
       "external": [],
       "direction": "mixed",
       "date": "2026-12-01",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-12-05",
       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOc0JsSTB0bDBZWi1PaW1taVhQZTBIWUFZSENkM3pBd3Y1ZVhTNzFhdExrUlhPTEZzNGJacy1aaE82dGJkbWVMZDhmV1ZXYnliODJ2cG5heGdMeTd4OEZtb28xYk5BdGIzbjZiWUhDNHJMMW1pcmNlQW1oZ2ZvOGc4ZmFlQ1gyckp0VWVXYW95eWoySURVWVhLbnpKUnpNb2xXM0dwV0ZHUzBfTGR3Zk4za0tmS2dWT01aUmo2aUVaeV90b05EVHVPSUpkY3FBSDlZ?oc=5",
       "source": "Kalkine India",
       "corroborated": false,
@@ -268,6 +548,25 @@
         "actors": []
       },
       "story": "ITC Hotels Exit and Grasim's Capital Stake Purchase",
+      "reports": 1
+    },
+    {
+      "headline": "VA Tech Wabag: Looking beyond the Saudi order cancellation",
+      "event_type": "supply_disruption",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "WABAG"
+      ],
+      "external": [],
+      "direction": "risk",
+      "date": "2026-12-01",
+      "reader": "llm",
+      "corroborated": false,
+      "link": "https://www.livemint.com/market/mark-to-market/va-tech-wabag-share-price-falls-saudi-desalination-order-cancelled-11796107944569.html",
+      "source": "Livemint",
+      "story": "VA Tech Wabag: Looking beyond the Saudi order cancellation",
       "reports": 1
     },
     {
@@ -304,25 +603,6 @@
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd3NiUTRoRGx5Y1laTkRXU29INHVKYklqRG1wM1QxeF9zdnhJNTBwNVlDaDNCenczUzNiLWdtZDFDSHNZczRKUHpkNWstQzVNaXQ1TTYtR2xCZWExNGxrUG1PdldaZldfdkRUMlRJVS1TWEptOGR5U1Itc1lkcmhSd05CdTJuMnJGX2hXcVBUcjlwcFIwaGN5X08zQjVTOUJiTDlQU2Y1QnlvcXdJbHZPM3RhcXlQX3lweW4yVDhqQVjSAc4BQVVfeXFMTndhOHVKTkxPZnBEZjNHa0lydGpwdWJkUXA1UDREdnAtMVh1c19rdzROeTNlYWU2MTA0TGR5RjBEWnZkWDBxYV9PNExHRVEzWFk5T3BtekV4YndDM1lnLVlYMHQ0QzBRUDgydmdxMGJ1VzZBTHRkZEhjd2NTUVNrbFJLM3FGeTVSbEh6UEhFdVJnN2xaR2VLTVB5Tmk4emUxNzlPaHoxRlRYaV9FVzMxWTBXUFBiZzdYbUdEY1pNd3dQbnFMVnR5dngtLXNPaHc?oc=5",
       "source": "PSU Watch",
       "corroborated": true
-    },
-    {
-      "headline": "VA Tech Wabag: Looking beyond the Saudi order cancellation",
-      "event_type": "supply_disruption",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "WABAG"
-      ],
-      "external": [],
-      "direction": "risk",
-      "date": "2026-12-01",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://www.livemint.com/market/mark-to-market/va-tech-wabag-share-price-falls-saudi-desalination-order-cancelled-11796107944569.html",
-      "source": "Livemint",
-      "story": "VA Tech Wabag: Looking beyond the Saudi order cancellation",
-      "reports": 1
     },
     {
       "headline": "Suzlon Stock Price Trades Nearly 40% Below 52-Week High as Wind Energy Firm Plans ₹200 Crore Capacity Expansion",
@@ -420,7 +700,7 @@
       "external": [],
       "direction": "opportunity",
       "date": "2026-11-30",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-12-05",
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVnRwYkliQjc2ZUNzOWdCNGxka1V6MDJwSGtHQVFiSFpkNW9ibDZ3RkdLeU1ramkwbzliS05sLUZ0R1VLREI2YkJpal9oR2NfUWJpOHpMOU9xMkJIaHJzaW1CVjg0T19feVJIMDZ6akFFUi1OQ0d2WmE2Sm40QTVmU1liemV5M3lZeTg5aTdIVDdKa3ktVlc2NTVtN21wM0VNSEE2VjlRNnBYYldzeTBqZDE1MG1tUUJad1dXOGIwRjVwWmtILWY5b0l1TGVtZ0ppTlHSAd8BQVVfeXFMTUVPb1RzdzZFNktZYlBCNnZGMVNBel8xMlhiRnpaNFBRMUxXaGNGaTQ1Z2NGTXRGRmpoUVpCRVJhcFV1R3dCdnFua0hyd3VMR0pEaG1aem11WmV3X2Zfc2h6dkxrY0xhVjVQSlBfRElfX2VaX3pzajE2dmR4al9HWERxd2Jiam1hQ29hRUhKWXBKb3pGMC1nTV9VQzZaQ0hXUjdYN3puSmhpWmFCZGFMZi11NXZGYzZvQUc2aEJsaTRFN3F0dzFXTzNYWjg3b3VvLWJKY01vMjJYN0ktMEFpNA?oc=5",
       "source": "Fortune India",
       "corroborated": true,
@@ -432,25 +712,6 @@
         }
       },
       "story": "House of Abhinandan Lodha to deploy over ₹2,000 cr to acquire land in two to three years",
-      "reports": 1
-    },
-    {
-      "headline": "Aditya Infotech (NSE: CPPLUS): AI Analytics Acquisition and Security Technology",
-      "event_type": "acquisition",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "CPPLUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-30",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSmFVbXNJb0ZWdGRBb1VDZjNxMVhkX3pBNWJtOW5WU3I5RG9ZVGU5TGdNVnpWbzZROE9FVWY1UnQ1cE5SOFNnQ3pBS1FWTEJUc1F0b3o1VE1kcl9nZ3NGUk1VRm10RzNuTndPdEVNWE5HcjNpYUNpVnFlMEkzLTN5b05rbWZzMVFRZDhjRDRraHRnN2RKREE5bXhPVHMtR2NSRUJOR0FxX1ZZOXBZRnFoMzdiOUFxazNS?oc=5",
-      "source": "Kalkine India",
-      "story": "Aditya Infotech (NSE: CPPLUS): AI Analytics Acquisition and Security Technology",
       "reports": 1
     },
     {
@@ -477,6 +738,25 @@
         }
       },
       "story": "From Ayodhya to Alibaug: House of Abhinandan Lodha plans Rs 3,000-crore land acquisition push",
+      "reports": 1
+    },
+    {
+      "headline": "Aditya Infotech (NSE: CPPLUS): AI Analytics Acquisition and Security Technology",
+      "event_type": "acquisition",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "CPPLUS"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-11-30",
+      "reader": "llm",
+      "corroborated": false,
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSmFVbXNJb0ZWdGRBb1VDZjNxMVhkX3pBNWJtOW5WU3I5RG9ZVGU5TGdNVnpWbzZROE9FVWY1UnQ1cE5SOFNnQ3pBS1FWTEJUc1F0b3o1VE1kcl9nZ3NGUk1VRm10RzNuTndPdEVNWE5HcjNpYUNpVnFlMEkzLTN5b05rbWZzMVFRZDhjRDRraHRnN2RKREE5bXhPVHMtR2NSRUJOR0FxX1ZZOXBZRnFoMzdiOUFxazNS?oc=5",
+      "source": "Kalkine India",
+      "story": "Aditya Infotech (NSE: CPPLUS): AI Analytics Acquisition and Security Technology",
       "reports": 1
     },
     {
@@ -533,52 +813,7 @@
       "corroborated": true
     },
     {
-      "headline": "Aditya Infotech acquires 30% stake in KGraph AI for ₹45.39 crore",
-      "event_type": "acquisition",
-      "phrase": "acquires",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "CPPLUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-29",
-      "first_seen": "2026-12-01",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZVR2TFpkbElDSDNOUUxpN1o4dEtzNDVMYWkweEFscU5SMUN6ZDVuRlJvcld5dnFBNTRVb1VtdXFLdmJ3N2NNc1hTZUFmMEVJYk0xR1Yxa2stVTNNc2tURzFlbXJHYkU4TEhrSUxLeEhvblNyb0QtQ3NpZnhPa2pvVzNTRWNGcW5KVF9VTU83WDIyeEJNR3l3RHlQOGZMVVdqblZWeE9aSU8wYVJZNWtONS1n?oc=5",
-      "source": "scanx.trade",
-      "corroborated": true,
-      "story": "Aditya Infotech CPPLUS Acquires 30% Stake in KGraph AI Solutions",
-      "reports": 4,
-      "amount_cr": 45.39,
-      "materiality": {
-        "CPPLUS": {
-          "pct_of_revenue": 0.8,
-          "band": "immaterial"
-        }
-      }
-    },
-    {
-      "headline": "ASM Technologies profit surges 72% in Q1FY27, eyes ₹510 crore Karnataka expansion",
-      "event_type": "capacity_add",
-      "phrase": null,
-      "certainty": "announced",
-      "domains": [],
-      "actors": [
-        "ASMTEC"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-29",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRk5oQ1RYZ2Q3YjJmandySjVnU3hoUE9FcUc1aUgycHAydms1eVRoT2FqV1FuZHc2cjdmWWlPS3NPYUJJSERXZ2NOdi0zcVNMVEYwR2xURXp0UHNoQk0wVVlNdWpwb0MzRkZSei1SV3Y3bU9IME41dTAwWE9KYUZObUhBREVRSGdfQU5GSUpZWFN1dUdPSTdQSkZVZnVPMzJiRnBMbmNnSVZBWEZybmhJa2JCNHE0Vk83ejN3VQ?oc=5",
-      "source": "scanx.trade",
-      "story": "ASM Technologies profit surges 72% in Q1FY27, eyes ₹510 crore Karnataka expansion",
-      "reports": 1
-    },
-    {
-      "headline": "Lodha Developers to invest over ₹6,000 cr in FY27 on construction works",
+      "headline": "Lodha Developers to invest over ₹6,000 crore in FY27 on construction works",
       "event_type": "capacity_add",
       "phrase": null,
       "certainty": "announced",
@@ -591,237 +826,17 @@
       "date": "2026-11-29",
       "reader": "llm",
       "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPX0djaDVkVVB0UHhtcWI2OVlDd2ZDeFFZT2hkUlpaeG5rOGF4Y2l2UXFVWnkxU2Q5aGlVTmNSQ1FxWTlScmRiUUZtRG9RSUlpTFkyWnYyRlNCeTJJbnlOcEx3TUFqV21aR0pjbnZsUzZpZzIyVUZGZGo5SVlGNktaZnNIb2Ffb2dvZDBwdHUwX2pxdUdnaTBaMm9EaFozUFVnYXk0SmFqMW5BMHRQVC1CemZvZTlVNWpTZkgyd3BFN3ZZUXh0d0pONEk5TjIyb29hOVJGbNIB2gFBVV95cUxPQ2VDblNxQzV4Vm1mdXJIZ2R0Q3B0eVZKd1VTUi1UcVNPbmN0U1hIMkVsU3A5VE45SWlvbk5OS1djTVEtdzFpUmRxa0szd1NBWFBBcDhNWjlEVmplU2lzNFVaM0tOcnFzMlVUN3l1ZVdrcUhOdGkzZENodm9jQ3FUYldUTUotWlZLZlNrYlV2UW1BWWFiWGF4X0l4MG11R3ZkWUh0b2VfWTU4SnRkZmFOd1NvN2pRSEE3QlBqWnFYNTJoUVNSOUdQcWRPTnRmSlFmWk1nNWNfMlF3Zw?oc=5",
-      "source": "Business Standard",
-      "story": "Lodha Developers to invest over ₹6,000 cr in FY27 on construction works",
-      "reports": 1,
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNV2hfSGdMcDE3Z0R5RVNTM0ZwbVhkTWhLUlpoZnVud05rcTh0THNSVDdmcmUwM1pkbV9fRUlRUWxoeEllOGFEMjNQOFdQN29nNmZWaVF6NUVyNC1xMHBMd3BTNDdPa2l2OC1LdVNUNFNqZ1pTTm5kQ3RjUnpzYWRmWERQaUlKejk5bFdiOFdlanl1VkhrdTVpcXp4RFd5Q1JjQmpCNlg1Z002eFN4N1h1elNzdVJjSjZIRTlMSW41Z25yeGdVanVLWmpJYmZqaExyYzZoSWRZMmVaalJDeHM40gHmAUFVX3lxTE1vVlRSNHZ5QjdNWGtBd043aHVYNWZod0dUVTh2QlV5UGJDeWd1VFZNcmNmRUQteHlTUGNKMTQ1LWtDR3lDeDBfazR5a3d3dzZsZUdMQTVzMVNWbWtlSlprY1dJZ0JWQnljRy1pTUR5Z3ZzdmJYc1pLQXFoOGFvSmFsakRtanNGdnFiSkluekYxZkVkZHFfdlprOFJYTVRxc1psNS1BdG9IYWF6X3dfaUF4S3htTEdpM1hPYW1JZ29CcEFnVGNqdlFMV3ZQSVRQY0tsanlGMFAzNjFRRi1lSUVsY2xZaHVB?oc=5",
+      "source": "BusinessLine",
       "amount_cr": 6000.0,
       "materiality": {
         "LODHA": {
           "pct_of_revenue": 31.83,
           "band": "transformative"
         }
-      }
-    },
-    {
-      "headline": "Optiemus Infracom (NSE:OPTIEMUS): Why Did It Approve a Rs 10 Crore Loan to Subsidiary Bigtech?",
-      "event_type": "tie_up",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "OPTIEMUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-28",
-      "reader": "llm",
-      "corroborated": false,
-      "counterparties": [],
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMzhOeGk2c2U2NXdka2tjRGxRMmU2UDJXOTFJbTJwNVlKdUFVUW5VcERfbDQ0NFI0ekd4ajdkS1ZYRDBXR0gyS1o5T2Zjam1BM0xLWVhlRzkxcS16XzdMOTNDNWlrYkRPaXEyeHJXRXcyUmJUOEZ6U3FwTWVoZ2kzLVRBZER3b05kYUFJbmdOc194QlZISlBodFlidlUyUXpqSWRrakNkUWl6d3pzaWY3cFpRUGhIZG5tUTFScDNHRDJyOXZyczFoZUVMOVRrU0hYeUhJ?oc=5",
-      "source": "Kalkine India",
-      "story": "Optiemus Infracom (NSE:OPTIEMUS): Why Did It Approve a Rs 10 Crore Loan to Subsidiary Bigtech?",
+      },
+      "story": "Lodha Developers to invest over ₹6,000 cr in FY27 on construction works",
       "reports": 2
-    },
-    {
-      "headline": "Optiemus Infracom approves ₹10 crore unsecured loan to subsidiary",
-      "event_type": "tie_up",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "OPTIEMUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-28",
-      "reader": "llm",
-      "corroborated": false,
-      "counterparties": [],
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQS1VDcTRlXzF1MXA4TTc1ekh0Tk5wZ3V6VFUyaktUQUxEdVZEV0pLdTNoQlMxS0pSMFg3TXdOdEEza2xzcXhJUS15Wm13Q2JPUzVJbEtxdF9XNEw2ZFVKeVNUUG5Qc0J0blRIcmpqblFnX3ViM0JvVFh5SlZYaTRDNWZsck5nTGh5dWV4THE0Sl9TSTVkcVQwaDBqSmF1MzF5NkZqQmR2ZjZkY3lMSGYwek9ZcUtjd3lkY0E?oc=5",
-      "source": "scanx.trade",
-      "story": "Optiemus Infracom (NSE:OPTIEMUS): Why Did It Approve a Rs 10 Crore Loan to Subsidiary Bigtech?",
-      "reports": 2
-    },
-    {
-      "headline": "Suzlon Energy shares: Down 36% in 6 months! Will it rebound after winning wind repowering project from Tata Group?",
-      "event_type": "order_win",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "SUZLON"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-28",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://www.livemint.com/market/stock-market-news/suzlon-energy-shares-down-36-in-6-months-will-it-rebound-after-winning-wind-repowering-project-from-tata-group-11795841310470.html",
-      "source": "Livemint",
-      "story": "Suzlon Energy shares: Down 36% in 6 months! Will it rebound after winning wind repowering project from Tata Group?",
-      "reports": 1
-    },
-    {
-      "headline": "Aditya Infotech CPPLUS Acquires 30% Stake in KGraph AI Solutions",
-      "event_type": "acquisition",
-      "phrase": "acquires",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "CPPLUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "first_seen": "2026-12-04",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaUpyaTlRVmdOTmVXNkJabDRkWTZYa0dUQ2pUdHlyV1Mzb0hRTl9KQWlyQlNDb0trTVI2dzVId2RrOXFPR0pYX3NnLVRFNzJSXzFKelRtNHR0ZXVwZURpM3AwY09qLTJobVg1cDVzQmpjeUVSQlVLVnBTT3BWcElDd2dJck0zN2RRcjJsZjR4SWJrSTYyQVlRc3UyYTdGckhEeFR3LTFhdVpfM1NrRUxnbU1rTzA?oc=5",
-      "source": "Kalkine India",
-      "corroborated": true,
-      "story": "Aditya Infotech CPPLUS Acquires 30% Stake in KGraph AI Solutions",
-      "reports": 4
-    },
-    {
-      "headline": "Gokaldas Exports and Sportking Gain as Global Fashion Brands Shift Apparel Orders from Bangladesh to India",
-      "event_type": "order_win",
-      "phrase": null,
-      "certainty": "reported",
-      "domains": [],
-      "actors": [
-        "GOKEX"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdVpoejBrUmtOT0NKbDNuQXEzY1RvMmVFdEFudmRxcWozbm1OOEpKY25QSWl5TGhJSktINGFaT25MS2M1T2x4bHJfVm1ScDV0ai1wdlFLUGlOWFlnZ1ZIZHYzMlNBS1haempCckgtMUxldUJiNWlQczFBNmVWSUZ5c1c1ZXRycENLS2FpZ0NfRkJQdDFVUGZrOWJSZzc1dWZhdGNaWWhJOG1VV0ZvY1NKb1Q4VmwzTDQ1VF9GTjBLLXEyOW9KbS0tMDJhSlR6YUJwYjh5ZGNqWGY5U0lITGk1TklEYU12bExCY3hqSg?oc=5",
-      "source": "Kotak Neo",
-      "story": "Gokaldas Exports and Sportking Gain as Global Fashion Brands Shift Apparel Orders from Bangladesh to India",
-      "reports": 1
-    },
-    {
-      "headline": "Aditya Infotech Completes KGraph Stake Deal for AI Surveillance",
-      "event_type": "acquisition",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "CPPLUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY3RMdlUzWlp4SGFIbjJET3JYNm40ejJZc1hnRHQxM21lM2VCaWdTdS1LQlVxazZRbnNaWklFcDhza0pRcjE3eF9XendVMVk3dU1ZcmFOZHNnZVVSOEx4bFBDSk9rM0p2aUlqUHhGQjljQTRXY1h3dzlfUFFVYk00SUt3WmFfaDJsSEVHTmZR?oc=5",
-      "source": "Unite.AI",
-      "story": "Aditya Infotech CPPLUS Acquires 30% Stake in KGraph AI Solutions",
-      "reports": 4
-    },
-    {
-      "headline": "Boeing to win lion’s share of Qantas widebody order over Airbus: Bloomberg",
-      "event_type": "order_win",
-      "phrase": "win lion’s share of qantas widebody order",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [],
-      "external": [
-        "Airbus",
-        "Boeing"
-      ],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "first_seen": "2026-11-30",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbWJ2M3lWVmdxeUJFLTdQQkYxdmdVVHh6QVFLS05yN2NRNG5nX1phTVZHWGVwT1ZYTHlKa2I3T2lVMEJjV2t5V2hpNVhoYUVROEp1Ny1ndDdrdEc1TzdmLTZSaWhhMWhJaXJxNDkwcnBCV2VuaUdBMDB0MGZ0M1NoVFdLaElhbEJTbEwyWWZaZ9IBlAFBVV95cUxPZndKZFNEdUhYdGE1RWxSN0pWZThvX05OWEU4QTFCRGtKR2p1YldpZEQxQWYzZkY5Y0tDYzdVcVdwWmFLWWt3WVBJNjR6b0tXNzJGRUk0UVNVM1RFcjN5ekt6czhKVTNieHhodmtBeUx0LW5nSVpOTjJ3bzZxemVtejZIWXYtazhfbTZIU3ZhMmg1SDN6?oc=5",
-      "source": "AeroTime",
-      "corroborated": true
-    },
-    {
-      "headline": "Aditya Infotech Limited completes ₹45.39 crore KGraph stake buy",
-      "event_type": "acquisition",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "CPPLUS"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMEoyQWZ4aGhfQzlpRkNxaUxDM0hSY2xkVFRKVlFEcHlmTFVaZm5yZ2dHVUxoblh1SnBXQ1JqbThsX24ydFJ5Y1d3M2pGd0gwTThlcG9iRDB3ZnhFN1c1djhNbEM2YzROQmdBOTdybWtRc1EyZkx1TFRYNXRBM1UtWFh6NzRUSXp3d184N2k4NGk2V2otOFBmc1o0T0JjYmxDYWFoWkNicHpFNF80RlZpWXNXZDlYMnJPQ1NZUWw4QQ?oc=5",
-      "source": "Multibagg AI",
-      "story": "Aditya Infotech CPPLUS Acquires 30% Stake in KGraph AI Solutions",
-      "reports": 4,
-      "amount_cr": 45.39,
-      "materiality": {
-        "CPPLUS": {
-          "pct_of_revenue": 0.8,
-          "band": "immaterial"
-        }
-      }
-    },
-    {
-      "headline": "Suzlon bags India’s first major wind\nrepowering order",
-      "event_type": "order_win",
-      "phrase": "bags india’s first major wind\nrepowering order",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "SUZLON"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "first_seen": "2026-11-28",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWMxZlVyc2VCSGg4emdFWms5ZVVBQjhtazAtSm5TUUlyMWg5V1YwQzRZOWltMzkzbjdmaEc1Yy1hVnpmMW9XNWZ6aUxLcFlBbXRUMUlvSGZaSTl4V3J6V3dPS2gtTVh2NjVyOGM4eHViV2wtU25yVE0tOEdvTk9ST0JYVHF1MEUteDlsbVdQd3hlQ2l4WWktUWdzUDFYYlhiZGswN09ta1cyQdIBtwFBVV95cUxQMzBuN3U4TW55a0JnaWhPSk56ejlwMXRFLTVQY2xmUkVLMDNxRlhBY1IxYjduc2wxVzdYeWtDSFBJVHBRUkIyVU1tbzNOV19TS0hCdFdIQ2l2NE14TUlXci1aSGJOeUJaeTdMMjNFbTQ0V2ZnZ1lCYmRLaHBzT3dzc2E5cmIxTlFLVzRaQlNzX09ISjN4NXhncVZ5RGRONW9WMEdHQ0hLVkV3RHZ0ZjJIdmk3UmMwc0k?oc=5",
-      "source": "The New Indian Express",
-      "corroborated": true,
-      "story": "Suzlon bags India’s first major wind\nrepowering order",
-      "reports": 1
-    },
-    {
-      "headline": "AI Server PCB Demand Surges, Supply Shortage Expected to Persist Until Mid-2028",
-      "event_type": "supply_disruption",
-      "phrase": "shortage",
-      "certainty": "completed",
-      "domains": [
-        "manufacturing_electronics"
-      ],
-      "actors": [],
-      "external": [],
-      "direction": "risk",
-      "date": "2026-11-27",
-      "first_seen": "2026-11-28",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMa3lhMGpuaWpDMTkwellLc0tzNFIzNjFUd18zTjRJVjcyb01wTEhkOFJuem1zbFhlOWk1czhDcV8xNXpRNzlQQzB1aS1QSUsyU1c0XzJrektWbUxkaDE0V2M0Qi1NNEZQNzk2MjZiYVAwRDhQRnc?oc=5",
-      "source": "BigGo Finance",
-      "corroborated": true
-    },
-    {
-      "headline": "Kaynes, Vishay Intertechnology enter into strategic joint venture",
-      "event_type": "tie_up",
-      "phrase": "joint venture",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "KAYNES"
-      ],
-      "external": [
-        "Vishay Intertechnology"
-      ],
-      "counterparties": [
-        "Vishay Intertechnology"
-      ],
-      "direction": "opportunity",
-      "date": "2026-11-27",
-      "first_seen": "2026-11-28",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMFJxRVVMb1Bacl9xN0syU1h3MjhDa21JRVBIZFZyeHI0VGlqSXYtdGxjNWllUG1oVF9RTkozUVhwYjh0ZjZiQm9qVnNuLTRpdEVlbGdWa25LN0RzNHlCSkpzd20tVXBNY2hLbi1aOUZPTzBfSlFTS1dWV0xpU2psTU16YjEwcmYteFFCM3cyUkVsZWdJOTlmYWVFckxBSWZNUjl0ZA?oc=5",
-      "source": "Evertiq",
-      "corroborated": true,
-      "story": "Kaynes, Vishay Intertechnology enter into strategic joint venture",
-      "reports": 1
     }
   ]
 }
