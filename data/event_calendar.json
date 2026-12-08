@@ -1,9 +1,22 @@
 {
   "value": {
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
+      {
+        "ticker": "COFORGE",
+        "date": "2027-01-22",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Coforge",
+        "sector": "midcap_it"
+      }
+    ],
+    "recent": [
       {
         "ticker": "FORTIS",
         "date": "2026-12-07",
@@ -14,9 +27,7 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Fortis Healthcare",
         "sector": "healthcare_hospitals"
-      }
-    ],
-    "recent": [
+      },
       {
         "ticker": "TECHM",
         "date": "2026-11-30",
@@ -30,11 +41,13 @@
       }
     ],
     "macro": [],
-    "next_results": {},
+    "next_results": {
+      "COFORGE": "2027-01-22"
+    },
     "sources": {
       "nse": {
-        "event_calendar": 89,
-        "corporate_actions": 15
+        "event_calendar": 93,
+        "corporate_actions": 14
       },
       "nse_errors": [],
       "filings": 1,
