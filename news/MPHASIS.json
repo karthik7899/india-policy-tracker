@@ -65,7 +65,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (130 days old)"
+      "exclusion_reason": "aged >120d (131 days old)"
     },
     {
       "date": "Fri, 24 Jul 2026 02:49:48 GMT",
@@ -79,7 +79,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (138 days old)"
+      "exclusion_reason": "aged >120d (139 days old)"
     },
     {
       "date": "Sat, 04 Jul 2026 02:39:10 GMT",
@@ -93,7 +93,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (158 days old)"
+      "exclusion_reason": "aged >120d (159 days old)"
     },
     {
       "date": "Tue, 07 Jul 2026 10:14:04 GMT",
@@ -107,7 +107,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (155 days old)"
+      "exclusion_reason": "aged >120d (156 days old)"
     },
     {
       "date": "Thu, 02 Jul 2026 07:00:00 GMT",
@@ -121,7 +121,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (160 days old)"
+      "exclusion_reason": "aged >120d (161 days old)"
     },
     {
       "date": "Sun, 15 Nov 2026 08:00:00 GMT",
@@ -188,7 +188,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (147 days old)"
+      "exclusion_reason": "aged >120d (148 days old)"
     },
     {
       "date": "26 Nov 2026",
@@ -306,7 +306,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (196 days old)"
+      "exclusion_reason": "aged >120d (197 days old)"
     },
     {
       "date": "Tue, 21 Apr 2026 07:00:00 GMT",
@@ -320,7 +320,38 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (232 days old)"
+      "exclusion_reason": "aged >120d (233 days old)"
+    },
+    {
+      "date": "Thu, 10 Dec 2026 17:34:04 +0530",
+      "headline": "Mphasis shares fall 3% on Blackstone stake sale reports | Check details, stock returns",
+      "source_url": "https://www.livemint.com/market/stock-market-news/mphasis-shares-fall-3-on-blackstone-stake-sale-reports-check-details-stock-returns-11796903064299.html",
+      "source_label": "Livemint",
+      "event_type": "divestment",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "divestment",
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://www.livemint.com/market/stock-market-news/mphasis-shares-fall-3-on-blackstone-stake-sale-reports-check-details-stock-returns-11796903064299.html",
+      "summary": "Mphasis shares opened at ₹2,486.40 apiece and closed at ₹2,459 on NSE. The IT stock touched an intraday low of ₹2,424 on December 10."
+    },
+    {
+      "date": "2026-12-10",
+      "headline": "Mphasis shares fall 3% on Blackstone stake sale reports | Check details, stock returns",
+      "source_url": "https://www.livemint.com/market/stock-market-news/mphasis-shares-fall-3-on-blackstone-stake-sale-reports-check-details-stock-returns-11796903064299.html",
+      "source_label": "Livemint",
+      "event_type": "divestment",
+      "source_kind": "Event",
+      "event_tags": [
+        "divestment",
+        "Event"
+      ],
+      "confidence": "H",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “Mphasis shares fall 3% on Blackstone stake sale reports | Ch”"
     }
   ]
 }
