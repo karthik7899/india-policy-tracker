@@ -205,3 +205,22 @@ def test_no_one_points_at_a_probe_script_that_was_deleted():
         "these files cite a scripts/ probe that no longer exists; point them "
         f"at docs/upstream-findings.md instead: {missing}"
     )
+
+
+def test_daily_workflow_uses_early_offpeak_cron_and_gate_mode():
+    with open(WORKFLOW, encoding="utf-8") as handle:
+        source = handle.read()
+    assert "cron: '17 1 * * 1-5'" in source
+    assert "cron: '17 2 * * 6'" in source
+    assert "repository_dispatch:" in source
+    assert "BRIEFING_MODE: ${{ steps.gate.outputs.mode }}" in source
+
+
+def test_daily_workflow_uses_early_offpeak_cron_and_gate_mode():
+    with open(WORKFLOW, encoding="utf-8") as handle:
+        source = handle.read()
+    assert "cron: '17 1 * * 1-5'" in source
+    assert "cron: '17 2 * * 6'" in source
+    assert "repository_dispatch:" in source
+    assert "BRIEFING_MODE: ${{ steps.gate.outputs.mode }}" in source
+
