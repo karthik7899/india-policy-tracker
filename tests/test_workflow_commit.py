@@ -214,13 +214,3 @@ def test_daily_workflow_uses_early_offpeak_cron_and_gate_mode():
     assert "cron: '17 2 * * 6'" in source
     assert "repository_dispatch:" in source
     assert "BRIEFING_MODE: ${{ steps.gate.outputs.mode }}" in source
-
-
-def test_daily_workflow_uses_early_offpeak_cron_and_gate_mode():
-    with open(WORKFLOW, encoding="utf-8") as handle:
-        source = handle.read()
-    assert "cron: '17 1 * * 1-5'" in source
-    assert "cron: '17 2 * * 6'" in source
-    assert "repository_dispatch:" in source
-    assert "BRIEFING_MODE: ${{ steps.gate.outputs.mode }}" in source
-
