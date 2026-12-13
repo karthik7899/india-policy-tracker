@@ -519,6 +519,48 @@ def _input_squeeze(event, graph, watchlist):
             f"{material} is an input to {buyer}"
             + (f" ({edge['note']})" if edge.get("note") else ""),
         ]
+        # Support both positive capability selectors and negative exclusions on input_cost edges
+        ex_ind = {
+            str(x).strip().lower() for x in (edge.get("exclude_industries") or []) if x
+        }
+        ex_cap = {
+            str(x).strip().lower()
+            for x in (edge.get("exclude_capabilities") or [])
+            if x
+        }
+        unless_kw = {
+            str(x).strip().lower() for x in (edge.get("unless_keywords") or []) if x
+        }
+        tickers_override = None
+        if ex_ind or ex_cap or isinstance(edge.get("selector"), dict):
+            sel = (
+                edge.get("selector") if isinstance(edge.get("selector"), dict) else None
+            )
+            tickers_override = []
+            for tk, sec, stock in _watchlist_rows(watchlist):
+                if sec != sector:
+                    continue
+                if sel is not None and not _matches_selector(stock, sec, sel):
+                    continue
+                ind = str(stock.get("yahoo_industry") or "").strip().lower()
+                caps = {
+                    str(c).strip().lower()
+                    for c in (stock.get("capabilities") or [])
+                    if c
+                }
+                kws = {
+                    str(k).strip().lower()
+                    for k in (stock.get("business_keywords") or [])
+                    if k
+                }
+                if unless_kw and (kws & unless_kw):
+                    tickers_override.append(tk)
+                    continue
+                if (ind and ind in ex_ind) or (caps & ex_cap):
+                    continue
+                tickers_override.append(tk)
+            if not tickers_override:
+                continue
         flag = _flag(
             event,
             "input_squeeze",
@@ -529,6 +571,7 @@ def _input_squeeze(event, graph, watchlist):
             _weakest(edge),
             f"Input cost moves before reported margin does, so this leads the "
             f"OPM ladder rather than confirming it.",
+            tickers=tickers_override,
         )
         if flag:
             out.append(flag)
@@ -1665,7 +1708,27 @@ def _dedupe(flags):
                 claim, key=lambda f: (f.get("weight", 0), str(f.get("date", "")))
             )
             out.append(dict(best, headline_count=len({f["trigger"] for f in claim})))
-    return out
+    # If the exact same headline hit the same sector + holdings via multiple
+    # mechanisms (e.g. input_squeeze AND anchor_shift from the same Micron
+    # story), keep the strongest specific chain so one trigger does not repeat.
+    per_trigger: Dict[Any, Dict[str, Any]] = {}
+    for flag in out:
+        tkey = (
+            flag.get("trigger"),
+            flag.get("sector"),
+            flag.get("direction"),
+            tuple(flag.get("tickers") or ()),
+        )
+        prev = per_trigger.get(tkey)
+        if prev is None or (
+            flag.get("weight", 0),
+            flag.get("mechanism") == "input_squeeze",
+        ) > (
+            prev.get("weight", 0),
+            prev.get("mechanism") == "input_squeeze",
+        ):
+            per_trigger[tkey] = flag
+    return list(per_trigger.values())
 
 
 def compute_read_throughs(

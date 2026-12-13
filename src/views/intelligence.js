@@ -492,6 +492,42 @@ export async function render(container, { payload }) {
         "div",
         { class: "aladdin-main" },
         policyReadThroughPanel(b, catalystFeed, labels),
+        panel(
+          "Policy Pipeline · Pre-Reaction Scenarios",
+          "Draft policies, Budget proposals, AoN clearances and govt MoUs tracked before vendor awards are priced in.",
+          (b.policy_outcomes?.scenarios || []).length
+            ? el(
+                "div",
+                { class: "rt-stack" },
+                (b.policy_outcomes.scenarios || []).slice(0, 4).map((sc) =>
+                  el(
+                    "article",
+                    { class: `rt-card rt-${sc.direction === "headwind" ? "risk" : "opp"}` },
+                    el(
+                      "div",
+                      { class: "rt-head" },
+                      el("strong", {}, `${sc.pipeline_stage || "Proposed"} · ${sc.government || "Centre"}`),
+                      el("span", { class: "rt-how" }, sc.possible_outcomes?.expected_horizon || ""),
+                    ),
+                    el("p", { class: "rt-trigger" }, linkedHeadline(sc, sc.headline)),
+                    el("p", { class: "evidence-meta" }, sc.possible_outcomes?.upside_path || ""),
+                    (sc.beneficiaries || []).length
+                      ? el(
+                          "div",
+                          { class: "rt-tickers" },
+                          sc.beneficiaries.slice(0, 5).map((bf, idx) => [
+                            idx ? " · " : "",
+                            tickerLink(bf.ticker),
+                            el("span", { class: "evidence-meta" }, ` (${bf.reaction_status})`),
+                          ]),
+                        )
+                      : null,
+                  ),
+                ),
+              )
+            : el("p", { class: "company-empty" }, "No pre-reaction policy scenarios flagged in this run."),
+          el("a", { class: "more-link", href: href("flow", { stream: "outcomes" }) }, "Explore all policy outcome scenarios →"),
+        ),
         holdingsDigestPanel(digest, b.ai_research),
         panel(
           "Institutional & Exchange Flow",
@@ -557,6 +593,27 @@ export async function render(container, { payload }) {
           el("a", { class: "more-link", href: href("risk") }, "Review all risk signals →"),
         ),
         portfolioPulsePanel(portfolioData),
+        panel(
+          "Early Moat · Low Valuation",
+          "Holdings discounted vs peers or near 52w lows while building future moats ahead of scale.",
+          (b.early_moat?.candidates || []).length
+            ? el(
+                "ul",
+                { class: "evidence" },
+                (b.early_moat.candidates || []).slice(0, 5).map((c) =>
+                  el(
+                    "li",
+                    {},
+                    tickerLink(c.ticker),
+                    " ",
+                    el("span", { class: "pill pill-info" }, c.stage || "Pre-scale"),
+                    el("span", { class: "evidence-meta" }, c.why_early || ""),
+                  ),
+                ),
+              )
+            : el("p", { class: "company-empty" }, "No early-moat candidates qualified this cycle."),
+          el("a", { class: "more-link", href: href("valuation", { lens: "early_moat" }) }, "Open full Early Moat screener →"),
+        ),
         thesisPulsePanel(b),
         upcomingPanel(calendar),
       ),

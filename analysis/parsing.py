@@ -27,8 +27,163 @@ _PERSON_TITLES = {
     "president",
     "director",
     "minister",
+    "mp",
+    "mla",
+    "cm",
+    "pm",
     "justice",
     "governor",
+}
+
+_FOREIGN_EXCHANGES = {
+    "lse",
+    "lon",
+    "nyse",
+    "nasdaq",
+    "amex",
+    "tsx",
+    "tsxv",
+    "asx",
+    "sgx",
+    "hkg",
+    "hkex",
+    "tyo",
+    "swx",
+    "six",
+    "epa",
+    "etr",
+    "fra",
+    "bit",
+    "ams",
+    "bru",
+    "otc",
+    "otcmkts",
+    "aim",
+    "bmv",
+    "jse",
+    "krx",
+    "twse",
+    "sse",
+    "szse",
+    "klse",
+    "idx",
+    "set",
+}
+
+_HYPHEN_PREFIXES = {
+    "self",
+    "non",
+    "anti",
+    "pre",
+    "post",
+    "pro",
+    "sub",
+    "un",
+    "mid",
+    "off",
+}
+
+_ROUTE_UNITS = {
+    "foot",
+    "feet",
+    "ft",
+    "km",
+    "kms",
+    "mile",
+    "miles",
+    "lane",
+    "lanes",
+    "mountain",
+    "peak",
+    "peaks",
+    "highway",
+    "expressway",
+    "route",
+}
+
+_PRECEDING_CONTEXT_WORDS = {
+    "why",
+    "how",
+    "what",
+    "when",
+    "where",
+    "which",
+    "can",
+    "could",
+    "should",
+    "will",
+    "buy",
+    "sell",
+    "hold",
+    "add",
+    "reduce",
+    "accumulate",
+    "prefer",
+    "prefers",
+    "pick",
+    "picks",
+    "picked",
+    "recommend",
+    "recommends",
+    "recommended",
+    "upgrade",
+    "upgrades",
+    "upgraded",
+    "downgrade",
+    "downgrades",
+    "downgraded",
+    "rate",
+    "rates",
+    "rated",
+    "target",
+    "targets",
+    "advise",
+    "advises",
+    "advised",
+    "back",
+    "backs",
+    "backed",
+    "bet",
+    "bets",
+    "miss",
+    "missed",
+    "watch",
+    "avoid",
+    "like",
+    "including",
+    "among",
+    "between",
+    "versus",
+    "vs",
+    "sees",
+    "flags",
+    "keeps",
+    "cuts",
+    "raises",
+    "maintains",
+    "reiterates",
+    "initiates",
+    "covers",
+    "boosts",
+    "lifts",
+    "hurts",
+    "hits",
+    "helps",
+    "names",
+    "puts",
+    "turns",
+    "takes",
+    "makes",
+    "inaugurates",
+    "ends",
+    "deploy",
+    "deploys",
+    "gives",
+    "india",
+    "china",
+    "us",
+    "global",
+    "domestic",
 }
 
 # A capitalized word AFTER a company mention that keeps it a company mention.
@@ -56,10 +211,31 @@ _CORP_CONTINUATIONS = {
     # "Apple CEO Calls Memory Shortage an Absolute Crisis" is about Apple. A
     # title before a name is a person ("CEO Arvind Krishna"); after one, it is
     # the company's own officer.
+    "agm",
+    "egm",
+    "cmd",
+    "coo",
+    "md",
     "ceo",
     "cfo",
     "chairman",
     "chief",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "new",
+    "latest",
+    "upcoming",
+    "smart",
+    "green",
+    "solar",
+    "wind",
+    "power",
+    "ev",
+    "ai",
+    "defence",
+    "defense",
 }
 
 # Title-Case headlines capitalize verbs too ("Suzlon Wins 300MW Order"), so a
@@ -102,6 +278,8 @@ _HEADLINE_VERBS = {
     "starts",
     "begins",
     "opens",
+    "cross",
+    "crosses",
     # The bare form a plural subject takes: "Hystar and BHEL Partner to
     # Manufacture", "Astra Microwave, BEL Sign MoU". Read as the start of a
     # longer name, these left BHEL and BEL off their own tie-ups.
@@ -111,7 +289,7 @@ _HEADLINE_VERBS = {
     "forge",
 }
 
-_TOKEN_RE = re.compile(r"[A-Za-z0-9&.']+")
+_TOKEN_RE = re.compile(r"[A-Za-z0-9&.]+(?:['\u2019][A-Za-z]+|['\u2019])?")
 
 # Reporting periods are capitalized but are not part of a company's name:
 # "HAL Q1 results" names HAL, not a company called "HAL Q1".
@@ -166,7 +344,8 @@ def _abbreviates(word, own_name_tokens):
 def _clean_token(token):
     # A possessive is the name it ends: "Suzlon's", and a plural's bare
     # apostrophe, "Varun Beverages'", which was never matched to the company.
-    return token.lower().rstrip(".").removesuffix("'s").rstrip("'")
+    norm = token.replace("\u2019", "'").replace("\u2018", "'")
+    return norm.lower().rstrip(".").removesuffix("'s").rstrip("'")
 
 
 @functools.lru_cache(maxsize=1024)
@@ -183,6 +362,16 @@ def _parse_title(title):
         for i in range(len(matches) - 1)
     )
     return tokens, lowered, adjacent
+
+
+@functools.lru_cache(maxsize=1024)
+def _parse_title_seps(title):
+    matches = [m for m in _TOKEN_RE.finditer(title or "") if _clean_token(m.group(0))]
+    text = title or ""
+    return tuple(
+        text[matches[i].end() : matches[i + 1].start()].strip()
+        for i in range(len(matches) - 1)
+    )
 
 
 @functools.lru_cache(maxsize=256)
@@ -231,6 +420,7 @@ def title_matches_company(title, ticker, name):
     tokens, lowered, adjacent = _parse_title(title)
     if not tokens:
         return False
+    seps = _parse_title_seps(title)
 
     own_name_tokens, core_tokens, alias_tokens_list = _parse_company_name(name)
 
@@ -259,6 +449,22 @@ def title_matches_company(title, ticker, name):
                 continue
             if i > 0 and lowered[i - 1] in _PERSON_TITLES:
                 continue  # "CEO Arvind ..." — a person, not the company
+            # Foreign exchange prefix ("LSE:BBOX", "NYSE:BBOX") names an overseas listing.
+            if (
+                is_ticker
+                and i > 0
+                and seps[i - 1] == ":"
+                and lowered[i - 1] in _FOREIGN_EXCHANGES
+            ):
+                continue
+            # Hyphenated English compounds ("Self-Reliance").
+            if (
+                is_ticker
+                and i > 0
+                and seps[i - 1] in ("-", "–")
+                and lowered[i - 1] in _HYPHEN_PREFIXES
+            ):
+                continue
             # A ticker that is also an ordinary word, written in lower case
             # in a headline that otherwise uses capitals, is the word. "TCC
             # Concept signs MOU for 60 MW data centre campus in Pune" was
@@ -280,6 +486,45 @@ def title_matches_company(title, ticker, name):
                 and not any(ch.isdigit() for ch in tokens[i - 1])
             ):
                 continue
+            # Mixed-case given name or unrelated Title-Case modifier immediately
+            # before a mixed-case single token ("Paddy Dixon", "Off Campus",
+            # "Happy Chalet", "Abhinandan Lodha", "Ren Iks").
+            if (
+                is_ticker
+                and has_case
+                and i > 0
+                and adjacent[i - 1]
+                and not tokens[i].isupper()
+                and not tokens[i - 1].isupper()
+                and tokens[i - 1][0].isupper()
+                and lowered[i - 1] not in _PERSON_TITLES
+                and lowered[i - 1] not in _FUNCTION_WORDS
+                and lowered[i - 1] not in _HEADLINE_VERBS
+                and lowered[i - 1] not in _PRECEDING_CONTEXT_WORDS
+                and lowered[i - 1] not in own_name_tokens
+                and not _PERIOD_RE.match(lowered[i - 1])
+                and not any(ch.isdigit() for ch in tokens[i - 1])
+            ):
+                continue
+            # Highway routes & elevation markers ("NH 4,000-Foot Mountain Peaks", "NH-44").
+            if (
+                is_ticker
+                and len(candidate) <= 3
+                and i + 1 < len(tokens)
+                and seps[i] in ("", "-", "–")
+                and tokens[i + 1][0].isdigit()
+                and not _PERIOD_RE.match(lowered[i + 1])
+                and not re.fullmatch(r"(?:19|20)\d\d", tokens[i + 1])
+                and (
+                    seps[i] in ("-", "–")
+                    or any(tok in _ROUTE_UNITS for tok in lowered[i + 1 : i + 5])
+                    or not any(
+                        u in ("cr", "crore", "crores", "lakh", "lakhs", "mw", "gw")
+                        for u in lowered[i + 2 : i + 4]
+                    )
+                )
+            ):
+                continue
             if i + 1 < len(tokens) and adjacent[i]:
                 nxt_clean = lowered[i + 1]
                 if (
@@ -292,9 +537,12 @@ def title_matches_company(title, ticker, name):
                     and nxt_clean not in _HEADLINE_VERBS
                     and nxt_clean not in _FUNCTION_WORDS
                     and not _PERIOD_RE.match(nxt_clean)
-                    # A model code: "Airbus A320neo", "Nvidia H100". Never a
-                    # surname, nor the next word of another company's name.
-                    and not any(ch.isdigit() for ch in tokens[i + 1])
+                    # A model code starts with a letter and contains digits
+                    # ("Airbus A320neo", "Nvidia H100").
+                    and not (
+                        tokens[i + 1][0].isalpha()
+                        and any(ch.isdigit() for ch in tokens[i + 1])
+                    )
                 ):
                     # "Arvind Krishna" (a person) or "ITC Hotels" (a
                     # different listed company that starts with our token).

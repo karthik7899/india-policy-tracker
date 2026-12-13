@@ -140,10 +140,14 @@ def prune_state_policy(
         datetime.date.fromisoformat(today)
         - datetime.timedelta(days=STATE_RETENTION_DAYS)
     ).isoformat()
+    from analysis.feed_filters import is_non_policy_state_noise
+
     kept = [
         i
         for i in items or []
-        if isinstance(i, dict) and (article_date(i.get("date")) or "") >= cutoff
+        if isinstance(i, dict)
+        and (article_date(i.get("date")) or "") >= cutoff
+        and not is_non_policy_state_noise(i.get("title", ""))
     ]
     kept.sort(key=lambda i: article_date(i.get("date")) or "", reverse=True)
     return kept[:STATE_FEED_CAP]
@@ -155,10 +159,14 @@ def policy_impacts(
     today: str = "",
 ) -> List[Dict[str, Any]]:
     """Policy headlines with at least one sector effect, newest first."""
+    from analysis.feed_filters import is_non_policy_headline
+
     today = today or datetime.date.today().isoformat()
     out = []
     for headline, reading in (readings or {}).items():
         if not isinstance(reading, dict):
+            continue
+        if is_non_policy_headline(headline):
             continue
         if reading.get("policy_measure") in (None, "none"):
             continue

@@ -422,14 +422,61 @@ def _position_list(book: Dict[str, Any]) -> List[Dict[str, Any]]:
     return list(merged.values())
 
 
+_ROTATION_LEDGER_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rotation_ledger.json"
+)
+# Rotated-out model-book holdings from inception (2026-10-09) that predate the
+# current ledger snapshot keep their true sector rather than inflating "other".
+_HISTORICAL_SECTORS: Dict[str, str] = {
+    "ADANIGREEN": "clean_energy",
+    "CONCOR": "logistics_heavy_capital",
+    "HAL": "aerospace_defence",
+    "INDHOTEL": "hospitality_travel",
+    "LTTS": "midcap_it",
+    "MAXHEALTH": "healthcare_hospitals",
+    "SCHNEIDER": "data_center_support",
+    "SIEMENS": "industrial_manufacturing",
+    "SPELS": "semiconductors_equipment",
+    "WELSPUNLIV": "textiles_apparel",
+}
+
+
+def _fallback_sectors(prior_book: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
+    """Known sectors for rotated-out positions: prior book -> rotation_ledger -> inception map."""
+    out = dict(_HISTORICAL_SECTORS)
+    try:
+        with open(_ROTATION_LEDGER_PATH, encoding="utf-8") as handle:
+            raw = json.load(handle)
+        decs = raw.get("decisions") if isinstance(raw, dict) else raw
+        for d in decs or []:
+            if not isinstance(d, dict):
+                continue
+            tk = str(d.get("stock") or d.get("ticker") or "").upper()
+            sec = str(d.get("sector") or "").strip()
+            if tk and sec and sec != "other":
+                out[tk] = sec
+    except (OSError, ValueError, TypeError):
+        pass
+    for pos in (prior_book or {}).get("positions") or []:
+        if not isinstance(pos, dict):
+            continue
+        tk = str(pos.get("ticker") or "").upper()
+        sec = str(pos.get("sector") or "").strip()
+        if tk and sec and sec != "other":
+            out[tk] = sec
+    return out
+
+
 def _positions(
     book: Dict[str, Any],
     info: Dict[str, Dict[str, Any]],
     closes: Dict[str, Dict[str, float]],
     groups: Dict[str, str],
+    fallback_sectors: Optional[Dict[str, str]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
     """One row per position, valued; and the tickers that could not be priced."""
     rows, unpriced = [], []
+    fb = fallback_sectors or {}
     for p in _position_list(book):
         ticker = p["ticker"]
         qty = to_float(p.get("quantity"))
@@ -444,10 +491,11 @@ def _positions(
             continue
         cost = _num(p.get("avg_cost"))
         value = qty * price / _RUPEES_PER_CRORE
+        sec = i.get("sector") or p.get("sector") or fb.get(ticker) or "other"
         row = {
             "ticker": ticker,
             "name": i.get("name") or p.get("name") or ticker,
-            "sector": i.get("sector") or p.get("sector") or "other",
+            "sector": sec,
             "in_watchlist": ticker in info,
             "quantity": int(qty) if float(qty).is_integer() else qty,
             "price": round(price, 2),
@@ -1334,7 +1382,9 @@ def build_book(
     key, bench_label, symbol = _benchmark(book)
     limits = book.get("limits") if isinstance(book.get("limits"), dict) else {}
     exclusions = _exclusions(book)
-    rows, unpriced = _positions(book, info, closes, groups)
+    rows, unpriced = _positions(
+        book, info, closes, groups, fallback_sectors=_fallback_sectors(prior)
+    )
     cash = to_float(book.get("cash_cr")) or 0.0
     invested = sum(r["value_cr"] for r in rows)
     nav = invested + cash

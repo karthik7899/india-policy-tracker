@@ -44,6 +44,7 @@ const LENSES = [
   ["sector", "Sector P/E"],
   ["graham", "Margin of safety"],
   ["buffett", "Owner earnings"],
+  ["early_moat", "Early Moat (Low Val)"],
   ["scoring", "Score"],
 ];
 
@@ -222,6 +223,54 @@ export async function render(container, { payload, route }) {
             },
           )
         : emptyState("Owner earnings unavailable.", "The sidecar could not be loaded."),
+    );
+  } else if (lens === "early_moat") {
+    const cands = (b.early_moat?.candidates || []).filter(keepRow);
+    body = panel(
+      "Early Moat · Low Valuation (Pre-Scale Applications)",
+      "Holdings trading at sector P/E discounts or near 52-week lows while building durable future moats (capex, R&D, JVs, barriers to entry) before applications fully scale.",
+      cands.length
+        ? dataTable(
+            cands,
+            [
+              { key: "ticker", label: "Stock", render: (r) => tickerLink(r.ticker) },
+              { key: "stage", label: "Stage" },
+              {
+                key: "pe_discount_pct",
+                label: "P/E vs Sector",
+                numeric: true,
+                render: (r) => (r.pe_discount_pct != null ? `${r.pe_ratio ?? "—"}x (${pct(r.pe_discount_pct)})` : plain(r.pe_ratio, 1)),
+              },
+              {
+                key: "pct_above_low",
+                label: "vs 52w Low",
+                numeric: true,
+                render: (r) => (r.pct_above_low != null ? `+${Number(r.pct_above_low).toFixed(1)}%` : "—"),
+              },
+              {
+                key: "moat_pillars",
+                label: "Future Moat Pillars",
+                sortable: false,
+                render: (r) => (r.moat_pillars || []).slice(0, 3).join("; ") || "—",
+              },
+              {
+                key: "watch_trigger",
+                label: "Trigger & Cautions",
+                sortable: false,
+                render: (r) => {
+                  const caut = (r.caution_flags || []).length ? ` · Caution: ${r.caution_flags.join(", ")}` : "";
+                  return `${r.watch_trigger || "—"}${caut}`;
+                },
+              },
+            ],
+            {
+              focus: route?.focus,
+              view: "valuation",
+              route,
+              empty: anyFilter ? filteredEmpty("valuation", params, "holdings") : "No early-moat candidates matched.",
+            },
+          )
+        : el("p", { class: "company-empty" }, anyFilter ? "No early-moat candidates match current filters." : "No low-valuation future-moat candidates qualified this run."),
     );
   } else {
     const scored = [];

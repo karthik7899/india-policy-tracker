@@ -118,6 +118,13 @@ def _activity(items, cutoff: str) -> List[Dict[str, Any]]:
     return rows
 
 
+_RETAIL_TIP_RE = re.compile(
+    r"\b(?:stop-?loss|marubozu|rsi\s+trending|best\s+stocks\s+to\s+buy|"
+    r"top\s+\d+\s+stocks\s+to\s+buy|nifty\s+outlook|bank\s+nifty\s+outlook)\b",
+    re.IGNORECASE,
+)
+
+
 def _calls(check: Dict[str, Any], cutoff: str) -> List[Dict[str, Any]]:
     """The holding's brokerage calls in the window: each one a support or a
     challenge the thesis check read, with the reasons the story gives."""
@@ -125,13 +132,16 @@ def _calls(check: Dict[str, Any], cutoff: str) -> List[Dict[str, Any]]:
     for key, stance in (("challenged", "challenges"), ("supported", "supports")):
         for item in check.get(key) or []:
             call = item.get("call")
+            headline = str(item.get("headline") or "")
             if not call or str(item.get("date") or "") < cutoff:
+                continue
+            if _RETAIL_TIP_RE.search(headline):
                 continue
             rows.append(
                 {
                     "date": item.get("date") or "",
                     "stance": stance,
-                    "headline": str(item.get("headline") or "")[:_TEXT_LIMIT],
+                    "headline": headline[:_TEXT_LIMIT],
                     **({"link": item["link"]} if item.get("link") else {}),
                     **call,
                 }
@@ -225,6 +235,25 @@ def build_company_digest(
             ticker = str(stock["ticker"]).upper()
             name = stock.get("name") or ticker
             activity = _activity((coverage or {}).get(ticker), cutoff)
+            from analysis.parsing import title_matches_company
+
+            filtered_activity = []
+            auto_namesakes = []
+            for a in activity:
+                src = str(a.get("source") or "").upper()
+                link = str(a.get("link") or "").lower()
+                is_exchange = src in ("NSE", "BSE") or any(
+                    d in link for d in ("nsearchives.nseindia.com", "bseindia.com")
+                )
+                if (
+                    not is_exchange
+                    and a.get("kind") != "filing"
+                    and not title_matches_company(a["text"], ticker, name)
+                ):
+                    auto_namesakes.append(a)
+                else:
+                    filtered_activity.append(a)
+            activity = filtered_activity
             # Headlines the thesis check read as being about a namesake — a
             # person, a character, an unrelated firm — are kept but set
             # apart, never shown as the company's own news.
@@ -232,7 +261,9 @@ def build_company_digest(
                 h.strip().lower()
                 for h in (checks.get(ticker) or {}).get("not_about") or []
             } | read_elsewhere.get(ticker, set())
-            namesakes = [a for a in activity if matches(a["text"], elsewhere)]
+            namesakes = [
+                a for a in activity if matches(a["text"], elsewhere)
+            ] + auto_namesakes
             activity = [a for a in activity if a not in namesakes]
             # The global group's news is the company's, marked as the group's.
             group = {

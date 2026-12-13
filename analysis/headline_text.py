@@ -76,6 +76,12 @@ _PROCEDURAL = re.compile(
     r"please\s+(?:find|refer)|link\s+of\s+recording|"
     r"investors?'?\s+(?:conference|meeting)|clarification\s+on|"
     r"reclassification|withholding\s+of\s+(?:final\s+)?dividend|"
+    r"shares\s+to\s+watch|stock\s+market\s+highlights|index\s+laggards|"
+    r"postal\s+ballot|proceedings\s+of\s+(?:the\s+)?(?:extra-?ordinary|annual)\s+general\s+meeting|"
+    r"machine\s+readable\s+form|legible\s+copy|resubmission\s+of\s+financial\s+results|"
+    r"(?:registrar|rta)\s+and\s+share\s+transfer\s+agent|"
+    r"(?:shifting|change)\s+of\s+(?:the\s+)?corporate\s+office\s+of\s+(?:the\s+)?(?:registrar|rta)|"
+    r"kfin\s+technologies\s+office|esg\s+rating|sustainability\s+assessment\s+score|"
     r"regulation\s+29\s*\(|^press\s+release\s+dated|"
     # Executive hires below the top job: "IKS Health Appoints Arun Nair as
     # Vice President – Human Resources" was listed as a corporate agreement.
@@ -98,6 +104,7 @@ _TOP_JOB = re.compile(
 _EMPTY = re.compile(
     r"^(?:presentation|press\s+release|intimation\s+of\s+press\s+release|"
     r"general\s+updates?|updates?|disclosure|intimation|clarification|"
+    r"outcome|inform|general\s+meeting|"
     r"pursuant\s+to\s+(?:the\s+provisions\s+of\s+)?regulations?\s+30\b.*)$",
     re.IGNORECASE,
 )
@@ -113,7 +120,13 @@ _COMMENTARY = re.compile(
     r"stocks?\s+slide|slides?\s+up\s+to|share\s+price(?:\s+today)?$|"
     r"stock\s+prediction|bright\s+future|\d+\s+\w+\s+stocks\b|"
     r"share\s+price\s+(?:fall|falls|rise|rises|jumps?|slumps?|surges?|"
-    r"drops?|gains?)|straight\s+(?:decline|gain|session)|fall\s+streak)",
+    r"drops?|gains?|live\s+updates?|highlights?|history)|"
+    r"stock\s+price\s+(?:history|highlights?)|"
+    r"(?:white\s+)?marubozu|rsi\s+trending|golden\s+cross|death\s+cross|"
+    r"(?:best|top)\s+\d*\s*stocks\s+to\s+buy|"
+    r"wealth\s+creators?|nifty\s+laggards|dividend\s+growth\s+streak|"
+    r"stocks\s+showing\s+|buzzing\s+stocks\s*:|muhurat\s+trading\s+picks|"
+    r"straight\s+(?:decline|gain|session)|fall\s+streak)",
     re.IGNORECASE,
 )
 

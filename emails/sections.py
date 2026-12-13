@@ -481,14 +481,32 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
     if not raw:
         return ""
 
-    rows = sorted(
-        _group_read_throughs(raw),
+    rows = _group_read_throughs(raw)
+    risks = sorted(
+        [r for r in rows if str(r.get("direction") or "").lower() == "risk"],
+        key=lambda r: (-float(r.get("weight") or 0.0), -len(r.get("tickers") or [])),
+    )
+    others = sorted(
+        [r for r in rows if str(r.get("direction") or "").lower() != "risk"],
         key=lambda r: (
-            _DIR_PRIORITY.get(str(r.get("direction") or "").lower(), 3),
+            _DIR_PRIORITY.get(str(r.get("direction") or "").lower(), 2),
             -float(r.get("weight") or 0.0),
             -len(r.get("tickers") or []),
         ),
-    )[:limit]
+    )
+    # Keep risks first while reserving room for opportunities/mixed flags when present
+    # so one flood of risk headlines cannot hide every positive read-through.
+    if others and limit >= 3:
+        opp_slots = min(len(others), max(1, limit // 3))
+        risk_slots = max(1, limit - opp_slots)
+        picked = risks[:risk_slots] + others[:opp_slots]
+        if len(picked) < limit:
+            used = {id(x) for x in picked}
+            remainder = [x for x in risks + others if id(x) not in used]
+            picked.extend(remainder[: limit - len(picked)])
+        rows = picked
+    else:
+        rows = (risks + others)[:limit]
     blocks = []
     for row in rows:
         colour, mark = _DIRECTION_STYLE.get(row.get("direction"), ("#4ade80", "▲"))
@@ -554,6 +572,96 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
         "Events naming nothing we hold, and what they imply for holdings "
         "downstream of them. Hypotheses with their reasoning attached — they "
         "do not feed scoring or thesis health.",
+    )
+
+
+def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
+    """Compact summary of pre-enactment policy pipelines & unpriced beneficiaries."""
+    if not isinstance(policy_outcomes, dict):
+        return ""
+    scenarios = [
+        s for s in (policy_outcomes.get("scenarios") or []) if isinstance(s, dict)
+    ]
+    if not scenarios:
+        return ""
+
+    blocks = []
+    for s in scenarios[:limit]:
+        stage = _esc(s.get("pipeline_stage") or "Proposed")
+        headline = _esc(s.get("headline") or "")
+        link = _safe_href(s.get("link"))
+        hl_html = (
+            f"<a href='{link}' target='_blank' style='color:#f3f4f6;text-decoration:none;font-weight:600;'>{headline}</a>"
+            if s.get("link")
+            else f"<strong style='color:#f3f4f6;'>{headline}</strong>"
+        )
+        po = s.get("possible_outcomes") or {}
+        upside = _esc(po.get("upside_path") or "")
+        trigger = _esc(po.get("confirmation_trigger") or "")
+        benefs = [
+            f"{_esc(b.get('ticker'))} ({_esc(b.get('reaction_status'))})"
+            for b in (s.get("beneficiaries") or [])[:4]
+            if b.get("ticker")
+        ]
+        b_line = ", ".join(benefs) if benefs else "Watchlist sector exposure"
+        colour = "#f87171" if s.get("direction") == "headwind" else "#38bdf8"
+        blocks.append(f"""
+        <div style="border-left: 3px solid {colour}; padding: 4px 0 4px 10px; margin-bottom: 12px;">
+            <div style="font-size: 11px; color: {colour}; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px;">
+                {stage} &middot; {_esc(s.get('government') or 'Centre')}
+            </div>
+            <div style="font-size: 13px; margin-bottom: 4px;">{hl_html}</div>
+            <div style="font-size: 12px; color: #d1d5db; margin-bottom: 3px;"><strong>Possible outcome:</strong> {upside}</div>
+            <div style="font-size: 11.5px; color: #9ca3af; margin-bottom: 2px;"><strong>Watch for:</strong> {trigger}</div>
+            <div style="font-size: 12px; color: #93c5fd;">{b_line}</div>
+        </div>""")
+
+    return _section(
+        "Policy Pipeline · Pre-Reaction Bets",
+        "".join(blocks),
+        "Draft rules, budget proposals, AoN clearances and state MoUs tracked before "
+        "orders are awarded and market prices react.",
+    )
+
+
+def build_early_moat_html(early_moat: Any, limit: int = 4) -> str:
+    """Compact digest of low-valuation future-moat builders ahead of scale."""
+    if not isinstance(early_moat, dict):
+        return ""
+    cands = [c for c in (early_moat.get("candidates") or []) if isinstance(c, dict)]
+    if not cands:
+        return ""
+
+    blocks = []
+    for c in cands[:limit]:
+        tk = _esc(c.get("ticker"))
+        name = _esc(c.get("name"))
+        stage = _esc(c.get("stage") or "Pre-scale")
+        why = _esc(c.get("why_early") or "")
+        pillars = "; ".join(_esc(p) for p in (c.get("moat_pillars") or [])[:2])
+        trig = _esc(c.get("watch_trigger") or "")
+        caut = ", ".join(_esc(x) for x in (c.get("caution_flags") or []))
+        caut_html = (
+            f" <span style='color:#fbbf24;font-size:11px;'>(Caution: {caut})</span>"
+            if caut
+            else ""
+        )
+        blocks.append(f"""
+        <div style="border-left: 3px solid #a78bfa; padding: 4px 0 4px 10px; margin-bottom: 12px;">
+            <div style="font-size: 13px; color: #f3f4f6;">
+                <strong>{tk}</strong> &mdash; {name}
+                <span style="color:#c4b5fd;font-size:11px;text-transform:uppercase;">&nbsp;{stage}</span>{caut_html}
+            </div>
+            <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">{why}</div>
+            <div style="font-size: 11.5px; color: #9ca3af; margin-top: 2px;"><strong>Moat:</strong> {pillars}</div>
+            <div style="font-size: 11.5px; color: #93c5fd; margin-top: 2px;"><strong>Trigger:</strong> {trig}</div>
+        </div>""")
+
+    return _section(
+        "Early Moat · Low Valuation",
+        "".join(blocks),
+        "Holdings trading at sector P/E discounts or near 52-week lows while "
+        "building future moats ahead of full commercial scale.",
     )
 
 

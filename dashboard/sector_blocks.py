@@ -94,12 +94,14 @@ def _build_news(
     critical_tickers: set,
     holdings: List[tuple] = (),
 ) -> List[Dict]:
+    from analysis.feed_filters import is_off_topic_sector_news
+
     rows = []
     for item in brief.get(key) or []:
         if not isinstance(item, dict):
             continue
         headline = item.get("title") or item.get("headline") or ""
-        if not headline:
+        if not headline or is_off_topic_sector_news(key, headline):
             continue
         kind = _news_kind(item, critical_tickers)
         rows.append(

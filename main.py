@@ -358,11 +358,33 @@ async def run_pipeline():
             ["ticker", "deal_type", "date", "participant", "headline"],
         )
 
+        from analysis.feed_filters import is_sebi_fund_filing, revalidate_company_feed
+
         data["emerging_competitors"] = merged_competitors
-        data["corporate_agreements"] = merged_agreements
-        data["product_launches"] = merged_launches
-        data["sebi_filings"] = merged_sebi
-        data["institutional_activity"] = merged_inst
+        data["corporate_agreements"] = revalidate_company_feed(
+            merged_agreements,
+            watchlist,
+            text_field="title",
+            drop_unknown=True,
+        )
+        data["product_launches"] = revalidate_company_feed(
+            merged_launches,
+            watchlist,
+            text_field="product",
+            drop_unknown=True,
+        )
+        data["sebi_filings"] = [
+            f
+            for f in merged_sebi
+            if isinstance(f, dict)
+            and is_sebi_fund_filing(f.get("fund_name", ""), f.get("date", ""))
+        ]
+        data["institutional_activity"] = revalidate_company_feed(
+            merged_inst,
+            watchlist,
+            text_field="headline",
+            drop_unknown=True,
+        )
         data["corporate_filings"] = merged_filings
         # Room for the company searches: every anchor, partner and watched
         # entrant, eight to a search (scraper.company_queries).
@@ -376,11 +398,16 @@ async def run_pipeline():
             store.deduplicate_and_merge("state_policy", state_policy, ["title"])
         )
         # One item per article, newest first: a publisher that rewrites a
-        # headline has not written a second story.
+        # headline has not written a second story. Re-validate against the
+        # current entity matcher so fixed rules purge stored mistakes.
         from providers.publisher_feeds import KEPT
 
-        data["publisher_news"] = store.deduplicate_and_merge(
-            "publisher_news", publisher_news, ["link"]
+        data["publisher_news"] = revalidate_company_feed(
+            store.deduplicate_and_merge("publisher_news", publisher_news, ["link"]),
+            watchlist,
+            text_field="title",
+            drop_unknown=True,
+            drop_routine=True,
         )[:KEPT]
 
         # Market-event engine: classify WHAT happened across every collected
@@ -854,6 +881,22 @@ async def run_pipeline():
 
     data["portfolio"] = build_portfolios(
         watchlist, weekly_closes, prior=prior.get("portfolio")
+    )
+
+    # Pre-scale low-valuation future-moat candidates & pre-reaction policy outcomes.
+    from analysis.early_moat import build_early_moat
+    from analysis.policy_outcomes import build_policy_outcomes
+
+    data["early_moat"] = build_early_moat(watchlist, data)
+    log.info(
+        f"Early Moat: {data['early_moat'].get('count', 0)} candidate(s) "
+        f"(of {data['early_moat'].get('total_qualified', 0)} qualified)."
+    )
+    data["policy_outcomes"] = build_policy_outcomes(data, watchlist, graph=graph)
+    log.info(
+        f"Policy Outcomes: {data['policy_outcomes'].get('count', 0)} pre-reaction "
+        f"scenario(s); {data['policy_outcomes'].get('already_reacted_filtered', 0)} "
+        "already-reacted headline(s) filtered."
     )
 
     # What is new since the previous run, for the top of the dashboard and

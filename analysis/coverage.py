@@ -205,21 +205,31 @@ def build_coverage(
                     if title_matches_company(text, ticker, name):
                         add(ticker, _item(kind, text, raw))
 
-        known = {t for t, _ in holdings}
+        known = dict(holdings)
         for raw in data.get("market_events") or []:
             if not isinstance(raw, dict):
                 continue
             text = raw.get("headline") or ""
             if not text:
                 continue
+            link = str(raw.get("link") or "")
+            is_exchange_filing = raw.get("source") in ("NSE", "BSE") or any(
+                dom in link.lower()
+                for dom in ("nsearchives.nseindia.com", "bseindia.com")
+            )
             for actor in raw.get("actors") or []:
                 actor = str(actor).upper()
-                if actor in known:
-                    item = _item("Event", text, raw)
-                    # Attribution by an unverified reader is not "H".
-                    if raw.get("reader") == "llm":
-                        item["confidence"] = "L"
-                    add(actor, item)
+                if actor not in known:
+                    continue
+                if not is_exchange_filing and not title_matches_company(
+                    text, actor, known[actor]
+                ):
+                    continue
+                item = _item("Event", text, raw)
+                # Attribution by an unverified reader is not "H".
+                if raw.get("reader") == "llm":
+                    item["confidence"] = "L"
+                add(actor, item)
 
         counted = sum(counts_for(items) for items in coverage.values())
         excluded = sum(

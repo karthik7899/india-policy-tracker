@@ -1227,6 +1227,7 @@ def refresh_merged_events(
 
         dropped_stale = dropped_orphan = reattributed = redated = 0
         dropped_unread = retyped = 0
+        held_names = {str(t).upper(): n for t, n in holdings}
         for event in events:
             if not isinstance(event, dict):
                 continue
@@ -1250,9 +1251,19 @@ def refresh_merged_events(
             if event.get("reader") == "llm":
                 # The LLM's parties, not the matcher's reading of the whole
                 # headline — re-deriving would attribute every holding the
-                # headline mentions. Only pruned to what is still held.
-                held = {str(t).upper() for t, _ in holdings}
-                event["actors"] = [a for a in event.get("actors") or [] if a in held]
+                # headline mentions. Still prune actors with the current
+                # company matcher so fixed rules (e.g. APL Apollo -> APOLLO)
+                # purge persisted LLM misattributions immediately.
+                headline_text = str(event.get("headline") or "")
+                old_actors = list(event.get("actors") or [])
+                event["actors"] = [
+                    a
+                    for a in old_actors
+                    if a in held_names
+                    and title_matches_company(headline_text, a, held_names[a])
+                ]
+                if event["actors"] != old_actors:
+                    reattributed += 1
                 if event["actors"]:
                     refreshed.append(event)
                 else:

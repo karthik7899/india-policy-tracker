@@ -20,6 +20,8 @@ from emails.sections import (
     build_valuation_extremes_html,
     build_data_quality_html,
     build_read_through_html,
+    build_early_moat_html,
+    build_policy_outcomes_html,
     build_cta_html,
     with_fragment,
     LANDING_FRAGMENT,
@@ -2110,12 +2112,14 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
     """
 
     if not weekly:
-        body_html += build_read_through_html(
-            raw_brief.get("read_throughs")
-        ) + _build_policy_direction_html(
-            brief_data.get("policy_impacts"),
-            render_caps,
-            brief_data.get("policy_partnerships"),
+        body_html += (
+            build_read_through_html(raw_brief.get("read_throughs"))
+            + build_policy_outcomes_html(raw_brief.get("policy_outcomes"), limit=3)
+            + _build_policy_direction_html(
+                brief_data.get("policy_impacts"),
+                render_caps,
+                brief_data.get("policy_partnerships"),
+            )
         )
 
     body_html += _build_changes_html(brief_data.get("changes"))
@@ -2124,6 +2128,13 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         render_caps,
         max_activity=2 if weekly else 1,
     )
+    body_html += build_early_moat_html(
+        raw_brief.get("early_moat"), limit=5 if weekly else 3
+    )
+    if weekly:
+        body_html += build_policy_outcomes_html(
+            raw_brief.get("policy_outcomes"), limit=5
+        )
     body_html += _build_portfolio_html(brief_data.get("portfolio"), render_caps)
     body_html += _build_calendar_html(
         brief_data.get("event_calendar"), brief_data.get("results"), render_caps

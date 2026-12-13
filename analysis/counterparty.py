@@ -230,6 +230,34 @@ _NON_COMMERCIAL = {
     "association",
     "federation",
     "chamber",
+    # Investment banks, brokerages & analysts are never commercial operating partners
+    "goldman",
+    "morgan",
+    "jefferies",
+    "nomura",
+    "citigroup",
+    "barclays",
+    "brokerage",
+    "securities",
+}
+
+# Known non-operating product/brand names or multi-word brokerages never proposed
+# as company counterparties.
+_NON_COMPANY_PHRASES = {
+    "goldman sachs",
+    "morgan stanley",
+    "jp morgan",
+    "jpmorgan",
+    "phillip capital",
+    "anand rathi",
+    "icici direct",
+    "icici securities",
+    "motilal oswal",
+    "kotak securities",
+    "gemini",
+    "chatgpt",
+    "claude",
+    "copilot",
 }
 
 # The word right before "with" when its object is the other party: "partners
@@ -435,6 +463,8 @@ def _normalise(name: str) -> str:
 
 
 def _acceptable(name: str) -> bool:
+    if str(name or "").strip().lower() in _NON_COMPANY_PHRASES:
+        return False
     lowered = [_clean(t) for t in name.split()]
     if not lowered:
         return False

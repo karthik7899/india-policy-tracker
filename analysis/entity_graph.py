@@ -702,6 +702,7 @@ def record_supply_chain_proposals(
     counts = {"new": 0, "seen_again": 0, "pending": 0}
     try:
         from analysis.counterparty import (
+            _acceptable,
             extract_counterparties,
             extract_leading_subject,
         )
@@ -709,6 +710,60 @@ def record_supply_chain_proposals(
 
         today = today or datetime.date.today().isoformat()
         proposals = list(load_proposals(path))
+        held_names = {
+            str(s.get("ticker") or "").upper(): str(s.get("name") or "")
+            for sec, stocks in (watchlist or {}).items()
+            if sec != "macro_indicators" and isinstance(stocks, list)
+            for s in stocks
+            if isinstance(s, dict) and s.get("ticker")
+        }
+        competitor_pairs = {
+            (
+                str(e.get("src") or "").lower(),
+                str(e.get("dst") or "").lower(),
+            )
+            for e in (graph or {}).get("edges", [])
+            if isinstance(e, dict) and e.get("type") == "competitor"
+        }
+        rival_frame_re = re.compile(
+            r"\b(?:rival|rivals|competitor|competitors|takes\s+on|competing\s+with)\b",
+            re.IGNORECASE,
+        )
+        # Drop any pending supply-chain/partner proposal whose counterparty is now
+        # unacceptable (brokerage/product) or whose holding headline fails matching.
+        cleaned_proposals = []
+        pruned_pending = False
+        for p in proposals:
+            if p.get("status") == "pending":
+                cp_name = str(p.get("counterparty") or "")
+                h_tk = str(p.get("holding") or "").upper()
+                evs = p.get("evidence") or []
+                if not _acceptable(cp_name):
+                    pruned_pending = True
+                    continue
+                if (
+                    evs
+                    and any(
+                        rival_frame_re.search(str(e.get("headline") or "")) for e in evs
+                    )
+                    and p.get("edge_type") == "supplier_customer"
+                ):
+                    pruned_pending = True
+                    continue
+                if (
+                    h_tk in held_names
+                    and evs
+                    and not any(
+                        title_matches_company(
+                            str(e.get("headline") or ""), h_tk, held_names[h_tk]
+                        )
+                        for e in evs
+                    )
+                ):
+                    pruned_pending = True
+                    continue
+            cleaned_proposals.append(p)
+        proposals = cleaned_proposals
         by_key = {
             (
                 str(p.get("holding", "")).upper(),
@@ -806,11 +861,23 @@ def record_supply_chain_proposals(
                         clause, [(can_anchor, can_anchor), *holdings]
                     )
                     for cp in cands:
+                        if not _acceptable(cp):
+                            continue
                         cpl = cp.lower()
                         al = can_anchor.lower()
                         if cpl == al or cpl in holding_names:
                             continue
+                        if (al, cpl) in competitor_pairs or (
+                            cpl,
+                            al,
+                        ) in competitor_pairs:
+                            continue
+                        if rival_frame_re.search(clause):
+                            continue
                         if (al, cpl) in existing_pairs or (cpl, al) in existing_pairs:
+                            continue
+                        # Avoid flipped symmetric duplicate proposals (e.g. NVIDIA<->SpaceX)
+                        if (cp.upper(), al) in by_key:
                             continue
                         _queue(
                             {
@@ -847,7 +914,7 @@ def record_supply_chain_proposals(
                     )
 
         counts["pending"] = sum(1 for p in proposals if p.get("status") == "pending")
-        if counts["new"] or counts["seen_again"]:
+        if counts["new"] or counts["seen_again"] or pruned_pending:
             _save_proposals(proposals, path)
     except Exception as e:  # noqa: BLE001 - graph growth must never break a run
         log.warning(f"Recording supply-chain proposals failed safely: {e!r}")

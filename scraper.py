@@ -617,7 +617,9 @@ async def fetch_state_policy_async(session, today=None):
             if taken >= STATE_ITEMS_PER_QUERY:
                 break
             title = entry.get("title", "").split(" - ")[0].strip()
-            if not title or title.lower() in seen:
+            from analysis.feed_filters import is_non_policy_state_noise
+
+            if not title or title.lower() in seen or is_non_policy_state_noise(title):
                 continue
             seen.add(title.lower())
             taken += 1
@@ -1016,6 +1018,8 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
     # Combine queries in chunks of 4 to be polite to RSS service
     ticker_chunks = [all_tickers[i : i + 4] for i in range(0, len(all_tickers), 4)]
 
+    from analysis.feed_filters import is_off_topic_article
+
     async def process_chunk(chunk):
         ticker_query = " OR ".join([f'"{t}"' for t in chunk])
 
@@ -1033,27 +1037,25 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
             if status == 200:
                 feed = feedparser.parse(xml_data)
                 for entry in feed.entries[:3]:
-                    title = entry.get("title", "")
+                    title = entry.get("title", "").split(" - ")[0].strip()
+                    if is_off_topic_article(title):
+                        continue
 
-                    # Attribute to a holding, exactly as launches and filings
-                    # already do. Without this the record carried no company
-                    # field at all, so dashboard/builder.py keyed all forty
-                    # agreements under "" and none of them ever reached the
-                    # holding they were about — a third of the policy-event
-                    # corpus scoring nothing, silently.
-                    matched_company = "Unknown"
-                    matched_industry = "Corporate"
+                    matched_company = None
+                    matched_industry = None
                     for ticker_sym, s_name, sector_name in flat_watchlist:
                         if title_matches_company(title, ticker_sym, s_name):
                             matched_company = s_name
                             matched_industry = sector_name
                             break
+                    if not matched_company:
+                        continue
 
                     agreements.append(
                         {
                             "company": matched_company,
                             "industry": matched_industry,
-                            "title": title.split(" - ")[0],
+                            "title": title,
                             "link": entry.get("link", ""),
                             "date": entry.get("published", ""),
                             "source": (entry.get("source") or {}).get("title", "News"),
@@ -1074,20 +1076,24 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
             if status == 200:
                 feed = feedparser.parse(xml_data)
                 for entry in feed.entries[:3]:
-                    title = entry.get("title", "")
+                    title = entry.get("title", "").split(" - ")[0].strip()
+                    if is_off_topic_article(title):
+                        continue
 
-                    matched_company = "Unknown"
-                    matched_industry = "Manufacturing"
+                    matched_company = None
+                    matched_industry = None
                     for ticker_sym, s_name, sector_name in flat_watchlist:
                         if title_matches_company(title, ticker_sym, s_name):
                             matched_company = s_name
                             matched_industry = sector_name
                             break
+                    if not matched_company:
+                        continue
 
                     launches.append(
                         {
                             "company": matched_company,
-                            "product": title.split(" - ")[0],
+                            "product": title,
                             "industry": matched_industry,
                             "date": entry.get("published", ""),
                             "source": (entry.get("source") or {}).get("title", "News"),
@@ -1364,8 +1370,14 @@ async def check_sebi_sid_filings_async(session):
         status, xml_data = await fetch_text_async(session, rss_url, timeout=15)
         if status == 200:
             feed = feedparser.parse(xml_data)
-            for entry in feed.entries[:5]:
+            for entry in feed.entries[:8]:
                 title = entry.get("title", "")
+                fund_name = title.split(" - ")[0].replace("SEBI | ", "").strip()
+                published = entry.get("published", "")
+                from analysis.feed_filters import is_sebi_fund_filing
+
+                if not is_sebi_fund_filing(fund_name, published):
+                    continue
                 theme = "Manufacturing & PLI"
                 if "defence" in title.lower() or "defense" in title.lower():
                     theme = "Defence & Aerospace"
@@ -1376,14 +1388,16 @@ async def check_sebi_sid_filings_async(session):
 
                 filings.append(
                     {
-                        "fund_name": title.split(" - ")[0].replace("SEBI | ", ""),
+                        "fund_name": fund_name,
                         "theme": theme,
                         "status": "Incoming Institutional Capital",
-                        "date": entry.get("published", ""),
+                        "date": published,
                         "link": entry.get("link", "https://www.sebi.gov.in"),
                     }
                 )
                 log.info(f"SEBI MF SID filing detected: {title} [{theme}]")
+                if len(filings) >= 5:
+                    break
     except Exception as e:
         log.error(f"Error checking SEBI filings: {e}")
 
@@ -1402,15 +1416,15 @@ def _parse_block_deal_headline(headline, flat_watchlist, headline_lower):
 
     matched = next(
         (
-            (name, ticker)
-            for ticker, name, _sector in flat_watchlist
+            (name, ticker, sector_name)
+            for ticker, name, sector_name in flat_watchlist
             if title_matches_company(headline, ticker, name)
         ),
         None,
     )
     if not matched:
         return None
-    matched_company, matched_ticker = matched
+    matched_company, matched_ticker, matched_sector = matched
 
     sell_terms = (
         "sells",
@@ -1468,6 +1482,7 @@ def _parse_block_deal_headline(headline, flat_watchlist, headline_lower):
         "action": action,
         "company": f"{matched_company} ({matched_ticker})",
         "ticker": matched_ticker,
+        **({"industry": matched_sector} if matched_sector else {}),
         "details": details,
         "deal_type": deal_type,
         "confidence": "headline_attributed",
@@ -1488,7 +1503,7 @@ async def fetch_institutional_activity_async(session, watchlist):
     from utils import fetch_text_async
 
     flat_watchlist = [
-        (stock["ticker"], stock.get("name", ""), None)
+        (stock["ticker"], stock.get("name", ""), sector)
         for sector, stocks in (watchlist or {}).items()
         if sector != "macro_indicators" and isinstance(stocks, list)
         for stock in stocks

@@ -21,6 +21,9 @@ import { filterBar, filteredEmpty } from "./filterbar.js";
 
 const STREAMS = [
   ["all", "Everything", null],
+  ["outcomes", "Policy Outcomes (Early)", "policy_outcomes"],
+  ["policy", "Policy", "policy_impacts"],
+  ["partnerships", "Gov't partnerships", "policy_partnerships"],
   ["filings", "Filings", "corporate_filings"],
   ["agreements", "Agreements", "corporate_agreements"],
   ["launches", "Launches", "product_launches"],
@@ -28,8 +31,6 @@ const STREAMS = [
   ["events", "Market events", "market_events"],
   ["global", "Global", "global_market_news"],
   ["markets", "Markets news", "publisher_news"],
-  ["policy", "Policy", "policy_impacts"],
-  ["partnerships", "Gov't partnerships", "policy_partnerships"],
 ];
 
 // How binding a policy row is (analysis/policy_impact.py): a measure approved
@@ -173,15 +174,86 @@ export function normalise(item, streamLabel, labels) {
 
 const CAP = 80;
 
+export function filterPolicyOutcomes(scenarios = [], q = "") {
+  const needle = String(q || "").trim().toLowerCase();
+  if (!needle) return [...(scenarios || [])];
+  return (scenarios || []).filter((s) =>
+    JSON.stringify(s || {}).toLowerCase().includes(needle),
+  );
+}
+
 export async function render(container, { payload, route }) {
   const b = payload?.briefing || {};
   const stream = route?.params?.stream || "all";
   const params = (route && route.params) || {};
   const active = filters.read(route);
 
+  // Early pre-reaction policy pipeline view: anticipated outcomes & unpriced beneficiaries.
+  if (stream === "outcomes") {
+    const scenarios = filterPolicyOutcomes(b.policy_outcomes?.scenarios || [], active.q);
+    const bodyTable = scenarios.length
+      ? dataTable(
+          scenarios,
+          [
+            { key: "pipeline_stage", label: "Stage", render: (r) => el("span", { class: `pill ${r.direction === "headwind" ? "pill-critical" : "pill-info"}` }, r.pipeline_stage || "Proposed") },
+            {
+              key: "headline",
+              label: "Policy / MoU Signal",
+              sortable: false,
+              render: (r) => [
+                r.link ? el("a", { href: r.link, target: "_blank", rel: "noopener noreferrer" }, r.headline) : r.headline,
+                el("span", { class: "evidence-meta flow-detail" }, `${r.government || "Centre"} · ${shortDate(r.date)} · ${r.measure || ""}`),
+              ],
+            },
+            {
+              key: "possible_outcomes",
+              label: "Possible Outcome & Trigger",
+              sortable: false,
+              render: (r) => [
+                el("div", {}, r.possible_outcomes?.upside_path || "—"),
+                el("span", { class: "evidence-meta flow-detail" }, `Watch: ${r.possible_outcomes?.confirmation_trigger || "—"}`),
+              ],
+            },
+            {
+              key: "beneficiaries",
+              label: "Candidate Beneficiaries (Unpriced First)",
+              sortable: false,
+              render: (r) =>
+                (r.beneficiaries || []).length
+                  ? r.beneficiaries.map((bf, idx) => [
+                      idx ? " · " : "",
+                      el("a", { href: href("company", { ticker: bf.ticker }) }, `${bf.ticker}`),
+                      ` (${bf.reaction_status}${bf.change_4w_pct != null ? `, 4w ${bf.change_4w_pct > 0 ? "+" : ""}${bf.change_4w_pct}%` : ""})`,
+                    ])
+                  : "No direct holding mapped",
+            },
+          ],
+          { view: "flow", route, empty: "No anticipated policy outcomes matched." },
+        )
+      : el("p", { class: "company-empty" }, "No pre-reaction policy pipeline scenarios available.");
+
+    mount(
+      container,
+      el(
+        "header",
+        { class: "view-head" },
+        el("h2", { class: "view-title" }, "Policy Pipeline & Anticipated Outcomes"),
+        el(
+          "p",
+          { class: "view-sub" },
+          `${scenarios.length} pre-enactment policy, budget, clearance & MoU scenarios mapped to unpriced direct and 2nd-order beneficiaries (${b.policy_outcomes?.already_reacted_filtered || 0} already-reacted headlines filtered).`,
+        ),
+      ),
+      filterBar({ view: "flow", route, filters: active, fields: ["q"] }),
+      el("div", { class: "flow-controls" }, streamNav(stream, route || { params: {} })),
+      panel(null, null, bodyTable),
+    );
+    return;
+  }
+
   // Each feed is its own file (dashboard/sidecars.py), fetched when this view
   // opens; "Everything" fetches them together.
-  const wanted = STREAMS.filter(([key, , field]) => field && (stream === "all" || key === stream));
+  const wanted = STREAMS.filter(([key, , field]) => field && key !== "outcomes" && (stream === "all" || key === stream));
   const feeds = await Promise.all(wanted.map(([, , field]) => resolve(b, field)));
   let all = [];
   wanted.forEach(([, label], i) => {
