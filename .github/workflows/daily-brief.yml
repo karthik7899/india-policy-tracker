@@ -174,9 +174,10 @@ jobs:
           # Optional second reader for market events. Unset = rules only.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL }}
           # Optional comma-separated models to fall back to, in order.
           GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS }}
-          # Keep research synthesis bounded on the Gemini free tier.
+          # Research synthesis batch cap (defaults to 20 per run, up to 80).
           GEMINI_RESEARCH_MAX_COMPANIES: ${{ vars.GEMINI_RESEARCH_MAX_COMPANIES }}
           BRIEFING_MODE: ${{ steps.gate.outputs.mode }}
         run: |

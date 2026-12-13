@@ -778,15 +778,23 @@ def answer(
     src = load_sources(root)
     asked_before = " ".join(text for role, text in history if role == "question")
     context = build_context(question, src, focus, also=asked_before)
+    plan_transport = transport
     if transport is None:
-        transport, chain = default_transport(text=True, reader="ask")
+        transport, chain = default_transport(
+            text=True, reader="ask", tier="balanced", thinking="low"
+        )
         if transport is None:
             return f"Could not answer: {chain}.", "", None
+        plan_transport, _ = default_transport(
+            text=True, reader="ask_plan", tier="fast", thinking="minimal"
+        )
+        if plan_transport is None:
+            plan_transport = transport
     holdings = [
         {k: h.get(k) for k in ("ticker", "name", "sector")}
         for h in context["holdings_asked_about"]
     ]
-    plan = search_plan(question, holdings, history, transport)
+    plan = search_plan(question, holdings, history, plan_transport)
     names = (plan or {}).get("names") or []
     queries = searches(plan)
     news = fetch_news(queries, names, holdings, fetch, today) if queries else None

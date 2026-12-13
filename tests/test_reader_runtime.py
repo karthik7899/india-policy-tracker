@@ -219,7 +219,7 @@ def test_when_every_model_fails_the_log_names_each_one():
 def test_the_chain_is_configurable_and_never_repeats_a_model(monkeypatch):
     monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
     monkeypatch.delenv("GEMINI_FALLBACK_MODELS", raising=False)
-    assert rt.model_chain() == ["gemini-2.5-flash", "gemini-2.0-flash"]
+    assert rt.model_chain() == ["gemini-2.5-flash", *rt.FALLBACK_MODELS]
     monkeypatch.delenv("GEMINI_MODEL")
     monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "m1, m2")
     assert rt.model_chain() == [rt.DEFAULT_MODEL, "m1", "m2"]
@@ -294,11 +294,17 @@ def test_the_chain_puts_discovered_models_after_the_configured_default(
 ):
     _lists(monkeypatch, ["gemini-3.8-flash", "gemini-3.8-flash-lite"])
     _, chain = rt.default_transport()
-    assert chain.split(" → ") == [
-        "gemini-3.8-flash",
-        "gemini-3.8-flash-lite",
-        *rt.FALLBACK_MODELS,
-    ]
+    expected = list(
+        dict.fromkeys(
+            [
+                rt.DEFAULT_MODEL,
+                "gemini-3.8-flash",
+                "gemini-3.8-flash-lite",
+                *rt.FALLBACK_MODELS,
+            ]
+        )
+    )
+    assert chain.split(" → ") == expected
 
 
 def test_an_explicit_fallback_list_is_not_second_guessed(monkeypatch):
@@ -349,7 +355,10 @@ def test_models_for_other_media_never_enter_a_chain(key, monkeypatch):
         ],
     )
     _, chain = rt.default_transport()
-    assert chain.split(" → ") == ["gemini-3.8-flash", *rt.FALLBACK_MODELS]
+    expected = list(
+        dict.fromkeys([rt.DEFAULT_MODEL, "gemini-3.8-flash", *rt.FALLBACK_MODELS])
+    )
+    assert chain.split(" → ") == expected
 
 
 def test_a_later_reader_starts_with_the_model_that_answered(key, monkeypatch):
@@ -367,11 +376,13 @@ def test_a_later_reader_starts_with_the_model_that_answered(key, monkeypatch):
     assert first("event batch") == "[]"
 
     _, chain = rt.default_transport(reader="thesis")
-    assert chain.split(" → ") == [
+    expected = [
         "gemini-flash-lite-latest",
-        *rt.FALLBACK_MODELS,
+        rt.DEFAULT_MODEL,
+        *[m for m in rt.FALLBACK_MODELS if m != "gemini-3.8-flash"],
         "gemini-3.8-flash",
     ]
+    assert chain.split(" → ") == list(dict.fromkeys(expected))
 
 
 def test_a_chain_already_built_follows_what_the_run_learns_later():
@@ -428,7 +439,7 @@ def test_a_chain_can_leave_out_the_lite_models(key, monkeypatch):
     _lists(monkeypatch, ["gemini-3.8-flash", "gemini-flash-lite-latest"])
     rt.RUN.last = "gemini-flash-lite-latest"
     _, chain = rt.default_transport(exclude=("lite",))
-    assert chain.split(" → ")[0] == "gemini-3.8-flash"
+    assert chain.split(" → ")[0] == rt.DEFAULT_MODEL
     assert "lite" not in chain
 
     rt.reset_run()
@@ -497,3 +508,106 @@ def test_a_reader_that_did_not_run_has_no_line():
     rt.note("thesis", {"read": None, "cached": None, "pending": None})
     assert rt.report() == {"readers": {}, "set_aside": {}}
     assert rt.summary() == "no reader called a model"
+
+
+# ---------------------------------------------------------------------------
+# latency tuning, tiering, rate limits, and concurrent batching
+# ---------------------------------------------------------------------------
+
+
+def test_modern_models_drop_deprecated_temperature_and_cap_thinking(monkeypatch):
+    import requests
+
+    seen = []
+
+    def post(url, headers=None, json=None, timeout=None):
+        seen.append((url, json["generationConfig"]))
+        return _Resp(200, _EMPTY)
+
+    monkeypatch.setattr(requests, "post", post)
+
+    # Lite supports MINIMAL directly and omits deprecated temperature.
+    rt.gemini_transport(
+        "k", "gemini-3.5-flash-lite", llm_reader._SCHEMA, thinking="minimal"
+    )("p")
+    # Hydrogen / 3.8 Flash clamp MINIMAL -> LOW so it never 400s.
+    rt.gemini_transport(
+        "k", "gemini-4-hydrogen", llm_reader._SCHEMA, thinking="minimal"
+    )("p")
+    # Gemini 2.5 uses integer thinkingBudget and retains temperature.
+    rt.gemini_transport(
+        "k", "gemini-2.5-flash", llm_reader._SCHEMA, thinking="minimal"
+    )("p")
+
+    assert "temperature" not in seen[0][1]
+    assert seen[0][1]["thinkingConfig"] == {"thinkingLevel": "MINIMAL"}
+    assert "temperature" not in seen[1][1]
+    assert seen[1][1]["thinkingConfig"] == {"thinkingLevel": "LOW"}
+    assert seen[2][1]["temperature"] == 0
+    assert seen[2][1]["thinkingConfig"] == {"thinkingBudget": 0}
+
+
+def test_fast_and_balanced_tiers_keep_separate_sticky_models(key, monkeypatch):
+    _lists(
+        monkeypatch, ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
+    )
+    _, fast_chain = rt.default_transport(reader="events", tier="fast")
+    assert fast_chain.split(" → ")[0] == "gemini-3.5-flash-lite"
+
+    fast = rt.chained_transport(
+        [("gemini-3.5-flash-lite", _named("lite", ["[]"], []))],
+        reader="events",
+        tier="fast",
+    )
+    assert fast("batch") == "[]"
+
+    _, balanced_chain = rt.default_transport(reader="research", tier="balanced")
+    assert balanced_chain.split(" → ")[0] == "gemini-4-hydrogen"
+
+
+def test_discovery_includes_hydrogen_and_skips_live_and_heavy_models(monkeypatch):
+    import requests
+
+    listing = _catalogue(
+        [
+            ("gemini-4-hydrogen", ["generateContent"]),
+            ("gemini-4-carbon", ["generateContent"]),
+            ("gemini-4-argon", ["generateContent"]),
+            ("gemini-3.1-flash-live-preview", ["generateContent"]),
+            ("gemini-3.5-flash-lite", ["generateContent"]),
+        ]
+    )
+    monkeypatch.setattr(requests, "get", lambda *a, **k: listing)
+    assert rt.discover_models("k") == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+
+
+def test_brief_429_retries_once_honouring_retry_after(monkeypatch):
+    import requests
+
+    waits = []
+    monkeypatch.setattr(rt.time, "sleep", waits.append)
+    first = _Resp(429, text="rate limit")
+    first.headers = {"Retry-After": "4"}
+    replies = [first, _Resp(200, _EMPTY)]
+    monkeypatch.setattr(requests, "post", lambda *a, **k: replies.pop(0))
+
+    assert rt.gemini_transport("k", "m")("p") == "[]"
+    assert waits == [4.0]
+
+
+def test_run_batches_concurrent_preserves_completed_chunks_on_error():
+    completed = []
+
+    def work(item):
+        if item == 2:
+            raise ReaderUnavailable("rate limit", model_specific=True)
+        return item * 10
+
+    with pytest.raises(ReaderUnavailable):
+        for chunk, value in rt.run_batches(
+            [0, 1, 2, 3, 4], work, max_workers=2, pause_s=0, concurrent=True
+        ):
+            completed.append((chunk, value))
+
+    assert (0, 0) in completed or (1, 10) in completed
+    assert len(completed) >= 1

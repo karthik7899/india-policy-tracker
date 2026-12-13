@@ -172,3 +172,72 @@ def test_research_input_includes_institutional_and_tradeability_signals():
     assert payload["metrics"]["pledged_pct"] == 8.0
     assert payload["metrics"]["liquidity_band"] == "thin"
     assert payload["metrics"]["deliv_pct"] == 62.0
+
+
+def test_research_batches_large_watchlists_and_saves_partial_progress(tmp_path):
+    watchlist = {
+        "industrial": [
+            {"ticker": f"T{i}", "name": f"Company {i}", "price": 100 + i}
+            for i in range(7)
+        ]
+    }
+    digest = {
+        "companies": [
+            {
+                "ticker": f"T{i}",
+                "name": f"Company {i}",
+                "sector": "industrial",
+                "thesis": f"Thesis {i}",
+                "thesis_status": "Intact",
+                "activity_count": 1,
+                "activity": [
+                    {
+                        "date": f"2026-11-{10 + i:02d}",
+                        "text": f"T{i} wins order",
+                        "link": f"https://example.com/{i}",
+                        "source": "Example",
+                    }
+                ],
+            }
+            for i in range(7)
+        ]
+    }
+    cache = tmp_path / "research_cache.json"
+    calls = []
+
+    def transport(prompt):
+        calls.append(prompt)
+        rows = json.loads(prompt.split("\nINPUT:\n", 1)[1])
+        if len(calls) == 2:
+            from analysis.reader_runtime import ReaderUnavailable
+
+            raise ReaderUnavailable("quota or rate limit reached (429)")
+        return json.dumps(
+            [
+                {
+                    "ticker": r["ticker"],
+                    "business_impact": "Order win",
+                    "market_readthrough": "No move",
+                    "opportunity": "Growth",
+                    "risks": "Execution",
+                    "thesis_view": "Supports",
+                    "evidence_refs": [0],
+                }
+                for r in rows
+            ]
+        )
+
+    res = build_company_research(
+        watchlist,
+        digest,
+        today="2026-12-13",
+        cache_path=str(cache),
+        max_new=7,
+        transport=transport,
+    )
+    assert res["status"]["read"] == 5
+    assert res["status"]["pending"] == 2
+    assert "429" in res["status"]["skipped"]
+    assert cache.exists()
+    saved = json.loads(cache.read_text(encoding="utf-8"))
+    assert len(saved["entries"]) == 5

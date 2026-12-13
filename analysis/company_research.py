@@ -11,14 +11,18 @@ import json
 import os
 from typing import Any, Dict, List, Optional
 
-from analysis.reader_runtime import ReaderUnavailable, default_transport
+from analysis.reader_runtime import ReaderUnavailable, default_transport, run_batches
 from logger import log
 from utils import atomic_write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_PATH = os.path.join(ROOT, "research_cache.json")
 PROMPT_VERSION = "2"
-DEFAULT_MAX_NEW = 4
+DEFAULT_MAX_NEW = 20
+MAX_COMPANIES_LIMIT = 80
+BATCH_SIZE = 5
+MAX_WORKERS = 3
+BATCH_PAUSE_S = 0.25
 MAX_EVIDENCE = 6
 MAX_TEXT = 700
 
@@ -314,7 +318,7 @@ def build_company_research(
                 )
             except (TypeError, ValueError):
                 limit = DEFAULT_MAX_NEW
-        limit = max(0, min(limit, 12))
+        limit = max(0, min(limit, MAX_COMPANIES_LIMIT))
         selected = todo[:limit]
         status = {
             "cached": len(result),
@@ -326,30 +330,52 @@ def build_company_research(
             return {"as_of": today, "companies": result, "status": status}
 
         if transport is None:
-            transport, detail = default_transport(_SCHEMA, reader="research")
+            transport, detail = default_transport(
+                _SCHEMA, reader="research", tier="balanced", thinking="low"
+            )
             if transport is None:
                 status["skipped"] = detail
                 return {"as_of": today, "companies": result, "status": status}
 
-        request_inputs = {ticker: payload for ticker, payload, _ in selected}
-        raw = transport(_prompt([payload for _, payload, _ in selected]))
-        cleaned = _clean(json.loads(raw), request_inputs)
-        for ticker, _, fingerprint in selected:
-            brief = cleaned.get(ticker)
-            if not brief:
-                continue
-            result[ticker] = brief
-            entries[ticker] = {
-                "fingerprint": fingerprint,
-                "updated": today,
-                "brief": brief,
-            }
-            status["read"] += 1
-        status["pending"] = max(0, len(todo) - status["read"])
+        chunks = [
+            selected[start : start + BATCH_SIZE]
+            for start in range(0, len(selected), BATCH_SIZE)
+        ]
+        concurrent = bool(getattr(transport, "concurrent", False))
         try:
-            atomic_write_json(cache, cache_path)
-        except OSError as error:
-            log.warning(f"Company research cache could not be saved: {error!r}")
+            for chunk, raw in run_batches(
+                chunks,
+                lambda c: transport(_prompt([payload for _, payload, _ in c])),
+                max_workers=MAX_WORKERS,
+                pause_s=BATCH_PAUSE_S,
+                concurrent=concurrent,
+            ):
+                chunk_inputs = {ticker: payload for ticker, payload, _ in chunk}
+                try:
+                    cleaned = _clean(json.loads(raw), chunk_inputs)
+                except ValueError as err:
+                    log.warning(f"Company research batch skipped safely: {err!r}")
+                    continue
+                for ticker, _, fingerprint in chunk:
+                    brief = cleaned.get(ticker)
+                    if not brief:
+                        continue
+                    result[ticker] = brief
+                    entries[ticker] = {
+                        "fingerprint": fingerprint,
+                        "updated": today,
+                        "brief": brief,
+                    }
+                    status["read"] += 1
+        except ReaderUnavailable as error:
+            status["skipped"] = str(error)
+            log.warning(f"Company research skipped safely: {error!r}")
+        status["pending"] = max(0, len(todo) - status["read"])
+        if status["read"]:
+            try:
+                atomic_write_json(cache, cache_path)
+            except OSError as error:
+                log.warning(f"Company research cache could not be saved: {error!r}")
         return {"as_of": today, "companies": result, "status": status}
     except (ReaderUnavailable, ValueError, TypeError, KeyError) as error:
         log.warning(f"Company research skipped safely: {error!r}")

@@ -127,12 +127,18 @@ def live_transports() -> Dict[str, Any]:
     from analysis.reader_runtime import default_transport
 
     chains = {
-        "events": default_transport(llm_reader._SCHEMA, reader="events"),
-        "thesis": default_transport(thesis_check._SCHEMA, reader="thesis"),
+        "events": default_transport(
+            llm_reader._SCHEMA, reader="events", tier="fast", thinking="minimal"
+        ),
+        "thesis": default_transport(
+            thesis_check._SCHEMA, reader="thesis", tier="fast", thinking="minimal"
+        ),
         "check": default_transport(
             thesis_check._CHECK_SCHEMA,
             exclude=thesis_check.CHECK_EXCLUDE,
             reader="check",
+            tier="balanced",
+            thinking="low",
         ),
     }
     refused = [f"{k}: {detail}" for k, (t, detail) in chains.items() if t is None]

@@ -95,7 +95,8 @@ STANCES = ("contradicts", "supports", "unrelated")
 # window unread (~320 pairs); later runs read only what is new.
 BATCH_PAIRS = 30
 MAX_NEW_PER_RUN = 300
-BATCH_PAUSE_S = 1.0
+MAX_WORKERS = 3
+BATCH_PAUSE_S = 0.25
 # Newest attributed headlines checked per holding. A holding in the news
 # every day would otherwise take the run's whole budget.
 MAX_PER_HOLDING = 15
@@ -339,17 +340,26 @@ def check_challenges(
     raises: a challenge the check could not reach stays unconfirmed and is
     tried again next run. At most ``limit`` (MAX_CHECKS_PER_RUN) are asked.
     """
-    from analysis.reader_runtime import ReaderUnavailable
+    from analysis.reader_runtime import ReaderUnavailable, run_batches
 
     changed = False
     todo = items[: MAX_CHECKS_PER_RUN if limit is None else limit]
     status["checks_pending"] = len(items) - len(todo)
+    chunks = [
+        todo[start : start + CHECK_BATCH] for start in range(0, len(todo), CHECK_BATCH)
+    ]
+    concurrent = bool(getattr(transport, "concurrent", False))
     try:
-        for start in range(0, len(todo), CHECK_BATCH):
-            chunk = todo[start : start + CHECK_BATCH]
-            text = transport(
-                _check_prompt([(i, p, r) for i, (_, p, r) in enumerate(chunk)])
-            )
+        for chunk, text in run_batches(
+            chunks,
+            lambda c: transport(
+                _check_prompt([(i, p, r) for i, (_, p, r) in enumerate(c)])
+            ),
+            max_workers=2,
+            pause_s=BATCH_PAUSE_S,
+            concurrent=concurrent,
+            sleep=time.sleep,
+        ):
             try:
                 answers = json.loads(text)
             except ValueError:
@@ -625,7 +635,11 @@ def read_pairs(
     providers.publisher_feeds.fetch_article), and ``max_reasons`` caps it.
     """
     from analysis.llm_reader import load_cache, save_cache
-    from analysis.reader_runtime import ReaderUnavailable, default_transport
+    from analysis.reader_runtime import (
+        ReaderUnavailable,
+        default_transport,
+        run_batches,
+    )
 
     today = today or datetime.date.today().isoformat()
     status = {
@@ -670,7 +684,9 @@ def read_pairs(
     # passes its own transport (a test, cache-only scoring) gets no API call.
     real = transport is None
     if transport is None:
-        transport, detail = default_transport(_SCHEMA, reader="thesis")
+        transport, detail = default_transport(
+            _SCHEMA, reader="thesis", tier="fast", thinking="minimal"
+        )
         if transport is None:
             status["skipped"] = detail
             status["pending"] = len(todo)
@@ -690,10 +706,20 @@ def read_pairs(
     changed = False
     batch_todo = todo[:max_new]
     status["pending"] = len(todo) - len(batch_todo)
+    chunks = [
+        batch_todo[start : start + BATCH_PAIRS]
+        for start in range(0, len(batch_todo), BATCH_PAIRS)
+    ]
+    concurrent = bool(getattr(transport, "concurrent", False))
     try:
-        for start in range(0, len(batch_todo), BATCH_PAIRS):
-            chunk = batch_todo[start : start + BATCH_PAIRS]
-            text = transport(_prompt([(i, p) for i, (_, p) in enumerate(chunk)]))
+        for chunk, text in run_batches(
+            chunks,
+            lambda c: transport(_prompt([(i, p) for i, (_, p) in enumerate(c)])),
+            max_workers=MAX_WORKERS,
+            pause_s=BATCH_PAUSE_S,
+            concurrent=concurrent,
+            sleep=time.sleep,
+        ):
             try:
                 answers = json.loads(text)
             except ValueError:
@@ -723,8 +749,6 @@ def read_pairs(
                 }
                 status["read"] += 1
                 changed = True
-            if start + BATCH_PAIRS < len(batch_todo):
-                time.sleep(BATCH_PAUSE_S)
     except ReaderUnavailable as e:
         status["skipped"] = str(e)
         status["pending"] = len(todo) - status["read"]
@@ -743,7 +767,11 @@ def read_pairs(
         if check_transport is None:
             if real:
                 check_transport, detail = default_transport(
-                    _CHECK_SCHEMA, exclude=CHECK_EXCLUDE, reader="check"
+                    _CHECK_SCHEMA,
+                    exclude=CHECK_EXCLUDE,
+                    reader="check",
+                    tier="balanced",
+                    thinking="low",
                 )
             else:
                 detail = "no second reader given"
@@ -767,7 +795,10 @@ def read_pairs(
         if reasons_transport is None:
             if real:
                 reasons_transport, detail = default_transport(
-                    reasons._SCHEMA, reader="reasons"
+                    reasons._SCHEMA,
+                    reader="reasons",
+                    tier="fast",
+                    thinking="minimal",
                 )
             else:
                 detail = "no reasons reader given"

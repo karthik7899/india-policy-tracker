@@ -31,11 +31,12 @@ from logger import log
 # Bump when the question changes; a kept reading is asked again, of the
 # summary or of the article's kept text.
 REASONS_VERSION = "1"
-BATCH = 8
-# Calls read and articles asked for in a run. A day's brokerage calls on the
-# holdings are a handful; the rest wait for the next run.
-MAX_PER_RUN = 24
-MAX_ARTICLES_PER_RUN = 8
+BATCH = 12
+# Calls read and articles asked for in a run.
+MAX_PER_RUN = 48
+MAX_ARTICLES_PER_RUN = 16
+MAX_WORKERS = 3
+BATCH_PAUSE_S = 0.25
 MAX_REASONS = 3
 REASON_CHARS = 300
 
@@ -217,7 +218,7 @@ def read_reasons(
     read and ``article_limit`` (MAX_ARTICLES_PER_RUN) articles asked for.
     Returns whether an entry changed.
     """
-    from analysis.reader_runtime import ReaderUnavailable
+    from analysis.reader_runtime import ReaderUnavailable, run_batches
     from providers.publisher_feeds import excerpt
 
     limit = MAX_PER_RUN if limit is None else limit
@@ -240,22 +241,36 @@ def read_reasons(
         status["reasons_read"] += 1
         changed = True
 
+    concurrent = bool(getattr(transport, "concurrent", False))
+
     def ask(batch: List[Tuple[str, Dict[str, Any], str]]):
-        """Each item's grounded result in order, None where none came back:
-        a batch at a time, so what one batch read is kept if the next cannot
-        reach a model."""
-        for start in range(0, len(batch), BATCH):
-            chunk = batch[start : start + BATCH]
+        """Each ``(item, grounded result)`` in completion order, None where
+        none came back: a batch at a time, so what one batch read is kept if
+        the next cannot reach a model."""
+        chunks = [batch[start : start + BATCH] for start in range(0, len(batch), BATCH)]
+
+        def call_chunk(chunk):
             items_read = [{**pair, "text": text} for _, pair, text in chunk]
-            reply = transport(_prompt(list(enumerate(items_read))))
+            return transport(_prompt(list(enumerate(items_read))))
+
+        for chunk, reply in run_batches(
+            chunks,
+            call_chunk,
+            max_workers=MAX_WORKERS,
+            pause_s=BATCH_PAUSE_S,
+            concurrent=concurrent,
+        ):
+            items_read = [{**pair, "text": text} for _, pair, text in chunk]
             try:
                 answers = json.loads(reply)
             except ValueError:
                 answers = []
+            if not isinstance(answers, list):
+                answers = []
             by_id = {a.get("id"): a for a in answers if isinstance(a, dict)}
-            for i, item in enumerate(items_read):
+            for i, ((key, pair, _), item) in enumerate(zip(chunk, items_read)):
                 raw = by_id.get(i)
-                yield None if raw is None else ground(item, raw)
+                yield (key, pair), None if raw is None else ground(item, raw)
 
     # What is read first: an article's kept text, or the summary.
     first: List[Tuple[str, Dict[str, Any], str]] = []
@@ -272,7 +287,7 @@ def read_reasons(
             need_article.append((key, pair, None))
 
     try:
-        for (key, pair, _), result in zip(first, ask(first)):
+        for (key, pair), result in ask(first):
             if result is None:
                 status["reasons_pending"] += 1
             elif key in kept_of:
@@ -323,7 +338,7 @@ def read_reasons(
                     url=url,
                     fetch=f"{outcome}: {detail}",
                 )
-        for (key, pair, _), result in zip(to_read, ask(to_read)):
+        for (key, pair), result in ask(to_read):
             if result is None:
                 # Kept for the next run, which asks again of this text.
                 entries[key]["reasons"] = {"v": "", **kept_of[key]}

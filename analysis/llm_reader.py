@@ -33,7 +33,12 @@ import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
-from analysis.reader_runtime import ReaderUnavailable, Transport, default_transport
+from analysis.reader_runtime import (
+    ReaderUnavailable,
+    Transport,
+    default_transport,
+    run_batches,
+)
 from logger import log
 from utils import atomic_write_json
 
@@ -53,9 +58,10 @@ PROMPT_VERSION = "4"
 # spending one run's quota on the backlog.
 BATCH_SIZE = 40
 MAX_NEW_PER_RUN = 600
-# Between batches: gentle on per-minute limits; a daily batch has time to
-# spare. Replayed answers (scripts/reader_eval.py) need none.
-BATCH_PAUSE_S = 1.0
+MAX_WORKERS = 3
+# Short stagger / pause between batches; replayed answers (scripts/reader_eval.py)
+# zero this out cleanly.
+BATCH_PAUSE_S = 0.25
 
 # Unused cache entries are dropped after this long so the file stays small.
 CACHE_RETENTION_DAYS = 120
@@ -393,7 +399,9 @@ def read_headlines(
             todo.append(h)
 
     if transport is None:
-        transport, detail = default_transport(_SCHEMA, reader="events")
+        transport, detail = default_transport(
+            _SCHEMA, reader="events", tier="fast", thinking="minimal"
+        )
         if transport is None:
             status["skipped"] = detail
             status["pending"] = len(todo)
@@ -402,10 +410,20 @@ def read_headlines(
     changed = False
     batch_todo = todo[:max_new]
     status["pending"] = len(todo) - len(batch_todo)
+    chunks = [
+        list(enumerate(batch_todo[start : start + BATCH_SIZE]))
+        for start in range(0, len(batch_todo), BATCH_SIZE)
+    ]
+    concurrent = bool(getattr(transport, "concurrent", False))
     try:
-        for start in range(0, len(batch_todo), BATCH_SIZE):
-            batch = list(enumerate(batch_todo[start : start + BATCH_SIZE]))
-            text = transport(_prompt(batch))
+        for batch, text in run_batches(
+            chunks,
+            lambda b: transport(_prompt(b)),
+            max_workers=MAX_WORKERS,
+            pause_s=BATCH_PAUSE_S,
+            concurrent=concurrent,
+            sleep=time.sleep,
+        ):
             try:
                 answers = json.loads(text)
             except ValueError:
@@ -438,8 +456,6 @@ def read_headlines(
                 }
                 status["read"] += 1
                 changed = True
-            if start + BATCH_SIZE < len(batch_todo):
-                time.sleep(BATCH_PAUSE_S)
     except ReaderUnavailable as e:
         status["skipped"] = str(e)
         status["pending"] = len(todo) - status["read"]
