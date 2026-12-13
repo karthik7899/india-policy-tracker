@@ -124,7 +124,7 @@ def parse_equity_csv(text):
     if not text:
         return mapping
     try:
-        reader = csv.DictReader(io.StringIO(text))
+        reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
         for row in reader:
             cleaned = {
                 (k or "").strip().upper(): (v or "").strip() for k, v in row.items()
@@ -144,7 +144,7 @@ def parse_equity_names(text):
     if not text:
         return names
     try:
-        for row in csv.DictReader(io.StringIO(text)):
+        for row in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
             cleaned = {
                 (k or "").strip().upper(): (v or "").strip() for k, v in row.items()
             }
@@ -271,12 +271,12 @@ def merge_new_symbols(master, fetched, source, authoritative=False):
     keeps never-overwrite: it cannot arbitrate which value is current either.
     """
     added = conflicts = corrected = 0
+    new_entries = {}
     divergent = {}
     for symbol, isin in fetched.items():
         existing = master.get(symbol)
         if existing is None:
-            master[symbol] = isin
-            added += 1
+            new_entries[symbol] = isin
         elif existing != isin:
             conflicts += 1
             divergent[symbol] = (existing, isin)
@@ -293,20 +293,23 @@ def merge_new_symbols(master, fetched, source, authoritative=False):
                 "feed to be real; declining the whole correction and keeping "
                 "the committed mapping."
             )
-        else:
-            for symbol, (_old, new) in divergent.items():
-                master[symbol] = new
-            corrected = len(divergent)
-            sample = ", ".join(
-                f"{s} {old}->{new}"
-                for s, (old, new) in list(sorted(divergent.items()))[:5]
-            )
-            log.warning(
-                f"ISIN master: corrected {corrected} symbol(s) to {source}'s "
-                f"mapping — {source} is authoritative for its own namespace and "
-                f"these were held by another. e.g. {sample}"
-            )
-            conflicts = 0
+            return 0, conflicts, 0
+        for symbol, (_old, new) in divergent.items():
+            master[symbol] = new
+        corrected = len(divergent)
+        sample = ", ".join(
+            f"{s} {old}->{new}" for s, (old, new) in list(sorted(divergent.items()))[:5]
+        )
+        log.warning(
+            f"ISIN master: corrected {corrected} symbol(s) to {source}'s "
+            f"mapping — {source} is authoritative for its own namespace and "
+            f"these were held by another. e.g. {sample}"
+        )
+        conflicts = 0
+
+    for symbol, isin in new_entries.items():
+        master[symbol] = isin
+        added += 1
 
     if conflicts:
         log.warning(
@@ -402,11 +405,14 @@ async def refresh_isin_master_async(
     # `added` would compute the corrected mapping and then throw it away
     # daily — the fix would appear to work in the log and never reach disk.
     if added or corrected:
-        atomic_write_json(dict(sorted(master.items())), path)
-        log.info(
-            f"ISIN master refreshed: {added} new listing(s) added, "
-            f"{corrected} corrected, {len(master)} total."
-        )
+        try:
+            atomic_write_json(dict(sorted(master.items())), path)
+            log.info(
+                f"ISIN master refreshed: {added} new listing(s) added, "
+                f"{corrected} corrected, {len(master)} total."
+            )
+        except OSError as e:
+            log.warning(f"ISIN master save skipped ({e}); in-memory copy kept.")
     else:
         log.info(f"ISIN master refresh: no changes ({len(master)} total).")
     return added

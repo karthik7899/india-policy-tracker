@@ -28,6 +28,7 @@ replacement for it.
 import csv
 import datetime
 import io
+import zoneinfo
 
 from logger import log
 from utils import to_float
@@ -96,7 +97,7 @@ def parse_delivery_csv(text, series=READ_SERIES):
     if not text:
         return out
     try:
-        reader = csv.DictReader(io.StringIO(text))
+        reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
         for row in reader:
             cleaned = {
                 (k or "").strip().upper(): (v or "").strip() for k, v in row.items()
@@ -199,7 +200,7 @@ async def fetch_delivery_async(session, day=None, lookback=MAX_LOOKBACK_DAYS):
     close. Returns the first day that yields rows, so the caller gets real
     data rather than an empty dict on any non-trading day.
     """
-    day = day or datetime.date.today()
+    day = day or datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Kolkata")).date()
     for offset in range(lookback + 1):
         candidate = day - datetime.timedelta(days=offset)
         url = url_for(candidate)

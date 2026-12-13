@@ -414,6 +414,10 @@ def read_headlines(
                 )
                 status["pending"] += len(batch)
                 continue
+            if not isinstance(answers, list):
+                log.warning("LLM reader: a batch returned non-list JSON; skipped it.")
+                status["pending"] += len(batch)
+                continue
             by_id = {a.get("id"): a for a in answers if isinstance(a, dict)}
             for i, h in batch:
                 raw = by_id.get(i)

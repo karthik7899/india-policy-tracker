@@ -201,7 +201,7 @@ def _version_key(name: str):
         int(n) for n in re.findall(r"\d+", name.split("-", 2)[1] if "-" in name else "")
     ]
     unstable = any(t in name for t in ("preview", "exp", "latest"))
-    return ([-n for n in nums], unstable, name)
+    return (not nums, [-n for n in nums], unstable, name)
 
 
 def discover_models(api_key: str) -> List[str]:

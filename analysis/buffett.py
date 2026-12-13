@@ -5,7 +5,7 @@ def calculate_owner_earnings(fin: CompanyFinancials) -> float:
     # Warren Buffett Owner Earnings
     current_borrowings = 0
     if fin.debt_trend:
-        current_borrowings = fin.debt_trend[-1]
+        current_borrowings = fin.debt_trend[-1] or 0
 
     depreciation = current_borrowings * 0.08
     net_profit = (fin.q_net_profit or 0) * 4

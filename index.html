@@ -59,7 +59,9 @@
     if (saved) root.dataset.theme = saved;
     document.addEventListener("click", function (e) {
       if (!e.target.closest("#theme-toggle")) return;
-      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var isDark = root.dataset.theme === "dark" || (!root.dataset.theme && prefersDark);
+      var next = isDark ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch (e2) { /* ignore */ }
       // Charts read their tokens at construction, so re-render on a swap.

@@ -124,6 +124,7 @@ jobs:
           GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS }}
           # Keep research synthesis bounded on the Gemini free tier.
           GEMINI_RESEARCH_MAX_COMPANIES: ${{ vars.GEMINI_RESEARCH_MAX_COMPANIES }}
+          BRIEFING_MODE: ${{ github.event.schedule == '30 3 * * 6' && 'weekly' || 'daily' }}
         run: |
           python main.py
 

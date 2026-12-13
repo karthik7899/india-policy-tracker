@@ -163,7 +163,9 @@ def _company_input(company: Dict[str, Any], stock: Dict[str, Any]) -> Dict[str, 
         "mtf_status",
     )
     for key in keys:
-        value = stock.get(key, screener.get(key))
+        value = stock.get(key)
+        if value is None or value == "":
+            value = screener.get(key)
         if value is not None and value != "":
             metrics[key] = value
     return {
@@ -249,6 +251,8 @@ def build_company_research(
 ) -> Dict[str, Any]:
     """Return cached and newly generated briefs, never failing the core pipeline."""
     today = today or datetime.date.today().isoformat()
+    result: Dict[str, Any] = {}
+    todo = []
     try:
         cache = _load_cache(cache_path)
         if cache is None:
@@ -351,11 +355,11 @@ def build_company_research(
         log.warning(f"Company research skipped safely: {error!r}")
         return {
             "as_of": today,
-            "companies": {},
+            "companies": result,
             "status": {
-                "cached": 0,
+                "cached": len(result),
                 "read": 0,
-                "pending": 0,
+                "pending": len(todo),
                 "skipped": str(error),
             },
         }
@@ -363,11 +367,11 @@ def build_company_research(
         log.warning(f"Company research failed safely: {error!r}")
         return {
             "as_of": today,
-            "companies": {},
+            "companies": result,
             "status": {
-                "cached": 0,
+                "cached": len(result),
                 "read": 0,
-                "pending": 0,
+                "pending": len(todo),
                 "skipped": "unexpected research error",
             },
         }

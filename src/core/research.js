@@ -42,11 +42,13 @@ export function buildResearchContext(payload, resolved = {}) {
   const watchlist = payload?.watchlist || {};
   const sectors = payload?.sectors || {};
   const briefing = payload?.briefing || {};
-  const companies = Object.entries(watchlist).flatMap(([sector, rows]) =>
-    (Array.isArray(rows) ? rows : [])
-      .filter((row) => row && row.ticker)
-      .map((row) => ({ ...row, ticker: String(row.ticker).toUpperCase(), sector, sectorLabel: labelFor(sectors, sector) })),
-  );
+  const companies = Object.entries(watchlist)
+    .filter(([sector, rows]) => sector !== "macro_indicators" && Array.isArray(rows))
+    .flatMap(([sector, rows]) =>
+      rows
+        .filter((row) => row && row.ticker)
+        .map((row) => ({ ...row, ticker: String(row.ticker).toUpperCase(), sector, sectorLabel: labelFor(sectors, sector) })),
+    );
   const companiesByTicker = new Map(companies.map((company) => [company.ticker, company]));
   const companiesBySector = Object.fromEntries(
     Object.keys(watchlist).map((sector) => [sector, companies.filter((company) => company.sector === sector)]),

@@ -32,8 +32,11 @@ NSE_HOLIDAYS_2026 = {
 
 
 def is_trading_day(date):
-    """True if ``date`` (a ``datetime.date``) is a normal NSE trading day —
-    not a Saturday/Sunday and not a known exchange holiday."""
+    """True if ``date`` (a ``datetime.date`` or ``datetime.datetime``) is a
+    normal NSE trading day — not a Saturday/Sunday and not a known exchange
+    holiday."""
+    if isinstance(date, datetime.datetime):
+        date = date.date()
     if date.weekday() >= 5:  # 5=Saturday, 6=Sunday
         return False
     return date.isoformat() not in NSE_HOLIDAYS_2026

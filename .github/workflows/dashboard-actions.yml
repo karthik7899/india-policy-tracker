@@ -64,6 +64,7 @@ jobs:
     if: >-
       github.event_name == 'issue_comment' &&
       github.event.comment.author_association == 'OWNER' &&
+      github.event.issue.author_association == 'OWNER' &&
       !github.event.issue.pull_request &&
       contains(github.event.issue.labels.*.name, 'dashboard-question')
     runs-on: ubuntu-latest

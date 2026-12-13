@@ -61,7 +61,7 @@ export function buildImpactRows(payload, digest = {}) {
       const tailwinds = policies.filter((p) => p.direction === "tailwind");
       const headwinds = policies.filter((p) => p.direction === "headwind");
       const change4w = priceMove(company.prices);
-      const growth = numeric(screener.revenue_ttm_growth_pct ?? screener.revenue_yoy_pct ?? stock.revenue_growth ?? stock.growth_pct);
+      const growth = numeric(screener.revenue_ttm_growth_pct ?? screener.revenue_yoy_pct ?? stock.revenue_growth);
       const roce = numeric(screener.roce);
       rows.push({
         ticker,
@@ -81,7 +81,7 @@ export function buildImpactRows(payload, digest = {}) {
         tailwindCount: tailwinds.length,
         headwindCount: headwinds.length,
         activityCount: Number(company.activity_count) || 0,
-        mtf: screener.mtf_pct ?? screener.mtf ?? stock.mtf_pct ?? stock.mtf ?? null,
+        mtf: screener.mtf_outstanding_cr ?? screener.mtf_pct ?? screener.mtf ?? stock.mtf_pct ?? stock.mtf ?? null,
         signal: warning?.signal || warning?.category || "",
         warningConfidence: warning?.confidence || "",
         thesisStatus: company.thesis_status || "",

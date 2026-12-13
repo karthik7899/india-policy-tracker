@@ -252,6 +252,16 @@ def _hoist_inline_styles(html):
     )
 
 
+def _safe_href(url, fallback=""):
+    """Permit only safe http(s) or internal fragment href values."""
+    raw = html_lib.unescape(str(url or "").strip())
+    if not raw:
+        return fallback
+    if raw.lower().startswith(("http://", "https://", "#")):
+        return html_lib.escape(raw, quote=True)
+    return fallback
+
+
 def coverage_link(ticker, count, dashboard_url=None):
     """ "Coverage (n)" as a deep link to that holding's company page.
 
@@ -259,8 +269,9 @@ def coverage_link(ticker, count, dashboard_url=None):
     but it can hand the reader the exact place the list lives, so a headline
     they want to check is one click rather than a search away.
     """
-    base = dashboard_url or DASHBOARD_URL
-    ticker = html_lib.escape(str(ticker or "").upper())
+    base = _safe_href(dashboard_url or DASHBOARD_URL, fallback="#")
+    raw_ticker = html_lib.unescape(str(ticker or "").upper())
+    ticker = html_lib.escape(raw_ticker, quote=True)
     if not ticker:
         return ""
     return (
@@ -332,9 +343,9 @@ def _alert_card(w, coverage_counts):
         f"<span style='font-size:11px;color:#94a3b8;'>{w.get('category', '')}</span></div>"
         f"<div style='font-size:12.5px;color:#cbd5e1;line-height:1.5;'>{w.get('signal', '')}</div>"
         f"<div style='font-size:10.5px;color:#6b7280;margin-top:4px;'>"
-        f"{html_lib.escape(w.get('confidence') or 'M')} confidence"
-        f" &middot; {html_lib.escape(w.get('evidence_source') or 'mixed')}"
-        f"{' &middot; review: ' + html_lib.escape(review) if review else ''}"
+        f"{html_lib.escape(html_lib.unescape(str(w.get('confidence') or 'M')), quote=True)} confidence"
+        f" &middot; {html_lib.escape(html_lib.unescape(str(w.get('evidence_source') or 'mixed')), quote=True)}"
+        f"{' &middot; review: ' + html_lib.escape(review, quote=True) if review else ''}"
         f"{' &middot; ' + cov if cov else ''}</div>"
         "</div>"
     )
@@ -440,7 +451,7 @@ def _build_partnerships_html(partnerships, caps):
     items = ""
     for r in rows[: max(1, caps.get("lists", 5) - 2)]:
         head = r.get("headline", "")
-        link = r.get("link")
+        link = _safe_href(r.get("link"))
         title = (
             f"<a href='{link}' target='_blank' style='color:#e2e8f0;'>{head}</a>"
             if link
@@ -510,7 +521,7 @@ def _build_policy_direction_html(impacts, caps, partnerships=None):
             if r.get("state")
             else ""
         )
-        link = r.get("link")
+        link = _safe_href(r.get("link"))
         title = (
             f"<a href='{link}' target='_blank' style='color:#e2e8f0;'>{head}</a>"
             if link
@@ -957,8 +968,8 @@ def _build_changes_html(changes, per_kind=3):
                 else ""
             )
             text = (
-                f"<a href='{i['link']}' target='_blank' style='color:#e2e8f0;'>{i['text']}</a>"
-                if i.get("link")
+                f"<a href='{link}' target='_blank' style='color:#e2e8f0;'>{i['text']}</a>"
+                if (link := _safe_href(i.get("link")))
                 else i.get("text", "")
             )
             detail = (
@@ -1084,8 +1095,8 @@ def _build_companies_html(digest, caps=_CAPS_NORMAL):
         news = "".join(
             f"<li>{a['date'][5:]} &middot; "
             + (
-                f"<a href='{a['link']}' target='_blank' style='color:#e2e8f0;'>{a['text']}</a>"
-                if a.get("link")
+                f"<a href='{href}' target='_blank' style='color:#e2e8f0;'>{a['text']}</a>"
+                if (href := _safe_href(a.get("link")))
                 else a["text"]
             )
             + f" <span style='color:#64748b;font-size:10px;'>[{a.get('kind', 'news')}"
@@ -1097,8 +1108,8 @@ def _build_companies_html(digest, caps=_CAPS_NORMAL):
         policy = "".join(
             f"<li>{'&#9650;' if p['direction'] == 'tailwind' else '&#9660;' if p['direction'] == 'headwind' else '&#9670;'} "
             + (
-                f"<a href='{p['link']}' target='_blank' style='color:#cbd5e1;'>{p['headline']}</a>"
-                if p.get("link")
+                f"<a href='{href}' target='_blank' style='color:#cbd5e1;'>{p['headline']}</a>"
+                if (href := _safe_href(p.get("link")))
                 else p["headline"]
             )
             + f" <span style='color:#64748b;font-size:10px;'>"
@@ -1640,11 +1651,13 @@ def _build_research_engine_html(brief_data, caps=_CAPS_NORMAL):
         for e in recent_outcomes[: caps["lists"]]:
             win = e.get("outcome") == "Thesis Playing Out"
             color = "#34d399" if win else "#f87171"
+            ret_val = e.get("realized_return_pct")
+            ret_str = f"{ret_val:+.1f}%" if isinstance(ret_val, (int, float)) else "N/A"
             rows += f"""
             <tr>
                 <td class="ew-td"><span class="stock-ticker">{e.get('ticker', '')}</span></td>
                 <td class="ew-td" style="color: {color}; font-weight: 700;">{e.get('outcome', '')}</td>
-                <td class="ew-td num">{e.get('realized_return_pct', 0):+.1f}%</td>
+                <td class="ew-td num">{ret_str}</td>
             </tr>
             """
         sections += f"""
@@ -1781,9 +1794,9 @@ def _sector_block_news_html(block, coverage_counts=None):
     rows = []
     for item in block["news"]:
         headline = html_lib.escape(str(item.get("headline", "")))
-        url = item.get("url")
+        url = _safe_href(item.get("url"))
         title = (
-            f"<a href='{html_lib.escape(str(url))}' target='_blank' "
+            f"<a href='{url}' target='_blank' "
             f"rel='noopener noreferrer' class='news-title'>{headline}</a>"
             if url
             else f"<span class='news-title'>{headline}</span> "
@@ -1806,11 +1819,31 @@ def _sector_block_news_html(block, coverage_counts=None):
     return "".join(rows)
 
 
-def _render_email(brief_data, watchlist, caps):
-    """Renders the HTML document at the row caps given."""
-    brief_data = _escape_deep(brief_data or {})
-    watchlist = _escape_deep(watchlist or {})
+def _render_email(brief_data, watchlist, caps, weekly=True):
+    """Renders the HTML document at the row caps given.
+
+    When ``weekly`` is False (Mon-Fri/Sun), renders the Lean Daily Triage:
+    executive summary, policy direction & second-order read-throughs first,
+    critical alerts, active holdings & portfolio/calendar pulse, plus top
+    sector headlines — keeping daily mail crisp (~35-50 KB) while slow
+    reference tables (Graham/Buffett, Peer P/E, Curve Stage, Track Record,
+    and appendices) live on the Dashboard and the Saturday Weekly Digest.
+    """
+    raw_brief = brief_data or {}
+    raw_watch = watchlist or {}
+    # Preheader and executive summary come from the shared day summary computed
+    # on unescaped data, then escaped once for HTML rendering.
+    summary = build_summary(raw_brief, raw_watch)
+    preheader = html_lib.escape(build_preheader(summary), quote=True)
+    escaped_summary = _escape_deep(summary)
+
+    brief_data = _escape_deep(raw_brief)
+    watchlist = _escape_deep(raw_watch)
     today_str = datetime.date.today().strftime("%B %d, %Y")
+    safe_dash = _safe_href(DASHBOARD_URL, fallback="#")
+    safe_landing = _safe_href(
+        with_fragment(DASHBOARD_URL, LANDING_FRAGMENT), fallback="#"
+    )
 
     style = """
     <style>
@@ -1860,22 +1893,17 @@ def _render_email(brief_data, watchlist, caps):
     </style>
     """
 
-    # Headline counts for the summary strip / preview text.
+    # Headline counts for the summary strip / preview text (matching deltas).
     warnings = brief_data.get("early_warnings", [])
-    risk_count = sum(1 for w in warnings if w.get("direction") == "risk")
-    opp_count = len(warnings) - risk_count
+    risk_count = summary.get("critical_total", 0)
+    opp_count = summary.get("opportunities_total", 0)
     sectors_tracked = sum(
         1 for s in (watchlist or {}) if s in SECTOR_METADATA and s != "macro_indicators"
     )
 
-    # Preheader and executive summary both come from the shared day summary,
-    # so the inbox preview, the subject and the body cannot state different
-    # counts. Computed on the unescaped data, then escaped once here.
-    summary = build_summary(brief_data, watchlist)
-    preheader = html_lib.escape(build_preheader(summary))
-    exec_summary_html = _build_exec_summary_html(summary)
+    exec_summary_html = _build_exec_summary_html(escaped_summary)
     alert_cards_html = _build_alert_cards_html(
-        summary, brief_data.get("coverage_count"), caps
+        escaped_summary, raw_brief.get("coverage_count"), caps
     )
 
     body_html = f"""
@@ -1892,14 +1920,14 @@ def _render_email(brief_data, watchlist, caps):
             <div class="header">
                 <h1>🇮🇳 India Policy &amp; Growth Sector Brief</h1>
                 <p>Daily Intelligence Report | {today_str}</p>
-                <a href="{with_fragment(DASHBOARD_URL, LANDING_FRAGMENT)}" class="cta-button" target="_blank">View Live Dashboard</a>
+                <a href="{safe_landing}" class="cta-button" target="_blank">View Live Dashboard</a>
             </div>
             {exec_summary_html}
             {alert_cards_html}
             <div class="summary-strip">
                 <div class="stat">
                     <div class="stat-num" style="color: #f87171;">{risk_count}</div>
-                    <div class="stat-label">Risk Signals</div>
+                    <div class="stat-label">New / Escalated Risks</div>
                 </div>
                 <div class="stat">
                     <div class="stat-num" style="color: #34d399;">{opp_count}</div>
@@ -1925,6 +1953,17 @@ def _render_email(brief_data, watchlist, caps):
             </div>
     """
 
+    if not weekly:
+        body_html += (
+            build_read_through_html(raw_brief.get("read_throughs"))
+            + _build_policy_direction_html(
+                brief_data.get("policy_impacts"),
+                caps,
+                brief_data.get("policy_partnerships"),
+            )
+            + _build_policy_balance_html(brief_data.get("policy_balance"))
+        )
+
     body_html += _build_changes_html(brief_data.get("changes"))
     body_html += _build_companies_html(brief_data.get("company_digest"), caps)
     body_html += _build_portfolio_html(brief_data.get("portfolio"), caps)
@@ -1946,24 +1985,28 @@ def _render_email(brief_data, watchlist, caps):
         brief_data.get("coverage_count"),
     )
 
-    # Research Engine: thesis health, revision momentum, variant perception,
-    # curve stage, rotation track record — all synthesized from data already
-    # computed above, no new fetches.
-    body_html += _build_research_engine_html(brief_data, caps)
-    body_html += _build_policy_direction_html(
-        brief_data.get("policy_impacts"), caps, brief_data.get("policy_partnerships")
-    )
-    body_html += _build_policy_balance_html(brief_data.get("policy_balance"))
+    if weekly:
+        # Research Engine: thesis health, revision momentum, variant
+        # perception, curve stage, rotation track record — included in full on
+        # Saturdays and kept on the Dashboard daily.
+        body_html += _build_research_engine_html(brief_data, caps)
+        body_html += _build_policy_direction_html(
+            brief_data.get("policy_impacts"),
+            caps,
+            brief_data.get("policy_partnerships"),
+        )
+        body_html += _build_policy_balance_html(brief_data.get("policy_balance"))
 
     selected_sectors, eligible_total = _sectors_to_render(brief_data, caps)
-    blocks_by_id = {
+    sectors_rendered = selected_sectors if weekly else selected_sectors[:3]
+    raw_blocks_by_id = {
         b.get("id"): b
-        for b in (brief_data.get("sector_blocks") or [])
+        for b in (raw_brief.get("sector_blocks") or [])
         if isinstance(b, dict)
     }
-    for sector in selected_sectors:
+    for sector in sectors_rendered:
         news_items = brief_data.get(sector) or []
-        block = blocks_by_id.get(sector)
+        block = raw_blocks_by_id.get(sector)
         meta = _escape_deep(SECTOR_METADATA[sector])
         stocks = watchlist.get(sector, [])
 
@@ -1971,7 +2014,7 @@ def _render_email(brief_data, watchlist, caps):
         # stay under Gmail's ~102 KB clip limit; the dashboard has them all.
         news_html = ""
         if block:
-            news_html = _sector_block_news_html(block, brief_data.get("coverage_count"))
+            news_html = _sector_block_news_html(block, raw_brief.get("coverage_count"))
         elif news_items:
             # Same rules as the feed sections: no routine disclosure, no
             # items the LLM reader judged immaterial, gist where there is one.
@@ -1981,9 +2024,15 @@ def _render_email(brief_data, watchlist, caps):
                 # keyword scorer marked 54 of 72 items "Positive" and none
                 # "Negative", so its badge on every row said nothing.
                 badge = _policy_badge(item.get("policy"))
+                item_href = _safe_href(item.get("link"))
+                link_html = (
+                    f'<a href="{item_href}" class="news-title" target="_blank">{item["_shown"]}</a>'
+                    if item_href
+                    else f'<span class="news-title">{item["_shown"]}</span>'
+                )
                 news_html += f"""
                 <div class="news-item">
-                    <a href="{item.get('link', '')}" class="news-title" target="_blank">{item['_shown']}</a>
+                    {link_html}
                     <div class="meta-line">
                         {badge}<span>{item.get('source', '')}</span> | <span>{item.get('date', '')}</span>
                     </div>
@@ -1994,7 +2043,7 @@ def _render_email(brief_data, watchlist, caps):
                 news_html += (
                     f"<p style='font-size: 11px; color: #6b7280; margin: 6px 0 0 0;'>"
                     f"+ {overflow} more on the "
-                    f"<a href='{DASHBOARD_URL}' style='color: #60a5fa;' target='_blank'>live dashboard</a>."
+                    f"<a href='{safe_dash}' style='color: #60a5fa;' target='_blank'>live dashboard</a>."
                     f"</p>"
                 )
         else:
@@ -2130,6 +2179,19 @@ def _render_email(brief_data, watchlist, caps):
                 f"</td></tr>"
             )
 
+        if not weekly:
+            body_html += f"""
+            <div class="section-card">
+                <div class="sector-title">
+                    <span class="sector-icon">{meta['icon']}</span>
+                    <span>{meta['label']}</span>
+                </div>
+                <p style="font-size: 13px; color: #94a3b8; margin-top: -10px; margin-bottom: 12px;">{meta['desc']}</p>
+                {news_html}
+            </div>
+        """
+            continue
+
         body_html += f"""
             <div class="section-card">
                 <div class="sector-title">
@@ -2162,18 +2224,18 @@ def _render_email(brief_data, watchlist, caps):
 
     # Sectors dropped by the cap are stated, not silently absent. "18
     # monitored, 6 shown" is a different message from "only 6 exist".
-    hidden_sectors = eligible_total - len(selected_sectors)
-    if hidden_sectors > 0 or not selected_sectors:
+    hidden_sectors = eligible_total - len(sectors_rendered)
+    if hidden_sectors > 0 or not sectors_rendered:
         note = (
             f"No sector changed this cycle — {eligible_total} monitored."
             if not selected_sectors
-            else f"Showing the {len(selected_sectors)} most-changed of "
+            else f"Showing the {len(sectors_rendered)} most-changed of "
             f"{eligible_total} sectors with activity."
         )
         body_html += (
             '<div class="section-card" style="padding:14px 25px;">'
             f'<p style="margin:0;font-size:12px;color:#94a3b8;">{note} '
-            f"<a href='{DASHBOARD_URL}' style='color:#60a5fa;' target='_blank'>"
+            f"<a href='{safe_dash}' style='color:#60a5fa;' target='_blank'>"
             "See every sector on the dashboard</a>.</p></div>"
         )
 
@@ -2448,52 +2510,62 @@ def _render_email(brief_data, watchlist, caps):
         if (agreements_html or launches_html or filings_html)
         else ""
     )
-    body_html += (
-        sector_valuation_html
-        + sector_growth_html
-        + appendix_head
-        + agreements_html
-        + launches_html
-        + filings_html
-        + emerging_html_global
-        + inst_html
-        + valuation_html
-    )
+    if weekly:
+        body_html += (
+            sector_valuation_html
+            + sector_growth_html
+            + appendix_head
+            + agreements_html
+            + launches_html
+            + filings_html
+            + emerging_html_global
+            + inst_html
+            + valuation_html
+        )
+    else:
+        body_html += (
+            '<div class="section-card" style="padding:14px 25px;">'
+            '<p style="margin:0;font-size:12px;color:#94a3b8;">'
+            "Lean daily triage mode: Graham/Buffett valuation matrices, Peer P/E curves, "
+            "track record tables, and raw filing appendices live on the "
+            f"<a href='{safe_dash}' style='color:#60a5fa;' target='_blank'>Dashboard</a> "
+            "and in the Saturday Weekly Digest.</p></div>"
+        )
 
     # Closing sections, in the order the reader needs them: what moved in the
     # watchlist itself, where valuations sit at the edges, what the run could
     # not see, and then a single next action. The data-quality note comes last
     # of the four on purpose -- it qualifies everything above it, so it reads
     # as a caveat rather than as a disclaimer nobody reaches.
-    suppressed = [
+    suppressed_raw = [
         {"ticker": s.get("ticker"), "reason": "no analyst or fundamental base"}
-        for key, stocks in (watchlist or {}).items()
+        for key, stocks in raw_watch.items()
         if key != "macro_indicators" and isinstance(stocks, list)
         for s in stocks
         if isinstance(s, dict) and s.get("estimate_method") == "No Estimate"
     ]
-    body_html += (
-        build_watchlist_changes_html(
-            brief_data.get("watchlist_changes"), caps.get("changes", MAX_CHANGES)
-        )
-        # The cheapest/dearest table repeated Sector Valuation above it
-        # line for line (and double-escaped its labels); only the
-        # "not valued" note is new information, so only that is sent.
-        + build_valuation_extremes_html(
+    closing_html = build_watchlist_changes_html(
+        raw_brief.get("watchlist_changes"), caps.get("changes", MAX_CHANGES)
+    )
+    if weekly:
+        # Valuation extremes + read-throughs are already in the weekly closing
+        # stack; daily mode placed read-throughs at the top for faster triage.
+        closing_html += build_valuation_extremes_html(
             [],
-            suppressed,
+            suppressed_raw,
             caps.get("extremes", MAX_EXTREMES),
         )
-        + build_read_through_html(brief_data.get("read_throughs"))
-        + build_data_quality_html(brief_data, watchlist)
-        + build_cta_html(DASHBOARD_URL)
+        closing_html += build_read_through_html(raw_brief.get("read_throughs"))
+    closing_html += build_data_quality_html(raw_brief, raw_watch) + build_cta_html(
+        DASHBOARD_URL
     )
+    body_html += closing_html
 
     body_html += f"""
             <div class="footer">
                 <p>This briefing is an automated policy analysis generated using PIB &amp; public financial indicators.</p>
                 {f'<p>Data freshness: live prices refreshed for {freshness["updated"]}/{freshness["total"]} stocks.</p>' if freshness and freshness.get("total") else ''}
-                <p>To view full interactive charts, visit the <a href="{DASHBOARD_URL}" target="_blank">Policy Tracker Archive Dashboard</a>.</p>
+                <p>To view full interactive charts, visit the <a href="{safe_dash}" target="_blank">Policy Tracker Archive Dashboard</a>.</p>
                 <p>&copy; 2026 Policy Tracker. India Growth Investing.</p>
             </div>
         </div>
@@ -2507,24 +2579,15 @@ def _render_email(brief_data, watchlist, caps):
     return _hoist_inline_styles(compact)
 
 
-def build_html_email(brief_data, watchlist):
+def build_html_email(brief_data, watchlist, weekly=True):
     """Renders the briefing email, guaranteed under Gmail's clip limit.
 
     Renders at full richness and steps down the cap ladder until the document
-    fits the budget. There used to be only two rungs, so if the compact render
-    itself breached there was nothing below it and Gmail would clip the message
-    mid-table — silently, since a clipped email still sends. That stopped being
-    hypothetical as the watchlist grew: adding three sectors took the compact
-    render from 80.8 KB to 90.6 KB against a 95 KB budget, so a few more would
-    have gone straight through the floor.
-
-    Sector-level content dominates the size (the per-sector stock cards alone
-    are 21.8 KB of a compact render), so each rung mostly trims what repeats
-    per sector, and the dashboard link carries the rest.
+    fits the budget. Pass ``weekly=False`` for the lean weekday triage format.
     """
     last_html = ""
     for tier, caps in _CAP_LADDER:
-        last_html = _render_email(brief_data, watchlist, caps)
+        last_html = _render_email(brief_data, watchlist, caps, weekly=weekly)
         size = len(last_html.encode("utf-8"))
         if size <= _SIZE_BUDGET_BYTES:
             if tier != "full":
@@ -2588,13 +2651,14 @@ def _render_brief_email(summary, today_str):
             f"grouped on the dashboard.</p>"
         )
 
+    safe_dash = _safe_href(DASHBOARD_URL, fallback="#")
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
 <body style="margin:0;padding:20px;background:#0b0f19;
  font-family:Arial,Helvetica,sans-serif;color:#cbd5e1;">
 <span style="display:none;visibility:hidden;opacity:0;color:transparent;
- height:0;width:0;overflow:hidden;">{html_lib.escape(build_preheader(summary))}</span>
+ height:0;width:0;overflow:hidden;">{html_lib.escape(build_preheader(summary), quote=True)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
@@ -2608,7 +2672,7 @@ def _render_brief_email(summary, today_str):
     <div style="font-size:13.5px;line-height:1.6;">{detail}</div>
   </td></tr>
   <tr><td align="center" style="padding:6px 30px 28px 30px;">
-    <a href="{DASHBOARD_URL}" target="_blank"
+    <a href="{safe_dash}" target="_blank"
        style="display:inline-block;padding:12px 26px;background:#2563eb;color:#ffffff;
               text-decoration:none;border-radius:7px;font-size:14px;font-weight:bold;">
       View Live Dashboard</a>
@@ -2622,14 +2686,24 @@ def _render_brief_email(summary, today_str):
 </table></td></tr></table></body></html>"""
 
 
-def build_briefing_email(brief_data, watchlist):
+def build_briefing_email(brief_data, watchlist, weekly=None):
     """The whole message: subject, HTML, and plain-text alternative.
 
     All three derive from one summary, so the subject cannot promise counts
-    the body contradicts.
+    the body contradicts. Weekdays send the lean daily triage by default;
+    Saturdays (or ``BRIEFING_MODE=weekly``) send the full weekly digest.
     """
     summary = build_summary(brief_data or {}, watchlist or {})
     today = datetime.date.today()
+
+    if weekly is None:
+        env_mode = os.environ.get("BRIEFING_MODE", "").strip().lower()
+        if env_mode in ("weekly", "daily"):
+            is_weekly = env_mode == "weekly"
+        else:
+            is_weekly = today.weekday() == 5
+    else:
+        is_weekly = bool(weekly)
 
     # Days with nothing to report, and days whose data cannot be trusted, get
     # the short form. Sending the full briefing on either is what turns a
@@ -2641,7 +2715,11 @@ def build_briefing_email(brief_data, watchlist):
             f"{len(html.encode('utf-8'))} bytes."
         )
     else:
-        html = build_html_email(brief_data, watchlist)
+        html = build_html_email(brief_data, watchlist, weekly=is_weekly)
+        log.info(
+            f"Briefing rendered in {'weekly digest' if is_weekly else 'lean daily'} mode: "
+            f"{len(html.encode('utf-8'))} bytes."
+        )
 
     return {
         "subject": build_subject(summary, today),
@@ -2696,16 +2774,16 @@ def send_email(html_content, subject=None, text_content=None):
     try:
         port = int(smtp_port)
         if port == 465:
-            server = smtplib.SMTP_SSL(smtp_server, port)
+            server = smtplib.SMTP_SSL(smtp_server, port, timeout=30)
         else:
-            server = smtplib.SMTP(smtp_server, port)
-            server.starttls()
-
-        server.login(smtp_username, smtp_password)
-        server.sendmail(smtp_username, receiver_emails, msg.as_string())
-        server.quit()
+            server = smtplib.SMTP(smtp_server, port, timeout=30)
+        with server:
+            if port != 465:
+                server.starttls()
+            server.login(smtp_username, smtp_password)
+            server.sendmail(smtp_username, receiver_emails, msg.as_string())
         log.info(f"SUCCESS: Daily briefing email sent to {', '.join(receiver_emails)}!")
         return True
-    except (smtplib.SMTPException, OSError) as e:
+    except (smtplib.SMTPException, OSError, ValueError) as e:
         log.error(f"FAILED: SMTP connection error: {e}")
         return False

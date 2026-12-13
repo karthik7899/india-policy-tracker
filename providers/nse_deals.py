@@ -7,6 +7,7 @@ fields; incomplete rows are not promoted to institutional activity.
 
 import csv
 import io
+import math
 from typing import Dict
 
 from logger import log
@@ -63,12 +64,14 @@ def parse_deal_csv(text: str, deal_type: str, tracked: Dict[str, str]):
             if (
                 not participant
                 or action not in ("BUY", "SELL")
-                or not quantity
+                or quantity is None
+                or not math.isfinite(quantity)
                 or quantity <= 0
             ):
                 continue
-            if price is not None and price <= 0:
+            if price is not None and (not math.isfinite(price) or price <= 0):
                 price = None
+            file_slug = FILES.get(str(deal_type or "").lower())
             out.append(
                 {
                     "ticker": ticker,
@@ -88,7 +91,7 @@ def parse_deal_csv(text: str, deal_type: str, tracked: Dict[str, str]):
                     ),
                     "deal_type": deal_type,
                     "source": "NSE",
-                    "source_url": f"{BASE}/{FILES[deal_type.lower()]}",
+                    "source_url": f"{BASE}/{file_slug}" if file_slug else BASE,
                     "confidence": "exchange_disclosed",
                     "date": _pick(row, "Date", "Trade Date"),
                 }

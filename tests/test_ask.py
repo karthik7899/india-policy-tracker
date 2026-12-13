@@ -681,7 +681,12 @@ def test_only_the_owners_comment_on_a_question_is_a_follow_up(monkeypatch, tmp_p
         + json.dumps({"v": 1, "question": "Why?"})
         + "\n```"
     )
-    issue = {"number": 4, "body": body, "labels": [{"name": da.QUESTION_LABEL}]}
+    issue = {
+        "number": 4,
+        "author_association": "OWNER",
+        "body": body,
+        "labels": [{"name": da.QUESTION_LABEL}],
+    }
 
     def run(issue, comment):
         path = tmp_path / "event.json"
@@ -696,6 +701,7 @@ def test_only_the_owners_comment_on_a_question_is_a_follow_up(monkeypatch, tmp_p
     run({**issue, "labels": []}, _comment(13, "More?"))
     run({**issue, "pull_request": {"url": "u"}}, _comment(14, "More?"))
     run({**issue, "body": "a plain issue"}, _comment(15, "More?"))
+    run({**issue, "author_association": "NONE"}, _comment(16, "More?"))
     assert answered == []
 
 

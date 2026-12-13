@@ -135,7 +135,7 @@ _RULE_BOOK = {
         "Screener quarterly results",
     ),
     "Liquidity Stress": (
-        f"Current ratio below {EARLY_WARNING_CONFIG.leverage_critical:.1f}",
+        "Current ratio below 1.0",
         "High",
         "Screener balance sheet",
     ),
@@ -410,7 +410,8 @@ def _evaluate_stock(
                 "High",
                 "risk",
                 "High Leverage",
-                f"Debt-to-equity of {debt_to_equity:.2f} exceeds 1.0.",
+                f"Debt-to-equity of {debt_to_equity:.2f} exceeds "
+                f"{EARLY_WARNING_CONFIG.leverage_critical:.1f}.",
             )
         elif debt_to_equity > SCORING_CONFIG.max_debt_to_equity:
             emit(
@@ -802,7 +803,7 @@ def _competitive_threats(
                         "category": "Competitive Threat",
                         "signal": (
                             f"{challenger_name} is growing faster "
-                            f"(QoQ +{challenger_growth:.1f}% vs +{incumbent_growth:.1f}%) "
+                            f"(QoQ {challenger_growth:+.1f}% vs {incumbent_growth:+.1f}%) "
                             f"and could pressure market share."
                         ),
                     }

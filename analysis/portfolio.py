@@ -842,7 +842,9 @@ def risk_and_returns(
     if len(xs) >= MIN_WEEKS and _cov(ys, ys) > _FLAT:
         active = [x - y for x, y in zip(xs, ys)]
         risk["beta"] = round(_cov(xs, ys) / _cov(ys, ys), 2)
-        risk["correlation"] = round(_cov(xs, ys) / (_stdev(xs) * _stdev(ys)), 2)
+        corr_denom = _stdev(xs) * _stdev(ys)
+        if corr_denom > _FLAT:
+            risk["correlation"] = round(_cov(xs, ys) / corr_denom, 2)
         risk["tracking_error_pct"] = round(_stdev(active) * annual * 100, 1)
         risk["benchmark_vol_pct"] = round(_stdev(ys) * annual * 100, 1)
         bdd = _drawdown(bench_rets, grid[0])

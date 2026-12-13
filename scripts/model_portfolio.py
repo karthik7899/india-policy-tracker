@@ -80,6 +80,8 @@ def holdings(watchlist):
 def build(watchlist, nav_cr, inception):
     names = sorted(holdings(watchlist))
     priced = [(t, p) for t, p in names if p and p > 0]
+    if not priced:
+        raise ValueError("No priced holdings found to build model portfolio.")
     each = nav_cr * 1e7 / len(priced)
     positions, spent = [], 0.0
     for ticker, price in priced:
@@ -130,8 +132,10 @@ def main(argv=None):
     if not inception:
         try:
             with open(DASHBOARD, encoding="utf-8") as f:
-                inception = json.load(f)["last_updated"][:10]
-        except (OSError, KeyError, ValueError):
+                inception = (json.load(f).get("last_updated") or "")[:10]
+        except (OSError, KeyError, ValueError, TypeError):
+            inception = ""
+        if not inception:
             inception = datetime.date.today().isoformat()
 
     body = {"_about": "", "_schema": SCHEMA, "portfolios": []}

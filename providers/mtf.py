@@ -5,6 +5,7 @@ Disclosure files. Values are INR crore and typically lag the market by one
 trading day. Keep its attribution and as-of date with every published value.
 """
 
+import math
 from typing import Any, Dict, Optional
 
 from logger import log
@@ -21,7 +22,8 @@ def _number(value: Any) -> Optional[float]:
     try:
         if value is None or value == "":
             return None
-        return float(str(value).replace(",", "").replace("₹", "").strip())
+        num = float(str(value).replace(",", "").replace("₹", "").strip())
+        return num if math.isfinite(num) else None
     except (TypeError, ValueError):
         return None
 

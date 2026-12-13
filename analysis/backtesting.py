@@ -124,9 +124,10 @@ def compute_accumulation_baseline(
     if r3m is not None and r1y is not None:
         # Annualize the 3M pace and compare with the realized 1Y return.
         annualized_recent = r3m * 4
-        if annualized_recent > r1y * 1.15:
+        band = abs(r1y) * 0.15
+        if annualized_recent > r1y + band:
             trend = "Accelerating"
-        elif annualized_recent < r1y * 0.85:
+        elif annualized_recent < r1y - band:
             trend = "Decelerating"
 
     return {
@@ -308,5 +309,8 @@ def build_institutional_baseline(
             session.close()
 
     # Strongest accumulation first.
-    baseline.sort(key=lambda b: (b.get("return_1y") or -999), reverse=True)
+    baseline.sort(
+        key=lambda b: (-999 if b.get("return_1y") is None else b["return_1y"]),
+        reverse=True,
+    )
     return baseline

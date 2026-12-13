@@ -435,7 +435,13 @@ def wait_for_daily(limit_s: int = 40 * 60, step_s: int = 30) -> bool:
 
 
 def _git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return subprocess.run(
+        ["git", *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
 
 
 def rescore(report: Dict[str, list]) -> None:
@@ -479,9 +485,12 @@ def commit_and_push(payload: Dict[str, Any], number: int) -> Dict[str, list]:
         if not _git("status", "--porcelain").stdout.strip():
             return report
         _git("add", "-A")
-        _git(
+        commit = _git(
             "commit", "-q", "-m", f"Apply dashboard decisions from #{number} [skip ci]"
         )
+        if commit.returncode != 0:
+            time.sleep(5 * attempt)
+            continue
         if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
             return report
         time.sleep(5 * attempt)
@@ -547,9 +556,10 @@ def format_answer(
     carry that markup itself, so a headline that talked it into writing a
     marker or a list cannot pass one off as the workflow's.
     """
+    clean = FOOTER_RE.split(text or "", maxsplit=1)[0]
     parts = [
         re.sub(
-            r"<!--.*?-->|</?(?:details|summary)\b[^>]*>", "", text, flags=re.S | re.I
+            r"<!--.*?-->|</?(?:details|summary)\b[^>]*>", "", clean, flags=re.S | re.I
         ).strip()
     ]
     items = (news or {}).get("items") or []
@@ -731,6 +741,7 @@ def follow_up(event: Dict[str, Any]) -> int:
         or payload is None
         or QUESTION_LABEL not in labels
         or issue.get("pull_request")
+        or issue.get("author_association") != "OWNER"
         or _is_bot(comment)
         or comment.get("author_association") != "OWNER"
     ):

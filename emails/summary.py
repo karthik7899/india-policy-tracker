@@ -16,6 +16,8 @@ misled.
 
 from typing import Any, Dict, List
 
+from providers.screener import has_figures
+
 # Below this the run is degraded enough that the signals should be read as
 # provisional. Chosen to match health.py's own floor rather than invented
 # separately, so the email and the job never disagree about what "healthy"
@@ -47,7 +49,7 @@ def _coverage(watchlist: Dict[str, Any]) -> Dict[str, Any]:
         return {"total": 0, "priced": 0, "fundamentals": 0, "completeness": 0}
 
     priced = sum(1 for s in holdings if s.get("price"))
-    fundamentals = sum(1 for s in holdings if (s.get("screener") or {}))
+    fundamentals = sum(1 for s in holdings if has_figures(s.get("screener")))
     growth = sum(
         1
         for s in holdings

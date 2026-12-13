@@ -1,6 +1,11 @@
+import math
+import threading
 import yfinance as yf
 
+from utils import to_float
+
 _TICKER_CACHE = {}
+_CACHE_LOCK = threading.Lock()
 
 
 def get_cached_ticker(yahoo_ticker):
@@ -12,9 +17,10 @@ def get_cached_ticker(yahoo_ticker):
     under threads) and drops browser-impersonation headers, causing silent
     fetch failures. Let yfinance manage its own session.
     """
-    if yahoo_ticker not in _TICKER_CACHE:
-        _TICKER_CACHE[yahoo_ticker] = yf.Ticker(yahoo_ticker)
-    return _TICKER_CACHE[yahoo_ticker]
+    with _CACHE_LOCK:
+        if yahoo_ticker not in _TICKER_CACHE:
+            _TICKER_CACHE[yahoo_ticker] = yf.Ticker(yahoo_ticker)
+        return _TICKER_CACHE[yahoo_ticker]
 
 
 def fetch_stock_data(yahoo_ticker, timeout=10, fetch_price=True):
@@ -38,12 +44,20 @@ def fetch_stock_data(yahoo_ticker, timeout=10, fetch_price=True):
 
     # Fetch price
     if fetch_price:
-        hist = ticker_obj.history(period="1d", timeout=timeout)
-        if not hist.empty:
-            data["price"] = float(hist["Close"].iloc[-1])
+        try:
+            hist = ticker_obj.history(period="1d", timeout=timeout)
+            if not hist.empty:
+                close_val = to_float(hist["Close"].iloc[-1])
+                if close_val is not None and math.isfinite(close_val):
+                    data["price"] = close_val
+        except Exception:
+            pass
 
-    info = ticker_obj.info
-    if info:
+    try:
+        info = ticker_obj.info
+    except Exception:
+        info = None
+    if isinstance(info, dict) and info:
         _parse_targets(data, info)
         _parse_recommendations(data, info)
         _parse_growth_metrics(data, info)
@@ -68,30 +82,30 @@ def _parse_profile(data, info):
 
 
 def _parse_targets(data, info):
-    median_target = info.get("targetMedianPrice")
-    mean_target = info.get("targetMeanPrice")
-    high_target = info.get("targetHighPrice")
-    low_target = info.get("targetLowPrice")
-    analyst_count = info.get("numberOfAnalystOpinions")
+    median_target = to_float(info.get("targetMedianPrice"))
+    mean_target = to_float(info.get("targetMeanPrice"))
+    high_target = to_float(info.get("targetHighPrice"))
+    low_target = to_float(info.get("targetLowPrice"))
+    analyst_count = to_float(info.get("numberOfAnalystOpinions"))
 
-    if analyst_count and int(analyst_count) > 0:
+    if analyst_count and analyst_count > 0:
         data["analyst_count"] = int(analyst_count)
 
     chosen_target = None
-    if median_target and float(median_target) > 0:
-        chosen_target = float(median_target)
+    if median_target and median_target > 0:
+        chosen_target = median_target
         data["target_median"] = f"{chosen_target:.2f}"
-    if mean_target and float(mean_target) > 0:
+    if mean_target and mean_target > 0:
         if chosen_target is None:
-            chosen_target = float(mean_target)
-        data["target"] = f"{float(mean_target):.2f}"
+            chosen_target = mean_target
+        data["target"] = f"{mean_target:.2f}"
     if chosen_target:
         data["target"] = f"{chosen_target:.2f}"
 
-    if high_target and float(high_target) > 0:
-        data["target_high"] = f"{float(high_target):.2f}"
-    if low_target and float(low_target) > 0:
-        data["target_low"] = f"{float(low_target):.2f}"
+    if high_target and high_target > 0:
+        data["target_high"] = f"{high_target:.2f}"
+    if low_target and low_target > 0:
+        data["target_low"] = f"{low_target:.2f}"
 
 
 def consensus_target(info):
@@ -122,20 +136,20 @@ def recommendation(info):
 
 def _parse_recommendations(data, info):
     data["rating"] = recommendation(info)
-    rec_mean = info.get("recommendationMean")
+    rec_mean = to_float(info.get("recommendationMean"))
     if rec_mean is not None:
-        data["rec_score"] = round(float(rec_mean), 1)
+        data["rec_score"] = round(rec_mean, 1)
 
 
 def _parse_growth_metrics(data, info):
-    rev_growth = info.get("revenueGrowth")
+    rev_growth = to_float(info.get("revenueGrowth"))
     if rev_growth is not None:
-        growth_pct = float(rev_growth) * 100
+        growth_pct = rev_growth * 100
         sign = "+" if growth_pct > 0 else ""
         data["revenue_growth"] = f"{sign}{growth_pct:.1f}%"
 
-    earn_growth = info.get("earningsGrowth")
+    earn_growth = to_float(info.get("earningsGrowth"))
     if earn_growth is not None:
-        eg_pct = float(earn_growth) * 100
+        eg_pct = earn_growth * 100
         sign = "+" if eg_pct > 0 else ""
         data["earnings_growth"] = f"{sign}{eg_pct:.1f}%"

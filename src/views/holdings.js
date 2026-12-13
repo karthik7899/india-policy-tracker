@@ -27,7 +27,8 @@ import { filterBar, filteredEmpty } from "./filterbar.js";
 function flatten(watchlist) {
   const out = [];
   for (const [sector, stocks] of Object.entries(watchlist || {})) {
-    for (const s of stocks || []) {
+    if (sector === "macro_indicators" || !Array.isArray(stocks)) continue;
+    for (const s of stocks) {
       if (s && typeof s === "object" && s.ticker) out.push({ ...s, sector });
     }
   }
@@ -489,7 +490,9 @@ export async function render(container, { payload, route }) {
   const thesisByTicker = filters.thesisIndex(b);
   const rows = filters.applyHoldings(all, active, { thesisByTicker });
   const params = (route && route.params) || {};
-  const sectors = Object.keys(payload?.watchlist || {}).sort();
+  const sectors = Object.keys(payload?.watchlist || {})
+    .filter((s) => s !== "macro_indicators")
+    .sort();
 
   // Grouped by delivery band, one dataset each, so the legend names every
   // colour on screen. These are the reserved STATUS roles rather than

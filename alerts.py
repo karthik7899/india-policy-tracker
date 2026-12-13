@@ -12,6 +12,7 @@ install itself, in which case a module that needs `requests` or the project's
 logger could not run to tell you about it.
 """
 
+import html as html_lib
 import os
 import smtplib
 import sys
@@ -21,6 +22,12 @@ _SUBJECT = "🚨 India Policy Briefing: run FAILED"
 
 
 def _body(run_url: str, run_number: str, sha: str) -> str:
+    safe_url = html_lib.escape(
+        run_url if str(run_url or "").startswith(("http://", "https://")) else "#",
+        quote=True,
+    )
+    safe_number = html_lib.escape(str(run_number or "?"), quote=True)
+    safe_sha = html_lib.escape(sha[:7] if sha else "unknown", quote=True)
     return f"""<html><body style="font-family: system-ui, sans-serif;">
 <h2 style="color:#b91c1c; margin-bottom:4px;">Daily briefing run failed</h2>
 <p style="color:#475569; margin-top:0;">
@@ -28,9 +35,9 @@ def _body(run_url: str, run_number: str, sha: str) -> str:
   watchlist were <strong>not</strong> committed — yesterday's data is still in
   place.
 </p>
-<p><strong>Run:</strong> #{run_number or "?"}<br>
-   <strong>Commit:</strong> {sha[:7] if sha else "unknown"}</p>
-<p><a href="{run_url}" style="color:#2563eb;">Open the run log</a></p>
+<p><strong>Run:</strong> #{safe_number}<br>
+   <strong>Commit:</strong> {safe_sha}</p>
+<p><a href="{safe_url}" style="color:#2563eb;">Open the run log</a></p>
 <p style="color:#64748b; font-size:13px;">
   Either a step raised, or the run finished with degraded coverage — too few
   holdings priced, no Screener fundamentals, or empty analysis output. The log
@@ -70,8 +77,9 @@ def send_failure_alert() -> bool:
             smtp = smtplib.SMTP_SSL(server, port_num, timeout=30)
         else:
             smtp = smtplib.SMTP(server, port_num, timeout=30)
-            smtp.starttls()
         with smtp:
+            if port_num != 465:
+                smtp.starttls()
             smtp.login(username, password)
             smtp.sendmail(username, receivers, msg.as_string())
         print("Failure alert sent.")

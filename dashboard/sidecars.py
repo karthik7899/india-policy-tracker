@@ -162,7 +162,7 @@ def write_sidecars(payload: Dict[str, Any]) -> Tuple[Dict[str, Any], int]:
             atomic_write_json({"value": source}, path)
             written += 1
             count = len(source) if hasattr(source, "__len__") else 1
-            lightened[key] = {"sidecar": path, "count": count}
+            lightened[key] = {"sidecar": f"{DATA_DIR}/{key}.json", "count": count}
 
         if written:
             log.info(f"Payload sidecars: {written} file(s) written to {DATA_DIR}/.")

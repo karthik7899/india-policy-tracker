@@ -265,6 +265,21 @@ def title_matches_company(title, ticker, name):
             # being attributed to Campus Activewear.
             if is_ticker and has_case and tokens[i].islower():
                 continue
+            # An ALL-CAPS acronym directly before a mixed-case single token
+            # ("APL Apollo" vs ticker APOLLO, "JK Tyre") names a different
+            # compound company, not our ticker.
+            if (
+                is_ticker
+                and i > 0
+                and adjacent[i - 1]
+                and tokens[i - 1].isupper()
+                and not tokens[i].isupper()
+                and lowered[i - 1] not in _PERSON_TITLES
+                and lowered[i - 1] not in _FUNCTION_WORDS
+                and not _PERIOD_RE.match(lowered[i - 1])
+                and not any(ch.isdigit() for ch in tokens[i - 1])
+            ):
+                continue
             if i + 1 < len(tokens) and adjacent[i]:
                 nxt_clean = lowered[i + 1]
                 if (

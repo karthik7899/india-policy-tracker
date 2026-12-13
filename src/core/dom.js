@@ -23,6 +23,18 @@ export function esc(value) {
  * whole point. Pass `{ html }` in props to opt into raw HTML, which makes
  * every such site greppable.
  */
+export function sanitizeHref(value) {
+  if (value === null || value === undefined) return null;
+  const raw = String(value).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (!raw) return null;
+  const lower = raw.toLowerCase();
+  if (lower.startsWith("http://") || lower.startsWith("https://") || lower.startsWith("#") || lower.startsWith("/")) {
+    return raw;
+  }
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
+  return null;
+}
+
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -33,6 +45,9 @@ export function el(tag, props = {}, ...children) {
       node.className = value;
     } else if (key === "dataset") {
       Object.assign(node.dataset, value);
+    } else if (key === "href") {
+      const safe = sanitizeHref(value);
+      if (safe) node.setAttribute("href", safe);
     } else if (key.startsWith("on") && typeof value === "function") {
       node.addEventListener(key.slice(2).toLowerCase(), value);
     } else {

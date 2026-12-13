@@ -55,7 +55,8 @@ function statusPill(status) {
 function holdingIndex(watchlist) {
   const out = {};
   for (const [sector, stocks] of Object.entries(watchlist || {})) {
-    for (const s of stocks || []) {
+    if (sector === "macro_indicators" || !Array.isArray(stocks)) continue;
+    for (const s of stocks) {
       if (s?.ticker) out[String(s.ticker).toUpperCase()] = { ...s, sector };
     }
   }
@@ -84,7 +85,9 @@ export async function render(container, { payload, route }) {
   const params = (route && route.params) || {};
   const active = filters.read(route);
   const holdings = holdingIndex(payload?.watchlist);
-  const sectors = Object.keys(payload?.watchlist || {}).sort();
+  const sectors = Object.keys(payload?.watchlist || {})
+    .filter((s) => s !== "macro_indicators")
+    .sort();
 
   const allHealth = Object.values(b.thesis_health || {}).filter(Boolean);
 

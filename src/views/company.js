@@ -11,8 +11,8 @@
 // how coverage or signals render reaches both places.
 
 import { el, mount } from "../core/dom.js";
-import { resolve, loadCoverage, loadGraph, loadProposals } from "../core/data.js";
-import { href } from "../core/router.js";
+import { resolve, loadCoverage, loadGraph, loadProposals, safeUrl } from "../core/data.js";
+import { href, go } from "../core/router.js";
 import { panel, convictionToggle, isMissing } from "./table.js";
 import {
   factsList,
@@ -33,7 +33,7 @@ import {
 } from "./companies.js";
 import { pickBook, positionOf } from "../core/portfolio.js";
 import { eventsFor, scorecardFor, kindLabel } from "../core/calendar.js";
-import { moreHeadlines, pct, strengthLabel, transmissionLabel } from "../core/format.js";
+import { LLM_MARK, moreHeadlines, pct, plain, strengthLabel, transmissionLabel } from "../core/format.js";
 
 const EDGE_LABEL = {
   partner: "partner",
@@ -211,30 +211,213 @@ export function partnerCount(edges, ticker) {
   ).length;
 }
 
+function allHoldingsList(watchlist) {
+  const out = [];
+  for (const [sector, stocks] of Object.entries(watchlist || {})) {
+    if (sector === "macro_indicators" || !Array.isArray(stocks)) continue;
+    for (const s of stocks) {
+      if (s?.ticker) out.push({ ...s, sector, _key: String(s.ticker).toUpperCase() });
+    }
+  }
+  return out.sort((a, b) => a._key.localeCompare(b._key));
+}
+
+function companySwitcher(holdings, activeKey) {
+  if (!holdings.length) return null;
+  return el(
+    "label",
+    { class: "company-switcher-bar" },
+    el("span", { class: "switcher-label" }, "Switch holding:"),
+    el(
+      "select",
+      {
+        id: "company-switcher",
+        name: "company-switcher",
+        class: "company-switcher-select",
+        "aria-label": "Choose a holding to inspect",
+        onchange: (e) => {
+          if (e.target.value) go("company", { focus: e.target.value });
+        },
+      },
+      el("option", { value: "" }, activeKey ? `${activeKey} (selected)` : `Select among ${holdings.length} holdings…`),
+      holdings.map((h) =>
+        el(
+          "option",
+          { value: h._key, ...(h._key === activeKey ? { selected: true } : {}) },
+          `${h._key} — ${h.name || h._key}`,
+        ),
+      ),
+    ),
+  );
+}
+
+function aiResearchSection(brief, statusBlock, asOf) {
+  if (!brief) {
+    const why = statusBlock?.skipped
+      ? `skipped (${statusBlock.skipped})`
+      : `${statusBlock?.cached || 0} cached, ${statusBlock?.pending || 0} pending across the watchlist`;
+    return panel(
+      "AI Research Brief",
+      `Automated evidence synthesis${asOf ? ` (${asOf})` : ""}.`,
+      el("p", { class: "company-empty" }, `No AI research brief was generated for this holding in the current cycle — ${why}.`),
+    );
+  }
+  const fields = [
+    ["Business Impact", brief.business_impact],
+    ["Market Read-Through", brief.market_readthrough],
+    ["Opportunity", brief.opportunity],
+    ["Risks", brief.risks],
+  ].filter(([, val]) => val);
+  const evidence = Array.isArray(brief.evidence) ? brief.evidence : [];
+
+  return panel(
+    "AI Research Brief",
+    `Grounded synthesis from recent filings and news${asOf ? ` · as of ${asOf}` : ""} · ${LLM_MARK}`,
+    fields.length
+      ? el(
+          "div",
+          { class: "ai-brief-grid" },
+          fields.map(([heading, body]) =>
+            el("div", { class: "ai-brief-card" }, el("h4", {}, heading), el("p", {}, body)),
+          ),
+        )
+      : null,
+    brief.thesis_view
+      ? el("p", { class: "ai-thesis-callout" }, el("strong", {}, "Thesis view: "), brief.thesis_view)
+      : null,
+    evidence.length
+      ? el(
+          "ul",
+          { class: "evidence" },
+          evidence.map((ev) => {
+            const url = safeUrl(ev?.link || ev?.url);
+            const labelText = ev?.text || ev?.headline || url || "Source item";
+            return el(
+              "li",
+              {},
+              url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, labelText) : labelText,
+              ev?.source ? el("span", { class: "evidence-meta" }, ev.source) : null,
+            );
+          }),
+        )
+      : null,
+  );
+}
+
+function scoreAndPeersSection(stock) {
+  const sc = stock?.screener || {};
+  const score = stock?.score || {};
+  const kv = [
+    ["Overall score", score.overall_score != null ? `${score.overall_score} (${score.confidence || "?"} conf)` : null],
+    ["Fundamental / Mom.", (score.fundamental_score != null || score.momentum_score != null) ? `${score.fundamental_score ?? "—"} / ${score.momentum_score ?? "—"}` : null],
+    ["P/E vs Industry", sc.pe_ratio != null ? `${plain(sc.pe_ratio, 1)} vs ${plain(sc.industry_pe, 1)}${sc.pe_vs_peers != null ? ` (${pct(sc.pe_vs_peers)})` : ""}` : null],
+    ["Peer share", sc.peer_share_pct != null ? `${plain(sc.peer_share_pct, 1)}%${sc.peer_share_change_pp != null ? ` (${sc.peer_share_change_pp > 0 ? "+" : ""}${plain(sc.peer_share_change_pp, 1)}pp)` : ""}` : null],
+    ["Graham intrinsic", sc.graham_intrinsic_value != null ? `₹${plain(sc.graham_intrinsic_value, 1)}${sc.is_bargain ? " · Bargain" : ""}` : null],
+    ["Owner earnings", sc.owner_earnings != null ? `₹${plain(sc.owner_earnings, 1)} Cr` : null],
+    ["Buffett moat", sc.moat_status && !isMissing(sc.moat_status) ? sc.moat_status : null],
+  ].filter(([, val]) => val !== null);
+
+  if (!kv.length && !(score.reasons?.length) && !(score.risks?.length)) return null;
+  const alerts = Array.isArray(sc.valuation_alerts) ? sc.valuation_alerts.filter(Boolean) : [];
+
+  return panel(
+    "Score & Valuation Standing",
+    "Composite scoring factors, peer multiple comparison, and intrinsic value screen.",
+    kv.length
+      ? el(
+          "dl",
+          { class: "peer-kv-grid" },
+          kv.map(([k, v]) => el("div", { class: "peer-kv-item" }, el("dt", {}, k), el("dd", {}, v))),
+        )
+      : null,
+    score.reasons?.length
+      ? el("p", { class: "cell-good evidence-meta" }, `For: ${score.reasons.slice(0, 3).join("; ")}`)
+      : null,
+    score.risks?.length
+      ? el("p", { class: "cell-bad evidence-meta" }, `Against: ${score.risks.slice(0, 3).join("; ")}`)
+      : null,
+    alerts.length
+      ? el("p", { class: "evidence-meta" }, `Alerts: ${alerts.join(" · ")}`)
+      : null,
+  );
+}
+
+function emptyDirectoryView(container, { payload, ticker }) {
+  const holdings = allHoldingsList(payload?.watchlist);
+  const b = payload?.briefing || {};
+  const labels = payload?.sectors || {};
+  const aiMap = b.ai_research?.companies || {};
+  const healthMap = b.thesis_health || {};
+  const near = nearMisses(payload?.watchlist, ticker);
+
+  const bySector = new Map();
+  for (const h of holdings) {
+    if (!bySector.has(h.sector)) bySector.set(h.sector, []);
+    bySector.get(h.sector).push(h);
+  }
+
+  mount(
+    container,
+    el(
+      "header",
+      { class: "view-head company-page-head" },
+      el("h2", { class: "view-title" }, "Company Insights & Analysis"),
+      companySwitcher(holdings, ""),
+      el(
+        "p",
+        { class: "view-sub" },
+        ticker
+          ? `${ticker} is not on the watchlist. Select any of the ${holdings.length} tracked holdings below.`
+          : `Dedicated per-company deep dive for all ${holdings.length} tracked holdings — AI research briefs, valuation standing, thesis checks, filings, and supply partners.`,
+      ),
+    ),
+    near.length
+      ? panel(
+          "Close matches",
+          null,
+          el(
+            "p",
+            {},
+            near.map((s, i) => [i ? ", " : "", el("a", { href: href("company", { focus: s.ticker }) }, s.ticker)]),
+          ),
+        )
+      : null,
+    el(
+      "div",
+      { class: "company-dir-grid" },
+      [...bySector.entries()].map(([sector, rows]) =>
+        panel(
+          `${label(sector, labels)} (${rows.length})`,
+          null,
+          el(
+            "div",
+            { class: "company-dir-chips" },
+            rows.map((h) =>
+              el(
+                "a",
+                {
+                  href: href("company", { focus: h._key }),
+                  class: "company-dir-chip",
+                  title: h.name || h._key,
+                },
+                el("strong", {}, h._key),
+                aiMap[h._key] ? el("span", { class: "pill pill-info" }, "AI") : null,
+                healthMap[h._key]?.status === "Broken" ? el("span", { class: "pill pill-critical" }, "Broken") : null,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 export async function render(container, { payload, route }) {
   const ticker = route?.focus;
+  const holdings = allHoldingsList(payload?.watchlist);
   const stock = findHolding(payload?.watchlist, ticker);
   if (!stock) {
-    const near = nearMisses(payload?.watchlist, ticker);
-    mount(
-      container,
-      el("header", { class: "view-head" }, el("h2", { class: "view-title" }, "Company")),
-      panel(
-        null,
-        ticker ? `${ticker} is not on the watchlist.` : "No company chosen.",
-        near.length
-          ? el(
-              "p",
-              {},
-              "Did you mean: ",
-              near.map((s, i) => [
-                i ? ", " : "",
-                el("a", { href: href("company", { focus: s.ticker }) }, s.ticker),
-              ]),
-            )
-          : el("p", {}, el("a", { href: href("companies") }, "Browse every holding →")),
-      ),
-    );
+    emptyDirectoryView(container, { payload, ticker });
     return;
   }
 
@@ -257,6 +440,8 @@ export async function render(container, { payload, route }) {
   const card = (digest?.companies || []).find((c) => String(c.ticker).toUpperCase() === key);
   const health = b.thesis_health?.[key];
   const check = thesisCheck?.holdings?.[key];
+  const aiResearch = b.ai_research || {};
+  const aiBrief = aiResearch.companies?.[key] || null;
   const windowDays = digest?.window_days || 30;
   // Hard policies and confirmed wins only, when asked (src/core/catalyst.js).
   const conviction = route?.params?.conviction === "high";
@@ -279,6 +464,7 @@ export async function render(container, { payload, route }) {
         " ",
         statusPill(health?.status || card?.thesis_status),
       ),
+      companySwitcher(holdings, key),
       // Beside the heading, not in it: a screen reader would read the
       // inspector's whole list as the page's title.
       (() => {
@@ -307,6 +493,7 @@ export async function render(container, { payload, route }) {
       el(
         "div",
         { class: "company-page-main" },
+        aiResearchSection(aiBrief, aiResearch.status, aiResearch.as_of),
         panel(
           "Why you own it",
           null,
@@ -331,6 +518,7 @@ export async function render(container, { payload, route }) {
       el(
         "aside",
         { class: "company-page-side" },
+        scoreAndPeersSection(stock),
         panel("Numbers", null, card ? priceLine(card) : null, factsList(stock, { partners: partnerCount(edges, key) })),
         positionSection(pickBook(portfolio), key),
         datesSection(eventsFor(calendar, key), scorecardFor(results, key)),

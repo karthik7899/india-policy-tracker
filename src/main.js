@@ -1,9 +1,7 @@
-// Bootstrap: load the payload once, route, render.
-//
-// Seven views replace sixteen tabs. The grouping is by the question a reader
-// is asking, not by which scraper produced the data — five of the old tabs
-// were the same dated-item list separated only by its source, and four asked
-// "what is this worth" in four different places.
+// Entry point and client router for the India Policy Tracker dashboard.
+// Option 1 (Aladdin 60/40) workstation shell: flat top-bar workspaces, context
+// sub-navigation strip, live header Run Health pill, and generation-guarded
+// async rendering so rapid tab switches never leave stale views on screen.
 
 import { el, mount, emptyState } from "./core/dom.js";
 import { loadPayload } from "./core/data.js";
@@ -47,115 +45,158 @@ const VIEWS = {
   flow: { label: "News & Catalysts", module: flow },
   network: { label: "Network", module: network },
   system: { label: "Run health", module: system },
-  // Reached from any ticker or the search box, not the tab bar.
+
   company: { label: "Company", module: company, hidden: true, under: "companies" },
+  today: { label: "Today Desk", module: intelligence, hidden: true, under: "intelligence" },
+};
+
+const GROUP_DEFAULT = {
+  daily: "intelligence",
+  companies: "companies",
+  portfolio: "portfolio",
+  advanced: "risk",
 };
 
 let payload = null;
+let renderSeq = 0;
 
-function nav(active) {
-  const selected = VIEWS[active]?.under || active;
-  const activeGroup = groupForView(selected);
+function runHealthBadge(current) {
+  const lp = payload?.briefing?.freshness?.live_prices;
+  const healthy = !lp?.total || lp.updated >= lp.total * 0.8;
+  const label = lp?.total ? `${lp.updated}/${lp.total} priced` : "Run Health";
   return el(
-    "nav",
-    { class: "workstation-nav", "aria-label": "Research workstation" },
-    NAV_GROUPS.map((group) => {
-      const isActive = group === activeGroup;
-      const items = group.views.map((key) => {
-        const view = VIEWS[key];
-        return el(
-          "a",
-          {
-            class: "workstation-link" + (key === selected ? " nav-active" : ""),
-            href: router.href(key),
-            "aria-current": key === selected ? "page" : null,
-          },
-          view.label,
-        );
-      });
-      return el(
-        "details",
-        { class: "workstation-group" + (isActive ? " group-active" : ""), name: "workstation", open: isActive },
-        el(
-          "summary",
-          { class: "workstation-group-title" },
-          el("span", {}, group.label),
-          el("span", { class: "workstation-group-current" }, isActive ? VIEWS[selected]?.label || "" : ""),
-          el("span", { class: "workstation-chevron", "aria-hidden": "true" }, "⌄"),
-        ),
-        el("div", { class: "workstation-group-links" }, items),
-      );
-    }),
+    "a",
+    {
+      href: router.href("system"),
+      class: `health-pill ${healthy ? "health-ok" : "health-warn"}${current === "system" ? " nav-active" : ""}`,
+      title: "Pipeline coverage, AI readers, and sidecar status",
+    },
+    el("span", { class: "health-dot", "aria-hidden": "true" }),
+    el("span", {}, label),
   );
 }
 
-/**
- * The trail (src/core/crumbs.js), redrawn from the route on every navigation
- * alongside the tab strip, and hidden when there is nothing to trace.
- */
+function nav(activeView, currentGroupView) {
+  const activeGroup = groupForView(currentGroupView);
+  const subItems = activeGroup.id === "companies"
+    ? [{ view: "company", label: "Company Brief" }, ...activeGroup.items]
+    : activeGroup.items;
+
+  return el(
+    "div",
+    { class: "aladdin-nav-shell" },
+    el(
+      "div",
+      { class: "workstation-bar" },
+      el(
+        "div",
+        { class: "workstation-tabs" },
+        NAV_GROUPS.map((group) => {
+          const isActive = group.id === activeGroup.id;
+          const targetView = GROUP_DEFAULT[group.id] || group.items[0]?.view || "intelligence";
+          return el(
+            "a",
+            {
+              href: router.href(targetView),
+              class: `workstation-tab${isActive ? " is-active" : ""}`,
+            },
+            group.label,
+          );
+        }),
+      ),
+      runHealthBadge(activeView),
+    ),
+    el(
+      "div",
+      { class: "workstation-subnav", "aria-label": `${activeGroup.label} views` },
+      subItems.map((item) => {
+        const isCurrent = item.view === activeView;
+        return el(
+          "a",
+          {
+            href: router.href(item.view),
+            class: `subnav-pill${isCurrent ? " is-current" : ""}`,
+          },
+          item.label,
+        );
+      }),
+    ),
+  );
+}
+
 function renderCrumbs(route) {
   const host = document.getElementById("crumbs");
   if (!host) return;
   const steps = crumbsFor(route, { views: VIEWS, watchlist: payload?.watchlist, labels: payload?.sectors });
-  host.hidden = !steps.length;
+  if (!steps.length) {
+    mount(host);
+    host.hidden = true;
+    return;
+  }
+  host.hidden = false;
   mount(
     host,
-    steps.length
-      ? el(
-          "ol",
-          { class: "crumbs" },
-          steps.map((s) =>
-            el("li", {}, s.href ? el("a", { href: s.href }, s.text) : el("span", { "aria-current": "page" }, s.text)),
-          ),
-        )
-      : null,
+    steps.map((step, i) => [
+      i ? el("span", { class: "crumb-sep", "aria-hidden": "true" }, "\u203a") : null,
+      step.href
+        ? el("a", { class: "crumb", href: step.href }, step.text)
+        : el("span", { class: "crumb crumb-here" }, step.text),
+    ]),
   );
 }
 
 async function renderRoute(route) {
+  const token = ++renderSeq;
   const navHost = document.getElementById("nav");
   const viewHost = document.getElementById("view");
-  const entry = VIEWS[route.view] || VIEWS.overview;
+  const known = VIEWS[route.view] ? route.view : "intelligence";
+  const groupView = VIEWS[known].under || known;
 
-  const known = VIEWS[route.view] ? route.view : "overview";
-  mount(navHost, nav(VIEWS[known].under || known));
-  renderCrumbs(route);
-  if (!VIEWS[known].hidden) document.title = "India Policy Tracker";
+  mount(navHost, nav(known, groupView));
+  renderCrumbs({ ...route, view: known });
+  if (!VIEWS[known].hidden) document.title = `${VIEWS[known].label} · India Policy Tracker`;
 
-  // Charts hold canvas contexts; leaving them attached to a replaced DOM leaks
-  // and makes the next render of the same canvas id fail silently.
   destroyAll();
+  mount(viewHost, el("p", { class: "loading" }, "Loading…"));
 
   try {
-    await entry.module.render(viewHost, { payload, route });
+    await VIEWS[known].module.render(viewHost, { payload, route });
+    if (token !== renderSeq) return;
+    restoreFocus();
   } catch (err) {
-    mount(viewHost, emptyState("This view failed to render.", String(err && err.message)));
-    // Rethrow into the console: swallowing it entirely would make a broken
-    // view indistinguishable from an empty one, which is the failure this
-    // whole product is careful about everywhere else.
+    if (token !== renderSeq) return;
     console.error(err);
+    mount(
+      viewHost,
+      emptyState(
+        "This view could not be displayed.",
+        err?.message || "Check the console or inspect Run Health for payload details.",
+      ),
+    );
   }
-
-  // Search re-renders the view on every keystroke, which destroys the input
-  // being typed into. One hook, after the view is in the document, puts the
-  // caret back — without it the search box accepts a single character.
-  restoreFocus();
 }
 
-async function start() {
+async function init() {
   const viewHost = document.getElementById("view");
   try {
     payload = await loadPayload();
   } catch (err) {
+    console.error(err);
     mount(
       viewHost,
-      emptyState("Could not load dashboard_data.json.", String(err && err.message)),
+      emptyState(
+        "Dashboard data could not be loaded.",
+        err?.message || "Ensure dashboard_data.json is built and served over HTTP.",
+      ),
     );
     return;
   }
   mountSearch(document.getElementById("search"), payload);
   router.onChange(renderRoute);
+  if (!window.location.hash || window.location.hash === "#" || window.location.hash === "#/") {
+    router.go("intelligence", {}, { replace: true });
+  }
   router.start();
 }
 
-start();
+init();

@@ -71,7 +71,9 @@ export async function render(container, { payload, route }) {
   const active = filters.read(route);
   const anyFilter = filters.activeCount(active) > 0;
   const thesisByTicker = filters.thesisIndex(b);
-  const sectors = Object.keys(payload?.watchlist || {}).sort();
+  const sectors = Object.keys(payload?.watchlist || {})
+    .filter((s) => s !== "macro_indicators")
+    .sort();
 
   // Rows in three of the four lenses are per-ticker but carry no sector or
   // screener block, so they are matched as the holdings they name. A row whose
@@ -80,7 +82,8 @@ export async function render(container, { payload, route }) {
   // against a holding we do not have.
   const holdings = {};
   for (const [sector, stocks] of Object.entries(payload?.watchlist || {})) {
-    for (const s of stocks || []) {
+    if (sector === "macro_indicators" || !Array.isArray(stocks)) continue;
+    for (const s of stocks) {
       if (s?.ticker) holdings[String(s.ticker).toUpperCase()] = { ...s, sector };
     }
   }
@@ -218,7 +221,8 @@ export async function render(container, { payload, route }) {
   } else {
     const scored = [];
     for (const [sector, stocks] of Object.entries(payload?.watchlist || {})) {
-      for (const s of stocks || []) if (s?.score) scored.push({ ...s, sector });
+      if (sector === "macro_indicators" || !Array.isArray(stocks)) continue;
+      for (const s of stocks) if (s?.score) scored.push({ ...s, sector });
     }
     const rows = filters
       .applyHoldings(scored, active, { thesisByTicker })

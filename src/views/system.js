@@ -144,7 +144,10 @@ function countTone(row) {
 export async function render(container, { payload, route }) {
   const b = payload?.briefing || {};
   const watchlist = payload?.watchlist || {};
-  const holdings = Object.values(watchlist).flat().filter((s) => s && s.ticker);
+  const holdings = Object.entries(watchlist)
+    .filter(([sector, stocks]) => sector !== "macro_indicators" && Array.isArray(stocks))
+    .flatMap(([, stocks]) => stocks)
+    .filter((s) => s && s.ticker);
 
   const priced = holdings.filter((s) => s.price).length;
   const screened = holdings.filter((s) => s.screener && Object.keys(s.screener).length).length;

@@ -363,7 +363,14 @@ export async function render(container, { payload, route }) {
   }
 
   const sectors = payload?.sectors || {};
-  const terminal = edges.filter((e) => TERMINAL_TYPES.has(e.type));
+  const held = heldTickers(payload?.watchlist);
+  const sectorKeys = new Set(Object.keys(sectors));
+  const terminal = edges.filter(
+    (e) =>
+      TERMINAL_TYPES.has(e.type) &&
+      !held.has(String(e.dst || "").toUpperCase()) &&
+      (sectorKeys.size === 0 || sectorKeys.has(e.dst)),
+  );
   const byDst = new Map();
   for (const e of terminal) {
     if (!byDst.has(e.dst)) byDst.set(e.dst, []);

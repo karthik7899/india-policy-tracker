@@ -61,7 +61,14 @@ _NOT_AVAILABLE = (
 
 
 def _esc(value: Any) -> str:
-    return html_lib.escape(str(value)) if value is not None else ""
+    return html_lib.escape(str(value), quote=True) if value is not None else ""
+
+
+def _safe_href(url: Any, fallback: str = "#") -> str:
+    raw = str(url or "").strip()
+    if raw.lower().startswith(("http://", "https://", "#")):
+        return _esc(raw)
+    return fallback
 
 
 def _num(value: Any, suffix: str = "", places: int = 1) -> str:
@@ -467,13 +474,13 @@ def build_cta_html(dashboard_url: str) -> str:
         ("System health", with_fragment(base, "#/system")),
     )
     links = " &nbsp;·&nbsp; ".join(
-        f"<a href='{_esc(url)}' style='color: #60a5fa; text-decoration: none;' "
+        f"<a href='{_safe_href(url)}' style='color: #60a5fa; text-decoration: none;' "
         f"target='_blank'>{_esc(label)}</a>"
         for label, url in secondary
     )
     return f"""
     <div class="section-card" style="text-align: center;">
-        <a href="{_esc(with_fragment(base, LANDING_FRAGMENT))}" class="cta-button"
+        <a href="{_safe_href(with_fragment(base, LANDING_FRAGMENT))}" class="cta-button"
            target="_blank" style="margin-top: 0;">Review today's changes</a>
         <p style="font-size: 12px; color: #6b7280; margin: 14px 0 0 0;">{links}</p>
     </div>

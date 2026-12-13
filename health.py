@@ -20,6 +20,7 @@ degradation. This only decides whether the job reports success.
 from typing import Any, Dict, List, Tuple
 
 from logger import log
+from providers.screener import has_figures
 
 # Fraction of holdings that must carry a live price for the run to count.
 MIN_PRICED_FRACTION = 0.6
@@ -90,14 +91,24 @@ def check_run_health(
         if total == 0:
             return False, ["watchlist is empty"]
 
-        priced = sum(1 for s in holdings if s.get("price"))
-        if priced / total < MIN_PRICED_FRACTION:
-            problems.append(
-                f"only {priced}/{total} holdings carry a live price "
-                f"(floor {MIN_PRICED_FRACTION:.0%})"
-            )
+        live_prices = ((data or {}).get("freshness") or {}).get("live_prices") or {}
+        if live_prices.get("total"):
+            live_updated = int(live_prices.get("updated") or 0)
+            live_total = int(live_prices["total"])
+            if live_updated / live_total < MIN_PRICED_FRACTION:
+                problems.append(
+                    f"only {live_updated}/{live_total} holdings received a live price "
+                    f"(floor {MIN_PRICED_FRACTION:.0%})"
+                )
+        else:
+            priced = sum(1 for s in holdings if s.get("price"))
+            if priced / total < MIN_PRICED_FRACTION:
+                problems.append(
+                    f"only {priced}/{total} holdings carry a live price "
+                    f"(floor {MIN_PRICED_FRACTION:.0%})"
+                )
 
-        with_fundamentals = sum(1 for s in holdings if (s.get("screener") or {}))
+        with_fundamentals = sum(1 for s in holdings if has_figures(s.get("screener")))
         if with_fundamentals / total < MIN_SCREENER_FRACTION:
             problems.append(
                 f"only {with_fundamentals}/{total} holdings carry Screener "

@@ -355,6 +355,9 @@ def check_challenges(
             except ValueError:
                 status["checks_pending"] += len(chunk)
                 continue
+            if not isinstance(answers, list):
+                status["checks_pending"] += len(chunk)
+                continue
             by_id = {a.get("id"): a for a in answers if isinstance(a, dict)}
             for i, (key, pair, _reading) in enumerate(chunk):
                 raw = by_id.get(i)
@@ -695,6 +698,10 @@ def read_pairs(
                 answers = json.loads(text)
             except ValueError:
                 log.warning("Thesis check: a batch returned unparseable JSON.")
+                status["pending"] += len(chunk)
+                continue
+            if not isinstance(answers, list):
+                log.warning("Thesis check: a batch returned non-list JSON.")
                 status["pending"] += len(chunk)
                 continue
             by_id = {a.get("id"): a for a in answers if isinstance(a, dict)}

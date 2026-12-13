@@ -230,6 +230,13 @@ def mentions_india(text: str) -> bool:
     return bool(_INDIA_RE.search(str(text or "")))
 
 
+_STATE_NAMES = {
+    form.lower()
+    for forms in _STATES.values()
+    for form in forms
+    if not form.startswith("(?-i:")
+}
+
 # Actors that are never a corporate challenger.
 _NON_COMPANIES = {
     "india",
@@ -252,8 +259,9 @@ _NON_COMPANIES = {
     "china",
     "us",
     "usa",
-    # Universities, institutes and industry bodies, as counterparty.py reads
-    # them: a university setting up a library corner enters no market.
+    # Indian states and universities/institutes: "Karnataka eyes India's first
+    # coastal data centre" is a state policy story, not Karnataka Bank.
+    *_STATE_NAMES,
     *_NON_COMMERCIAL,
 }
 
@@ -266,7 +274,10 @@ def is_challenger_name(name: str) -> bool:
     Data Center Support, and its news was searched every run after. Every
     word, for a place, not any: "Korea Zinc" is a company.
     """
-    tokens = str(name or "").lower().split()
+    cleaned = str(name or "").strip().lower()
+    if not cleaned or cleaned in _STATE_NAMES:
+        return False
+    tokens = cleaned.split()
     if not tokens or any(tok in _NON_COMPANIES for tok in tokens):
         return False
     return not all(tok in _NOT_A_COMPANY for tok in tokens)

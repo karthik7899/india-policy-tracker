@@ -13,6 +13,7 @@ from utils import (
     fetch_text_async,
     retry_after_of,
     retry_network,
+    to_float,
 )
 
 # The pledge row matched nothing on the first live run — 0 of 69 holdings —
@@ -212,9 +213,10 @@ async def _read_company(fetch, session, ticker, slug, sector):
         if has_figures(sc):
             sc["accounts"] = accounts
             return sc, warehouse_id, False
-        # Kept in case the other view has nothing either: the shareholding,
-        # which does not depend on the accounts, is still the company's.
-        fallback = fallback or (sc, warehouse_id)
+        # Kept in case the other view has nothing either: only keep if the page
+        # actually yielded shareholding or other rows (not an empty/login wall).
+        if sc:
+            fallback = fallback or (sc, warehouse_id)
         blank.append(accounts)
     if fallback is None:
         return None, None, missing
@@ -383,10 +385,12 @@ def parse_company_page(text, ticker, sector):
     capex = extract_row_values(soup, "cash-flow", "Fixed assets purchased")
     if capex:
         sc["capex"] = abs(capex[-1])
-    else:
+    elif has_figures(sc):
         # Fallback capex estimate: 5% of annualised sales, a manufacturer's
         # ratio. A lender's revenue is interest earned, and its capex is
-        # branches and systems, so it is not estimated from that.
+        # branches and systems, so it is not estimated from that. Only attach
+        # when the page actually yielded figures so empty/shareholding-only
+        # pages do not block last_good restoration or fake coverage.
         sales_val = 0 if q_fin_margin else sc.get("q_sales", 0)
         sc["capex"] = round(sales_val * 4 * 0.05, 1)
 
@@ -397,8 +401,8 @@ def parse_company_page(text, ticker, sector):
     )
     if rd_vals:
         sc["rd_expenditure"] = rd_vals[-1]
-    else:
-        # Fallback R&D intensity mapping
+    elif has_figures(sc):
+        # Fallback R&D intensity mapping (only when page has real figures)
         rd_pct = 1.5
         if sector == "semiconductors_equipment":
             rd_pct = 8.5
@@ -787,7 +791,7 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
     Both empty when peer data is unavailable.
     """
     log.info("Fetching actual filed fundamentals from Screener.in (Async)...")
-    ticker_to_stock = {}
+    ticker_to_stocks = {}
     ticker_to_sector = {}
     tasks = []
 
@@ -815,8 +819,8 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         for sector, stocks in watchlist.items():
             for stock in stocks:
                 ticker = stock["ticker"]
-                price = float(stock.get("price") or 0.0)
-                ticker_to_stock[ticker] = stock
+                price = to_float(stock.get("price")) or 0.0
+                ticker_to_stocks.setdefault(ticker, []).append(stock)
                 ticker_to_sector[ticker] = sector
                 # Where an earlier run found Screener files the company.
                 slug = (stock.get("screener") or {}).get("slug")
@@ -838,14 +842,17 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         holdings = []
         standalone, blank = [], []
         for ticker, sc_data, warehouse_id in results:
+            targets = ticker_to_stocks.get(ticker) or []
             if sc_data:
                 # A holding left empty here gets its last fetched values back
                 # once every source has run (analysis/last_good.py).
-                ticker_to_stock[ticker]["screener"] = sc_data
+                for target_stock in targets:
+                    target_stock["screener"] = dict(sc_data)
             if has_figures(sc_data):
                 # Only a page with figures is a fetch that worked: one with
                 # shareholding alone leaves the rest to be kept from before.
-                mark(ticker_to_stock[ticker], "screener")
+                for target_stock in targets:
+                    mark(target_stock, "screener")
                 if sc_data.get("accounts") == "standalone":
                     standalone.append(ticker)
                 accounts = sc_data.get("accounts")

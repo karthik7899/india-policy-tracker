@@ -62,6 +62,23 @@ export async function resolve(briefing, key) {
   return value; // per-ticker manifest: use resolveTicker for a single holding
 }
 
+/** Sidecar-safe ticker filename key matching dashboard/sidecars.py and history/store.py. */
+export function safeTickerKey(ticker) {
+  return String(ticker || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+}
+
+/** Validate external or fragment URLs before rendering links. */
+export function safeUrl(url) {
+  if (!url) return null;
+  const raw = String(url).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (!raw) return null;
+  const lower = raw.toLowerCase();
+  if (lower.startsWith("http://") || lower.startsWith("https://") || lower.startsWith("#") || lower.startsWith("/")) {
+    return raw;
+  }
+  return null;
+}
+
 /**
  * One holding's slice of a per-ticker sidecar.
  *
@@ -71,15 +88,16 @@ export async function resolve(briefing, key) {
 export async function resolveTicker(briefing, key, ticker) {
   const manifest = briefing?.[key];
   if (!isManifest(manifest) || !Array.isArray(manifest.tickers)) return null;
-  const safe = String(ticker || "").toUpperCase();
-  if (!manifest.tickers.includes(safe)) return null;
+  const safe = safeTickerKey(ticker);
+  if (!safe || !manifest.tickers.includes(safe)) return null;
   const body = await fetchJSON(`${manifest.sidecar}/${safe}.json`);
   return body ? body.value : null;
 }
 
 /** A per-holding news audit, written by history/store.write_coverage_sidecars. */
 export async function loadCoverage(ticker) {
-  const safe = String(ticker || "").toUpperCase();
+  const safe = safeTickerKey(ticker);
+  if (!safe) return null;
   const body = await fetchJSON(`news/${safe}.json`);
   return body ? body.items : null;
 }
