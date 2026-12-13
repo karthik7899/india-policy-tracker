@@ -26,6 +26,7 @@ def to_float(value: Union[str, int, float, None]) -> Optional[float]:
 
 
 import json  # noqa: E402
+import inspect  # noqa: E402
 import os  # noqa: E402
 import tempfile  # noqa: E402
 
@@ -148,7 +149,7 @@ def retry_network(max_retries=3, base_delay=1.0):
     """
 
     def decorator(func):
-        if asyncio.iscoroutinefunction(func):
+        if inspect.iscoroutinefunction(func):
 
             @functools.wraps(func)
             async def async_wrapper(*args, **kwargs):

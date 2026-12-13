@@ -48,19 +48,24 @@ const LENSES = [
 ];
 
 function lensNav(active, route) {
+  const { sort, dir, ...base } = (route && route.params) || {};
   return el(
     "nav",
     { class: "lens-nav" },
-    LENSES.map(([key, label]) =>
-      el(
+    LENSES.map(([key, label]) => {
+      const nextParams =
+        key === "sector"
+          ? { ...base, sector: null, thesis: null, band: null, lens: key }
+          : { ...base, lens: key };
+      return el(
         "a",
         {
           class: `lens${key === active ? " lens-active" : ""}`,
-          href: href("valuation", { ...route.params, lens: key }),
+          href: href("valuation", nextParams),
         },
         label,
-      ),
-    ),
+      );
+    }),
   );
 }
 

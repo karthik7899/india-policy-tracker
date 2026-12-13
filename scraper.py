@@ -532,7 +532,7 @@ async def fetch_global_event_feeds_async(session, holdings=(), watched=()):
                     "title": title,
                     "link": entry.get("link", ""),
                     "date": entry.get("published", ""),
-                    "source": entry.get("source", {}).get("title", "News"),
+                    "source": (entry.get("source") or {}).get("title", "News"),
                 }
             )
 
@@ -629,7 +629,7 @@ async def fetch_state_policy_async(session, today=None):
                     "title": title,
                     "link": entry.get("link", ""),
                     "date": entry.get("published", ""),
-                    "source": entry.get("source", {}).get("title", "News"),
+                    "source": (entry.get("source") or {}).get("title", "News"),
                     "feed_state": state,
                     **({"feed_kind": "industry"} if kind == "industry" else {}),
                 }
@@ -1003,22 +1003,18 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
     launches = []
 
     all_tickers = []
-    for sector, stocks in watchlist.items():
+    flat_watchlist = []
+    for sector, stocks in (watchlist or {}).items():
+        if sector == "macro_indicators" or not isinstance(stocks, list):
+            continue
         for s in stocks:
+            if not isinstance(s, dict) or not s.get("ticker"):
+                continue
             all_tickers.append(s["ticker"])
+            flat_watchlist.append((s["ticker"], s.get("name", ""), sector))
 
     # Combine queries in chunks of 4 to be polite to RSS service
     ticker_chunks = [all_tickers[i : i + 4] for i in range(0, len(all_tickers), 4)]
-
-    # Pre-flatten watchlist once; matching itself is word-boundary + person-
-    # name-guarded (see analysis.parsing.title_matches_company) — bare
-    # substring checks mis-attributed "IBM CEO Arvind Krishna ..." to Arvind
-    # Ltd and let ticker LT match any headline containing "Ltd".
-    flat_watchlist = [
-        (s["ticker"], s["name"], sector_name)
-        for sector_name, stocks in watchlist.items()
-        for s in stocks
-    ]
 
     async def process_chunk(chunk):
         ticker_query = " OR ".join([f'"{t}"' for t in chunk])
@@ -1060,7 +1056,7 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
                             "title": title.split(" - ")[0],
                             "link": entry.get("link", ""),
                             "date": entry.get("published", ""),
-                            "source": entry.get("source", {}).get("title", "News"),
+                            "source": (entry.get("source") or {}).get("title", "News"),
                         }
                     )
         except Exception as e:
@@ -1072,40 +1068,56 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
         rss_launch_url = f"https://news.google.com/rss/search?q={encoded_launch}&hl=en-IN&gl=IN&ceid=IN:en"
 
         try:
-            async with session.get(rss_launch_url, timeout=15) as resp:
-                if resp.status == 200:
-                    xml_data = await resp.text()
-                    feed = feedparser.parse(xml_data)
-                    for entry in feed.entries[:3]:
-                        title = entry.get("title", "")
+            status, xml_data = await fetch_text_async(
+                session, rss_launch_url, timeout=15
+            )
+            if status == 200:
+                feed = feedparser.parse(xml_data)
+                for entry in feed.entries[:3]:
+                    title = entry.get("title", "")
 
-                        matched_company = "Unknown"
-                        matched_industry = "Manufacturing"
-                        for ticker_sym, s_name, sector_name in flat_watchlist:
-                            if title_matches_company(title, ticker_sym, s_name):
-                                matched_company = s_name
-                                matched_industry = sector_name
-                                break
+                    matched_company = "Unknown"
+                    matched_industry = "Manufacturing"
+                    for ticker_sym, s_name, sector_name in flat_watchlist:
+                        if title_matches_company(title, ticker_sym, s_name):
+                            matched_company = s_name
+                            matched_industry = sector_name
+                            break
 
-                        launches.append(
-                            {
-                                "company": matched_company,
-                                "product": title.split(" - ")[0],
-                                "industry": matched_industry,
-                                "date": entry.get("published", ""),
-                                "source": entry.get("source", {}).get("title", "News"),
-                                "link": entry.get("link", ""),
-                            }
-                        )
+                    launches.append(
+                        {
+                            "company": matched_company,
+                            "product": title.split(" - ")[0],
+                            "industry": matched_industry,
+                            "date": entry.get("published", ""),
+                            "source": (entry.get("source") or {}).get("title", "News"),
+                            "link": entry.get("link", ""),
+                        }
+                    )
         except Exception as e:
             log.error(f"Error fetching launches chunk: {e}")
 
     await asyncio.gather(*[process_chunk(chunk) for chunk in ticker_chunks])
 
-    unique_agreements = {a["title"]: a for a in agreements}.values()
-    unique_launches = {launch["product"]: launch for launch in launches}.values()
+    def _date_ts(item):
+        from email.utils import parsedate_to_datetime
 
-    return list(unique_agreements)[:10], list(unique_launches)[:10]
+        try:
+            dt = parsedate_to_datetime(str(item.get("date") or ""))
+            return dt.timestamp() if dt else 0.0
+        except (TypeError, ValueError):
+            return 0.0
+
+    unique_agreements = sorted(
+        {a["title"]: a for a in agreements}.values(), key=_date_ts, reverse=True
+    )
+    unique_launches = sorted(
+        {launch["product"]: launch for launch in launches}.values(),
+        key=_date_ts,
+        reverse=True,
+    )
+
+    return unique_agreements[:10], unique_launches[:10]
 
 
 def holding_names(watchlist):
@@ -1268,18 +1280,20 @@ async def _fetch_filing_news_async(session, watchlist):
     weaker identification than NSE's symbol, but it survives an IP block."""
     filings = []
 
+    from utils import fetch_text_async
+
     all_tickers = []
-    for sector, stocks in watchlist.items():
+    flat_watchlist = []
+    for sector, stocks in (watchlist or {}).items():
+        if sector == "macro_indicators" or not isinstance(stocks, list):
+            continue
         for s in stocks:
+            if not isinstance(s, dict) or not s.get("ticker"):
+                continue
             all_tickers.append(s["ticker"])
+            flat_watchlist.append((s["ticker"], s.get("name", ""), sector))
 
     ticker_chunks = [all_tickers[i : i + 4] for i in range(0, len(all_tickers), 4)]
-
-    flat_watchlist = [
-        (s["ticker"], s["name"], sector_name)
-        for sector_name, stocks in watchlist.items()
-        for s in stocks
-    ]
 
     async def process_chunk(chunk):
         ticker_query = " OR ".join([f'"{t}"' for t in chunk])
@@ -1288,33 +1302,32 @@ async def _fetch_filing_news_async(session, watchlist):
         rss_url = f"https://news.google.com/rss/search?q={encoded_filing}&hl=en-IN&gl=IN&ceid=IN:en"
 
         try:
-            async with session.get(rss_url, timeout=15) as resp:
-                if resp.status == 200:
-                    xml_data = await resp.text()
-                    feed = feedparser.parse(xml_data)
-                    for entry in feed.entries[:3]:
-                        title = entry.get("title", "")
+            status, xml_data = await fetch_text_async(session, rss_url, timeout=15)
+            if status == 200:
+                feed = feedparser.parse(xml_data)
+                for entry in feed.entries[:3]:
+                    title = entry.get("title", "")
 
-                        matched_company = "Unknown"
-                        matched_industry = "Corporate"
-                        for ticker_sym, s_name, sector_name in flat_watchlist:
-                            if title_matches_company(title, ticker_sym, s_name):
-                                matched_company = s_name
-                                matched_industry = sector_name
-                                break
+                    matched_company = "Unknown"
+                    matched_industry = "Corporate"
+                    for ticker_sym, s_name, sector_name in flat_watchlist:
+                        if title_matches_company(title, ticker_sym, s_name):
+                            matched_company = s_name
+                            matched_industry = sector_name
+                            break
 
-                        filings.append(
-                            {
-                                "company": matched_company,
-                                "filing": title.split(" - ")[0],
-                                "industry": matched_industry,
-                                "date": entry.get("published", ""),
-                                "source": entry.get("source", {}).get(
-                                    "title", "Exchange"
-                                ),
-                                "link": entry.get("link", ""),
-                            }
-                        )
+                    filings.append(
+                        {
+                            "company": matched_company,
+                            "filing": title.split(" - ")[0],
+                            "industry": matched_industry,
+                            "date": entry.get("published", ""),
+                            "source": (entry.get("source") or {}).get(
+                                "title", "Exchange"
+                            ),
+                            "link": entry.get("link", ""),
+                        }
+                    )
         except Exception as e:
             log.error(f"Error fetching filings chunk: {e}")
 
@@ -1323,8 +1336,19 @@ async def _fetch_filing_news_async(session, watchlist):
     # Deduped here as well as in the caller: this half can repeat a headline
     # across chunks, and the cap keeps a chatty news day from crowding out
     # the exchange records it gets merged with.
-    unique_filings = {f["filing"]: f for f in filings}.values()
-    return list(unique_filings)[:10]
+    def _filing_ts(item):
+        from email.utils import parsedate_to_datetime
+
+        try:
+            dt = parsedate_to_datetime(str(item.get("date") or ""))
+            return dt.timestamp() if dt else 0.0
+        except (TypeError, ValueError):
+            return 0.0
+
+    unique_filings = sorted(
+        {f["filing"]: f for f in filings}.values(), key=_filing_ts, reverse=True
+    )
+    return unique_filings[:10]
 
 
 async def check_sebi_sid_filings_async(session):
@@ -1333,32 +1357,33 @@ async def check_sebi_sid_filings_async(session):
     encoded_query = urllib.parse.quote(f"{query} when:30d")
     rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
 
+    from utils import fetch_text_async
+
     filings = []
     try:
-        async with session.get(rss_url, timeout=15) as response:
-            if response.status == 200:
-                xml_data = await response.text()
-                feed = feedparser.parse(xml_data)
-                for entry in feed.entries[:5]:
-                    title = entry.get("title", "")
-                    theme = "Manufacturing & PLI"
-                    if "defence" in title.lower() or "defense" in title.lower():
-                        theme = "Defence & Aerospace"
-                    elif "semiconductor" in title.lower() or "chip" in title.lower():
-                        theme = "Semiconductors & Tech"
-                    elif "logistics" in title.lower():
-                        theme = "Logistics & Infra"
+        status, xml_data = await fetch_text_async(session, rss_url, timeout=15)
+        if status == 200:
+            feed = feedparser.parse(xml_data)
+            for entry in feed.entries[:5]:
+                title = entry.get("title", "")
+                theme = "Manufacturing & PLI"
+                if "defence" in title.lower() or "defense" in title.lower():
+                    theme = "Defence & Aerospace"
+                elif "semiconductor" in title.lower() or "chip" in title.lower():
+                    theme = "Semiconductors & Tech"
+                elif "logistics" in title.lower():
+                    theme = "Logistics & Infra"
 
-                    filings.append(
-                        {
-                            "fund_name": title.split(" - ")[0].replace("SEBI | ", ""),
-                            "theme": theme,
-                            "status": "Incoming Institutional Capital",
-                            "date": entry.get("published", ""),
-                            "link": entry.get("link", "https://www.sebi.gov.in"),
-                        }
-                    )
-                    log.info(f"SEBI MF SID filing detected: {title} [{theme}]")
+                filings.append(
+                    {
+                        "fund_name": title.split(" - ")[0].replace("SEBI | ", ""),
+                        "theme": theme,
+                        "status": "Incoming Institutional Capital",
+                        "date": entry.get("published", ""),
+                        "link": entry.get("link", "https://www.sebi.gov.in"),
+                    }
+                )
+                log.info(f"SEBI MF SID filing detected: {title} [{theme}]")
     except Exception as e:
         log.error(f"Error checking SEBI filings: {e}")
 
@@ -1460,39 +1485,42 @@ async def fetch_institutional_activity_async(session, watchlist):
         f"?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
     )
 
+    from utils import fetch_text_async
+
     flat_watchlist = [
-        (stock["ticker"], stock["name"], None)
-        for stocks in watchlist.values()
+        (stock["ticker"], stock.get("name", ""), None)
+        for sector, stocks in (watchlist or {}).items()
+        if sector != "macro_indicators" and isinstance(stocks, list)
         for stock in stocks
+        if isinstance(stock, dict) and stock.get("ticker")
     ]
 
     activity = []
     try:
-        async with session.get(rss_url, timeout=15) as response:
-            if response.status == 200:
-                xml_data = await response.text()
-                feed = feedparser.parse(xml_data)
-                for entry in feed.entries[:8]:  # Get top 8 entries
-                    headline = entry.get("title", "").split(" - ")[0].strip()
-                    headline_lower = headline.lower()
+        status, xml_data = await fetch_text_async(session, rss_url, timeout=15)
+        if status == 200:
+            feed = feedparser.parse(xml_data)
+            for entry in feed.entries[:8]:  # Get top 8 entries
+                headline = entry.get("title", "").split(" - ")[0].strip()
+                headline_lower = headline.lower()
 
-                    parsed = _parse_block_deal_headline(
-                        headline, flat_watchlist, headline_lower
-                    )
-                    if not parsed:
-                        continue
+                parsed = _parse_block_deal_headline(
+                    headline, flat_watchlist, headline_lower
+                )
+                if not parsed:
+                    continue
 
-                    activity.append(
-                        {
-                            "headline": headline,
-                            "link": entry.get("link", ""),
-                            "source": entry.get("source", {}).get(
-                                "title", "Finance Media"
-                            ),
-                            "date": entry.get("published", ""),
-                            **parsed,
-                        }
-                    )
+                activity.append(
+                    {
+                        "headline": headline,
+                        "link": entry.get("link", ""),
+                        "source": (entry.get("source") or {}).get(
+                            "title", "Finance Media"
+                        ),
+                        "date": entry.get("published", ""),
+                        **parsed,
+                    }
+                )
     except Exception as e:
         log.error(f"Error fetching institutional activity: {e}")
 

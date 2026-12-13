@@ -133,20 +133,42 @@ function proposalsSection(pending, draft, update) {
                 const name = document.getElementById(`cp-${key}`)?.value?.trim();
                 dr.proposals[key] = { status, ...(name && name !== p.counterparty ? { counterparty: name } : {}) };
               });
+            const etype = p.edge_type || "partner";
+            const headLeft =
+              etype === "anchor_demand"
+                ? el("span", { class: "tag" }, "Anchor demand")
+                : etype === "supplier_customer"
+                  ? el("strong", {}, p.supplier || p.holding)
+                  : tickerLink(p.holding);
+            const connector =
+              etype === "anchor_demand"
+                ? ` → ${String(p.target || p.holding || "").replace(/_/g, " ")} via `
+                : etype === "supplier_customer"
+                  ? " → "
+                  : " ↔ ";
+            const inputLabel =
+              etype === "anchor_demand"
+                ? `Anchor builder for ${p.target || p.holding}`
+                : etype === "supplier_customer"
+                  ? `Supply-chain link for ${p.supplier || p.holding}`
+                  : `Partner name for ${p.holding}`;
             return el(
               "li",
               { class: "review-item" },
               el(
                 "div",
                 { class: "review-head" },
-                tickerLink(p.holding),
-                " ↔ ",
+                headLeft,
+                connector,
                 el("input", {
                   id: `cp-${key}`,
                   class: "review-input",
                   value: d?.counterparty || p.counterparty || "",
-                  "aria-label": `Partner name for ${p.holding}`,
+                  "aria-label": inputLabel,
                 }),
+                etype === "supplier_customer"
+                  ? el("span", { class: "tag" }, "Supply link")
+                  : null,
               ),
               el(
                 "ul",

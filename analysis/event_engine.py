@@ -113,6 +113,8 @@ EVENT_VOCABULARY: Dict[str, tuple] = {
         "plant shutdown",
         "force majeure",
         "embargo",
+        "delivery delay",
+        "supply bottleneck",
         "supply constraints",
     ),
     "input_cost_shock": (
@@ -447,7 +449,33 @@ EVENT_PATTERNS: Dict[str, tuple] = {
         # "Vivo sets up own smartphone plant": the literal "sets up plant"
         # needs the words side by side.
         re.compile(
-            r"\b(?:sets?|setting)\s+up" + _GAP + r"(?:facility|plant|factory|unit)\b"
+            r"\b(?:sets?|setting)\s+up"
+            + _GAP
+            + r"(?:facility|plant|factory|unit|data\s+cent(?:er|re)s?|datacent(?:er|re)s?)\b"
+        ),
+        # "CoreWeave adds 2 GW AI data centre capacity", "Nebius builds AI data center",
+        # "Dassault Aviation expands Rafale production"
+        re.compile(
+            r"\b(?:adds?|added|adding|expands?|expanded|expanding|builds?|built|building)"
+            + _GAP
+            + r"(?:capacity|production|output|manufacturing|data\s+cent(?:er|re)s?|"
+            r"datacent(?:er|re)s?|gpu\s+clusters?)\b"
+        ),
+        # Fleet & defence procurement expansion: "Indian Air Force seeks 114 more
+        # fighter jets", "IAF needs more Tejas aircraft", "MoD clears procurement"
+        re.compile(
+            r"\b(?:seeks?|seeking|needs?|requires?|inducts?|inducted|"
+            r"to\s+induct|to\s+procure|plans?\s+to\s+(?:procure|induct|acquire|boost))\b"
+            + _GAP
+            + r"(?:fighter\s+(?:jets?|aircraft)|(?:combat|military)\s+aircraft|"
+            r"aircraft|helicopters?|submarines?|frigates?|squadrons?|locomotives?|"
+            r"coaches?|trains?|vessels?)\b"
+        ),
+        re.compile(
+            r"\b(?:approv\w*|clears?|cleared|greenlights?)\b"
+            + _GAP
+            + r"(?:procurement|induction|fleet\s+expansion|"
+            r"(?:fighter\s+(?:jets?|aircraft)|aircraft|squadrons?|helicopters?))\b"
         ),
     ),
     "supply_disruption": (
@@ -456,6 +484,12 @@ EVENT_PATTERNS: Dict[str, tuple] = {
             r"\b(?:halts?|halted|suspends?|suspended)"
             + _GAP
             + r"(?:production|operations|output|manufacturing)\b"
+        ),
+        # "engine deliveries from GE Aerospace lag" / "delivery delays" / "supply bottleneck"
+        re.compile(
+            r"\b(?:deliver(?:y|ies)|supply|supplies)\b"
+            + _GAP
+            + r"(?:lag\w*|delay(?:s|ed)?|bottleneck\w*|crunch\w*)\b"
         ),
     ),
     # The verb, not the noun: "ahead of production launch" launches nothing.
@@ -537,6 +571,10 @@ CERTAINTY_MARKERS = (
             "set to",
             "to acquire",
             "to buy",
+            "seeks",
+            "seeking",
+            "needs more",
+            "requires more",
             "agreed to",
             "in principle",
             "signs mou",
@@ -965,7 +1003,9 @@ def graph_entities(clause: str, graph: Dict[str, Any]) -> List[str]:
         {
             str(edge.get("src"))
             for edge in (graph or {}).get("edges", [])
-            if edge.get("type") != "input_cost" and edge.get("src")
+            if edge.get("type")
+            not in ("input_cost", "component_dependency", "component_manufacturer")
+            and edge.get("src")
         }
         | {
             str(edge.get("dst"))
@@ -1027,8 +1067,9 @@ def classify_headlines(
     try:
         holdings = [
             (s.get("ticker", ""), s.get("name", ""))
-            for stocks in (watchlist or {}).values()
-            for s in stocks or []
+            for sector, stocks in (watchlist or {}).items()
+            if sector != "macro_indicators" and isinstance(stocks, list)
+            for s in stocks
             if isinstance(s, dict)
         ]
         sources = collect_sources(data, watchlist)
@@ -1173,8 +1214,9 @@ def refresh_merged_events(
     try:
         holdings = [
             (s.get("ticker", ""), s.get("name", ""))
-            for stocks in (watchlist or {}).values()
-            for s in stocks or []
+            for sector, stocks in (watchlist or {}).items()
+            if sector != "macro_indicators" and isinstance(stocks, list)
+            for s in stocks
             if isinstance(s, dict)
         ]
         today = today or datetime.date.today().isoformat()
@@ -1481,7 +1523,9 @@ def market_event_signals(
         sector_of: Dict[str, str] = {}
         by_sector: Dict[str, list] = {}
         for sector, stocks in (watchlist or {}).items():
-            for s in stocks or []:
+            if sector == "macro_indicators" or not isinstance(stocks, list):
+                continue
+            for s in stocks:
                 if isinstance(s, dict) and s.get("ticker"):
                     names[s["ticker"]] = s.get("name")
                     sector_of.setdefault(s["ticker"], sector)

@@ -7,7 +7,7 @@
 
 import { el, mount } from "../core/dom.js";
 import { isManifest } from "../core/data.js";
-import { dataTable, panel } from "./table.js";
+import { dataTable, panel, isMissing } from "./table.js";
 
 /**
  * Derived channels worth stating a count for, every run.
@@ -149,7 +149,7 @@ export async function render(container, { payload, route }) {
     .flatMap(([, stocks]) => stocks)
     .filter((s) => s && s.ticker);
 
-  const priced = holdings.filter((s) => s.price).length;
+  const priced = holdings.filter((s) => !isMissing(s.price)).length;
   const screened = holdings.filter((s) => s.screener && Object.keys(s.screener).length).length;
   const withDelivery = holdings.filter(
     (s) => s.screener?.deliv_pct !== undefined && s.screener?.deliv_pct !== null,

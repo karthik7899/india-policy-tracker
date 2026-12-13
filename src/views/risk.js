@@ -286,6 +286,8 @@ export async function render(container, { payload, route }) {
           focus: route?.focus,
           view: "risk",
           route,
+          sortParam: "warn_sort",
+          dirParam: "warn_dir",
           empty: "Nothing new or escalated.",
         },
       ),

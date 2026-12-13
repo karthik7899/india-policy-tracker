@@ -185,7 +185,9 @@ export async function render(container, { payload, route }) {
   const feeds = await Promise.all(wanted.map(([, , field]) => resolve(b, field)));
   let all = [];
   wanted.forEach(([, label], i) => {
-    for (const item of feeds[i] || []) all.push(normalise(item, label, payload?.sectors));
+    const feed = feeds[i];
+    if (!Array.isArray(feed)) return;
+    for (const item of feed) all.push(normalise(item, label, payload?.sectors));
   });
   if (stream === "all") {
     // Interleaved by date rather than concatenated: concatenation is exactly

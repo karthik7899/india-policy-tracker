@@ -22,7 +22,9 @@ def detect_emerging_players(brief_data, watchlist):
     emerging_players = {}
 
     existing_ids = set()
-    for sector, stocks in watchlist.items():
+    for sector, stocks in (watchlist or {}).items():
+        if sector == "macro_indicators" or not isinstance(stocks, list):
+            continue
         for s in stocks:
             existing_ids.add(s["ticker"].lower())
             existing_ids.add(s["name"].lower())
@@ -299,7 +301,7 @@ def _probe_candidate(name, preresolved, isin_master, watchlisted=()):
         analysts = int(to_float(info.get("numberOfAnalystOpinions")) or 0)
 
         rev_growth_raw = info.get("revenueGrowth")
-        from analysis.sector_fit import keywords
+        from analysis.sector_fit import capabilities, keywords
 
         probe.update(
             {
@@ -307,6 +309,7 @@ def _probe_candidate(name, preresolved, isin_master, watchlisted=()):
                 # decision pass (analysis/sector_fit.py).
                 "industry": info.get("industry"),
                 "keywords": keywords(info.get("longBusinessSummary")),
+                "capabilities": capabilities(info.get("longBusinessSummary")),
                 "live_price": live_price,
                 "target_price": target_price,
                 "analyst_count": analysts,
@@ -435,7 +438,13 @@ def auto_curate_watchlist(brief_data, watchlist, screened_candidates=None):
     # We will construct a structured emerging_players dictionary
     structured_emerging = {s: [] for s in SECTOR_METADATA}
 
-    watchlisted_tickers = {x["ticker"] for s_list in watchlist.values() for x in s_list}
+    watchlisted_tickers = {
+        x["ticker"]
+        for sec, s_list in (watchlist or {}).items()
+        if sec != "macro_indicators" and isinstance(s_list, list)
+        for x in s_list
+        if isinstance(x, dict) and x.get("ticker")
+    }
 
     # Headline-derived names arrive unresolved; screened peers arrive with a
     # ticker Screener already gave us. Both are evaluated by the same gates
@@ -750,6 +759,11 @@ def auto_curate_watchlist(brief_data, watchlist, screened_candidates=None):
                     **(
                         {"business_keywords": probe["keywords"]}
                         if probe.get("keywords")
+                        else {}
+                    ),
+                    **(
+                        {"capabilities": probe["capabilities"]}
+                        if probe.get("capabilities")
                         else {}
                     ),
                 }

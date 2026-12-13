@@ -849,3 +849,93 @@ def test_a_pending_proposal_the_name_rules_now_refuse_is_taken_back(tmp_path):
         ("SBIN", "Hatsun Agro"),
         ("TCS", "IIEST"),
     ]
+
+
+def test_record_supply_chain_proposals_queues_and_applies_anchor_and_supplier(tmp_path):
+    from analysis.entity_graph import (
+        apply_accepted_proposals,
+        record_supply_chain_proposals,
+    )
+
+    prop_path = tmp_path / "proposals.json"
+    graph_path = tmp_path / "graph.json"
+    graph = {
+        "edges": [
+            {
+                "src": "Nvidia",
+                "dst": "CoreWeave",
+                "type": "supplier_customer",
+                "confidence": "curated",
+            }
+        ],
+        "aliases": {},
+    }
+    graph_path.write_text(json.dumps(graph), encoding="utf-8")
+
+    events = [
+        # Unseen mega-scale corporate builder in single domain -> anchor_demand proposal
+        {
+            "headline": "Vantage Data Centers builds 1.5 GW AI data center campus",
+            "event_type": "capacity_add",
+            "phrase": "builds 1.5 gw ai data center campus",
+            "certainty": "completed",
+            "domains": ["data_center_support"],
+            "actors": [],
+            "external": [],
+            "date": TODAY,
+        },
+        # Known graph anchor tying up with unseen vendor -> supplier_customer proposal
+        {
+            "headline": "CoreWeave signs cloud storage tie-up with Vast Data",
+            "event_type": "tie_up",
+            "phrase": "tie-up with",
+            "certainty": "completed",
+            "domains": ["data_center_support"],
+            "actors": [],
+            "external": ["CoreWeave"],
+            "date": TODAY,
+        },
+    ]
+
+    counts = record_supply_chain_proposals(
+        events,
+        graph,
+        watchlist={
+            "data_center_support": [
+                {"ticker": "STLTECH", "name": "Sterlite Technologies"}
+            ]
+        },
+        path=str(prop_path),
+        today=TODAY,
+    )
+    assert counts["new"] == 2 and counts["pending"] == 2
+
+    rows = _proposals(prop_path)
+    by_type = {p["edge_type"]: p for p in rows}
+    assert by_type["anchor_demand"]["counterparty"] == "Vantage Data Centers"
+    assert by_type["anchor_demand"]["target"] == "data_center_support"
+    assert by_type["supplier_customer"]["supplier"] == "CoreWeave"
+    assert by_type["supplier_customer"]["counterparty"] == "Vast Data"
+
+    for r in rows:
+        r["status"] = "accepted"
+    prop_path.write_text(json.dumps({"proposals": rows}), encoding="utf-8")
+
+    added = apply_accepted_proposals(
+        graph, path=str(prop_path), graph_path=str(graph_path)
+    )
+    assert added == 2
+    saved = json.loads(graph_path.read_text(encoding="utf-8"))
+    edge_types = {(e["type"], e["src"], e["dst"]): e for e in saved["edges"]}
+    assert (
+        "anchor_demand",
+        "Vantage Data Centers",
+        "data_center_support",
+    ) in edge_types
+    assert (
+        edge_types[
+            ("anchor_demand", "Vantage Data Centers", "data_center_support")
+        ].get("domain_gated")
+        is True
+    )
+    assert ("supplier_customer", "CoreWeave", "Vast Data") in edge_types

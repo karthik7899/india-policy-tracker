@@ -292,11 +292,25 @@ def _card(
 ) -> Dict[str, Any]:
     """One reader's scorecard: the metrics per split, and every labelled
     row with what the reader made of it ("pending": it has no answer)."""
-    scored = {key(r): (outcome, got) for r, outcome, got in result["all"]["outcomes"]}
+    counts: Dict[str, int] = {}
+    for r in rows:
+        base = key(r)
+        counts[base] = counts.get(base, 0) + 1
+
+    def unique_key(r):
+        base = key(r)
+        if counts.get(base, 0) > 1 and r.get("thesis"):
+            return f"{base} [{r['thesis']}]"
+        return base
+
+    scored = {
+        unique_key(r): (outcome, got) for r, outcome, got in result["all"]["outcomes"]
+    }
     out_rows = {}
     for r in rows:
-        outcome, got = scored.get(key(r), ("pending", ""))
-        out_rows[key(r)] = {
+        k = unique_key(r)
+        outcome, got = scored.get(k, ("pending", ""))
+        out_rows[k] = {
             "split": r.get("split"),
             "want": want(r),
             "got": got,
@@ -404,6 +418,7 @@ def cards_at(ref: str) -> Dict[str, Dict[str, Any]]:
             cwd=ROOT,
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         if shown.returncode == 0:
             cards[name] = json.loads(shown.stdout)

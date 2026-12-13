@@ -1054,7 +1054,7 @@ def _call_html(call):
     return f"{call.get('brokerage') or 'A brokerage'}: {call['call']}{because}{claim}"
 
 
-def _build_companies_html(digest, caps=_CAPS_NORMAL):
+def _build_companies_html(digest, caps=_CAPS_NORMAL, max_activity=2):
     """Your holdings, one card each: what happened and which policy touches it.
 
     The rest of the email is organised by where data came from, so one
@@ -1102,7 +1102,7 @@ def _build_companies_html(digest, caps=_CAPS_NORMAL):
             + f" <span style='color:#64748b;font-size:10px;'>[{a.get('kind', 'news')}"
             + (" &middot; group" if a.get("group") else "")
             + "]</span></li>"
-            for a in fresh[:2]
+            for a in fresh[:max_activity]
         )
         policies = [p for p in c.get("policies") or [] if p.get("direction")][:1]
         policy = "".join(
@@ -1717,6 +1717,24 @@ def _escape_deep(value):
 _SEVERITY_WEIGHT = {"Critical": 4, "High": 3, "Medium": 2, "Low": 1}
 
 
+def _sector_names(sector_key):
+    """Lower-cased slug, label, and escaped label aliases for matching warnings."""
+    meta = SECTOR_METADATA.get(sector_key) or {}
+    raw = (sector_key, meta.get("label", ""), meta.get("name", ""))
+    names = {str(x).lower() for x in raw if x}
+    names |= {html_lib.escape(n, quote=True) for n in names}
+    return names
+
+
+def _clip_headline(text, limit=92):
+    """Truncate text cleanly at a word boundary when longer than ``limit``."""
+    s = str(text or "").strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit].rsplit(" ", 1)[0].strip()
+    return (cut or s[:limit].rstrip()) + "..."
+
+
 def _sector_delta(sector_key, brief_data):
     """Severity-weighted count of what changed in this sector this run.
 
@@ -1724,16 +1742,9 @@ def _sector_delta(sector_key, brief_data):
     keys on the slug ("clean_energy"), so a naive equality check matches
     nothing and the ranking silently degrades to alphabetical order — six
     sectors chosen by first letter, presented as the six that moved most.
-    Both forms are accepted here rather than assuming either.
+    Both unescaped and HTML-escaped forms are accepted here.
     """
-    meta = SECTOR_METADATA.get(sector_key) or {}
-    names = {
-        str(sector_key).lower(),
-        str(meta.get("label", "")).lower(),
-        str(meta.get("name", "")).lower(),
-    }
-    names.discard("")
-
+    names = _sector_names(sector_key)
     score = 0
     for w in brief_data.get("early_warnings") or []:
         if not isinstance(w, dict):
@@ -1761,8 +1772,8 @@ def _sectors_to_render(brief_data, caps):
         return [b["id"] for b in blocks[: caps.get("sectors", 6)]], len(blocks)
 
     scored = []
-    for key in brief_data:
-        if key not in SECTOR_METADATA or key == "macro_indicators":
+    for key in SECTOR_METADATA:
+        if key == "macro_indicators":
             continue
         delta = _sector_delta(key, brief_data)
         news = len(brief_data.get(key) or [])
@@ -1776,7 +1787,7 @@ def _sectors_to_render(brief_data, caps):
     return [key for _, _, key in scored[: caps.get("sectors", 6)]], len(scored)
 
 
-def _sector_block_news_html(block, coverage_counts=None):
+def _sector_block_news_html(block, coverage_counts=None, limit=None):
     """Per-sector news from the shared block.
 
     Every headline is an external link; where a source URL is missing the row
@@ -1792,7 +1803,8 @@ def _sector_block_news_html(block, coverage_counts=None):
 
     counts = coverage_counts or {}
     rows = []
-    for item in block["news"]:
+    items = block["news"][:limit] if limit else block["news"]
+    for item in items:
         headline = html_lib.escape(str(item.get("headline", "")))
         url = _safe_href(item.get("url"))
         title = (
@@ -1817,6 +1829,131 @@ def _sector_block_news_html(block, coverage_counts=None):
             f"{' &middot; ' + tickers if tickers else ''}</div></div>"
         )
     return "".join(rows)
+
+
+def _build_sector_summary_html(brief_data, watchlist, sector_keys, raw_blocks_by_id):
+    """Compact cross-sector summary table for the daily email.
+
+    Summarizes every active sector (signals, 30-day policy lean, top catalyst)
+    in one scannable card instead of omitting all but two sectors or repeating
+    per-sector valuation walls. ``brief_data`` and ``watchlist`` arrive escaped.
+    """
+    if not sector_keys:
+        return ""
+    warnings = [
+        w for w in (brief_data.get("early_warnings") or []) if isinstance(w, dict)
+    ]
+    balance = brief_data.get("policy_balance") or {}
+    rows_html = ""
+    for sector in sector_keys[:8]:
+        meta = _escape_deep(SECTOR_METADATA.get(sector) or {})
+        label = meta.get("label") or html_lib.escape(_sector_label(sector))
+        icon = meta.get("icon") or ""
+        names = _sector_names(sector)
+
+        sec_warns = [
+            w
+            for w in warnings
+            if str(w.get("sector", "")).lower() in names
+            and (w.get("status") or "ongoing") in ("new", "escalated")
+        ]
+        risk_n = sum(1 for w in sec_warns if w.get("direction") == "risk")
+        opp_n = sum(1 for w in sec_warns if w.get("direction") == "opportunity")
+        sig_parts = []
+        if risk_n:
+            sig_parts.append(f"<span style='color:#f87171;'>&#9660; {risk_n}</span>")
+        if opp_n:
+            sig_parts.append(f"<span style='color:#34d399;'>&#9650; {opp_n}</span>")
+        sig_cell = (
+            " ".join(sig_parts)
+            if sig_parts
+            else "<span style='color:#6b7280;'>&mdash;</span>"
+        )
+
+        bal = balance.get(sector) if isinstance(balance, dict) else {}
+        if isinstance(bal, dict) and (bal.get("tailwind") or bal.get("headwind")):
+            tw = f"{bal.get('tailwind', 0):g}"
+            hw = f"{bal.get('headwind', 0):g}"
+            pol_cell = (
+                f"<span style='color:#34d399;'>&#9650;{tw}</span> / "
+                f"<span style='color:#f87171;'>&#9660;{hw}</span>"
+            )
+        else:
+            pol_cell = "<span style='color:#6b7280;'>&mdash;</span>"
+
+        lead_html = ""
+        block = raw_blocks_by_id.get(sector)
+        if block and block.get("news"):
+            first = block["news"][0]
+            hl = html_lib.escape(_clip_headline(first.get("headline", ""), 92))
+            url = _safe_href(first.get("url"))
+            lead_html = (
+                f"<a href='{url}' target='_blank' style='color:#e2e8f0;'>{hl}</a>"
+                if url
+                else hl
+            )
+        else:
+            filtered = _feed_rows(brief_data.get(sector) or [], "title", watchlist)
+            if filtered:
+                first = filtered[0]
+                hl = _clip_headline(html_lib.unescape(str(first.get("_shown", ""))), 92)
+                hl = html_lib.escape(hl)
+                url = _safe_href(first.get("link"))
+                lead_html = (
+                    f"<a href='{url}' target='_blank' style='color:#e2e8f0;'>{hl}</a>"
+                    if url
+                    else hl
+                )
+            elif sec_warns:
+                top_w = max(
+                    sec_warns,
+                    key=lambda w: (
+                        w.get("status") == "escalated",
+                        w.get("direction") == "opportunity",
+                        _SEVERITY_WEIGHT.get(w.get("severity"), 1),
+                    ),
+                )
+                raw_sig = (
+                    top_w.get("signal")
+                    or top_w.get("summary")
+                    or top_w.get("category")
+                    or ""
+                )
+                summary_txt = html_lib.escape(
+                    _clip_headline(html_lib.unescape(str(raw_sig)), 76)
+                )
+                lead_html = (
+                    f"<span class='stock-ticker'>{top_w.get('ticker', '')}</span> "
+                    f"<span style='color:#cbd5e1;'>{summary_txt}</span>"
+                )
+
+        if not (
+            sig_parts
+            or pol_cell != "<span style='color:#6b7280;'>&mdash;</span>"
+            or lead_html
+        ):
+            continue
+        rows_html += (
+            f"<tr><td>{icon} {label}</td>"
+            f"<td>{sig_cell}</td>"
+            f"<td>{pol_cell}</td>"
+            f"<td style='font-size:12px;color:#cbd5e1;'>{lead_html or '&mdash;'}</td></tr>"
+        )
+
+    if not rows_html:
+        return ""
+    return f"""
+    <div class="section-card">
+        <h3 style="color: #60a5fa; margin-bottom: 6px; font-size: 16px;">Sector Summary</h3>
+        <p style="font-size: 11px; color: #6b7280; margin: 0 0 10px 0;">
+            Active sectors ranked by change this cycle (signals, 30-day policy lean, top trigger).
+        </p>
+        <table class="stock-table">
+            <thead><tr><th>Sector</th><th>Signals</th><th>Policy</th><th>Top Catalyst</th></tr></thead>
+            <tbody>{rows_html}</tbody>
+        </table>
+    </div>
+    """
 
 
 def _render_email(brief_data, watchlist, caps, weekly=True):
@@ -1905,6 +2042,24 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
     alert_cards_html = _build_alert_cards_html(
         escaped_summary, raw_brief.get("coverage_count"), caps
     )
+    summary_strip_html = (
+        ""
+        if not weekly
+        else f"""<div class="summary-strip">
+                <div class="stat">
+                    <div class="stat-num" style="color: #f87171;">{risk_count}</div>
+                    <div class="stat-label">New / Escalated Risks</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" style="color: #34d399;">{opp_count}</div>
+                    <div class="stat-label">Opportunities</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num" style="color: #60a5fa;">{sectors_tracked}</div>
+                    <div class="stat-label">Sectors Tracked</div>
+                </div>
+            </div>"""
+    )
 
     body_html = f"""
     <!DOCTYPE html>
@@ -1924,21 +2079,22 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
             </div>
             {exec_summary_html}
             {alert_cards_html}
-            <div class="summary-strip">
-                <div class="stat">
-                    <div class="stat-num" style="color: #f87171;">{risk_count}</div>
-                    <div class="stat-label">New / Escalated Risks</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num" style="color: #34d399;">{opp_count}</div>
-                    <div class="stat-label">Opportunities</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-num" style="color: #60a5fa;">{sectors_tracked}</div>
-                    <div class="stat-label">Sectors Tracked</div>
-                </div>
-            </div>
+            {summary_strip_html}
     """
+
+    render_caps = (
+        caps
+        if weekly
+        else {
+            **caps,
+            "companies": min(caps.get("companies", 5), 4),
+            "warnings": min(caps.get("warnings", 12), 6),
+            "sectors": min(caps.get("sectors", 4), 2),
+            "news": min(caps.get("news", 3), 2),
+            "portfolio": min(caps.get("portfolio", 5), 4),
+            "calendar": min(caps.get("calendar", 8), 5),
+        }
+    )
 
     # Data-freshness banner: warn prominently when the live price refresh
     # largely failed, so stale numbers are never silently presented as current.
@@ -1954,21 +2110,23 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
     """
 
     if not weekly:
-        body_html += (
-            build_read_through_html(raw_brief.get("read_throughs"))
-            + _build_policy_direction_html(
-                brief_data.get("policy_impacts"),
-                caps,
-                brief_data.get("policy_partnerships"),
-            )
-            + _build_policy_balance_html(brief_data.get("policy_balance"))
+        body_html += build_read_through_html(
+            raw_brief.get("read_throughs")
+        ) + _build_policy_direction_html(
+            brief_data.get("policy_impacts"),
+            render_caps,
+            brief_data.get("policy_partnerships"),
         )
 
     body_html += _build_changes_html(brief_data.get("changes"))
-    body_html += _build_companies_html(brief_data.get("company_digest"), caps)
-    body_html += _build_portfolio_html(brief_data.get("portfolio"), caps)
+    body_html += _build_companies_html(
+        brief_data.get("company_digest"),
+        render_caps,
+        max_activity=2 if weekly else 1,
+    )
+    body_html += _build_portfolio_html(brief_data.get("portfolio"), render_caps)
     body_html += _build_calendar_html(
-        brief_data.get("event_calendar"), brief_data.get("results"), caps
+        brief_data.get("event_calendar"), brief_data.get("results"), render_caps
     )
 
     # Early Warning System. Alerts already shown as cards above are not
@@ -1981,7 +2139,7 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
     }
     body_html += _build_early_warning_html(
         [w for w in warnings if _alert_key(w) not in carded],
-        caps,
+        render_caps,
         brief_data.get("coverage_count"),
     )
 
@@ -1989,22 +2147,36 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         # Research Engine: thesis health, revision momentum, variant
         # perception, curve stage, rotation track record — included in full on
         # Saturdays and kept on the Dashboard daily.
-        body_html += _build_research_engine_html(brief_data, caps)
+        body_html += _build_research_engine_html(brief_data, render_caps)
         body_html += _build_policy_direction_html(
             brief_data.get("policy_impacts"),
-            caps,
+            render_caps,
             brief_data.get("policy_partnerships"),
         )
         body_html += _build_policy_balance_html(brief_data.get("policy_balance"))
 
-    selected_sectors, eligible_total = _sectors_to_render(brief_data, caps)
-    sectors_rendered = selected_sectors if weekly else selected_sectors[:3]
     raw_blocks_by_id = {
         b.get("id"): b
         for b in (raw_brief.get("sector_blocks") or [])
         if isinstance(b, dict)
     }
-    for sector in sectors_rendered:
+    if weekly:
+        selected_sectors, eligible_total = _sectors_to_render(brief_data, render_caps)
+        sectors_candidate = selected_sectors
+        sectors_rendered = []
+    else:
+        selected_sectors, eligible_total = _sectors_to_render(
+            brief_data, {**render_caps, "sectors": 10}
+        )
+        body_html += _build_sector_summary_html(
+            brief_data, watchlist, selected_sectors, raw_blocks_by_id
+        )
+        sectors_candidate = selected_sectors
+        sectors_rendered = []
+
+    for sector in sectors_candidate:
+        if not weekly and len(sectors_rendered) >= 3:
+            break
         news_items = brief_data.get(sector) or []
         block = raw_blocks_by_id.get(sector)
         meta = _escape_deep(SECTOR_METADATA[sector])
@@ -2014,15 +2186,24 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         # stay under Gmail's ~102 KB clip limit; the dashboard has them all.
         news_html = ""
         if block:
-            news_html = _sector_block_news_html(block, raw_brief.get("coverage_count"))
+            news_html = _sector_block_news_html(
+                block,
+                raw_brief.get("coverage_count"),
+                limit=render_caps.get("news"),
+            )
+            block_overflow = len(block.get("news") or []) - render_caps.get("news", 3)
+            if block_overflow > 0:
+                news_html += (
+                    f"<p style='font-size: 11px; color: #6b7280; margin: 6px 0 0 0;'>"
+                    f"+ {block_overflow} more on the "
+                    f"<a href='{safe_dash}' style='color: #60a5fa;' target='_blank'>live dashboard</a>."
+                    f"</p>"
+                )
         elif news_items:
             # Same rules as the feed sections: no routine disclosure, no
             # items the LLM reader judged immaterial, gist where there is one.
             news_items = _feed_rows(news_items, "title", watchlist)
-            for item in news_items[: caps["news"]]:
-                # Policy direction for this sector, from the LLM reader. The
-                # keyword scorer marked 54 of 72 items "Positive" and none
-                # "Negative", so its badge on every row said nothing.
+            for item in news_items[: render_caps["news"]]:
                 badge = _policy_badge(item.get("policy"))
                 item_href = _safe_href(item.get("link"))
                 link_html = (
@@ -2038,7 +2219,7 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
                     </div>
                 </div>
                 """
-            overflow = len(news_items) - caps["news"]
+            overflow = len(news_items) - render_caps["news"]
             if overflow > 0:
                 news_html += (
                     f"<p style='font-size: 11px; color: #6b7280; margin: 6px 0 0 0;'>"
@@ -2046,8 +2227,11 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
                     f"<a href='{safe_dash}' style='color: #60a5fa;' target='_blank'>live dashboard</a>."
                     f"</p>"
                 )
-        else:
+        if not news_html:
+            if not weekly:
+                continue
             news_html = "<p style='font-size: 13px; color: #4b5563; font-style: italic;'>No policy updates tracked in this cycle.</p>"
+        sectors_rendered.append(sector)
 
         # Format stocks HTML table — capped per sector: the email is the
         # digest, the dashboard is the detail (47 full cards alone were
@@ -2186,7 +2370,6 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
                     <span class="sector-icon">{meta['icon']}</span>
                     <span>{meta['label']}</span>
                 </div>
-                <p style="font-size: 13px; color: #94a3b8; margin-top: -10px; margin-bottom: 12px;">{meta['desc']}</p>
                 {news_html}
             </div>
         """
@@ -2239,11 +2422,12 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
             "See every sector on the dashboard</a>.</p></div>"
         )
 
-    # Append Corporate Agreements & Product Launches. Each list is filtered
-    # and shortened by _feed_rows(); see there for the rules.
+    # Append Corporate Agreements & Product Launches (Weekly digest only).
     agreements_html = ""
-    agreements = _feed_rows(
-        brief_data.get("corporate_agreements", []), "title", watchlist
+    agreements = (
+        _feed_rows(brief_data.get("corporate_agreements", []), "title", watchlist)
+        if weekly
+        else []
     )
     if agreements:
         items = "".join(
@@ -2260,15 +2444,19 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         """
 
     launches_html = ""
-    launches = [
-        item
-        for item in _feed_rows(
-            brief_data.get("product_launches", []), "product", watchlist
-        )
-        # "Unknown (Manufacturing): UNESCO unveils ONE OCEAN installation" —
-        # a launch nobody attributed to a company is not ours to report.
-        if str(item.get("company") or "").strip().lower() not in ("", "unknown")
-    ]
+    launches = (
+        [
+            item
+            for item in _feed_rows(
+                brief_data.get("product_launches", []), "product", watchlist
+            )
+            # "Unknown (Manufacturing): UNESCO unveils ONE OCEAN installation" —
+            # a launch nobody attributed to a company is not ours to report.
+            if str(item.get("company") or "").strip().lower() not in ("", "unknown")
+        ]
+        if weekly
+        else []
+    )
     if launches:
         items = "".join(
             [
@@ -2284,7 +2472,11 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         """
 
     filings_html = ""
-    filings = _feed_rows(brief_data.get("corporate_filings", []), "filing", watchlist)
+    filings = (
+        _feed_rows(brief_data.get("corporate_filings", []), "filing", watchlist)
+        if weekly
+        else []
+    )
     if filings:
         items = "".join(
             [
@@ -2300,7 +2492,7 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         """
 
     # Global Emerging Competitors from PLI
-    emerging_competitors = brief_data.get("emerging_competitors", [])
+    emerging_competitors = brief_data.get("emerging_competitors", []) if weekly else []
     emerging_html_global = ""
     if emerging_competitors:
         grouped = {}
@@ -2334,18 +2526,22 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         </div>
         """
 
-    # Append Institutional Activity & SEBI Filings
+    # Append Institutional Activity & SEBI Filings (Weekly digest only)
     inst_html = ""
     # Only deals in names we hold. Block deals in Pine Labs, Lenskart and
     # Groww are market news, not a flow signal for this watchlist.
-    inst_activity = _feed_rows(
-        brief_data.get("institutional_activity", []),
-        "headline",
-        watchlist,
-        holdings_only=True,
+    inst_activity = (
+        _feed_rows(
+            brief_data.get("institutional_activity", []),
+            "headline",
+            watchlist,
+            holdings_only=True,
+        )
+        if weekly
+        else []
     )
-    sebi_filings = brief_data.get("sebi_filings", [])
-    inst_baseline = brief_data.get("institutional_baseline", [])
+    sebi_filings = brief_data.get("sebi_filings", []) if weekly else []
+    inst_baseline = brief_data.get("institutional_baseline", []) if weekly else []
 
     baseline_items = ""
     for b in inst_baseline[: caps["lists"]]:
@@ -2386,10 +2582,20 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
 
     # Append Graham Valuation & Buffett Moat
     valuation_html = ""
-    mos = brief_data.get("margin_of_safety", [])
-    buffett = brief_data.get("buffett_valuation", [])
+    mos_raw = brief_data.get("margin_of_safety", [])
+    buffett_raw = brief_data.get("buffett_valuation", [])
+    mos = (
+        mos_raw.get("results", [])
+        if isinstance(mos_raw, dict)
+        else (mos_raw if isinstance(mos_raw, list) else [])
+    )
+    buffett = (
+        buffett_raw.get("results", [])
+        if isinstance(buffett_raw, dict)
+        else (buffett_raw if isinstance(buffett_raw, list) else [])
+    )
 
-    if mos or buffett:
+    if weekly and (mos or buffett):
         # Margin of safety items (Graham value screen)
         passed_mos = [
             m for m in mos if m.get("is_defensive_pass") or m.get("is_bargain")
@@ -2415,6 +2621,8 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         # Valuation Warning / Caution List
         caution_list = []
         for sector, stocks in watchlist.items():
+            if sector == "macro_indicators" or not isinstance(stocks, list):
+                continue
             for s in stocks:
                 sc = s.get("screener", {})
                 if not sc:
@@ -2443,6 +2651,8 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
 
         scoring_list = []
         for sector, stocks in watchlist.items():
+            if sector == "macro_indicators" or not isinstance(stocks, list):
+                continue
             for s in stocks:
                 if "score" in s and s["score"]:
                     scoring_list.append(
@@ -2496,10 +2706,14 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         </div>
         """
 
-    sector_valuation_html = _build_sector_valuation_html(
-        brief_data.get("sector_valuation", [])
+    sector_valuation_html = (
+        _build_sector_valuation_html(brief_data.get("sector_valuation", []))
+        if weekly
+        else ""
     )
-    sector_growth_html = _build_sector_growth_html(brief_data.get("sector_growth", []))
+    sector_growth_html = (
+        _build_sector_growth_html(brief_data.get("sector_growth", [])) if weekly else ""
+    )
 
     # The per-source feeds, now an appendix: "Your Holdings" above carries
     # the same news by company. A few rows each, for what is not a holding.
@@ -2510,8 +2724,8 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         if (agreements_html or launches_html or filings_html)
         else ""
     )
-    if weekly:
-        body_html += (
+    body_html += (
+        (
             sector_valuation_html
             + sector_growth_html
             + appendix_head
@@ -2522,15 +2736,9 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
             + inst_html
             + valuation_html
         )
-    else:
-        body_html += (
-            '<div class="section-card" style="padding:14px 25px;">'
-            '<p style="margin:0;font-size:12px;color:#94a3b8;">'
-            "Lean daily triage mode: Graham/Buffett valuation matrices, Peer P/E curves, "
-            "track record tables, and raw filing appendices live on the "
-            f"<a href='{safe_dash}' style='color:#60a5fa;' target='_blank'>Dashboard</a> "
-            "and in the Saturday Weekly Digest.</p></div>"
-        )
+        if weekly
+        else ""
+    )
 
     # Closing sections, in the order the reader needs them: what moved in the
     # watchlist itself, where valuations sit at the edges, what the run could
@@ -2564,6 +2772,7 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
     body_html += f"""
             <div class="footer">
                 <p>This briefing is an automated policy analysis generated using PIB &amp; public financial indicators.</p>
+                {"" if weekly else f'<p>Lean daily view &mdash; Valuation matrices, Peer P/E curves, 30-day policy tallies, and full filings live on the <a href="{safe_dash}" target="_blank">Dashboard</a> and Saturday Weekly Digest.</p>'}
                 {f'<p>Data freshness: live prices refreshed for {freshness["updated"]}/{freshness["total"]} stocks.</p>' if freshness and freshness.get("total") else ''}
                 <p>To view full interactive charts, visit the <a href="{safe_dash}" target="_blank">Policy Tracker Archive Dashboard</a>.</p>
                 <p>&copy; 2026 Policy Tracker. India Growth Investing.</p>

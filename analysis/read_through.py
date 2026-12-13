@@ -186,6 +186,19 @@ _USED_BY = {
 # ...or the word before it: "blue-chip stocks" are not chips.
 _NOT_AFTER = {"blue"}
 
+# Vocabulary indicating capacity scale or bottleneck pressure when hitting
+# a constrained upstream supplier or component.
+_BACKPRESSURE_RE = re.compile(
+    r"\b(?:gw|gigawatt|(?:[2-9]\d{2,}|\d{4,})\s*mw|bottleneck|backlog|"
+    r"tight supply|capacity constraint|wait time|lead time|allocation|"
+    r"allocate|constrained|billion|crore|squadrons?|"
+    r"fighter\s+(?:jets?|aircraft)|shortage|scarcity)\b",
+    re.IGNORECASE,
+)
+
+# Max hops walked upstream along supplier_customer edges.
+MAX_UPSTREAM_HOPS = 2
+
 # A chain is only as strong as its weakest link.
 _CONFIDENCE_ORDER = {"curated": 2, "harvested": 1}
 _LINK_WEIGHT = {"curated": 1.0, "harvested": 0.5}
@@ -522,6 +535,154 @@ def _input_squeeze(event, graph, watchlist):
     return out
 
 
+def _competitor_tickers(graph, src):
+    """Upper-cased holding tickers that directly compete with ``src``."""
+    out = set()
+    for edge in _edges(graph, "competitor"):
+        if _same(edge.get("src"), src):
+            out.add(str(edge.get("dst") or "").upper())
+        elif _same(edge.get("dst"), src):
+            out.add(str(edge.get("src") or "").upper())
+    return out
+
+
+def _watchlist_rows(watchlist):
+    """Yield ``(ticker_upper, sector, stock_dict)`` across live sectors."""
+    for sec, stocks in (watchlist or {}).items():
+        if sec == "macro_indicators" or not isinstance(stocks, list):
+            continue
+        for s in stocks:
+            if isinstance(s, dict) and s.get("ticker"):
+                yield str(s["ticker"]).upper(), sec, s
+
+
+def _edge_excluded_tickers(watchlist, edge) -> set:
+    """Tickers excluded dynamically by an edge's industry or capability filters."""
+    if not isinstance(edge, dict):
+        return set()
+    ex_ind = {
+        str(x).strip().lower() for x in (edge.get("exclude_industries") or []) if x
+    }
+    ex_cap = {
+        str(x).strip().lower() for x in (edge.get("exclude_capabilities") or []) if x
+    }
+    if not ex_ind and not ex_cap:
+        return set()
+    out = set()
+    for tk, _, s in _watchlist_rows(watchlist):
+        ind = str(s.get("yahoo_industry") or "").strip().lower()
+        caps = {str(c).strip().lower() for c in (s.get("capabilities") or []) if c}
+        if (ind and ind in ex_ind) or (caps & ex_cap):
+            out.add(tk)
+    return out
+
+
+def _matches_selector(stock, sec: str, selector) -> bool:
+    """Return True when ``stock`` satisfies a dynamic capability selector.
+
+    A selector defines economic capability roles via ``industries``,
+    ``keywords``, and ``capabilities`` (optionally inside an ``any_of`` list)
+    plus ``exclude_industries``, ``exclude_capabilities``, and
+    ``exclude_sectors``, keeping second-order routing watchlist-agnostic.
+    """
+    if not isinstance(selector, dict) or not isinstance(stock, dict):
+        return False
+    ind = str(stock.get("yahoo_industry") or "").strip().lower()
+    kws = {str(k).strip().lower() for k in (stock.get("business_keywords") or []) if k}
+    caps = {str(c).strip().lower() for c in (stock.get("capabilities") or []) if c}
+
+    ex_ind = {
+        str(x).strip().lower() for x in (selector.get("exclude_industries") or []) if x
+    }
+    if ind and ind in ex_ind:
+        return False
+    ex_cap = {
+        str(x).strip().lower()
+        for x in (selector.get("exclude_capabilities") or [])
+        if x
+    }
+    if caps & ex_cap:
+        return False
+    ex_sec = {
+        str(x).strip().lower() for x in (selector.get("exclude_sectors") or []) if x
+    }
+    if str(sec or "").strip().lower() in ex_sec:
+        return False
+
+    clauses = selector.get("any_of")
+    if not isinstance(clauses, list):
+        clauses = [selector]
+    for clause in clauses:
+        if not isinstance(clause, dict):
+            continue
+        c_ind = {str(x).strip().lower() for x in (clause.get("industries") or []) if x}
+        c_kw = {str(x).strip().lower() for x in (clause.get("keywords") or []) if x}
+        c_cap = {
+            str(x).strip().lower() for x in (clause.get("capabilities") or []) if x
+        }
+        if not (c_ind or c_kw or c_cap):
+            continue
+        if c_ind and ind not in c_ind:
+            continue
+        if c_kw and not (kws & c_kw):
+            continue
+        if c_cap and not (caps & c_cap):
+            continue
+        return True
+    return False
+
+
+def _component_beneficiaries(
+    graph, sector, watchlist, exclude_tickers=(), include_same_sector=False
+):
+    """Holdings connected to ``sector`` via capability selectors or maker edges."""
+    held = _holding_sectors(watchlist)
+    exclude = {str(t).upper() for t in exclude_tickers}
+    if not include_same_sector:
+        exclude |= set(_sector_holdings(watchlist, sector))
+
+    stock_rows = list(_watchlist_rows(watchlist))
+    by_name = {
+        str(s["name"]).strip().lower(): tk for tk, _, s in stock_rows if s.get("name")
+    }
+
+    deps = [
+        e for e in _edges(graph, "component_dependency") if _same(e.get("dst"), sector)
+    ]
+    makers = _edges(graph, "component_manufacturer")
+    out = []
+    seen = set()
+    for dep in deps:
+        comp = dep.get("src")
+        selector = dep.get("selector")
+        if isinstance(selector, dict):
+            for tk, sec, stock in stock_rows:
+                if tk in exclude or tk in seen:
+                    continue
+                if _matches_selector(stock, sec, selector):
+                    seen.add(tk)
+                    name = str(stock.get("name") or tk)
+                    maker_meta = {
+                        "src": name,
+                        "confidence": dep.get("confidence") or "curated",
+                        "evidence": dep.get("evidence") or "curated",
+                        "note": f"matches {comp} capability profile",
+                    }
+                    out.append((tk, sec, str(comp), dep, maker_meta))
+
+        for m in makers:
+            if not _same(m.get("dst"), comp):
+                continue
+            ticker = str(m.get("ticker") or "").upper()
+            if not ticker:
+                ticker = by_name.get(str(m.get("src") or "").strip().lower(), "")
+            if not ticker or ticker not in held or ticker in exclude or ticker in seen:
+                continue
+            seen.add(ticker)
+            out.append((ticker, held[ticker], str(comp), dep, m))
+    return out
+
+
 def _anchor_shift(event, graph, watchlist):
     """A demand anchor itself had a risk event.
 
@@ -541,10 +702,13 @@ def _anchor_shift(event, graph, watchlist):
     if not named:
         return out
 
+    domains = set(event.get("domains") or [])
     for anchor in _edges(graph, "anchor_demand"):
         if not any(_same(anchor.get("src"), n) for n in named):
             continue
         sector = anchor.get("dst")
+        if anchor.get("domain_gated") and sector not in domains:
+            continue
         chain = [
             f"{anchor.get('src')} hit by {str(event.get('event_type', '')).replace('_', ' ')}",
             f"{anchor.get('src')} anchors demand for our "
@@ -567,8 +731,22 @@ def _anchor_shift(event, graph, watchlist):
 
 
 # What a demand anchor does that is more work for its suppliers.
-_PULL_TYPES = ("capacity_add", "order_win")
-_PULL_SAYS = {"capacity_add": "is adding capacity", "order_win": "won an order"}
+_PULL_TYPES = ("capacity_add", "order_win", "tie_up")
+_PULL_SAYS = {
+    "capacity_add": "is adding capacity",
+    "order_win": "won an order",
+    "tie_up": "signed a buildout partnership",
+}
+
+
+def _has_competitor_among(graph, entity, others):
+    rivals = set()
+    for edge in _edges(graph, "competitor"):
+        if _same(edge.get("src"), entity):
+            rivals.add(str(edge.get("dst") or "").lower())
+        elif _same(edge.get("dst"), entity):
+            rivals.add(str(edge.get("src") or "").lower())
+    return any(str(o or "").lower() in rivals and not _same(entity, o) for o in others)
 
 
 def _anchor_pull(event, graph, watchlist):
@@ -594,17 +772,36 @@ def _anchor_pull(event, graph, watchlist):
     domains = set(event.get("domains") or [])
     held = _holding_sectors(watchlist)
     clause = event_clause(event)
+    external = event.get("external") or []
     for anchor in _edges(graph, "anchor_demand"):
         src = anchor.get("src")
-        if not any(_same(src, n) for n in event.get("external") or []):
+        if not any(_same(src, n) for n in external):
             continue
         dst = str(anchor.get("dst") or "")
-        if held.get(dst.upper(), dst) not in domains:
+        target_sector = held.get(dst.upper(), dst)
+        if target_sector not in domains:
+            continue
+        if etype == "tie_up" and _has_competitor_among(graph, src, external):
             continue
         if etype == "order_win" and _named_as_customer(
             clause, event.get("phrase"), "", str(src)
         ):
             continue
+
+        competitors = _competitor_tickers(graph, src) | _edge_excluded_tickers(
+            watchlist, anchor
+        )
+        if dst.upper() in held:
+            if dst.upper() in competitors:
+                continue
+            tickers = [dst.upper()]
+        else:
+            tickers = [
+                t
+                for t in _sector_holdings(watchlist, target_sector)
+                if t not in competitors
+            ]
+
         reach = (
             dst.upper()
             if dst.upper() in held
@@ -615,19 +812,401 @@ def _anchor_pull(event, graph, watchlist):
             f"{src} anchors demand for {reach}"
             + (f" ({anchor['note']})" if anchor.get("note") else ""),
         ]
-        flag = _flag(
-            event,
-            "anchor_pull",
-            "opportunity",
-            dst,
-            watchlist,
-            chain,
-            _weakest(anchor),
-            f"More work for {src} is more to buy from its suppliers; a "
-            f"hypothesis until it shows in their orders.",
+        if tickers:
+            flag = _flag(
+                event,
+                "anchor_pull",
+                "opportunity",
+                dst,
+                watchlist,
+                chain,
+                _weakest(anchor),
+                f"More work for {src} is more to buy from its suppliers; a "
+                f"hypothesis until it shows in their orders.",
+                tickers=tickers,
+            )
+            if flag:
+                out.append(flag)
+
+        if dst.upper() not in held:
+            for tk, hsec, comp, dep, maker in _component_beneficiaries(
+                graph, target_sector, watchlist, exclude_tickers=competitors
+            ):
+                comp_chain = [
+                    f"{src} {_PULL_SAYS[etype]} in {target_sector.replace('_', ' ')}",
+                    f"{target_sector.replace('_', ' ')} depends on {comp}",
+                    f"{maker.get('src')} ({tk}) supplies {comp}"
+                    + (f" ({maker['note']})" if maker.get("note") else ""),
+                ]
+                cflag = _flag(
+                    event,
+                    "component_demand",
+                    "opportunity",
+                    hsec,
+                    watchlist,
+                    comp_chain,
+                    _weakest(anchor, dep, maker),
+                    f"Component-tier demand pull via {src} buildout in "
+                    f"{target_sector.replace('_', ' ')}.",
+                    tickers=[tk],
+                    transmission="demand_pull",
+                )
+                if cflag:
+                    cflag["weight"] = round(cflag["weight"] * 0.85, 3)
+                    out.append(cflag)
+    return out
+
+
+def _upstream_demand_walk(event, graph, watchlist):
+    """Walk upstream along supplier_customer edges from a demand event.
+
+    Captures multi-hop demand propagation such as:
+      CoreWeave / Neocloud adds AI data-center capacity
+        -> Nvidia supplies GPUs to CoreWeave / Neocloud
+        -> Nvidia ecosystem (semiconductors / electronics / HBM / TSMC) benefits.
+
+    Skipped on untargeted tie-ups (empty domains) or when another named entity
+    in the event is a known competitor of the upstream supplier (displacement).
+    """
+    out = []
+    etype = event.get("event_type")
+    if etype not in _PULL_TYPES or event.get("actors"):
+        return out
+    from analysis.event_engine import _named_as_customer, event_clause, event_strength
+
+    if event_strength(event) == "reported":
+        return out
+    external = event.get("external") or []
+    if not external:
+        return out
+    domains = set(event.get("domains") or [])
+    if not domains:
+        return out
+
+    clause = event_clause(event)
+    upstream_adj: Dict[str, List[Dict[str, Any]]] = {}
+    for e in _edges(graph, "supplier_customer"):
+        upstream_adj.setdefault(str(e.get("dst") or "").lower(), []).append(e)
+
+    anchors_by_src: Dict[str, List[Dict[str, Any]]] = {}
+    for e in _edges(graph, "anchor_demand"):
+        anchors_by_src.setdefault(str(e.get("src") or "").lower(), []).append(e)
+
+    # Sectors already covered directly at Hop 0 for this event.
+    direct_sectors = {
+        str(a.get("dst") or "")
+        for n in external
+        for a in anchors_by_src.get(str(n).lower(), ())
+        if str(a.get("dst") or "") in domains
+    }
+    held = _holding_sectors(watchlist)
+
+    for start in external:
+        if etype == "order_win" and _named_as_customer(
+            clause, event.get("phrase"), "", str(start)
+        ):
+            continue
+        queue = [(str(start), 0, [], [str(start)])]
+        visited = {str(start).lower()}
+        while queue:
+            node, hops, path_edges, path_nodes = queue.pop(0)
+            if hops >= MAX_UPSTREAM_HOPS:
+                continue
+            for edge in upstream_adj.get(node.lower(), ()):
+                sup = str(edge.get("src") or "")
+                if not sup or sup.lower() in visited:
+                    continue
+                if _has_competitor_among(graph, sup, external):
+                    continue
+                visited.add(sup.lower())
+                next_edges = [*path_edges, edge]
+                next_nodes = [*path_nodes, sup]
+                next_hops = hops + 1
+                queue.append((sup, next_hops, next_edges, next_nodes))
+
+                for anchor in anchors_by_src.get(sup.lower(), ()):
+                    dst = str(anchor.get("dst") or "")
+                    sec = held.get(dst.upper(), dst)
+                    if not sec or sec in direct_sectors:
+                        continue
+                    if anchor.get("domain_gated") and sec not in domains:
+                        continue
+                    competitors = _competitor_tickers(
+                        graph, sup
+                    ) | _edge_excluded_tickers(watchlist, anchor)
+                    tickers = (
+                        [dst.upper()]
+                        if dst.upper() in held and dst.upper() not in competitors
+                        else [
+                            t
+                            for t in _sector_holdings(watchlist, sec)
+                            if t not in competitors
+                        ]
+                    )
+                    if not tickers:
+                        continue
+                    chain = [f"{start} {_PULL_SAYS[etype]}"]
+                    for pe in next_edges:
+                        chain.append(
+                            f"{pe.get('src')} supplies {pe.get('dst')}"
+                            + (f" ({pe['note']})" if pe.get("note") else "")
+                        )
+                    chain.append(
+                        f"our {sec.replace('_', ' ')} holdings track {sup}"
+                        + (f" ({anchor['note']})" if anchor.get("note") else "")
+                    )
+                    flag = _flag(
+                        event,
+                        "upstream_demand",
+                        "opportunity",
+                        sec,
+                        watchlist,
+                        chain,
+                        _weakest(*next_edges, anchor),
+                        f"{next_hops}-hop demand pull: {start} expansion increases "
+                        f"orders for {sup}'s ecosystem.",
+                        tickers=tickers,
+                        transmission="demand_pull",
+                    )
+                    if flag:
+                        flag["weight"] = round(flag["weight"] * (0.7**next_hops), 3)
+                        out.append(flag)
+    return out
+
+
+def _capacity_backpressure(recent, graph, watchlist):
+    """Detect when customer wins converge on a constrained supplier or component.
+
+    Emits two complementary signals once downstream surges cluster (>=2 distinct
+    demand stories in window) or hit an explicitly constrained node with
+    scale/constraint language:
+      1. capacity_pressure (mixed, demand_pull) on component/upstream makers:
+         strong order visibility alongside execution/lead-time back-pressure.
+      2. supply_bottleneck (risk, input_shock) on sectors/holdings buying that
+         same constrained input: tighter allocation and longer lead times.
+    """
+    from analysis.event_engine import event_strength
+
+    upstream_adj: Dict[str, List[Dict[str, Any]]] = {}
+    for e in _edges(graph, "supplier_customer"):
+        upstream_adj.setdefault(str(e.get("dst") or "").lower(), []).append(e)
+
+    comp_deps = _edges(graph, "component_dependency")
+    makers = _edges(graph, "component_manufacturer")
+    input_edges = _edges(graph, "input_cost")
+    anchors = _edges(graph, "anchor_demand")
+    held = _holding_sectors(watchlist)
+
+    # constrained_key -> {"node": str, "events": [...], "customers": [...], "edges": [...]}
+    clusters: Dict[str, Dict[str, Any]] = {}
+
+    for ev in recent or []:
+        etype = ev.get("event_type")
+        if etype not in _PULL_TYPES or ev.get("direction") == "risk":
+            continue
+        if ev.get("actors") or event_strength(ev) == "reported":
+            continue
+        headline = str(ev.get("headline", ""))
+        external = ev.get("external") or []
+        domains = set(ev.get("domains") or [])
+
+        # Path 1: Constrained supplier_customer links upstream of named customers.
+        for start in external:
+            for edge in upstream_adj.get(str(start).lower(), ()):
+                if not edge.get("constrained"):
+                    continue
+                if _has_competitor_among(graph, edge.get("src"), external):
+                    continue
+                key = str(edge.get("src") or "").lower()
+                bucket = clusters.setdefault(
+                    key,
+                    {
+                        "node": str(edge.get("src")),
+                        "kind": "supplier",
+                        "events": [],
+                        "customers": [],
+                        "edges": [],
+                    },
+                )
+                bucket["events"].append(ev)
+                if start not in bucket["customers"]:
+                    bucket["customers"].append(start)
+                bucket["edges"].append(edge)
+
+        # Path 2: Constrained component_dependency in sectors anchored by the event.
+        anchored_sectors = {
+            str(a.get("dst") or "")
+            for a in anchors
+            if any(_same(a.get("src"), n) for n in external)
+            and str(a.get("dst") or "") in domains
+        }
+        for sec in anchored_sectors:
+            for dep in comp_deps:
+                if not dep.get("constrained") or not _same(dep.get("dst"), sec):
+                    continue
+                key = str(dep.get("src") or "").lower()
+                bucket = clusters.setdefault(
+                    key,
+                    {
+                        "node": str(dep.get("src")),
+                        "kind": "component",
+                        "events": [],
+                        "customers": [],
+                        "edges": [],
+                    },
+                )
+                bucket["events"].append(ev)
+                for n in external:
+                    if n not in bucket["customers"]:
+                        bucket["customers"].append(n)
+                bucket["edges"].append(dep)
+
+    out = []
+    for data in clusters.values():
+        # Count distinct stories by trigger text (case-insensitive prefix)
+        seen_triggers = set()
+        distinct_evs = []
+        for ev in data["events"]:
+            sig = re.sub(
+                r"[^a-z0-9]+", " ", str(ev.get("headline", "")).lower()
+            ).strip()[:64]
+            if sig and sig not in seen_triggers:
+                seen_triggers.add(sig)
+                distinct_evs.append(ev)
+        if not distinct_evs:
+            continue
+        has_scale_or_stress = any(
+            _BACKPRESSURE_RE.search(str(ev.get("headline", ""))) for ev in distinct_evs
         )
-        if flag:
-            out.append(flag)
+        if len(distinct_evs) < 2 and not has_scale_or_stress:
+            continue
+
+        rep_event = distinct_evs[0]
+        node = data["node"]
+        custs = ", ".join(data["customers"][:3])
+        rep_edges = data["edges"][:2]
+
+        # Side 1: Dynamic capability-matched or curated makers for constrained components,
+        # or sector tracking constrained upstream supplier
+        maker_tickers = []
+        if data["kind"] == "component":
+            for dep in data["edges"]:
+                selector = dep.get("selector") if isinstance(dep, dict) else None
+                if not isinstance(selector, dict):
+                    continue
+                for tk, sec, stock in _watchlist_rows(watchlist):
+                    if (
+                        tk in held
+                        and tk not in maker_tickers
+                        and _matches_selector(stock, sec, selector)
+                    ):
+                        maker_tickers.append(tk)
+        for m in makers:
+            if _same(m.get("dst"), node):
+                tk = str(m.get("ticker") or "").upper()
+                if tk in held and tk not in maker_tickers:
+                    maker_tickers.append(tk)
+        if maker_tickers:
+            for tk in maker_tickers:
+                sec = held[tk]
+                chain = [
+                    f"{len(distinct_evs)} demand buildout event(s) ({custs}) require {node}",
+                    f"{node} is marked capacity-constrained — {tk} gains order backlog alongside delivery/capacity pressure",
+                ]
+                flag = _flag(
+                    rep_event,
+                    "capacity_pressure",
+                    "mixed",
+                    sec,
+                    watchlist,
+                    chain,
+                    _weakest(*rep_edges),
+                    f"Surging customer wins create strong visibility for {tk} alongside execution/lead-time back-pressure.",
+                    tickers=[tk],
+                    transmission="demand_pull",
+                )
+                if flag:
+                    out.append(flag)
+        else:
+            # Constrained upstream company (e.g. Nvidia / TSMC / Micron)
+            for anchor in anchors:
+                if not _same(anchor.get("src"), node):
+                    continue
+                sec = str(anchor.get("dst") or "")
+                excluded = _competitor_tickers(graph, node) | _edge_excluded_tickers(
+                    watchlist, anchor
+                )
+                sec_tickers = [
+                    t for t in _sector_holdings(watchlist, sec) if t not in excluded
+                ]
+                if not sec_tickers:
+                    continue
+                chain = [
+                    f"{len(distinct_evs)} customer buildout(s) ({custs}) converge on {node}",
+                    f"{node} faces constrained supply/capacity — strong orders alongside lead-time back-pressure",
+                ]
+                flag = _flag(
+                    rep_event,
+                    "capacity_pressure",
+                    "mixed",
+                    sec,
+                    watchlist,
+                    chain,
+                    _weakest(*rep_edges, anchor),
+                    f"Downstream customer surge tightens capacity at {node} (high order visibility, monitor execution bottlenecks).",
+                    tickers=sec_tickers,
+                    transmission="demand_pull",
+                )
+                if flag:
+                    out.append(flag)
+
+        # Side 2: Buyers exposed via input_cost when supply tightens (requires >=2 surge events)
+        if len(distinct_evs) >= 2:
+            upstream_text = " ".join(
+                f"{e.get('src', '')} {e.get('note', '')}"
+                for e in (*data["edges"], *upstream_adj.get(node.lower(), ()))
+            ).lower()
+            for ie in input_edges:
+                inp_src = str(ie.get("src") or "")
+                inp_match = _same(inp_src, node) or (
+                    len(inp_src) >= 3
+                    and bool(
+                        re.search(rf"\b{re.escape(inp_src.lower())}\b", upstream_text)
+                    )
+                )
+                if not inp_match:
+                    continue
+                buyer_dst = str(ie.get("dst") or "")
+                buyer_sec = held.get(buyer_dst.upper(), buyer_dst)
+                buyer_tickers = (
+                    [buyer_dst.upper()]
+                    if buyer_dst.upper() in held
+                    else [
+                        t
+                        for t in _sector_holdings(watchlist, buyer_sec)
+                        if t not in maker_tickers
+                    ]
+                )
+                if not buyer_tickers:
+                    continue
+                chain = [
+                    f"{len(distinct_evs)} customer expansion(s) ({custs}) absorb {node} capacity",
+                    f"Tighter {inp_src} availability raises lead-time and input-cost pressure on buyers",
+                ]
+                bflag = _flag(
+                    rep_event,
+                    "supply_bottleneck",
+                    "risk",
+                    buyer_sec,
+                    watchlist,
+                    chain,
+                    _weakest(*rep_edges, ie),
+                    f"Provider back-pressure from surging customer deals risks tighter allocation and higher {inp_src} costs.",
+                    tickers=buyer_tickers,
+                    transmission="input_shock",
+                )
+                if bflag:
+                    out.append(bflag)
     return out
 
 
@@ -1128,8 +1707,10 @@ def compute_read_throughs(
             flags.extend(_input_squeeze(event, graph, watchlist))
             flags.extend(_anchor_shift(event, graph, watchlist))
             flags.extend(_anchor_pull(event, graph, watchlist))
+            flags.extend(_upstream_demand_walk(event, graph, watchlist))
             flags.extend(_rival_move(event, graph, watchlist))
             flags.extend(_partner_news(event, graph, watchlist, peers))
+        flags.extend(_capacity_backpressure(recent, graph, watchlist))
 
         # A raw headline is dated as an event is: by its article
         # (``published``, competitive_intel.collect_dates), else by a date the

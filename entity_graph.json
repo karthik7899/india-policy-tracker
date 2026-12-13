@@ -1,10 +1,32 @@
 {
   "edges": [
     {
+      "src": "Adani",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Adani Group data center infrastructure investments (strictly domain-gated)",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
+      "src": "AdaniConneX",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Adani-EdgeConneX hyperscale data center JV capacity in India",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
       "src": "Airbus",
       "dst": "aerospace_defence",
       "type": "anchor_demand",
-      "note": "Aerospace prime — Indian supplier/offset ecosystem exposure",
+      "note": "Aerospace prime \u2014 Indian supplier/offset ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -20,7 +42,7 @@
       "src": "AMD",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -28,7 +50,7 @@
       "src": "Apple",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -36,7 +58,7 @@
       "src": "Apple",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -44,7 +66,7 @@
       "src": "Boeing",
       "dst": "aerospace_defence",
       "type": "anchor_demand",
-      "note": "Aerospace prime — Indian supplier/offset ecosystem exposure",
+      "note": "Aerospace prime \u2014 Indian supplier/offset ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -52,7 +74,7 @@
       "src": "Broadcom",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -65,6 +87,25 @@
       "added": "2026-07-10"
     },
     {
+      "src": "CoreWeave",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "AI cloud infrastructure buildouts"
+    },
+    {
+      "src": "CtrlS",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Tier-4 data center colocation capacity expansion",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
       "src": "CXMT",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
@@ -73,12 +114,46 @@
       "note": "Memory supply into device assembly"
     },
     {
+      "src": "Dassault Aviation",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Rafale / MRFA programmes and Make-in-India offsets pull Indian aerospace vendors",
+      "exclude_capabilities": [
+        "shipbuilding"
+      ]
+    },
+    {
+      "src": "DRDO",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Indigenous defence R&D programmes awarding manufacturing work"
+    },
+    {
       "src": "Foxconn",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
       "evidence": "curated",
       "added": "2026-09-13",
       "note": "Contract assembly anchor in India"
+    },
+    {
+      "src": "GE Aerospace",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "GE F404/F414 aero-engine supply paces Tejas fighter deliveries and domestic subsystems",
+      "exclude_capabilities": [
+        "shipbuilding"
+      ]
     },
     {
       "src": "Google",
@@ -92,15 +167,41 @@
       "src": "Google",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
+    },
+    {
+      "src": "HAL",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Hindustan Aeronautics airframe programmes (Tejas, LCH, Su-30MKI) pull subsystem suppliers",
+      "exclude_capabilities": [
+        "shipbuilding"
+      ]
+    },
+    {
+      "src": "Indian Air Force",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "IAF fighter, transport & EW fleet expansion drives avionics, radar & aerostructure orders",
+      "exclude_capabilities": [
+        "shipbuilding"
+      ]
     },
     {
       "src": "Intel",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -108,7 +209,7 @@
       "src": "Lockheed Martin",
       "dst": "aerospace_defence",
       "type": "anchor_demand",
-      "note": "Aerospace prime — Indian supplier/offset ecosystem exposure",
+      "note": "Aerospace prime \u2014 Indian supplier/offset ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -132,7 +233,7 @@
       "src": "Micron",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -140,7 +241,7 @@
       "src": "Micron",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -151,6 +252,30 @@
       "evidence": "curated",
       "added": "2026-09-13",
       "note": "Hyperscale datacentre capex anchor"
+    },
+    {
+      "src": "Ministry of Defence",
+      "dst": "aerospace_defence",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Capital defence procurement approvals & DAC clears"
+    },
+    {
+      "src": "Nebius",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Neocloud GPU cluster expansion"
+    },
+    {
+      "src": "Neocloud",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "AI neocloud data center operators building GPU compute"
     },
     {
       "src": "Nvidia",
@@ -164,7 +289,7 @@
       "src": "Nvidia",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -172,15 +297,34 @@
       "src": "Nvidia",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
+    },
+    {
+      "src": "Nxtra",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Bharti Airtel data center arm scaling hyperscale capacity",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
+      "src": "Power Grid",
+      "dst": "clean_energy",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Interstate green-energy transmission & substation tenders"
     },
     {
       "src": "Qualcomm",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -188,7 +332,7 @@
       "src": "Qualcomm",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -196,9 +340,20 @@
       "src": "Samsung",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
+    },
+    {
+      "src": "Sify",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Indian enterprise and AI data center operator",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
     },
     {
       "src": "SK Hynix",
@@ -209,10 +364,21 @@
       "note": "Memory supply into device assembly"
     },
     {
+      "src": "STT GDC",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Data center colocation capacity buildouts in India",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
       "src": "TSMC",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -220,7 +386,7 @@
       "src": "TSMC",
       "dst": "semiconductors_equipment",
       "type": "anchor_demand",
-      "note": "Semiconductor demand/capex anchor — ISM ecosystem exposure",
+      "note": "Semiconductor demand/capex anchor \u2014 ISM ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
     },
@@ -228,9 +394,32 @@
       "src": "Xiaomi",
       "dst": "manufacturing_electronics",
       "type": "anchor_demand",
-      "note": "Global electronics demand anchor — India EMS/PLI ecosystem exposure",
+      "note": "Global electronics demand anchor \u2014 India EMS/PLI ecosystem exposure",
       "evidence": "curated",
       "added": "2026-07-10"
+    },
+    {
+      "src": "Yotta",
+      "dst": "data_center_support",
+      "type": "anchor_demand",
+      "domain_gated": true,
+      "evidence": "curated",
+      "note": "Hyperscale and AI data center campuses across India",
+      "exclude_industries": [
+        "Real Estate - Development"
+      ]
+    },
+    {
+      "src": "AdaniConneX",
+      "dst": "ANANTRAJ",
+      "type": "competitor",
+      "scope": [
+        "data center",
+        "data centre",
+        "colocation"
+      ],
+      "evidence": "curated",
+      "note": "Competing commercial data center developers in India"
     },
     {
       "src": "AMD",
@@ -239,6 +428,18 @@
       "evidence": "curated",
       "added": "2026-09-13",
       "note": "Datacentre accelerators"
+    },
+    {
+      "src": "CtrlS",
+      "dst": "ANANTRAJ",
+      "type": "competitor",
+      "scope": [
+        "data center",
+        "data centre",
+        "colocation"
+      ],
+      "evidence": "curated",
+      "note": "Competing commercial data center developers in India"
     },
     {
       "src": "CXMT",
@@ -287,6 +488,18 @@
       "evidence": "curated",
       "added": "2026-09-13",
       "note": "Datacentre interconnect"
+    },
+    {
+      "src": "Nxtra",
+      "dst": "ANANTRAJ",
+      "type": "competitor",
+      "scope": [
+        "data center",
+        "data centre",
+        "colocation"
+      ],
+      "evidence": "curated",
+      "note": "Competing commercial data center developers in India"
     },
     {
       "src": "Samsung",
@@ -347,12 +560,153 @@
       ]
     },
     {
+      "src": "Yotta",
+      "dst": "ANANTRAJ",
+      "type": "competitor",
+      "scope": [
+        "data center",
+        "data centre",
+        "colocation"
+      ],
+      "evidence": "curated",
+      "note": "Competing commercial data center developers in India"
+    },
+    {
+      "src": "aero engines",
+      "dst": "aerospace_defence",
+      "type": "component_dependency",
+      "constrained": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Fighter output depends on aero engines (GE F404/F414) and precision turbine parts",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "aero_engine"
+            ]
+          },
+          {
+            "industries": [
+              "Aerospace & Defense"
+            ]
+          },
+          {
+            "industries": [
+              "Specialty Industrial Machinery",
+              "Metal Fabrication",
+              "Electronic Components"
+            ],
+            "keywords": [
+              "defence"
+            ]
+          }
+        ],
+        "exclude_capabilities": [
+          "shipbuilding"
+        ]
+      }
+    },
+    {
+      "src": "aircraft aerostructures",
+      "dst": "aerospace_defence",
+      "type": "component_dependency",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Airframe expansions pull machined aerostructures and precision assemblies",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "aero_engine"
+            ]
+          },
+          {
+            "industries": [
+              "Aerospace & Defense"
+            ]
+          }
+        ],
+        "exclude_capabilities": [
+          "shipbuilding"
+        ]
+      }
+    },
+    {
+      "src": "combat simulation & training",
+      "dst": "aerospace_defence",
+      "type": "component_dependency",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Expanded fighter squadrons require flight and tactical combat simulators",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "combat_simulation"
+            ]
+          }
+        ],
+        "exclude_capabilities": [
+          "shipbuilding"
+        ]
+      }
+    },
+    {
+      "src": "electrical switchgear",
+      "dst": "data_center_support",
+      "type": "component_dependency",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "High-voltage transformers, GIS switchgear, and substations for data center power",
+      "selector": {
+        "any_of": [
+          {
+            "industries": [
+              "Electrical Equipment & Parts"
+            ]
+          },
+          {
+            "capabilities": [
+              "switchgear_grid"
+            ]
+          }
+        ],
+        "exclude_industries": [
+          "Real Estate - Development"
+        ]
+      }
+    },
+    {
       "src": "fiber optic cable",
       "dst": "data_center_support",
       "type": "component_dependency",
       "evidence": "curated",
       "added": "2026-11-14",
-      "note": "Fibre infrastructure carries high-bandwidth links between racks and facilities"
+      "note": "Fibre infrastructure carries high-bandwidth links between racks and facilities",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "optical_fiber"
+            ]
+          },
+          {
+            "industries": [
+              "Communication Equipment"
+            ],
+            "keywords": [
+              "data_centre"
+            ]
+          }
+        ],
+        "exclude_industries": [
+          "Real Estate - Development"
+        ]
+      }
     },
     {
       "src": "HBM",
@@ -363,12 +717,159 @@
       "note": "High-bandwidth memory is a core accelerator memory subsystem"
     },
     {
+      "src": "military avionics & EW",
+      "dst": "aerospace_defence",
+      "type": "component_dependency",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Fighter fleet additions pull domestic AESA radars, EW suites and mission computers",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "avionics_radar"
+            ]
+          },
+          {
+            "industries": [
+              "Communication Equipment",
+              "Aerospace & Defense",
+              "Electronic Components"
+            ],
+            "keywords": [
+              "defence"
+            ]
+          }
+        ],
+        "exclude_capabilities": [
+          "shipbuilding"
+        ]
+      }
+    },
+    {
+      "src": "network integration",
+      "dst": "data_center_support",
+      "type": "component_dependency",
+      "evidence": "curated",
+      "note": "Enterprise and hyperscale data center LAN/interconnect integration",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "dc_integration",
+              "dc_cooling_power"
+            ]
+          },
+          {
+            "industries": [
+              "Information Technology Services",
+              "Conglomerates",
+              "Specialty Industrial Machinery"
+            ],
+            "keywords": [
+              "data_centre"
+            ]
+          }
+        ],
+        "exclude_industries": [
+          "Real Estate - Development"
+        ]
+      }
+    },
+    {
       "src": "optical transceivers",
       "dst": "data_center_support",
       "type": "component_dependency",
       "evidence": "curated",
       "added": "2026-11-14",
       "note": "Optical interconnects connect accelerators, switches and racks"
+    },
+    {
+      "src": "power cables",
+      "dst": "data_center_support",
+      "type": "component_dependency",
+      "evidence": "curated",
+      "note": "High-capacity power transmission cabling for data centers",
+      "selector": {
+        "any_of": [
+          {
+            "capabilities": [
+              "power_cables"
+            ]
+          },
+          {
+            "industries": [
+              "Electrical Equipment & Parts",
+              "Specialty Industrial Machinery"
+            ],
+            "keywords": [
+              "data_centre"
+            ]
+          }
+        ],
+        "exclude_industries": [
+          "Real Estate - Development"
+        ]
+      }
+    },
+    {
+      "src": "Aequs",
+      "dst": "aero engines",
+      "type": "component_manufacturer",
+      "ticker": "AEQUS",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Aequs machines precision aerospace engine components"
+    },
+    {
+      "src": "Aequs",
+      "dst": "aircraft aerostructures",
+      "type": "component_manufacturer",
+      "ticker": "AEQUS",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Aequs supplies machined aircraft aerostructures and aerospace assemblies"
+    },
+    {
+      "src": "Astra Microwave",
+      "dst": "military avionics & EW",
+      "type": "component_manufacturer",
+      "ticker": "ASTRAMICRO",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Astra Microwave supplies RF, radar and EW subsystems for Tejas and combat jets"
+    },
+    {
+      "src": "BEL",
+      "dst": "military avionics & EW",
+      "type": "component_manufacturer",
+      "ticker": "BEL",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "BEL supplies radars, EW systems and mission avionics for fighter aircraft"
+    },
+    {
+      "src": "Birla Cable",
+      "dst": "fiber optic cable",
+      "type": "component_manufacturer",
+      "ticker": "BIRLACABLE",
+      "scope": "ecosystem_manufacturer_not_confirmed_customer",
+      "evidence": "curated",
+      "note": "Manufactures optical fiber cables used in data center interconnects"
+    },
+    {
+      "src": "Black Box",
+      "dst": "network integration",
+      "ticker": "BBOX",
+      "type": "component_manufacturer",
+      "scope": "ecosystem_manufacturer_not_confirmed_customer",
+      "evidence": "curated",
+      "note": "Global data center connectivity and digital infrastructure integrator"
     },
     {
       "src": "Coherent",
@@ -389,6 +890,25 @@
       "scope": "ecosystem_manufacturer_not_confirmed_customer_supplier"
     },
     {
+      "src": "Diamond Power Infrastructure",
+      "dst": "power cables",
+      "type": "component_manufacturer",
+      "ticker": "DIACABS",
+      "scope": "ecosystem_manufacturer_not_confirmed_customer",
+      "evidence": "curated",
+      "note": "Supplies HT/EHV power cables used in data center grid hookups"
+    },
+    {
+      "src": "Hitachi Energy India",
+      "dst": "electrical switchgear",
+      "type": "component_manufacturer",
+      "ticker": "POWERINDIA",
+      "constrained": true,
+      "scope": "ecosystem_manufacturer_not_confirmed_customer",
+      "evidence": "curated",
+      "note": "Supplies high-voltage transformers and substations required by hyperscale data centers"
+    },
+    {
       "src": "Lumentum",
       "dst": "optical transceivers",
       "type": "component_manufacturer",
@@ -406,6 +926,16 @@
       "note": "HBM product manufacturer"
     },
     {
+      "src": "MTAR Technologies",
+      "dst": "aero engines",
+      "type": "component_manufacturer",
+      "ticker": "MTARTECH",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "MTAR Technologies supplies precision aero-engine and defence assemblies"
+    },
+    {
       "src": "SK Hynix",
       "dst": "HBM",
       "type": "component_manufacturer",
@@ -420,7 +950,27 @@
       "evidence": "https://stl.tech/stl-redefines-optical-connectivity-with-indias-first-hollow-core-fibre-cable-for-data-centre-networks/",
       "added": "2026-11-14",
       "note": "Indian optical fibre and high-density data-centre cable manufacturer",
-      "scope": "ecosystem_manufacturer_not_confirmed_customer_supplier"
+      "scope": "ecosystem_manufacturer_not_confirmed_customer_supplier",
+      "ticker": "STLTECH"
+    },
+    {
+      "src": "Zen Technologies",
+      "dst": "combat simulation & training",
+      "type": "component_manufacturer",
+      "ticker": "ZENTEC",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Zen Technologies provides combat & flight training simulators"
+    },
+    {
+      "src": "aero engines",
+      "dst": "aerospace_defence",
+      "type": "input_cost",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "aero engines lead-time and allocation exposure on fighter subsystem deliveries"
     },
     {
       "src": "aluminium",
@@ -800,7 +1350,7 @@
       "src": "Aiyer Shipping",
       "dst": "CONCOR",
       "type": "partner",
-      "evidence": "CONCOR–Aiyer Shipping Collaboration Targets Stronger Overseas Logistics Links",
+      "evidence": "CONCOR\u2013Aiyer Shipping Collaboration Targets Stronger Overseas Logistics Links",
       "added": "2026-11-16",
       "note": "Accepted from partner proposals",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbjQ4Nld3djgyczZzV2lscHRsYUx6TTJNNlFiVHF0RTMwTDBheDN0bzh3aS1sYUlRNEtLQi13Z2FJU0M3NUx0SGRibDhVNUlvTngwdTh1OW5HNmdDMXZXS0RGMm5KRi02ajBXZXhJbkxYam0zZ3dOSDVoMFBzczVzcHlqR0xFS1BYT3Y1elZ1R0h3cGlaMUJZSGhxX3JBVHl2WmVSVjFBVWtTMUdKZl9v?oc=5"
@@ -827,7 +1377,7 @@
       "src": "Ankur Scientific",
       "dst": "THERMAX",
       "type": "partner",
-      "evidence": "Thermax Limited and Ankur Scientific Partner to Launch India’s First Green Methanol Plant at Deendayal Port Authority",
+      "evidence": "Thermax Limited and Ankur Scientific Partner to Launch India\u2019s First Green Methanol Plant at Deendayal Port Authority",
       "added": "2026-10-06",
       "note": "Accepted from partner proposals",
       "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNeEFVYkZIUTRGd3ZHeW1BR0k3c1FhV3ZlVEloT2Z2cFNJMGtYdmZ0aU4xd1BmN1hHNm53U2N4QklVYVd6NWNJTU5IQXdrRW5MYVJURmkzcW96Znp6Rm1xeWdpbjctMWhTTC10b3NHdGRjdFZpOTZDTTc0ck5XTHFGd1ZpdURNVlBxaENzWFpOWGVsam5Ha3pheU03SkhuUlZhY0dvVmRwYjN3UGk3TlY3dTlBS1dEQ1JCdVZpRFFTUmNSM0ttaGI1SlB4TFQ1RzlnNHVQWFh4WEdteXY0c1laTUZCSHhGZnpq?oc=5"
@@ -974,7 +1524,7 @@
       "src": "Exel Composites",
       "dst": "SUZLON",
       "type": "partner",
-      "evidence": "Suzlon, Exel Composites Sign Multiyear €100M Deal for Carbon Fiber Planks Supply",
+      "evidence": "Suzlon, Exel Composites Sign Multiyear \u20ac100M Deal for Carbon Fiber Planks Supply",
       "added": "2026-11-16",
       "note": "Accepted from partner proposals",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZEJoNnRIbk00TnZ5S2pieGR4eDRhaS1MekdtdW90U2VXSHJkeFRWWEtyRVVmb1hQaTFxU28zTkpoazhrVnRXLS16TUpDNWN5YVd3azg3Y3FaaVU0MHdHcEF4Z00zXzRZS25RcEVjbklGYU9oUU1MdDRmbXFodHJlaXhYOTRBRVpCRTlONDhMUUYyLUVoU2RGYndTQW04ckhkN1FySkJFOFhYV29uTlBHeTN0TlBCZw?oc=5"
@@ -1072,7 +1622,7 @@
       "src": "Longcheer",
       "dst": "DIXON",
       "type": "partner",
-      "evidence": "Dixon Technologies Finalizes Joint Venture With Longcheer; Invests ₹7.39 Crore",
+      "evidence": "Dixon Technologies Finalizes Joint Venture With Longcheer; Invests \u20b97.39 Crore",
       "added": "2026-10-06",
       "note": "Accepted from partner proposals"
     },
@@ -1273,7 +1823,7 @@
       "src": "Zoho corp",
       "dst": "TCS",
       "type": "partner",
-      "evidence": "TCS partners with Zoho Corp’s ManageEngine to supercharge sovereign cloud adoption in India",
+      "evidence": "TCS partners with Zoho Corp\u2019s ManageEngine to supercharge sovereign cloud adoption in India",
       "added": "2026-10-20",
       "note": "Accepted from partner proposals",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNR0Q2LUxCWGtmU3FEeGUwSm91TnYxcVNiZnR5Wkt1bkhYREg4Zk1BVmxzRDV4SDdRNHNkWG9SeC1VUEtyYkxDa0FaRXAxcVQtRVNBenU1M2FqXzFpVjhaaGlpbW5IdDJTcElWMXd3elhVZ05UWFdLR2RRVUFhN3hwaDkybW1Yb21MZ1AwclZMYmVrU3ZkSFZTS01EOUlSUmhUN3BwdFJ4ZEtyenc1b0xXY2phdllSbFZhb2E3MmMxdWFBXzg4cWFIeg?oc=5"
@@ -1304,12 +1854,41 @@
       "note": "Custom accelerator and networking silicon"
     },
     {
+      "src": "Dassault Aviation",
+      "dst": "Indian Air Force",
+      "type": "supplier_customer",
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "Dassault Rafale fighter fleet supplier to the Indian Air Force"
+    },
+    {
       "src": "Foxconn",
       "dst": "Apple",
       "type": "supplier_customer",
       "evidence": "curated",
       "added": "2026-09-13",
       "note": "Contract assembly, including Indian plants"
+    },
+    {
+      "src": "GE Aerospace",
+      "dst": "HAL",
+      "type": "supplier_customer",
+      "constrained": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "GE F404/F414 aero engines power Tejas fighters; engine deliveries gate airframe schedules"
+    },
+    {
+      "src": "HAL",
+      "dst": "Indian Air Force",
+      "type": "supplier_customer",
+      "constrained": true,
+      "confidence": "curated",
+      "evidence": "curated",
+      "added": "2026-12-13",
+      "note": "HAL supplies Tejas Mk1A, LCH and Su-30MKI aircraft to the IAF; airframe backlog is execution-constrained"
     },
     {
       "src": "Micron",
@@ -1325,7 +1904,78 @@
       "type": "supplier_customer",
       "evidence": "curated",
       "added": "2026-09-13",
-      "note": "High-bandwidth memory for datacentre GPUs"
+      "note": "High-bandwidth memory for datacentre GPUs",
+      "constrained": true
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Amazon",
+      "type": "supplier_customer",
+      "evidence": "curated",
+      "note": "AWS EC2 AI instances use Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "CoreWeave",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "CoreWeave AI clusters procure Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Google",
+      "type": "supplier_customer",
+      "evidence": "curated",
+      "note": "Google Cloud offers Nvidia GPU instances alongside TPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Meta",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "Meta AI training clusters procure Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Microsoft",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "Azure AI infrastructure procures Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Nebius",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "Nebius neocloud clusters procure Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Neocloud",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "Neocloud operators buy Nvidia GPUs and networking"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "Oracle",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "OCI AI superclusters procure Nvidia GPUs"
+    },
+    {
+      "src": "Nvidia",
+      "dst": "xAI",
+      "type": "supplier_customer",
+      "constrained": true,
+      "evidence": "curated",
+      "note": "Colossus GPU training clusters rely on Nvidia GPUs"
     },
     {
       "src": "Samsung",
@@ -1341,7 +1991,8 @@
       "type": "supplier_customer",
       "evidence": "curated",
       "added": "2026-09-13",
-      "note": "High-bandwidth memory for datacentre GPUs"
+      "note": "High-bandwidth memory for datacentre GPUs",
+      "constrained": true
     },
     {
       "src": "TSMC",
@@ -1357,7 +2008,8 @@
       "type": "supplier_customer",
       "evidence": "curated",
       "added": "2026-09-13",
-      "note": "Leading-edge foundry for datacentre GPUs"
+      "note": "Leading-edge foundry for datacentre GPUs",
+      "constrained": true
     },
     {
       "src": "TSMC",
@@ -1369,6 +2021,11 @@
     }
   ],
   "aliases": {
+    "AdaniConneX": [
+      "Adani Connex",
+      "Adani Data Center",
+      "Adani Data Centre"
+    ],
     "Airbus": [
       "Airbus Group",
       "Airbus SE"
@@ -1397,10 +2054,20 @@
     "Corning": [
       "Corning Incorporated"
     ],
+    "CtrlS": [
+      "CtrlS Datacenters",
+      "CtrlS Data Centers"
+    ],
     "CXMT": [
       "ChangXin Memory",
       "ChangXin Memory Technologies",
       "Changxin"
+    ],
+    "Dassault Aviation": [
+      "Dassault"
+    ],
+    "DRDO": [
+      "Defence Research and Development Organisation"
     ],
     "Elemaster": [
       "Elemaster Group"
@@ -1412,11 +2079,18 @@
       "Bharat FIH",
       "FIH Mobile"
     ],
+    "GE Aerospace": [
+      "GE Aviation",
+      "GE F404"
+    ],
     "Gigabyte": [
       "Gigabyte Technology"
     ],
     "Google": [
       "Alphabet"
+    ],
+    "Indian Air Force": [
+      "IAF"
     ],
     "Lockheed Martin": [
       "Lockheed"
@@ -1434,9 +2108,34 @@
     "Micron": [
       "Micron Technology"
     ],
+    "Ministry of Defence": [
+      "MoD",
+      "Defence Ministry"
+    ],
+    "Nebius": [
+      "Nebius Group"
+    ],
+    "Neocloud": [
+      "neoclouds",
+      "AI cloud",
+      "neocloud provider",
+      "neocloud providers"
+    ],
     "Nothing Electronics": [
       "Nothing Technology",
       "Nothing Phone"
+    ],
+    "Nxtra": [
+      "Nxtra Data",
+      "Airtel Nxtra"
+    ],
+    "Oracle": [
+      "Oracle Cloud Infrastructure",
+      "OCI"
+    ],
+    "Power Grid": [
+      "PGCIL",
+      "Power Grid Corporation"
     ],
     "Qualcomm": [
       "Qualcomm Technologies"
@@ -1451,8 +2150,16 @@
     "SAS": [
       "SAS Institute"
     ],
+    "Sify": [
+      "Sify Technologies",
+      "Sify Infinit"
+    ],
     "SK Hynix": [
       "Hynix"
+    ],
+    "STT GDC": [
+      "STT GDC India",
+      "ST Telemedia Global Data Centres"
     ],
     "Tata Power": [
       "Tata Power Renewable Energy",
@@ -1470,6 +2177,10 @@
     "Vivo": [
       "Vivo Mobile",
       "Vivo Mobile India"
+    ],
+    "Yotta": [
+      "Yotta Infrastructure",
+      "Yotta Data Services"
     ]
   }
 }

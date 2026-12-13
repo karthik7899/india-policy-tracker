@@ -29,7 +29,7 @@ import time
 
 import requests
 
-from utils import TransientNetworkError
+from utils import TransientNetworkError, parse_retry_after
 
 # Retried: the host's own admission that it is struggling.
 TRANSIENT_STATUSES = (408, 429, 500, 502, 503, 504)
@@ -99,7 +99,11 @@ def validate_http(response, blocked_hint="", blocked_exc=ExchangeBlockedError):
         )
     if status in TRANSIENT_STATUSES:
         # Handed to retry_network, which owns the exponential backoff.
-        raise TransientNetworkError(f"HTTP {status} for {response.url}")
+        headers = getattr(response, "headers", None) or {}
+        retry_after = parse_retry_after(headers.get("Retry-After"))
+        raise TransientNetworkError(
+            f"HTTP {status} for {response.url}", retry_after=retry_after
+        )
     if status != 200:
         raise ExchangeAPIError(f"HTTP {status} for {response.url}")
 

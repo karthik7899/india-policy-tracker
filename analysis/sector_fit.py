@@ -51,6 +51,49 @@ KEYWORDS = {
 }
 _KEYWORD_RES = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()}
 
+# Granular value-chain capability roles extracted from Yahoo business summaries.
+# Kept separate from sector-fit KEYWORDS so sector-fit auditing stays untouched
+# while read_through can resolve cross-sector capabilities as holdings rotate.
+CAPABILITIES: Dict[str, str] = {
+    "shipbuilding": (
+        r"\b(?:shipbuild\w*|warships?|frigates?|corvettes?|destroyers?|"
+        r"submarines?|naval\s+vessels?|dockyard|shipyard)\b"
+    ),
+    "aero_engine": (
+        r"\b(?:aero[- ]?engines?|jet\s+engines?|aircraft\s+engines?|"
+        r"aerostructures?|airframes?|turboprop|helicopters?|aero\s+propulsion)\b"
+    ),
+    "avionics_radar": (
+        r"\b(?:avionics|electronic\s+warfare|\bew\s+systems?|aesa\s+radar|"
+        r"radar\s+systems?|tactical\s+communications?|missile\s+(?:systems?|electronics)|"
+        r"rf\s+subsystems?)\b"
+    ),
+    "combat_simulation": (
+        r"\b(?:combat\s+simulat\w*|flight\s+simulat\w*|training\s+simulat\w*|anti-drone)\b"
+    ),
+    "switchgear_grid": (
+        r"\b(?:switchgear|transformers?|substations?|high[- ]voltage|"
+        r"transmission\s+grid|hvdc|power\s+distribution)\b"
+    ),
+    "optical_fiber": (
+        r"\b(?:optical\s+fib(?:er|re)|fib(?:er|re)[- ]optic|"
+        r"cabling\s+solutions|structured\s+cabling)\b"
+    ),
+    "power_cables": r"\b(?:power\s+cables?|ehv\s+cables?|conductors?)\b",
+    "dc_cooling_power": (
+        r"\b(?:cooling\s+solutions|chillers?|hvac|backup\s+power|"
+        r"diesel\s+generators?|gensets?|uninterruptible\s+power|\bups\b)\b"
+    ),
+    "dc_integration": (
+        r"\b(?:data\s+cent(?:er|re)\s+(?:connectivity|integration|infrastructure|"
+        r"solutions|services)|server\s+racks?)\b"
+    ),
+    "semiconductor_fab": (
+        r"\b(?:wafer|osat|atmp|chip\s+packaging|semiconductor\s+equipment|foundry)\b"
+    ),
+}
+_CAPABILITY_RES = {k: re.compile(v, re.IGNORECASE) for k, v in CAPABILITIES.items()}
+
 # Yahoo industry names, lower-case. A sector's company fits when its industry
 # is listed here, or (``also_if``) its summary carries one of the groups —
 # and, where given, it carries a ``require`` group and no ``exclude`` group.
@@ -256,6 +299,12 @@ def keywords(summary: Any) -> List[str]:
     """The keyword groups a business summary carries."""
     text = str(summary or "")
     return sorted(k for k, rx in _KEYWORD_RES.items() if rx.search(text))
+
+
+def capabilities(summary: Any) -> List[str]:
+    """Granular value-chain capability roles a business summary carries."""
+    text = str(summary or "")
+    return sorted(k for k, rx in _CAPABILITY_RES.items() if rx.search(text))
 
 
 def fits(sector: str, industry: Any, groups) -> Optional[bool]:

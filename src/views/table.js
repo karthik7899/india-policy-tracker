@@ -68,7 +68,7 @@ export function nextDir(column, currentKey, currentDir) {
   return currentDir === "desc" ? "asc" : "desc";
 }
 
-function sortHeader(column, { view, params, sortKey, sortDir }) {
+function sortHeader(column, { view, params, sortKey, sortDir, sortParam = "sort", dirParam = "dir" }) {
   const isActive = column.key === sortKey;
   // aria-sort carries the state to a screen reader; the arrow is decorative
   // and hidden from it so the state is not announced twice.
@@ -94,8 +94,8 @@ function sortHeader(column, { view, params, sortKey, sortDir }) {
         class: "th-sort",
         href: href(view, {
           ...params,
-          sort: column.key,
-          dir: nextDir(column.key, sortKey, sortDir),
+          [sortParam]: column.key,
+          [dirParam]: nextDir(column.key, sortKey, sortDir),
         }),
       },
       label,
@@ -121,8 +121,10 @@ export function dataTable(rows, columns, opts = {}) {
 
   const interactive = Boolean(opts.view && opts.route);
   const params = (opts.route && opts.route.params) || {};
-  const sortKey = (interactive && params.sort) || opts.sort?.key || null;
-  const sortDir = (interactive && params.dir) || opts.sort?.dir || "desc";
+  const sortParam = opts.sortParam || "sort";
+  const dirParam = opts.dirParam || "dir";
+  const sortKey = (interactive && params[sortParam]) || opts.sort?.key || null;
+  const sortDir = (interactive && params[dirParam]) || opts.sort?.dir || "desc";
 
   const sortColumn = columns.find((c) => c.key === sortKey);
   const sorted = sortKey
@@ -137,7 +139,7 @@ export function dataTable(rows, columns, opts = {}) {
       {},
       columns.map((c) =>
         interactive && c.sortable !== false
-          ? sortHeader(c, { view: opts.view, params, sortKey, sortDir })
+          ? sortHeader(c, { view: opts.view, params, sortKey, sortDir, sortParam, dirParam })
           : el("th", { class: c.numeric ? "num" : "", scope: "col" }, c.label),
       ),
     ),

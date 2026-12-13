@@ -391,6 +391,7 @@ async def run_pipeline():
             harvest_partner_edges,
             load_entity_graph,
             record_partner_proposals,
+            record_supply_chain_proposals,
         )
         from analysis.event_engine import (
             annotate_event_materiality,
@@ -540,6 +541,11 @@ async def run_pipeline():
             data["market_events"],
             graph,
             namesakes=namesake_headlines() | group_headlines(),
+        )
+        record_supply_chain_proposals(
+            data["market_events"],
+            graph,
+            watchlist=watchlist,
         )
 
         # Second-order implications of events that name nobody we hold. Kept

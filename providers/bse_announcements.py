@@ -81,6 +81,7 @@ MEASURED from a GitHub Actions runner, 15 Aug 2026
 """
 
 import datetime
+import re
 
 from logger import log
 from models.core import FilingEvent
@@ -262,7 +263,8 @@ def _parse_date(raw):
     not."""
     if not raw:
         return ""
-    cleaned = raw.replace("T", " ").split(".")[0].replace("Z", "").strip()
+    cleaned = re.sub(r"([+-]\d{2}:?\d{2}|Z)$", "", str(raw).strip())
+    cleaned = cleaned.replace("T", " ").split(".")[0].strip()
     for fmt in (
         "%Y-%m-%d %H:%M:%S",
         "%Y-%m-%d",
@@ -471,10 +473,11 @@ def fetch_announcements(
         total = _page_count(rows)
         for page in range(2, min(total, MAX_PAGES) + 1):
             polite_pause()
+            page_params = {**params, "pageno": page}
             more = _get(
                 session,
                 ANNOUNCEMENTS_URL,
-                announcement_params(from_date or today, to_date or today, scrip, page),
+                page_params,
                 validator=_validate_table,
             )
             if not more:

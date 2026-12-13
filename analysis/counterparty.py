@@ -659,3 +659,40 @@ def extract_counterparties(
             seen.add(key)
             out.append(name)
     return out
+
+
+def extract_leading_subject(
+    clause: str,
+    phrase: str = "",
+    holdings: Iterable[Tuple[str, str]] = (),
+) -> str:
+    """Return the corporate subject leading an external scale event clause.
+
+    Inspects only text immediately before ``phrase`` (or the opening 80
+    characters if ``phrase`` is empty) so ungraphed infra builders can be
+    queued for human review without bypassing graph curation.
+    """
+    text = (clause or "").strip()
+    if not text:
+        return ""
+    if phrase:
+        idx = text.lower().find(phrase.lower())
+        prefix = text[:idx].strip() if idx > 0 else ""
+    else:
+        prefix = text[:80]
+    if not prefix:
+        return ""
+    own = _own_spans(prefix, holdings)
+    own_names = {prefix[s:e] for s, e in own}
+    for _, _, raw in reversed(_runs(prefix)):
+        name = _normalise(raw)
+        if (
+            not name
+            or raw in own_names
+            or not _acceptable(name)
+            or _is_holding(name, holdings)
+            or _builds_on_holding(name, holdings)
+        ):
+            continue
+        return name
+    return ""

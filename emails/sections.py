@@ -358,14 +358,16 @@ def build_data_quality_html(
     return _section("Data Quality", body)
 
 
-MAX_READ_THROUGHS = 4
+MAX_READ_THROUGHS = 6
 
-# A partner's news can cut either way (read_through.screen_partner_news).
+# A partner's news or constrained supplier pressure can cut either way.
 _DIRECTION_STYLE = {
     "risk": ("#f87171", "▼"),
-    "opportunity": ("#4ade80", "▲"),
     "mixed": ("#fbbf24", "◆"),
+    "opportunity": ("#4ade80", "▲"),
 }
+_DIR_PRIORITY = {"risk": 0, "mixed": 1, "opportunity": 2}
+_MAX_EMAIL_TICKERS = 8
 
 
 def _more_headlines(row: Dict[str, Any]) -> str:
@@ -383,6 +385,85 @@ def _more_headlines(row: Dict[str, Any]) -> str:
     )
 
 
+def _group_read_throughs(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Consolidate rows sharing the same trigger, mechanism, and direction.
+
+    Dynamic capability matching can emit multiple cross-sector / per-holding
+    rows for one catalyst; merging them keeps each email slot distinct without
+    dropping any affected holding or sector.
+    """
+    buckets: Dict[tuple, List[Dict[str, Any]]] = {}
+    order: List[tuple] = []
+    for r in rows:
+        key = (
+            str(r.get("trigger") or "").strip().lower(),
+            str(r.get("mechanism") or "").strip().lower(),
+            str(r.get("direction") or "").strip().lower(),
+        )
+        if key not in buckets:
+            buckets[key] = []
+            order.append(key)
+        buckets[key].append(r)
+
+    grouped: List[Dict[str, Any]] = []
+    for key in order:
+        grp = buckets[key]
+        if len(grp) == 1:
+            row = dict(grp[0])
+            row["_sectors"] = (
+                [str(row.get("sector") or "").strip()] if row.get("sector") else []
+            )
+            grouped.append(row)
+            continue
+
+        rep = max(grp, key=lambda x: float(x.get("weight") or 0.0))
+        sectors = list(
+            dict.fromkeys(
+                str(x.get("sector") or "").strip() for x in grp if x.get("sector")
+            )
+        )
+        tickers = sorted(
+            {
+                str(t).strip().upper()
+                for x in grp
+                for t in (x.get("tickers") or [])
+                if str(t).strip()
+            }
+        )
+        chains = [list(x.get("chain") or []) for x in grp]
+        if len({tuple(c) for c in chains}) == 1:
+            merged_chain = chains[0]
+        else:
+            prefix: List[str] = []
+            for steps in zip(*chains):
+                if len(set(steps)) == 1:
+                    prefix.append(steps[0])
+                else:
+                    break
+            sec_words = ", ".join(s.replace("_", " ") for s in sectors[:4])
+            merged_chain = prefix + [
+                f"Reaches {len(tickers)} matched holding(s) across "
+                f"{sec_words or 'multiple sectors'}"
+            ]
+
+        strength_note = ""
+        for cand in grp:
+            if cand.get("strength_note"):
+                strength_note = str(cand["strength_note"])
+                break
+
+        merged = dict(rep)
+        merged["tickers"] = tickers
+        merged["chain"] = merged_chain
+        merged["weight"] = max(float(x.get("weight") or 0.0) for x in grp)
+        merged["headline_count"] = max(int(x.get("headline_count") or 1) for x in grp)
+        if strength_note:
+            merged["strength_note"] = strength_note
+        merged["_sectors"] = sectors
+        grouped.append(merged)
+    return grouped
+
+
 def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) -> str:
     """Second-order flags, with the chain that produced them.
 
@@ -392,24 +473,48 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
     buy RAM" underneath it is an argument, and an argument can be rejected
     over breakfast without opening a browser.
 
-    Risk rows first, because an opportunity that scrolls off is a missed idea
-    and a risk that scrolls off is a missed position.
-
-    Each row says how the news travels (its transmission: demand pull,
-    competitive threat, input shock) beside the rule that found it, and, when
-    the trigger is not binding — an MoU, a lowest bid, a rumour — says so in
-    the row itself, so a soft lead is never read as a firm one.
+    Sorted by direction priority (risk -> mixed -> opportunity) and signal
+    weight, with same-trigger cross-sector hits consolidated so distinct
+    catalysts stay visible inside a compact digest.
     """
-    rows = [r for r in (read_throughs or []) if isinstance(r, dict)]
-    if not rows:
+    raw = [r for r in (read_throughs or []) if isinstance(r, dict)]
+    if not raw:
         return ""
 
-    rows = sorted(rows, key=lambda r: r.get("direction") != "risk")[:limit]
+    rows = sorted(
+        _group_read_throughs(raw),
+        key=lambda r: (
+            _DIR_PRIORITY.get(str(r.get("direction") or "").lower(), 3),
+            -float(r.get("weight") or 0.0),
+            -len(r.get("tickers") or []),
+        ),
+    )[:limit]
     blocks = []
     for row in rows:
         colour, mark = _DIRECTION_STYLE.get(row.get("direction"), ("#4ade80", "▲"))
-        sector = _esc(str(row.get("sector", "")).replace("_", " ")).title()
-        tickers = ", ".join(_esc(t) for t in (row.get("tickers") or [])[:6])
+        sectors = row.get("_sectors") or (
+            [str(row.get("sector") or "").strip()] if row.get("sector") else []
+        )
+        if len(sectors) > 1:
+            heading = _esc(f"Cross-Sector ({len(sectors)} sectors)")
+            sector_detail = ", ".join(
+                _esc(s.replace("_", " ").title()) for s in sectors[:4]
+            )
+            if len(sectors) > 4:
+                sector_detail += f" +{len(sectors) - 4} more"
+        else:
+            heading = _esc(str(row.get("sector", "")).replace("_", " ")).title()
+            sector_detail = ""
+        all_tickers = [str(t) for t in (row.get("tickers") or []) if t]
+        tickers = ", ".join(_esc(t) for t in all_tickers[:_MAX_EMAIL_TICKERS])
+        if len(all_tickers) > _MAX_EMAIL_TICKERS:
+            tickers += f" (+{len(all_tickers) - _MAX_EMAIL_TICKERS} more)"
+        if sector_detail and tickers:
+            tickers_html = (
+                f"{tickers} <span style='color:#6b7280;'>({sector_detail})</span>"
+            )
+        else:
+            tickers_html = tickers
         chain = "".join(
             f"<li style='margin-bottom:2px;'>{_esc(step)}</li>"
             for step in (row.get("chain") or [])
@@ -432,7 +537,7 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
                     margin-bottom: 14px;">
             <div style="font-size: 13px; color: #e5e7eb;">
                 <span style="color: {colour};">{mark}</span>
-                <strong>{sector}</strong>
+                <strong>{heading}</strong>
                 <span style="color: #6b7280; font-size: 11px; text-transform: uppercase;">
                     {how}</span>{unsure}
             </div>
@@ -440,7 +545,7 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
                 {_esc(row.get('trigger', ''))}{_more_headlines(row)}</p>
             <ol style="font-size: 12px; color: #d1d5db; margin: 0 0 6px 0;
                        padding-left: 18px;">{chain}</ol>
-            <p style="font-size: 12px; color: #93c5fd; margin: 0;">{tickers}</p>
+            <p style="font-size: 12px; color: #93c5fd; margin: 0;">{tickers_html}</p>
         </div>""")
 
     return _section(

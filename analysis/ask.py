@@ -424,7 +424,15 @@ def build_context(
     their margins?") keeps the holdings the first question named.
     """
     b = src["briefing"]
-    tickers, sectors = subjects(f"{question} {also}".strip(), src["watchlist"], focus)
+    tickers, sectors = subjects(question, src["watchlist"], focus)
+    if also:
+        prev_tickers, prev_sectors = subjects(also, src["watchlist"])
+        for t in prev_tickers:
+            if t not in tickers and len(tickers) < MAX_HOLDINGS:
+                tickers.append(t)
+        for s in prev_sectors:
+            if s not in sectors:
+                sectors.append(s)
     health = b.get("thesis_health") or {}
     counts: Dict[str, int] = {}
     for row in health.values():

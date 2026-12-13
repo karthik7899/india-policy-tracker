@@ -35,6 +35,7 @@ content type, record count and field names of both endpoints.
 import datetime
 import re
 from typing import Any, Dict, Iterable, List, Optional
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -217,7 +218,7 @@ def fetch_calendar(
     calendar can be told apart from an endpoint that answered with nothing.
     """
     wanted = {str(s).upper() for s in symbols or ()}
-    today = today or datetime.date.today()
+    today = today or datetime.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     window = {
         "index": "equities",
         "from_date": (today - datetime.timedelta(days=BACK_DAYS)).strftime("%d-%m-%Y"),

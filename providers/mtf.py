@@ -124,10 +124,15 @@ async def fetch_mtf_async(session, watchlist):
         rows = parse_mtf_payload(payload)
         tickers = {
             str(stock.get("ticker", "")).upper()
-            for stocks in (watchlist or {}).values()
-            for stock in stocks or []
+            for sector, stocks in (watchlist or {}).items()
+            if sector != "macro_indicators" and isinstance(stocks, list)
+            for stock in stocks
             if isinstance(stock, dict) and stock.get("ticker")
         }
+        if len(rows) >= 1000:
+            log.warning(
+                f"MTF feed returned {len(rows)} rows (limit=1000); results may be truncated."
+            )
         matched = {ticker: rows[ticker] for ticker in tickers if ticker in rows}
         log.info(
             f"MTF: {len(matched)} watchlist holding(s) matched "

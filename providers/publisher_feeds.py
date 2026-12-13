@@ -288,6 +288,11 @@ def fetch_article(url: str, get=None) -> Tuple[str, str, List[str]]:
         response = get(url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT_S)
     except Exception as e:  # noqa: BLE001 - the one request got no page
         return "failed", type(e).__name__, []
+    final_url = getattr(response, "url", None)
+    if final_url:
+        final_parts = urlparse(str(final_url))
+        if final_parts.scheme != "https" or final_parts.netloc not in hosts:
+            return "refused", "redirected off publisher host", []
     if response.status_code != 200:
         outcome = "failed" if response.status_code >= 500 else "refused"
         return outcome, f"HTTP {response.status_code}", []

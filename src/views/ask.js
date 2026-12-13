@@ -145,7 +145,7 @@ function questionsPanel(result, refresh) {
 
 export async function render(container, { payload, route, fresh = false }) {
   const params = (route && route.params) || {};
-  const focus = params.focus || "";
+  const focus = route?.focus || (params.focus ? String(params.focus).toUpperCase() : "");
   const holdings = holdingsList(payload?.watchlist);
   const result = await loadQuestions({ fresh });
 

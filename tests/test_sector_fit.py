@@ -291,3 +291,29 @@ def test_every_sector_is_searched_and_placed():
     for sector in SECTOR_METADATA:
         assert SECTOR_QUERIES.get(sector), sector
         assert sector == "macro_indicators" or sector in SECTOR_FIT, sector
+
+
+def test_capabilities_distinguish_value_chain_roles_and_yahoo_records_them():
+    from analysis.sector_fit import capabilities
+    from providers.yahoo import _parse_profile
+
+    assert capabilities("Builds naval warships and submarines at shipyard") == [
+        "shipbuilding"
+    ]
+    assert capabilities(
+        "Supplies aero engines, fighter avionics and radar systems"
+    ) == ["aero_engine", "avionics_radar"]
+    assert capabilities("Manufactures GIS switchgear and high-voltage substations") == [
+        "switchgear_grid"
+    ]
+
+    data = {}
+    _parse_profile(
+        data,
+        {
+            "industry": "Aerospace & Defense",
+            "longBusinessSummary": "Manufactures aero engines and aircraft aerostructures.",
+        },
+    )
+    assert data["yahoo_industry"] == "Aerospace & Defense"
+    assert "aero_engine" in data["capabilities"]

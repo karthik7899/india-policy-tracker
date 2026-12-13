@@ -557,10 +557,13 @@ def format_answer(
     marker or a list cannot pass one off as the workflow's.
     """
     clean = FOOTER_RE.split(text or "", maxsplit=1)[0]
+    while True:
+        stripped = re.sub(r"<!--.*?-->", "", clean, flags=re.S)
+        if stripped == clean:
+            break
+        clean = stripped
     parts = [
-        re.sub(
-            r"<!--.*?-->|</?(?:details|summary)\b[^>]*>", "", clean, flags=re.S | re.I
-        ).strip()
+        re.sub(r"</?(?:details|summary)\b[^>]*>", "", clean, flags=re.S | re.I).strip()
     ]
     items = (news or {}).get("items") or []
     if items:
@@ -709,7 +712,15 @@ def answer_follow_up(
     """
     from analysis.ask import answer
 
-    comments = _api("GET", f"/issues/{number}/comments?per_page=100") or []
+    comments = []
+    for page in range(1, 21):
+        suffix = "" if page == 1 else f"&page={page}"
+        batch = _api("GET", f"/issues/{number}/comments?per_page=100{suffix}") or []
+        if not isinstance(batch, list) or not batch:
+            break
+        comments.extend(batch)
+        if len(batch) < 100:
+            break
     history, pending = conversation(payload, comments, comment)
     ids = [i for i, _ in pending]
     if comment.get("id") not in ids:

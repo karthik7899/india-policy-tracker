@@ -133,7 +133,9 @@ async def _screener_search(session, symbol):
     the ticker: by the ticker, then by the watchlist's name for it."""
     from urllib.parse import quote
 
-    for query in [symbol, _watchlist_name(symbol)]:
+    for idx, (symbol, query) in enumerate(
+        [(symbol, symbol), (symbol, _watchlist_name(symbol))]
+    ):
         if not query:
             continue
         url = (
@@ -153,7 +155,7 @@ async def _screener_search(session, symbol):
             ctype,
             body,
             f"results={hits}",
-            _save(f"screener_search_{symbol}_{len(query)}.json", body),
+            _save(f"screener_search_{symbol}_{idx}_{len(query)}.json", body),
         )
         await asyncio.sleep(1.5)
 

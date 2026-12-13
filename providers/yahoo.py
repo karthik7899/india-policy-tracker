@@ -71,7 +71,7 @@ def _parse_profile(data, info):
     and the keyword groups its business summary carries. The summary itself
     is not kept — a paragraph per holding would bloat watchlist.json for the
     sake of a handful of words."""
-    from analysis.sector_fit import keywords
+    from analysis.sector_fit import capabilities, keywords
 
     industry = info.get("industry")
     if industry:
@@ -79,6 +79,9 @@ def _parse_profile(data, info):
     summary = info.get("longBusinessSummary")
     if summary:
         data["business_keywords"] = keywords(summary)
+        caps = capabilities(summary)
+        if caps:
+            data["capabilities"] = caps
 
 
 def _parse_targets(data, info):

@@ -882,6 +882,7 @@ td .disclose-summary { padding: 2px 0; }
   background: var(--plane);
 }
 .rt-card.rt-risk { border-left-color: var(--critical); }
+.rt-card.rt-mixed { border-left-color: var(--warning); }
 .rt-head {
   display: flex;
   flex-wrap: wrap;

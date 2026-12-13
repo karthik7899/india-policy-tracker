@@ -231,8 +231,12 @@ def update_live_stock_prices(watchlist):
     all_stocks = []
     yahoo_tickers = []
     weekly = {}
-    for sector, stocks in watchlist.items():
+    for sector, stocks in (watchlist or {}).items():
+        if sector == "macro_indicators" or not isinstance(stocks, list):
+            continue
         for stock in stocks:
+            if not isinstance(stock, dict) or not stock.get("ticker"):
+                continue
             all_stocks.append(stock)
             yahoo_tickers.append(f"{stock['ticker']}.NS")
 

@@ -59,6 +59,7 @@ alias drift is visible as itself rather than as an empty section.
 """
 
 import datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -309,7 +310,7 @@ def fetch_announcements(
     expired session rather than a dead endpoint, and only a fresh handshake
     fixes that — the transport-level retry inside _get_announcements cannot.
     """
-    today = datetime.date.today()
+    today = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     from_date = from_date or today
     to_date = to_date or today
     params = {

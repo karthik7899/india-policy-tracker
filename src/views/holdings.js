@@ -16,7 +16,7 @@
 // describing seventy holdings while the table describes nine.
 
 import { el, mount } from "../core/dom.js";
-import { num, crore, pct, bandIndex, BANDS, shortDate, sizeLabel, callLine, LLM_MARK } from "../core/format.js";
+import { num, plain, crore, pct, bandIndex, BANDS, shortDate, sizeLabel, callLine, LLM_MARK } from "../core/format.js";
 import { loadCoverage, resolve } from "../core/data.js";
 import { href } from "../core/router.js";
 import * as filters from "../core/filters.js";
@@ -234,9 +234,9 @@ export function factsList(stock, { partners = 0 } = {}) {
     ["Price", stock.price ?? "—"],
     ["Target", stock.target ?? "—"],
     ["Upside", upsideText(stock)],
-    ["P/E", sc.pe_ratio ?? "—"],
-    ["ROCE", sc.roce !== undefined ? `${sc.roce}%` : "—"],
-    ["Turnover", sc.advt_cr ? `${crore(sc.advt_cr)}/day (${sc.liquidity_band ?? "unknown"})` : "—"],
+    ["P/E", num(sc.pe_ratio) !== null ? plain(sc.pe_ratio, 1) : "—"],
+    ["ROCE", num(sc.roce) !== null ? `${plain(sc.roce, 1)}%` : "—"],
+    ["Turnover", num(sc.advt_cr) !== null ? `${crore(sc.advt_cr)}/day (${sc.liquidity_band ?? "unknown"})` : "—"],
     [
       "Delivery",
       sc.deliv_pct !== undefined && sc.deliv_pct !== null

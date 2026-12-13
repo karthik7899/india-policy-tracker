@@ -288,7 +288,14 @@ export async function render(container, { payload, route }) {
               },
               { key: "still_held", label: "Held", render: (r) => (r.still_held ? "yes" : "exited") },
             ],
-            { focus: route?.focus, view: "overview", route, empty: "No pick is old enough to judge yet." },
+            {
+              focus: route?.focus,
+              view: "overview",
+              route,
+              sortParam: "track_sort",
+              dirParam: "track_dir",
+              empty: "No pick is old enough to judge yet.",
+            },
           ),
         )
       : null,

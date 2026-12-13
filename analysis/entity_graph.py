@@ -38,7 +38,7 @@ consumer to Tier-1 vocabulary routing.
 import datetime
 import os
 import re
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from analysis.parsing import title_matches_company
 from logger import log
@@ -218,8 +218,9 @@ def harvest_partner_edges(
     try:
         holdings = [
             (s.get("ticker", ""), s.get("name", ""))
-            for stocks in (watchlist or {}).values()
-            for s in stocks or []
+            for sector, stocks in (watchlist or {}).items()
+            if sector != "macro_indicators" and isinstance(stocks, list)
+            for s in stocks
             if isinstance(s, dict) and s.get("ticker")
         ]
         existing = {_edge_key(e) for e in graph.get("edges", [])}
@@ -385,14 +386,43 @@ def apply_accepted_proposals(
             if not name or not holding:
                 continue
             evidence = (p.get("evidence") or [{}])[0]
-            edge = {
-                "src": name,
-                "dst": holding,
-                "type": "partner",
-                "evidence": str(evidence.get("headline") or "")[:160],
-                "added": today,
-                "note": "Accepted from partner proposals",
-            }
+            edge_type = str(p.get("edge_type") or "partner").strip()
+            if edge_type == "anchor_demand":
+                target = str(p.get("target") or holding.lower()).strip()
+                if not target:
+                    continue
+                edge = {
+                    "src": name,
+                    "dst": target,
+                    "type": "anchor_demand",
+                    "domain_gated": True,
+                    "evidence": str(evidence.get("headline") or "")[:160],
+                    "added": today,
+                    "note": "Accepted from anchor demand proposals",
+                }
+            elif edge_type == "supplier_customer":
+                supplier = canonical_name(
+                    str(p.get("supplier") or p.get("holding") or "").strip(), graph
+                )
+                if not supplier or supplier.lower() == name.lower():
+                    continue
+                edge = {
+                    "src": supplier,
+                    "dst": name,
+                    "type": "supplier_customer",
+                    "evidence": str(evidence.get("headline") or "")[:160],
+                    "added": today,
+                    "note": "Accepted from supply-chain proposals",
+                }
+            else:
+                edge = {
+                    "src": name,
+                    "dst": holding,
+                    "type": "partner",
+                    "evidence": str(evidence.get("headline") or "")[:160],
+                    "added": today,
+                    "note": "Accepted from partner proposals",
+                }
             if evidence.get("link"):
                 edge["link"] = evidence["link"]
             if _edge_key(edge) in existing:
@@ -643,4 +673,182 @@ def record_partner_proposals(
         )
     except Exception as e:  # noqa: BLE001 - graph growth must never break a run
         log.warning(f"Recording partner proposals failed safely: {e!r}")
+    return counts
+
+
+_SCALE_SIGNAL_RE = re.compile(
+    r"\b(?:\d+(?:\.\d+)?\s*(?:gw|mw|billion|bn|crore|cr|lakh\s+crore)|"
+    r"gigafactory|hyperscale|mega\s+project)\b|(?:rs\.?\s*\d+|\$\s*\d+)",
+    re.I,
+)
+
+
+def record_supply_chain_proposals(
+    events: List[Dict[str, Any]],
+    graph: Dict[str, Any],
+    watchlist: Optional[Dict[str, Any]] = None,
+    path: str = PROPOSALS_PATH,
+    today: str = "",
+) -> Dict[str, int]:
+    """Queue unseen external anchor_demand and supplier_customer candidates.
+
+    Runs strictly for human confirmation in the Review queue — never writes
+    directly into entity_graph.json:
+      * supplier_customer: tie_up/order_win events naming a graph entity plus an
+        unseen corporate counterparty (excluding known holdings/edges).
+      * anchor_demand: mega-scale capacity_add/order_win events in a single
+        tracked domain naming an ungraphed corporate builder as lead subject.
+    """
+    counts = {"new": 0, "seen_again": 0, "pending": 0}
+    try:
+        from analysis.counterparty import (
+            extract_counterparties,
+            extract_leading_subject,
+        )
+        from analysis.event_engine import event_clause
+
+        today = today or datetime.date.today().isoformat()
+        proposals = list(load_proposals(path))
+        by_key = {
+            (
+                str(p.get("holding", "")).upper(),
+                str(p.get("counterparty", "")).lower(),
+            ): p
+            for p in proposals
+        }
+
+        holdings = [
+            (s.get("ticker", ""), s.get("name", ""))
+            for sec, stocks in (watchlist or {}).items()
+            if sec != "macro_indicators" and isinstance(stocks, list)
+            for s in stocks
+            if isinstance(s, dict)
+        ]
+        holding_names = {t.lower() for t, _ in holdings if t} | {
+            n.lower() for _, n in holdings if n
+        }
+        known_entities = {
+            str(e.get(k) or "").lower()
+            for e in (graph or {}).get("edges", [])
+            if isinstance(e, dict)
+            for k in ("src", "dst")
+            if e.get(k)
+        }
+        existing_pairs = {
+            (
+                str(e.get("src") or "").lower(),
+                str(e.get("dst") or "").lower(),
+            )
+            for e in (graph or {}).get("edges", [])
+            if isinstance(e, dict)
+        }
+
+        def _queue(entry_base: Dict[str, Any], ev: Dict[str, Any]) -> None:
+            key = (
+                entry_base["holding"].upper(),
+                entry_base["counterparty"].lower(),
+            )
+            ev_row = {
+                "headline": str(ev.get("headline", ""))[:160],
+                "date": str(ev.get("date") or today),
+                "event_type": str(ev.get("event_type") or ""),
+                "certainty": str(ev.get("certainty") or ""),
+            }
+            if ev.get("source"):
+                ev_row["source"] = str(ev["source"])
+            if ev.get("url"):
+                ev_row["url"] = str(ev["url"])
+
+            existing = by_key.get(key)
+            if existing is not None:
+                existing["last_seen"] = today
+                seen_h = {
+                    str(r.get("headline", "")).lower()
+                    for r in existing.get("evidence", [])
+                }
+                if ev_row["headline"].lower() not in seen_h:
+                    existing.setdefault("evidence", []).append(ev_row)
+                    existing["seen_count"] = int(existing.get("seen_count") or 1) + 1
+                counts["seen_again"] += 1
+                return
+
+            item = {
+                **entry_base,
+                "proposed_as": entry_base["counterparty"],
+                "status": "pending",
+                "first_seen": today,
+                "last_seen": today,
+                "seen_count": 1,
+                "evidence": [ev_row],
+            }
+            proposals.append(item)
+            by_key[key] = item
+            counts["new"] += 1
+
+        for ev in events or []:
+            if not isinstance(ev, dict):
+                continue
+            if ev.get("certainty") not in ("completed", "announced"):
+                continue
+            if ev.get("event_type") not in ("capacity_add", "order_win", "tie_up"):
+                continue
+            if ev.get("actors"):
+                continue
+            headline = str(ev.get("headline", ""))
+            clause = event_clause(ev)
+            external = [str(x) for x in (ev.get("external") or []) if x]
+            domains = [str(d) for d in (ev.get("domains") or []) if d]
+
+            if external and ev.get("event_type") in ("tie_up", "order_win"):
+                for anchor in external:
+                    can_anchor = canonical_name(anchor, graph)
+                    cands = extract_counterparties(
+                        clause, [(can_anchor, can_anchor), *holdings]
+                    )
+                    for cp in cands:
+                        cpl = cp.lower()
+                        al = can_anchor.lower()
+                        if cpl == al or cpl in holding_names:
+                            continue
+                        if (al, cpl) in existing_pairs or (cpl, al) in existing_pairs:
+                            continue
+                        _queue(
+                            {
+                                "holding": can_anchor.upper(),
+                                "supplier": can_anchor,
+                                "edge_type": "supplier_customer",
+                                "counterparty": cp,
+                            },
+                            ev,
+                        )
+            elif (
+                not external
+                and len(domains) == 1
+                and ev.get("event_type") in ("capacity_add", "order_win")
+                and _SCALE_SIGNAL_RE.search(headline)
+            ):
+                subj = extract_leading_subject(
+                    clause, str(ev.get("phrase") or ""), holdings
+                )
+                if (
+                    subj
+                    and subj.lower() not in known_entities
+                    and subj.lower() not in holding_names
+                ):
+                    dom = domains[0]
+                    _queue(
+                        {
+                            "holding": dom.upper(),
+                            "target": dom,
+                            "edge_type": "anchor_demand",
+                            "counterparty": subj,
+                        },
+                        ev,
+                    )
+
+        counts["pending"] = sum(1 for p in proposals if p.get("status") == "pending")
+        if counts["new"] or counts["seen_again"]:
+            _save_proposals(proposals, path)
+    except Exception as e:  # noqa: BLE001 - graph growth must never break a run
+        log.warning(f"Recording supply-chain proposals failed safely: {e!r}")
     return counts

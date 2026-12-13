@@ -266,8 +266,14 @@ def probe_bhavcopy():
         for label, pattern in _BHAV_PATTERNS:
             url = pattern.format(ymd=d.strftime("%Y%m%d"), dmy=d.strftime("%d%m%y"))
             got = _get(f"{label} {d.isoformat()}", url, expect="csv")
-            # An HTML shell is a miss even though it arrived as 200.
-            if got and not got.lstrip().lower().startswith("<!doctype"):
+            # An HTML shell or binary payload is a miss even though it arrived as 200.
+            head = got.lstrip()
+            if (
+                got
+                and not url.lower().endswith(".zip")
+                and not head.startswith("PK")
+                and not head[:15].lower().startswith(("<!doctype", "<html"))
+            ):
                 print("    ^ looks like real CSV")
                 return True
     print("    no usable bhavcopy found")
@@ -296,10 +302,11 @@ def probe_shareholding():
         "https://api.bseindia.com/BseIndiaAPI/api/ShareHoldingPattern/w",
         params={"scripcode": SAMPLE_SCRIP, "qtrid": "", "Type": "EQ"},
     )
-    if got:
+    if isinstance(got, (dict, list)) and got:
         print("    ^ THIS CHANGED. BSE is serving JSON here now; re-open the")
         print("      pledge question — analysis/pledging.py has no source.")
-    return bool(got)
+        return True
+    return False
 
 
 def probe_announcements():

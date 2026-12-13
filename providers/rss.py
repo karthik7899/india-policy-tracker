@@ -11,19 +11,22 @@ analyzer = SentimentIntensityAnalyzer()
 
 def clean_news_item(entry, query_term):
     """Formats and cleans an RSS entry. Returns None if the article is older than 7 days."""
-    title = ""
-    if hasattr(entry, "title") and entry.title:
-        title = html.unescape(re.sub(r"<[^>]+>", "", entry.title)).strip()
-    elif entry.get("title"):
-        title = html.unescape(re.sub(r"<[^>]+>", "", entry.get("title"))).strip()
+    raw_title = (
+        entry.title
+        if hasattr(entry, "title") and entry.title
+        else entry.get("title", "")
+    )
+    cleaned_title = html.unescape(re.sub(r"<[^>]+>", "", str(raw_title or ""))).strip()
+    parts = cleaned_title.split(" - ")
+    title = parts[0].strip()
 
-    title = title.split(" - ")[0]
-
-    source = entry.get("source", {}).get("title", "Finance Media")
-    if " - " in entry.get("title", ""):
-        parts = entry.get("title", "").split(" - ")
-        if len(parts) > 1:
-            source = parts[-1]
+    raw_source = (entry.get("source") or {}).get("title", "Finance Media")
+    source = (
+        html.unescape(re.sub(r"<[^>]+>", "", str(raw_source or ""))).strip()
+        or "Finance Media"
+    )
+    if len(parts) > 1 and parts[-1].strip():
+        source = parts[-1].strip()
 
     link = entry.get("link", "")
 

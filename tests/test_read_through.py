@@ -1021,3 +1021,432 @@ def test_two_different_stories_about_one_input_stay_two_rows():
     )
     assert sorted(f["headline_count"] for f in flags) == [1, 1]
     assert {f["sector"] for f in flags} == {"clean_energy"}
+
+
+def _dc_ai_watchlist():
+    return {
+        "data_center_support": [
+            {"ticker": "STLTECH", "name": "Sterlite Technologies"},
+            {"ticker": "BIRLACABLE", "name": "Birla Cable"},
+            {"ticker": "POWERINDIA", "name": "Hitachi Energy India"},
+            {"ticker": "DIACABS", "name": "Diamond Power Infrastructure"},
+            {"ticker": "ANANTRAJ", "name": "Anant Raj"},
+        ],
+        "midcap_it": [
+            {"ticker": "BBOX", "name": "Black Box"},
+            {"ticker": "PERSISTENT", "name": "Persistent Systems"},
+        ],
+        "semiconductors_equipment": [
+            {"ticker": "ASMTEC", "name": "ASM Technologies"},
+            {"ticker": "AVALON", "name": "Avalon Technologies"},
+        ],
+        "manufacturing_electronics": [
+            {"ticker": "DIXON", "name": "Dixon Technologies"},
+            {"ticker": "KAYNES", "name": "Kaynes Technology"},
+        ],
+    }
+
+
+def test_adani_datacentre_deal_pulls_suppliers_and_bbox_excludes_peer():
+    """AdaniConneX data-centre deal pulls optical/power/network vendors
+    including cross-sector BBOX while isolating colocation rival ANANTRAJ."""
+    from analysis.entity_graph import load_entity_graph
+
+    graph = load_entity_graph()
+    wl = _dc_ai_watchlist()
+    ev = _event(
+        "AdaniConneX wins 500 MW AI data center order",
+        event_type="order_win",
+        phrase="wins 500 mw ai data center order",
+        domains=["data_center_support"],
+        external=["AdaniConneX"],
+        certainty="completed",
+    )
+    flags = compute_read_throughs([ev], graph, wl, today=TODAY)
+    by_mech = {(f["mechanism"], f["sector"]): f for f in flags}
+
+    pull = by_mech[("anchor_pull", "data_center_support")]
+    assert pull["direction"] == "opportunity"
+    assert set(pull["tickers"]) == {"BIRLACABLE", "DIACABS", "POWERINDIA", "STLTECH"}
+    assert "ANANTRAJ" not in pull["tickers"]
+
+    rival = by_mech[("rival_move", "data_center_support")]
+    assert rival["direction"] == "risk"
+    assert rival["tickers"] == ["ANANTRAJ"]
+
+    comp = by_mech[("component_demand", "midcap_it")]
+    assert comp["direction"] == "opportunity"
+    assert comp["tickers"] == ["BBOX"]
+    assert comp["weight"] == pytest.approx(0.85)
+
+
+def test_domain_gated_anchor_ignores_unrelated_headlines():
+    """AdaniConneX news outside data_center_support must not trigger DC read-throughs."""
+    from analysis.entity_graph import load_entity_graph
+
+    graph = load_entity_graph()
+    wl = _dc_ai_watchlist()
+    ev = _event(
+        "AdaniConneX expands green energy tie-up",
+        event_type="capacity_add",
+        phrase="expands",
+        domains=["clean_energy"],
+        external=["AdaniConneX"],
+        certainty="completed",
+    )
+    flags = compute_read_throughs([ev], graph, wl, today=TODAY)
+    assert not any(f["mechanism"] in ("anchor_pull", "component_demand") for f in flags)
+
+
+def test_neocloud_multi_hop_upstream_demand_through_nvidia():
+    """CoreWeave adding AI DC capacity walks upstream via Nvidia to semiconductor holdings."""
+    from analysis.entity_graph import load_entity_graph
+
+    graph = load_entity_graph()
+    wl = _dc_ai_watchlist()
+    ev = _event(
+        "CoreWeave adds 2 GW AI data centre capacity",
+        event_type="capacity_add",
+        phrase="adds 2 gw ai data centre capacity",
+        domains=["data_center_support"],
+        external=["CoreWeave"],
+        certainty="completed",
+    )
+    flags = compute_read_throughs([ev], graph, wl, today=TODAY)
+    upstream = [
+        f
+        for f in flags
+        if f["mechanism"] == "upstream_demand"
+        and f["sector"] == "semiconductors_equipment"
+    ]
+    assert len(upstream) == 1
+    flag = upstream[0]
+    assert flag["direction"] == "opportunity"
+    assert flag["transmission"] == "demand_pull"
+    assert flag["weight"] == pytest.approx(0.7)
+    assert "ASMTEC" in flag["tickers"]
+
+
+def test_converging_customer_surge_triggers_capacity_backpressure_and_bottleneck():
+    """Multiple downstream AI builds converging on constrained nodes emit mixed
+    capacity_pressure for makers/ecosystem and risk supply_bottleneck for buyers."""
+    from analysis.entity_graph import load_entity_graph
+
+    graph = load_entity_graph()
+    wl = _dc_ai_watchlist()
+    evs = [
+        _event(
+            "CoreWeave adds 2 GW AI data centre capacity",
+            event_type="capacity_add",
+            phrase="adds 2 gw ai data centre capacity",
+            domains=["data_center_support"],
+            external=["CoreWeave"],
+            certainty="completed",
+        ),
+        _event(
+            "Nebius builds 500 MW AI data center cluster",
+            event_type="capacity_add",
+            phrase="builds 500 mw ai data center cluster",
+            domains=["data_center_support"],
+            external=["Nebius"],
+            certainty="completed",
+        ),
+    ]
+    flags = compute_read_throughs(evs, graph, wl, today=TODAY)
+    cap = [f for f in flags if f["mechanism"] == "capacity_pressure"]
+    bot = [f for f in flags if f["mechanism"] == "supply_bottleneck"]
+
+    assert cap, "Expected capacity_pressure flags for converging customer deals"
+    assert all(f["direction"] == "mixed" for f in cap)
+    assert all(f["transmission"] == "demand_pull" for f in cap)
+    assert any(
+        f["sector"] == "semiconductors_equipment" for f in cap
+    ), "Expected Nvidia capacity pressure reaching semiconductors_equipment"
+
+    assert bot, "Expected supply_bottleneck risk flags on downstream memory buyers"
+    assert all(f["direction"] == "risk" for f in bot)
+    assert all(f["transmission"] == "input_shock" for f in bot)
+
+
+def test_airforce_aircraft_expansion_pulls_defence_cross_sector_and_engine_pressure():
+    """Air Force needing/clearing more fighter jets pulls avionics/aerostructure
+    suppliers across sectors and flags HAL/GE Aerospace engine back-pressure
+    plus supply_disruption risk when engine deliveries lag."""
+    from analysis.entity_graph import load_entity_graph
+
+    graph = load_entity_graph()
+    wl = {
+        "aerospace_defence": [
+            {"ticker": "BEL", "name": "Bharat Electronics"},
+            {"ticker": "ASTRAMICRO", "name": "Astra Microwave"},
+            {"ticker": "APOLLO", "name": "Apollo Micro Systems"},
+        ],
+        "industrial_manufacturing": [
+            {"ticker": "MTARTECH", "name": "MTAR Technologies"},
+        ],
+        "surveillance_security": [
+            {"ticker": "AEQUS", "name": "Aequs"},
+            {"ticker": "ZENTEC", "name": "Zen Technologies"},
+        ],
+    }
+    evs = [
+        _event(
+            "Indian Air Force needs 114 more Tejas and MRFA fighter jets",
+            event_type="capacity_add",
+            phrase="needs 114 more tejas and mrfa fighter jets",
+            domains=["aerospace_defence"],
+            external=["Indian Air Force"],
+            certainty="announced",
+        ),
+        _event(
+            "IAF clears procurement of 97 LCA Tejas fighter jets from HAL",
+            event_type="capacity_add",
+            phrase="clears procurement",
+            domains=["aerospace_defence"],
+            external=["Indian Air Force", "HAL"],
+            certainty="completed",
+        ),
+        _event(
+            "Tejas Mk1A deliveries hit as GE Aerospace F404 engine supplies lag",
+            event_type="supply_disruption",
+            phrase="engine supplies lag",
+            domains=["aerospace_defence"],
+            external=["GE Aerospace"],
+            direction="risk",
+            certainty="completed",
+        ),
+    ]
+    flags = compute_read_throughs(evs, graph, wl, today=TODAY)
+    by_mech = {(f["mechanism"], f["sector"]): f for f in flags}
+
+    pull = by_mech[("anchor_pull", "aerospace_defence")]
+    assert pull["direction"] == "opportunity"
+    assert set(pull["tickers"]) == {"APOLLO", "ASTRAMICRO", "BEL"}
+
+    # Cross-sector component winners
+    assert by_mech[("component_demand", "industrial_manufacturing")]["tickers"] == [
+        "MTARTECH"
+    ]
+    surv_comp_tickers = {
+        t
+        for f in flags
+        if f["mechanism"] == "component_demand"
+        and f["sector"] == "surveillance_security"
+        for t in f["tickers"]
+    }
+    assert surv_comp_tickers == {"AEQUS", "ZENTEC"}
+
+    # Capacity back-pressure on constrained engine parts & airframe programme
+    cap_sectors = {f["sector"] for f in flags if f["mechanism"] == "capacity_pressure"}
+    assert {
+        "aerospace_defence",
+        "industrial_manufacturing",
+        "surveillance_security",
+    } <= cap_sectors
+
+    # Engine delivery lag -> input bottleneck + anchor_shift risk on defence
+    assert by_mech[("supply_bottleneck", "aerospace_defence")]["direction"] == "risk"
+    assert by_mech[("anchor_shift", "aerospace_defence")]["direction"] == "risk"
+
+
+def test_second_order_adapts_automatically_when_watchlist_rotates():
+    """Holdings rotated into watchlist.json with zero entity_graph references
+    must resolve dynamically via yahoo_industry, business_keywords, and
+    capabilities — while peer RE developers and naval shipbuilders are excluded."""
+    from analysis.entity_graph import load_entity_graph
+    from analysis.sector_fit import capabilities, keywords
+
+    graph = load_entity_graph()
+    rotated_wl = {
+        "data_center_support": [
+            {
+                "ticker": "HFCLNEW",
+                "name": "HFCL Optical",
+                "yahoo_industry": "Communication Equipment",
+                "business_keywords": keywords("optical fiber cables for data center"),
+                "capabilities": capabilities("optical fiber cables for data center"),
+            },
+            {
+                "ticker": "REITDC",
+                "name": "Metro Realty Data Park",
+                "yahoo_industry": "Real Estate - Development",
+                "business_keywords": keywords(
+                    "real estate developer building data centers"
+                ),
+                "capabilities": [],
+            },
+        ],
+        "midcap_it": [
+            {
+                "ticker": "NETWEB",
+                "name": "Netweb Technologies",
+                "yahoo_industry": "Information Technology Services",
+                "business_keywords": keywords("data center integration and AI servers"),
+                "capabilities": capabilities("data center integration and AI servers"),
+            }
+        ],
+        "clean_energy": [
+            {
+                "ticker": "ABBNEW",
+                "name": "ABB Power Grids",
+                "yahoo_industry": "Electrical Equipment & Parts",
+                "business_keywords": keywords(
+                    "high-voltage switchgear and substations"
+                ),
+                "capabilities": capabilities("high-voltage switchgear and substations"),
+            }
+        ],
+        "aerospace_defence": [
+            {
+                "ticker": "HALNEW",
+                "name": "Hindustan Aero",
+                "yahoo_industry": "Aerospace & Defense",
+                "business_keywords": keywords("fighter aircraft and avionics"),
+                "capabilities": capabilities("fighter aircraft and avionics"),
+            },
+            {
+                "ticker": "COCHINNEW",
+                "name": "Cochin Naval Yard",
+                "yahoo_industry": "Aerospace & Defense",
+                "business_keywords": keywords("naval warships and shipbuilding"),
+                "capabilities": capabilities("naval warships and shipbuilding"),
+            },
+        ],
+        "industrial_manufacturing": [
+            {
+                "ticker": "DATAPATTNS",
+                "name": "Data Patterns",
+                "yahoo_industry": "Specialty Industrial Machinery",
+                "business_keywords": keywords(
+                    "defence radar systems and RF subsystems"
+                ),
+                "capabilities": capabilities("defence radar systems and RF subsystems"),
+            },
+            {
+                "ticker": "PARAS",
+                "name": "Paras Defence",
+                "yahoo_industry": "Aerospace & Defense",
+                "business_keywords": keywords("aero engines and airframes"),
+                "capabilities": capabilities("aero engines and airframes"),
+            },
+        ],
+    }
+
+    evs = [
+        _event(
+            "AdaniConneX signs 500 MW AI data center deal",
+            event_type="order_win",
+            phrase="signs 500 mw ai data center deal",
+            domains=["data_center_support"],
+            external=["AdaniConneX"],
+            certainty="completed",
+        ),
+        _event(
+            "IAF clears procurement of 97 LCA Tejas fighter jets from HAL",
+            event_type="capacity_add",
+            phrase="clears procurement",
+            domains=["aerospace_defence"],
+            external=["Indian Air Force", "HAL"],
+            certainty="completed",
+        ),
+    ]
+    flags = compute_read_throughs(evs, graph, rotated_wl, today=TODAY)
+
+    dc_pull = [
+        f
+        for f in flags
+        if f["mechanism"] == "anchor_pull" and f["sector"] == "data_center_support"
+    ]
+    assert dc_pull[0]["tickers"] == ["HFCLNEW"]
+    assert "REITDC" not in dc_pull[0]["tickers"]
+
+    comp_tickers = {
+        t for f in flags if f["mechanism"] == "component_demand" for t in f["tickers"]
+    }
+    assert {"NETWEB", "ABBNEW", "DATAPATTNS", "PARAS"} <= comp_tickers
+
+    cap_tickers = {
+        t for f in flags if f["mechanism"] == "capacity_pressure" for t in f["tickers"]
+    }
+    assert "ABBNEW" in cap_tickers
+    assert "PARAS" in cap_tickers
+    assert "COCHINNEW" not in cap_tickers
+
+    def_pull = [
+        f
+        for f in flags
+        if f["mechanism"] == "anchor_pull" and f["sector"] == "aerospace_defence"
+    ]
+    assert all("COCHINNEW" not in f["tickers"] for f in def_pull)
+    assert all("HALNEW" in f["tickers"] for f in def_pull)
+
+
+def test_email_groups_cross_sector_rows_and_orders_risk_mixed_opportunity():
+    """Same-trigger multi-sector flags merge into a single email card so distinct
+    catalysts aren't crowded out, ordered risk -> mixed -> opportunity -> weight."""
+    from emails.sections import build_read_through_html
+
+    rows = [
+        {
+            "trigger": "CoreWeave adds 2 GW AI data centre capacity",
+            "direction": "opportunity",
+            "sector": "semiconductors_equipment",
+            "mechanism": "upstream_demand",
+            "transmission": "demand_pull",
+            "weight": 0.7,
+            "tickers": ["ASMTEC", "AVALON"],
+            "chain": ["CoreWeave is adding capacity", "Nvidia supplies CoreWeave"],
+        },
+        {
+            "trigger": "AdaniConneX signs 500 MW AI data center deal",
+            "direction": "opportunity",
+            "sector": "midcap_it",
+            "mechanism": "component_demand",
+            "transmission": "demand_pull",
+            "weight": 0.85,
+            "tickers": ["BBOX", "TECHM"],
+            "chain": ["AdaniConneX buildout", "capability: BBOX"],
+        },
+        {
+            "trigger": "AdaniConneX signs 500 MW AI data center deal",
+            "direction": "opportunity",
+            "sector": "industrial_manufacturing",
+            "mechanism": "component_demand",
+            "transmission": "demand_pull",
+            "weight": 0.85,
+            "tickers": ["THERMAX", "KIRLOSENG"],
+            "chain": ["AdaniConneX buildout", "capability: THERMAX"],
+        },
+        {
+            "trigger": "IAF clears procurement of 97 LCA Tejas fighter jets from HAL",
+            "direction": "mixed",
+            "sector": "surveillance_security",
+            "mechanism": "capacity_pressure",
+            "transmission": "demand_pull",
+            "weight": 1.0,
+            "tickers": ["AEQUS"],
+            "chain": ["IAF surges on HAL", "AEQUS capacity tight"],
+        },
+        {
+            "trigger": "Indian Air Force needs more Tejas fighter jets",
+            "direction": "risk",
+            "sector": "aerospace_defence",
+            "mechanism": "supply_bottleneck",
+            "transmission": "input_shock",
+            "weight": 0.5,
+            "tickers": ["BEL", "ASTRAMICRO"],
+            "chain": ["GE F404 engine constraint"],
+        },
+    ]
+
+    html = build_read_through_html(rows, limit=4)
+    # Merged card consolidates AdaniConneX cross-sector holdings cleanly
+    assert "Cross-Sector (2 sectors)" in html
+    for tk in ("BBOX", "TECHM", "THERMAX", "KIRLOSENG", "AEQUS", "ASMTEC", "BEL"):
+        assert tk in html
+    # Ordering: risk -> mixed -> higher-weight opportunity (0.85) -> lower-weight (0.7)
+    pos_risk = html.index("Aerospace Defence")
+    pos_mixed = html.index("capacity pressure")
+    pos_opp_high = html.index("Cross-Sector (2 sectors)")
+    pos_opp_low = html.index("Semiconductors Equipment")
+    assert pos_risk < pos_mixed < pos_opp_high < pos_opp_low

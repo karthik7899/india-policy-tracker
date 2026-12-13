@@ -363,3 +363,148 @@ def test_the_stylesheet_stays_under_gmails_limit(monkeypatch):
     monkeypatch.setattr(mailer, "_STYLE_BUDGET_BYTES", 0)
     html = mailer._render_email(brief, wl, mailer._CAPS_NORMAL)
     assert ".container .s0" not in html and "style=" in html
+
+
+def test_lean_daily_retains_template_without_clutter():
+    """Lean daily email (weekly=False) keeps the core dark-card briefing and
+    triage panels while dropping redundant summary-strip banners, 30-day policy
+    bars, static sector descriptions, research tables, and raw appendices."""
+    today_iso = datetime.date.today().isoformat()
+    brief = {
+        "early_warnings": [
+            {
+                "ticker": "BHEL",
+                "name": "BHEL",
+                "sector": "Industrial Manufacturing",
+                "severity": "Critical",
+                "status": "escalated",
+                "direction": "risk",
+                "signal": "Margin pressure on thermal equipment",
+            },
+            {
+                "ticker": "VRLLOG",
+                "name": "VRL Logistics",
+                "sector": "Logistics & Capital Goods",
+                "severity": "High",
+                "status": "new",
+                "direction": "opportunity",
+                "signal": "Buyback tender & FII accumulation",
+            },
+            {
+                "ticker": "CYB",
+                "name": "Cyber Sec Inc",
+                "sector": "Cybersecurity",
+                "severity": "High",
+                "status": "new",
+                "direction": "opportunity",
+                "signal": "Order win",
+            },
+        ],
+        "read_throughs": [
+            {
+                "trigger": "AdaniConneX signs 500 MW AI data center deal",
+                "direction": "opportunity",
+                "sector": "data_center_support",
+                "mechanism": "anchor_pull",
+                "transmission": "demand_pull",
+                "weight": 1.0,
+                "tickers": ["POWERINDIA", "STLTECH"],
+                "chain": ["AdaniConneX won order", "Pulls data center vendors"],
+            }
+        ],
+        "policy_impacts": [
+            {
+                "headline": "CERT-In mandate boosts domestic cyber spend",
+                "status": "in_force",
+                "strength": "hard",
+                "date": today_iso,
+                "effects": [{"sector": "cybersecurity", "direction": "tailwind"}],
+            }
+        ],
+        "policy_balance": {"cybersecurity": {"tailwind": 4, "headwind": 1, "net": 3}},
+        "sector_blocks": [
+            {
+                "id": "cybersecurity",
+                "news": [
+                    {
+                        "headline": f"Headline {i}",
+                        "url": f"https://example.com/{i}",
+                        "source": "Mint",
+                        "tags": ["policy"],
+                        "confidence": "H",
+                        "affected_tickers": ["CYB"],
+                    }
+                    for i in range(5)
+                ],
+            }
+        ],
+        "corporate_agreements": [
+            {"title": "Signed MoU", "source": "BSE", "date": today_iso}
+        ],
+        "margin_of_safety": [
+            {
+                "ticker": "CYB",
+                "name": "Cyber Sec Inc",
+                "price": "150",
+                "is_defensive_pass": True,
+            }
+        ],
+        "buffett_valuation": [
+            {
+                "ticker": "CYB",
+                "moat_status": "Wide",
+                "owner_earnings": 500,
+                "passed_retained_test": True,
+            }
+        ],
+        "cybersecurity": [
+            {"title": "New Cyber Law", "source": "PIB", "date": today_iso}
+        ],
+        # Only routine notice here — _feed_rows filters it out, so no empty card appears
+        "big_cap_industries": [
+            {"title": "Board meeting intimation", "source": "BSE", "date": today_iso}
+        ],
+    }
+    watchlist = {
+        "cybersecurity": [
+            {
+                "ticker": "CYB",
+                "name": "Cyber Sec Inc",
+                "price": "150.00",
+                "screener": {"pe_ratio": 25.0, "valuation_alerts": ["High P/E"]},
+            }
+        ],
+        "data_center_support": [
+            {
+                "ticker": "POWERINDIA",
+                "name": "Hitachi Energy India",
+                "price": "12000.00",
+            }
+        ],
+    }
+
+    daily_html = build_html_email(brief, watchlist, weekly=False)
+    weekly_html = build_html_email(brief, watchlist, weekly=True)
+
+    # Retains template visual shell + high-signal triage cards + multi-sector summary
+    assert "India Policy &amp; Growth Sector Brief" in daily_html
+    assert "Read-throughs" in daily_html
+    assert "Policy Direction" in daily_html
+    assert "Sector Summary" in daily_html
+    assert "Industrial Manufacturing" in daily_html
+    assert "Logistics &amp; Capital Goods" in daily_html
+    assert "Margin pressure on thermal equipment" in daily_html
+    assert "Buyback tender &amp; FII accumulation" in daily_html
+    assert "POWERINDIA" in daily_html
+    # Empty sector card must be omitted cleanly when _feed_rows drops all items
+    assert '<span class="sector-icon">🏛️</span>' not in daily_html
+    # Drops redundant banners, slow 30-day tables, static descriptions, and appendices
+    assert '<div class="summary-strip"' not in daily_html
+    assert "Policy by Sector (30 days)" not in daily_html
+    assert "Core Value Investing Matrix" not in daily_html
+    assert "Corporate Agreements &amp; Partnerships" not in daily_html
+    # Sector block headlines trimmed to daily limit (<=2), with dashboard overflow link
+    assert "Headline 0" in daily_html and "Headline 1" in daily_html
+    assert "Headline 4" not in daily_html
+    assert "+ 3 more on the" in daily_html
+    assert len(daily_html.encode()) < len(weekly_html.encode())

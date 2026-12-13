@@ -112,7 +112,14 @@ function policyReadThroughPanel(b, policyFeed, labels) {
         "div",
         { class: "rt-stack" },
         readThroughs.slice(0, 5).map((r) => {
-          const dir = r.direction === "risk" ? "risk" : "opp";
+          const dir =
+            r.direction === "risk"
+              ? "risk"
+              : r.direction === "mixed"
+                ? "mixed"
+                : "opp";
+          const mark =
+            r.direction === "risk" ? "▼" : r.direction === "mixed" ? "◆" : "▲";
           const sectorName = labels?.[r.sector]?.label || String(r.sector || "").replace(/_/g, " ");
           const how = [transmissionLabel(r.transmission), r.mechanism?.replace(/_/g, " ")].filter(Boolean).join(" · ");
           const soft = strengthLabel(r);
@@ -122,7 +129,7 @@ function policyReadThroughPanel(b, policyFeed, labels) {
             el(
               "div",
               { class: "rt-head" },
-              el("strong", {}, `${r.direction === "risk" ? "▼" : "▲"} ${sectorName}`),
+              el("strong", {}, `${mark} ${sectorName}`),
               how ? el("span", { class: "rt-how" }, how) : null,
               soft ? el("span", { class: "pill pill-warning" }, soft) : null,
             ),

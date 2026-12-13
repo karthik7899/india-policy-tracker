@@ -17,6 +17,8 @@ export function mountSearch(host, payload) {
   const index = buildIndex(payload);
   const listId = "app-search-results";
   const input = el("input", {
+    id: "app-search-input",
+    name: "q",
     type: "search",
     class: "app-search-input",
     placeholder: "Search a company or sector",
