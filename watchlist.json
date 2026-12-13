@@ -187,10 +187,14 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "avionics_radar",
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "ASTRAMICRO",
@@ -375,10 +379,13 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "avionics_radar"
+      ]
     },
     {
       "ticker": "BDL",
@@ -388,9 +395,9 @@
       "rating": "Buy",
       "revenue_growth": "+45.1%",
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "-14.9%",
       "analyst_count": 17,
@@ -552,7 +559,10 @@
         ]
       },
       "fundamental_value": 71.2,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "shipbuilding"
+      ]
     },
     {
       "ticker": "APOLLO",
@@ -566,9 +576,9 @@
       "revenue_growth": "+72.3%",
       "yahoo_industry": "Aerospace & Defense",
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+50.0%",
       "target_median": "505.00",
@@ -733,7 +743,10 @@
       },
       "fundamental_value": 91.7,
       "estimate_method": "Analyst Consensus",
-      "rec_score": 1.2
+      "rec_score": 1.2,
+      "capabilities": [
+        "avionics_radar"
+      ]
     },
     {
       "ticker": "GRSE",
@@ -752,9 +765,9 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+11.8%",
       "target_median": "2709.50",
@@ -910,7 +923,11 @@
         ]
       },
       "fundamental_value": 1729.8,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "aero_engine",
+        "shipbuilding"
+      ]
     }
   ],
   "banking_financials": [
@@ -1065,9 +1082,9 @@
       "yahoo_industry": "Banks - Regional",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -1220,9 +1237,9 @@
       "yahoo_industry": "Banks - Regional",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -1377,9 +1394,9 @@
       "yahoo_industry": "Banks - Regional",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -1394,9 +1411,9 @@
       "revenue_growth": "+21.1%",
       "yahoo_industry": "Banks - Regional",
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+39.0%",
       "target_median": "1600.00",
@@ -1550,9 +1567,9 @@
       "revenue_growth": "+36.4%",
       "yahoo_industry": "Banks - Regional",
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+45.5%",
       "target_median": "375.00",
@@ -1850,8 +1867,9 @@
         "momentum_score": 8,
         "confidence": "High",
         "reasons": [
+          "Government Contract/MoU [immaterial, 1.4% of revenue]: Reliance agrees to pay Centre Rs 16,371 crore to settle KG-D6 gas dispute",
+          "Government Contract/MoU: Reliance Industries Says Settlement Agreement Has Been Executed Between Co, India Govt",
           "Government Contract/MoU: India's Defence Strength Powering National Security through Self-Reliance",
-          "Government Contract/MoU: Badr MoU: Search for Defence Self-Reliance in West Asia",
           "Strong revenue growth (TTM +19.9%)",
           "Operating Margin Expansion (+2.0%)",
           "Liquid (Rs 2279 Cr traded daily)",
@@ -1872,9 +1890,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -2054,10 +2072,13 @@
         "security"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "ADANIPOWER",
@@ -2240,9 +2261,9 @@
         "thermal"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -2261,9 +2282,9 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+23.0%",
       "target_median": "2455.00",
@@ -2444,9 +2465,9 @@
       "revenue_growth": "+43.6%",
       "yahoo_industry": "Oil & Gas Refining & Marketing",
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+203.1%",
       "target_median": "197.50",
@@ -2629,9 +2650,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+48.3%",
       "target_median": "415.00",
@@ -2980,11 +3001,14 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
-      "thesis_broken_runs": 4
+      "thesis_broken_runs": 5,
+      "capabilities": [
+        "semiconductor_fab"
+      ]
     },
     {
       "ticker": "UTLSOLAR",
@@ -3141,11 +3165,14 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
-      "fundamental_value": 153.7
+      "fundamental_value": 153.7,
+      "capabilities": [
+        "dc_cooling_power"
+      ]
     },
     {
       "ticker": "EMMVEE",
@@ -3162,9 +3189,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+37.7%",
       "target_median": "385.00",
@@ -3348,9 +3375,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+43.9%",
       "target_median": "5296.00",
@@ -3489,7 +3516,10 @@
         ]
       },
       "estimate_method": "Analyst Consensus",
-      "fundamental_value": 723.3
+      "fundamental_value": 723.3,
+      "capabilities": [
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "PREMIERENE",
@@ -3507,9 +3537,9 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+29.8%",
       "target_median": "1050.00",
@@ -3674,7 +3704,10 @@
         ]
       },
       "fundamental_value": 944.3,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "switchgear_grid"
+      ]
     }
   ],
   "cybersecurity": [
@@ -3859,9 +3892,9 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -4036,9 +4069,9 @@
         "security"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:23+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     }
   ],
@@ -4224,10 +4257,14 @@
         "data_centre"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "dc_integration",
+        "optical_fiber"
+      ]
     },
     {
       "ticker": "ANANTRAJ",
@@ -4404,9 +4441,9 @@
         "data_centre"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -4581,11 +4618,14 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
-      "upside_capped": "cap"
+      "upside_capped": "cap",
+      "capabilities": [
+        "optical_fiber"
+      ]
     },
     {
       "ticker": "DIACABS",
@@ -4764,10 +4804,14 @@
       ],
       "upside_capped": "floor",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "power_cables",
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "POWERINDIA",
@@ -4786,9 +4830,9 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+20.5%",
       "analyst_count": 21,
@@ -4944,7 +4988,10 @@
         ]
       },
       "fundamental_value": 6539.6,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "switchgear_grid"
+      ]
     }
   ],
   "fmcg": [
@@ -5130,9 +5177,9 @@
       "yahoo_industry": "Beverages - Non-Alcoholic",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -5311,9 +5358,9 @@
       "yahoo_industry": "Packaged Foods",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -5493,9 +5540,9 @@
       "yahoo_industry": "Tobacco",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -5507,9 +5554,9 @@
       "revenue_growth": "+64.4%",
       "yahoo_industry": "Beverages - Non-Alcoholic",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+56.1%",
       "business_keywords": [],
@@ -5682,9 +5729,9 @@
       "revenue_growth": "+35.7%",
       "yahoo_industry": "Farm Products",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "business_keywords": [],
       "screener": {
@@ -5837,7 +5884,10 @@
           "Avoid / High Risk"
         ]
       },
-      "estimate_method": "No Estimate"
+      "estimate_method": "No Estimate",
+      "capabilities": [
+        "switchgear_grid"
+      ]
     }
   ],
   "healthcare_hospitals": [
@@ -6021,9 +6071,9 @@
       "yahoo_industry": "Medical Care Facilities",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -6038,9 +6088,9 @@
       "revenue_growth": "+73.0%",
       "yahoo_industry": "Medical Care Facilities",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+16.5%",
       "target_median": "2375.00",
@@ -6186,11 +6236,12 @@
         "pe_vs_peers": "22% below peers"
       },
       "score": {
-        "overall_score": 5,
+        "overall_score": 8,
         "fundamental_score": 1,
-        "momentum_score": 4,
+        "momentum_score": 7,
         "confidence": "High",
         "reasons": [
+          "Capacity/Product Launch: Author Unveils Book On NH 4,000-Foot Mountain Peaks",
           "Policy Notification: Effective Date of the Scheme of Arrangement between NH Integrated Care Private Limited (WOS) and Narayana Hrudayalaya Limited and their respective Shareholders and Creditors",
           "Strong revenue growth (TTM +72.3%)",
           "Operating Margin Expansion (+2.0%)",
@@ -6223,9 +6274,9 @@
       "revenue_growth": "+136.3%",
       "yahoo_industry": "Medical Care Facilities",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+49.8%",
       "target_median": "862.50",
@@ -6405,9 +6456,9 @@
       "revenue_growth": "+33.6%",
       "yahoo_industry": "Medical Care Facilities",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+39.2%",
       "target_median": "1700.00",
@@ -6591,9 +6642,9 @@
       "revenue_growth": "+20.8%",
       "yahoo_industry": "Medical Care Facilities",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+31.9%",
       "target_median": "10215.00",
@@ -6946,11 +6997,11 @@
       "business_keywords": [],
       "fundamental_value": 143.8,
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:35+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
-      "thesis_broken_runs": 31
+      "thesis_broken_runs": 32
     },
     {
       "ticker": "LEMONTREE",
@@ -7133,9 +7184,9 @@
       "yahoo_industry": "Lodging",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -7149,9 +7200,9 @@
       "revenue_growth": "+32.6%",
       "yahoo_industry": "Lodging",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+20.4%",
       "analyst_count": 19,
@@ -7328,9 +7379,9 @@
       "revenue_growth": "+25.6%",
       "yahoo_industry": "Resorts & Casinos",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+50.0%",
       "target_median": "215.00",
@@ -7498,9 +7549,9 @@
       "revenue_growth": "+16.1%",
       "yahoo_industry": "Lodging",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+19.8%",
       "target_median": "380.50",
@@ -7851,10 +7902,13 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "dc_cooling_power"
+      ]
     },
     {
       "ticker": "KIRLOSENG",
@@ -8040,10 +8094,13 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "dc_cooling_power"
+      ]
     },
     {
       "ticker": "ELGIEQUIP",
@@ -8226,9 +8283,9 @@
       "yahoo_industry": "Specialty Industrial Machinery",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -8413,10 +8470,13 @@
         "defence"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "aero_engine"
+      ]
     },
     {
       "ticker": "ZETWERK",
@@ -8435,9 +8495,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "target_median": "240.00",
       "target_high": "253.00",
@@ -8575,7 +8635,10 @@
           "Hold / Monitor"
         ]
       },
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "switchgear_grid"
+      ]
     }
   ],
   "logistics_heavy_capital": [
@@ -8764,11 +8827,11 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
-      "thesis_broken_runs": 31
+      "thesis_broken_runs": 32
     },
     {
       "ticker": "TVSSCS",
@@ -8947,9 +9010,9 @@
       ],
       "upside_capped": "floor",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -8963,9 +9026,9 @@
       "revenue_growth": "+14.5%",
       "yahoo_industry": "Integrated Freight & Logistics",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+25.3%",
       "analyst_count": 5,
@@ -9146,9 +9209,9 @@
       "revenue_growth": "+19.8%",
       "yahoo_industry": "Integrated Freight & Logistics",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "target_median": "537.50",
       "target_high": "600.00",
@@ -9329,9 +9392,9 @@
       "revenue_growth": "+19.7%",
       "yahoo_industry": "Trucking",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+106.7%",
       "target_median": "417.50",
@@ -9513,14 +9576,6 @@
         "roce": "N/A",
         "roe": "N/A",
         "isin": "INF769K01IB1",
-        "week52_low": 144.2,
-        "week52_high": 169.61,
-        "pct_above_low": 14.32,
-        "advt_cr": 1.33,
-        "liquidity_band": "thin",
-        "sessions": 22,
-        "days_to_exit_1cr": 3.7,
-        "days_to_exit_5cr": 18.7,
         "deliv_pct": 44.04,
         "delivery_band": "mixed",
         "series": "EQ",
@@ -9528,7 +9583,7 @@
       },
       "_fetched": {
         "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00"
+        "screener": "2026-12-13T12:14:02+00:00"
       }
     }
   ],
@@ -9714,9 +9769,9 @@
       "yahoo_industry": "Consumer Electronics",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -9878,8 +9933,8 @@
         "momentum_score": 8,
         "confidence": "High",
         "reasons": [
+          "Government Contract/MoU: Vishay Intertechnology to form semiconductor joint venture with Kaynes Technology in India",
           "Government Contract/MoU: Vishay Intertechnology to form semiconductor joint venture with Kaynes Technology in India By Investing.com",
-          "Government Contract/MoU: Kaynes Technology incorporates wholly owned subsidiary in Saudi Arabia",
           "Strong revenue growth (TTM +22.2%)",
           "Liquid (Rs 497 Cr traded daily)",
           "FII Accumulation (+0.26%)",
@@ -9902,9 +9957,9 @@
         "defence"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -10090,10 +10145,13 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "SYRMA",
@@ -10276,10 +10334,13 @@
         "defence"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "switchgear_grid"
+      ]
     },
     {
       "ticker": "PGEL",
@@ -10293,9 +10354,9 @@
       "revenue_growth": "+42.5%",
       "yahoo_industry": "Electronic Components",
       "_fetched": {
-        "price": "2026-12-12T18:44:24+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+422.2%",
       "target_median": "680.00",
@@ -10648,9 +10709,9 @@
       "yahoo_industry": "Information Technology Services",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -10834,9 +10895,9 @@
         "security"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -11021,9 +11082,9 @@
       "yahoo_industry": "Health Information Services",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -11204,9 +11265,9 @@
       "yahoo_industry": "Software - Infrastructure",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -11390,9 +11451,9 @@
         "footwear"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "fundamental_value": 194.1
     },
@@ -11573,9 +11634,9 @@
         "security"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -11595,9 +11656,9 @@
         "security"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+25.8%",
       "target_median": "1080.50",
@@ -11765,7 +11826,10 @@
       },
       "fundamental_value": 190.5,
       "estimate_method": "Analyst Consensus",
-      "rec_score": 1.5
+      "rec_score": 1.5,
+      "capabilities": [
+        "optical_fiber"
+      ]
     },
     {
       "ticker": "TECHM",
@@ -11782,9 +11846,9 @@
         "data_centre"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+32.5%",
       "target_median": "950.00",
@@ -11952,7 +12016,10 @@
         ]
       },
       "fundamental_value": 150.7,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "dc_integration"
+      ]
     }
   ],
   "semiconductors_equipment": [
@@ -12124,9 +12191,9 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:26+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "fundamental_value": 1386.4,
       "upside_capped": "floor"
@@ -12145,9 +12212,9 @@
         "semiconductor"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+59.2%",
       "analyst_count": 17,
@@ -12317,7 +12384,11 @@
         ]
       },
       "fundamental_value": 537.7,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "semiconductor_fab",
+        "switchgear_grid"
+      ]
     }
   ],
   "sports_athleisure": [
@@ -12504,9 +12575,9 @@
         "footwear"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -12661,6 +12732,7 @@
         "momentum_score": 8,
         "confidence": "High",
         "reasons": [
+          "Capacity/Product Launch: Prime Video unveils first-look ‘Off Campus’ S2, sets April 2027 premiere",
           "Policy Notification: Grant of 43955 Options",
           "Policy Notification: Campus Activewear Limited Q2 and H1FY27 performance Sustained Double-Digit Volume Growth with Stronger Profit Growth",
           "High Return on Capital (ROCE: 31.8%)",
@@ -12684,9 +12756,9 @@
         "footwear"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -12800,7 +12872,7 @@
         "dii_change": 0.0,
         "accounts": "consolidated",
         "isin": "INE761H01022",
-        "week52_low": 29856.09,
+        "week52_low": 29856.1,
         "week52_high": 42359.73,
         "pct_above_low": 5.42,
         "advt_cr": 168.32,
@@ -12855,9 +12927,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "fundamental_value": 3657.8
     },
@@ -13028,9 +13100,9 @@
         "renewable"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "fundamental_value": 40.0
     },
@@ -13046,9 +13118,9 @@
       "revenue_growth": "+5.3%",
       "yahoo_industry": "Apparel Manufacturing",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+7.5%",
       "target_median": "620.00",
@@ -13402,9 +13474,9 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -13565,8 +13637,8 @@
         "momentum_score": 8,
         "confidence": "High",
         "reasons": [
+          "Government Contract/MoU: ideaForge Technology ESG Score 65 Good Rating CFC Finlease",
           "Government Contract/MoU: ideaForge Technology Promoter Vipul Joshi Pledges 3,70,370 Equity Shares Under SEBI Regulation 31",
-          "Government Contract/MoU: ideaForge Technology to host investor meetings at JM Financial conference",
           "Strong revenue growth (TTM +263.5%)",
           "Operating Margin Expansion (+15.2%)",
           "Liquid (Rs 45 Cr traded daily)",
@@ -13589,9 +13661,9 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "fundamental_value": 36.0
     },
@@ -13776,10 +13848,13 @@
         "surveillance"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
-      }
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
+      },
+      "capabilities": [
+        "combat_simulation"
+      ]
     },
     {
       "ticker": "OPTIEMUS",
@@ -13959,9 +14034,9 @@
       "estimate_method": "Fundamental Estimate",
       "upside_capped": "floor",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -13976,9 +14051,9 @@
       "revenue_growth": "+45.3%",
       "yahoo_industry": "Aerospace & Defense",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:36+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "target_median": "268.50",
       "target_high": "444.00",
@@ -14319,9 +14394,9 @@
       "yahoo_industry": "Apparel Manufacturing",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -14481,8 +14556,8 @@
         "momentum_score": 8,
         "confidence": "High",
         "reasons": [
+          "Government Contract/MoU: Arvind Ltd incorporates two new subsidiaries in Dec 2026",
           "Government Contract/MoU: Arvind Ltd senior management to meet PL Capital on Dec 14",
-          "Government Contract/MoU: Arvind Ltd Reports 44% Rise in Q2 Net Profit on Strong Advanced Materials Growth",
           "Strong revenue growth (TTM +19.1%)",
           "Liquid (Rs 27 Cr traded daily)",
           "DII Accumulation (+3.97%)"
@@ -14504,9 +14579,9 @@
         "defence"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -14682,9 +14757,9 @@
       "business_keywords": [],
       "upside_capped": "floor",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -14701,9 +14776,9 @@
         "defence"
       ],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+261.0%",
       "analyst_count": 1,
@@ -14839,12 +14914,13 @@
         "pe_vs_peers": "37% above peers"
       },
       "score": {
-        "overall_score": 2,
+        "overall_score": 6,
         "fundamental_score": -2,
-        "momentum_score": 4,
+        "momentum_score": 8,
         "confidence": "High",
         "reasons": [
           "Government Contract/MoU: Kusumgar profit rises to Rs 40.60 crore in September quarter",
+          "Policy Notification: Kusumgar Share Price, Stock Price Today",
           "High Return on Capital (ROCE: 23.8%)",
           "High Return on Equity (ROE: 25.9%)",
           "Wide Economic Moat (Sustained Margin Expansion)"
@@ -14856,7 +14932,7 @@
           "Hyper-Growth Reality Check (P/E > 30 & revenue growth decelerating)"
         ],
         "recommendations": [
-          "Avoid / High Risk"
+          "Hold / Monitor"
         ]
       },
       "estimate_method": "Analyst Consensus",
@@ -14875,9 +14951,9 @@
       "revenue_growth": "+33.0%",
       "yahoo_industry": "Textile Manufacturing",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+86.3%",
       "target_median": "917.50",
@@ -15045,7 +15121,10 @@
         ]
       },
       "fundamental_value": 386.9,
-      "estimate_method": "Analyst Consensus"
+      "estimate_method": "Analyst Consensus",
+      "capabilities": [
+        "aero_engine"
+      ]
     }
   ],
   "real_estate": [
@@ -15208,7 +15287,7 @@
         "reasons": [
           "Government Contract/MoU: Godrej Properties Expands Footprint with 31-Acre Land Acquisition for Residential Plots in Indore",
           "Capacity/Product Launch: Godrej Properties unveils the Pune edition of The Elevated Living Edit",
-          "Policy Notification: Godrej Properties (NSE:GODREJPROP) Adds ₹6,000 Crore Mumbai Luxury Housing Project",
+          "Policy Notification: Godrej Properties: Telangana residential expansion",
           "Strong revenue growth (TTM +50.0%)",
           "Operating Margin Expansion (+34.0%)",
           "Liquid (Rs 153 Cr traded daily)",
@@ -15226,9 +15305,9 @@
       "yahoo_industry": "Real Estate - Development",
       "business_keywords": [],
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       }
     },
     {
@@ -15243,9 +15322,9 @@
       "revenue_growth": "+17.6%",
       "yahoo_industry": "Real Estate - Development",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "earnings_growth": "+28.6%",
       "target_median": "1388.00",
@@ -15422,9 +15501,9 @@
       "revenue_growth": "+60.3%",
       "yahoo_industry": "Real Estate - Development",
       "_fetched": {
-        "price": "2026-12-12T18:44:25+00:00",
-        "screener": "2026-12-12T18:45:51+00:00",
-        "run": "2026-12-12T18:46:10+00:00"
+        "price": "2026-12-13T12:12:37+00:00",
+        "screener": "2026-12-13T12:14:02+00:00",
+        "run": "2026-12-13T12:14:38+00:00"
       },
       "business_keywords": [],
       "screener": {

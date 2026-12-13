@@ -74,6 +74,26 @@
       ]
     },
     {
+      "holding": "BOEING",
+      "supplier": "Boeing",
+      "edge_type": "supplier_customer",
+      "counterparty": "Airbus",
+      "proposed_as": "Airbus",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "Airbus lands $24bn order with flydubai as it takes on US rival Boeing in the Middle East",
+          "date": "2026-12-09",
+          "event_type": "order_win",
+          "certainty": "completed",
+          "source": "TheBusinessDesk.com"
+        }
+      ]
+    },
+    {
       "holding": "CAPILLARY",
       "counterparty": "Bilt",
       "proposed_as": "Bilt",
@@ -138,6 +158,66 @@
       ]
     },
     {
+      "holding": "DRDO",
+      "supplier": "DRDO",
+      "edge_type": "supplier_customer",
+      "counterparty": "MKU",
+      "proposed_as": "MKU",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "MKU ltd secures DRDO development order for long-range thermal camera",
+          "date": "2026-12-03",
+          "event_type": "order_win",
+          "certainty": "completed",
+          "source": "Business Standard"
+        }
+      ]
+    },
+    {
+      "holding": "GOOGLE",
+      "supplier": "Google",
+      "edge_type": "supplier_customer",
+      "counterparty": "Farm Bureau",
+      "proposed_as": "Farm Bureau",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "Google announces partnership with Farm Bureau to support on-farm tech",
+          "date": "2026-12-10",
+          "event_type": "tie_up",
+          "certainty": "completed",
+          "source": "Iowa Capital Dispatch"
+        }
+      ]
+    },
+    {
+      "holding": "GOOGLE",
+      "supplier": "Google",
+      "edge_type": "supplier_customer",
+      "counterparty": "Gemini",
+      "proposed_as": "Gemini",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "Google Expands Andhra Pradesh Partnership with Gemini-Powered Healthcare AI Training at KGH",
+          "date": "2026-12-02",
+          "event_type": "tie_up",
+          "certainty": "completed",
+          "source": "Digital Health News"
+        }
+      ]
+    },
+    {
       "holding": "GRSE",
       "counterparty": "L&T",
       "proposed_as": "L&T",
@@ -170,6 +250,26 @@
       ]
     },
     {
+      "holding": "NVIDIA",
+      "supplier": "Nvidia",
+      "edge_type": "supplier_customer",
+      "counterparty": "SpaceX",
+      "proposed_as": "SpaceX",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+          "date": "2026-12-01",
+          "event_type": "tie_up",
+          "certainty": "completed",
+          "source": "NVIDIA Newsroom"
+        }
+      ]
+    },
+    {
       "holding": "POWERINDIA",
       "counterparty": "Goldman Sachs",
       "proposed_as": "Goldman Sachs",
@@ -182,6 +282,26 @@
           "date": "2026-11-16",
           "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdmZSakdHUGo5emNZdjhiWWNLMS1fd1JpOGNXUzM1UXpraXl3aXY0SEo0dVhVMUFhVHBoZERqOGg5ejlTZTRQeWlfLUUtZjlLZnAzY1JIa3VIdXBwcGJmcFhFRXpKbERsTkNTWlo4dkdZNnZPa1FjTVBMUlZMczZ2dVlIbFBZYndvX0EyMXpPOEJNQnVIR2JKZm5acy15OGVYTXlTVXgyM08zaXlUbEdjbzZib24wNUt1Rk1jTnNtOUx6dGZHdFE?oc=5",
           "source": "Business Upturn"
+        }
+      ]
+    },
+    {
+      "holding": "SPACEX",
+      "supplier": "SpaceX",
+      "edge_type": "supplier_customer",
+      "counterparty": "NVIDIA",
+      "proposed_as": "NVIDIA",
+      "status": "pending",
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+          "date": "2026-12-01",
+          "event_type": "tie_up",
+          "certainty": "completed",
+          "source": "NVIDIA Newsroom"
         }
       ]
     },
