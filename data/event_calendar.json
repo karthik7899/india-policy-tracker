@@ -1,9 +1,20 @@
 {
   "value": {
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-14",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
+      {
+        "ticker": "ELGIEQUIP",
+        "date": "2026-12-14",
+        "kind": "outcome",
+        "title": "Board meeting held",
+        "detail": "Elgi Equipments Limited has informed the Exchange regarding Outcome of Board Meeting held on December 14, 2026.",
+        "source": "NSE filing",
+        "link": "https://nsearchives.nseindia.in/corporate/ELGIEQUIP_14122026110157_Intimation_CFO_SMP.pdf",
+        "name": "Elgi Equipments",
+        "sector": "industrial_manufacturing"
+      },
       {
         "ticker": "COFORGE",
         "date": "2027-01-22",
@@ -57,11 +68,11 @@
     },
     "sources": {
       "nse": {
-        "event_calendar": 80,
+        "event_calendar": 88,
         "corporate_actions": 11
       },
       "nse_errors": [],
-      "filings": 2,
+      "filings": 3,
       "carried": 0
     }
   }
