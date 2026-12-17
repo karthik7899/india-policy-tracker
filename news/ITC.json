@@ -2,20 +2,6 @@
   "ticker": "ITC",
   "items": [
     {
-      "date": "13 Dec 2026",
-      "headline": "ITC Q2FY27 Results: Consolidated net profit falls to ₹4,229.3 crore YoY",
-      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa2hkOWctQTJGWXFHcEIxTE5lRWU5UHp3bHA5TlpEQ0llUThpYThoSzRnMVFKNUw3cVZ1Y0l4RHJlRXNkLWhNbHBBMnZxckNiMTdKVWViS0h2dW9pQ1NEbGltRjJCNFZEampoZnR2M1E3WnItOWYxZ0FoUkYybjB2Nkp3VFJpaUdSTTU5TEdQM1VkdmhXM0ZYSGhLVkRNUDR3bnItdmduLUZrOWRwVVdVX2dBZDhSbjlPODIyc0lNZUM?oc=5",
-      "source_label": "scanx.trade",
-      "event_type": "business_weakness",
-      "source_kind": "Sector news",
-      "event_tags": [
-        "business_weakness",
-        "Sector news"
-      ],
-      "confidence": "M",
-      "status": "counted"
-    },
-    {
       "date": "Tue, 15 Dec 2026 10:00:16 GMT",
       "headline": "ITC Share Price Falls as ITC Infotech Acquires 11% Stake in Happiest Minds Ahead of Merger and Listing",
       "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVkxIRlRXVFdCQVZCMHdWVG9CQjRFNDZYZ05qT2M0UkJzQ1UzSzd1QUhlZUlDck1wY1lPR3Q2cnFScm5tX3l5Y0hkOUEyaU8wQkNnOVp6bTVQZ2EwdUI3MUNqZTYxcERpNGtEZmx4VmNNcTl2dVllelB6MmNsakFkT0FSQzg1NXN1SkNOQ1FuMVpqSGJPS21uVEdQQmRrNWw5NjhYSEYwclFkVnpjR0stR1FYaHBtaUoyaGE5ckwzaHlnUElIYWJuT0ljSHR5UHdjSzZWSWlXdUFjY2FNdU1TbQ?oc=5",
@@ -68,7 +54,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (127 days old)"
+      "exclusion_reason": "aged >120d (128 days old)"
     },
     {
       "date": "Sun, 28 Jun 2026 13:31:13 GMT",
@@ -82,7 +68,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (171 days old)"
+      "exclusion_reason": "aged >120d (172 days old)"
     },
     {
       "date": "Tue, 01 Sep 2026 07:00:00 GMT",
@@ -135,7 +121,20 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (163 days old)"
+      "exclusion_reason": "aged >120d (164 days old)"
+    },
+    {
+      "date": "17 Dec 2026",
+      "headline": "ITC Limited has informed the Exchange regarding allotment of 271500 securities pursuant to ESOP/ESPS at its meeting held on December 17, 2026",
+      "source_url": "https://nsearchives.nseindia.in/corporate/ITC_17122026115508_SE.pdf",
+      "source_label": "NSE",
+      "event_type": "",
+      "source_kind": "Filing",
+      "event_tags": [
+        "Filing"
+      ],
+      "confidence": "M",
+      "status": "counted"
     },
     {
       "date": "Tue, 15 Dec 2026 06:16:00 GMT",
@@ -242,7 +241,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (336 days old)"
+      "exclusion_reason": "aged >120d (337 days old)"
     },
     {
       "date": "Thu, 12 Nov 2026 11:08:56 +0530",
@@ -346,8 +345,7 @@
         "Event"
       ],
       "confidence": "H",
-      "status": "merged",
-      "exclusion_reason": "merged: duplicate phrasing of “ITC Q2FY27 Results: Consolidated net profit falls to ₹4,229.”"
+      "status": "counted"
     }
   ]
 }
