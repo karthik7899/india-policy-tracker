@@ -54,7 +54,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (128 days old)"
+      "exclusion_reason": "aged >120d (129 days old)"
     },
     {
       "date": "Sun, 28 Jun 2026 13:31:13 GMT",
@@ -68,7 +68,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (172 days old)"
+      "exclusion_reason": "aged >120d (173 days old)"
     },
     {
       "date": "Tue, 01 Sep 2026 07:00:00 GMT",
@@ -107,7 +107,8 @@
         "Launch"
       ],
       "confidence": "M",
-      "status": "counted"
+      "status": "excluded",
+      "exclusion_reason": "aged >120d (121 days old)"
     },
     {
       "date": "Mon, 06 Jul 2026 07:46:03 GMT",
@@ -121,7 +122,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (164 days old)"
+      "exclusion_reason": "aged >120d (165 days old)"
     },
     {
       "date": "17 Dec 2026",
@@ -241,7 +242,22 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (337 days old)"
+      "exclusion_reason": "aged >120d (338 days old)"
+    },
+    {
+      "date": "Fri, 18 Dec 2026 09:41:01 +0530",
+      "headline": "ITC among 4 stocks closed above VWAP. Do you own any?",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/itc-among-4-stocks-closed-above-vwap-do-you-own-any/slideshow/136839461.cms",
+      "source_label": "Economic Times",
+      "event_type": "",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/news/itc-among-4-stocks-closed-above-vwap-do-you-own-any/slideshow/136839461.cms",
+      "summary": "Four Nifty500 stocks, including BLS International Services, ITC, Ather Energy and Syrma SGS Technology, closed more than 2% above their respective VWAPs on December 17, according to StockEdge data."
     },
     {
       "date": "Thu, 12 Nov 2026 11:08:56 +0530",
