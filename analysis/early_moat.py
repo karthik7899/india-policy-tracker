@@ -53,6 +53,9 @@ def _sector_medians(
     out: Dict[str, float] = {}
     for row in brief.get("sector_valuation") or []:
         if isinstance(row, dict) and row.get("sector") and row.get("median_pe"):
+            sc_count = row.get("stock_count")
+            if sc_count is not None and int(sc_count) < 2:
+                continue
             val = to_float(row.get("median_pe"))
             if val and val > 0:
                 out[str(row["sector"])] = val
@@ -105,20 +108,116 @@ def _warning_index(brief: Dict[str, Any]) -> Dict[str, List[str]]:
     return flags
 
 
+_SIGNAL_STOPWORDS = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "into",
+    "from",
+    "its",
+    "new",
+    "over",
+    "india",
+    "indian",
+    "limited",
+    "ltd",
+    "nse",
+    "bse",
+    "subsidiary",
+    "signs",
+    "sign",
+    "executes",
+    "agreement",
+    "agreements",
+    "deal",
+    "plans",
+    "plan",
+    "power",
+    "project",
+    "projects",
+    "unveils",
+    "expands",
+    "make",
+    "source",
+    "procure",
+    "invest",
+    "completes",
+    "acquires",
+    "stake",
+    "joint",
+    "venture",
+    "equitybulls",
+    "share",
+    "price",
+    "falls",
+}
+
+
+def _signal_tokens(text: str, ticker: str = "") -> set:
+    cleaned = re.sub(r"\|.*$", "", text or "")
+    words = {
+        w
+        for w in re.findall(r"[a-z0-9]{3,}", cleaned.lower())
+        if w not in _SIGNAL_STOPWORDS
+    }
+    if ticker:
+        words.discard(ticker.lower())
+    return words
+
+
+def _is_duplicate_signal(tokens: set, seen_tokens: List[set]) -> bool:
+    if not tokens:
+        return False
+    for prev in seen_tokens:
+        if not prev:
+            continue
+        inter = len(tokens & prev)
+        if not inter:
+            continue
+        # Collapse rewordings of the same catalyst (e.g. "Emmvee captive solar",
+        # "TCS Agentic AI tool", "Kusumgar Certoplast adhesive tapes JV").
+        if (
+            inter / len(tokens | prev) >= 0.35
+            or inter / min(len(tokens), len(prev)) >= 0.5
+        ):
+            return True
+    return False
+
+
 def _pre_scale_signals(
     ticker: str,
     digest_by_ticker: Dict[str, Dict[str, Any]],
     events_by_ticker: Dict[str, List[Dict[str, Any]]],
 ) -> List[str]:
+    from analysis.headline_text import tidy
+
     signals: List[str] = []
     seen = set()
+    seen_tokens: List[set] = []
+
+    def _try_add(raw_text: str) -> None:
+        txt = tidy(str(raw_text or "").strip())
+        if not txt:
+            return
+        low = txt.lower()
+        if low in seen:
+            return
+        toks = _signal_tokens(txt, ticker)
+        if _is_duplicate_signal(toks, seen_tokens):
+            return
+        seen.add(low)
+        if toks:
+            seen_tokens.append(toks)
+        signals.append(txt[:140])
+
     card = digest_by_ticker.get(ticker) or {}
     for act in card.get("activity") or []:
         if not isinstance(act, dict):
             continue
         txt = str(act.get("text") or "").strip()
         kind = str(act.get("kind") or "")
-        if not txt or txt.lower() in seen:
+        if not txt:
             continue
         if kind in (
             "capacity",
@@ -126,23 +225,17 @@ def _pre_scale_signals(
             "acquisition",
             "launch",
         ) or _PRE_SCALE_EVENT_RE.search(txt):
-            seen.add(txt.lower())
-            signals.append(txt[:140])
+            _try_add(txt)
     for ev in events_by_ticker.get(ticker) or []:
         if ev.get("reader") == "llm":
             continue
         hl = str(ev.get("headline") or "").strip()
-        if (
-            hl
-            and hl.lower() not in seen
-            and (
-                ev.get("event_type")
-                in ("capacity_add", "tie_up", "acquisition", "product_launch")
-                or _PRE_SCALE_EVENT_RE.search(hl)
-            )
+        if hl and (
+            ev.get("event_type")
+            in ("capacity_add", "tie_up", "acquisition", "product_launch")
+            or _PRE_SCALE_EVENT_RE.search(hl)
         ):
-            seen.add(hl.lower())
-            signals.append(hl[:140])
+            _try_add(hl)
     return signals[:3]
 
 
@@ -230,9 +323,9 @@ def _evaluate_holding(
     if pe_disc is not None and pe_disc <= -15.0:
         val_reasons.append(f"P/E {pe:.1f}x ({abs(pe_disc):.0f}% below sector median)")
         val_points += min(3.0, abs(pe_disc) / 15.0)
-    elif pe is not None and 0 < pe <= 22.0:
+    elif pe is not None and 0 < pe <= 18.0:
         val_reasons.append(f"Low standalone multiple (P/E {pe:.1f}x)")
-        val_points += 1.8
+        val_points += 1.6
 
     if pct_above_low is not None and pct_above_low <= 25.0:
         val_reasons.append(f"Near 52w low (+{pct_above_low:.1f}% above trough)")

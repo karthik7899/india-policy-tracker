@@ -19,9 +19,8 @@ SEBI_MAX_AGE_DAYS = 45
 
 _OFF_TOPIC_ARTICLE_RE = re.compile(
     r"(?:^blogdescription$|"
-    r"\bshare\s+price(?:\s+today)?$|"
-    r"\bshare\s+price\s+(?:live\s+updates?|highlights?|history)\b|"
-    r"\bstock\s+price\s+(?:history|highlights?)\b|"
+    r"\b(?:share|stock)\s+price(?:\s+today)?$|"
+    r"\b(?:share|stock)\s+price\s+(?:today|live\s+updates?|highlights?|history)\b|"
     r"\bwhere\s+to\s+eat,\s+drink|"
     r"\bmurder\s+case\b|\bsanitation\s+worker\b|"
     r"\bnew\s+plant\s+species\b|"

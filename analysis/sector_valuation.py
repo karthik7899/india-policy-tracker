@@ -96,11 +96,12 @@ def build_sector_valuation(watchlist: Dict[str, Any]) -> List[Dict[str, Any]]:
         for stock, pe in priced:
             sc = stock["screener"]
             sc["industry_pe"] = peer_median
-            sc["pe_vs_peers"] = (
-                "Extreme outlier (excluded from peer stats)"
-                if pe > _PE_OUTLIER_CAP
-                else _relative_label(pe, peer_median)
-            )
+            if len(priced) < 2:
+                sc["pe_vs_peers"] = "Only 1 priced holding"
+            elif pe > _PE_OUTLIER_CAP:
+                sc["pe_vs_peers"] = "Extreme outlier (excluded from peer stats)"
+            else:
+                sc["pe_vs_peers"] = _relative_label(pe, peer_median)
 
         rollup.append(
             {

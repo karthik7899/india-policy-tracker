@@ -109,6 +109,16 @@ _SQUEEZE_MARKERS = (
     "dearer",
     "sold out",
 )
+# Price hikes explicitly erased, reversed, rolled back, cancelled, or offset
+# (e.g. "deal on MacBook Pro erases Apple's price hike") are not cost squeezes.
+_NEGATED_HIKE_RE = re.compile(
+    r"\b(?:erases?|erasing|erased|reverses?|reversing|reversed|"
+    r"undoes?|undoing|undone|rolls?\s+back|rolled\s+back|"
+    r"cancels?|cancelling|cancelled|offsets?|offsetting|"
+    r"wipes?\s+out|wiped\s+out|absorbs?|absorbing|absorbed)\b"
+    r"[^,.;]{0,40}?\b(?:price\s+(?:hike|increase|rise)|cost\s+hike)s?\b",
+    re.IGNORECASE,
+)
 _EASING_MARKERS = (
     "glut",
     "oversupply",
@@ -465,10 +475,11 @@ def _input_squeeze(event, graph, watchlist):
 
     out = []
     headline = str(event.get("headline", ""))
-    # "Reprices Copper Without a Global Shortage" reports no shortage. One
-    # company spared from a shortage still reports it, and every other buyer
-    # of the input still pays.
-    lower = without_negated_scarcity(headline).lower()
+    # "Reprices Copper Without a Global Shortage" reports no shortage, and
+    # "Amazon's $400-off deal ... erases Apple's price hike" cancels a hike.
+    # One company spared from a shortage still reports it, and every other
+    # buyer of the input still pays.
+    lower = _NEGATED_HIKE_RE.sub(" ", without_negated_scarcity(headline)).lower()
 
     squeezing = any(m in lower for m in _SQUEEZE_MARKERS) or _duty_change(
         _DUTY_SQUEEZE_RE, headline

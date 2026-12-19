@@ -206,7 +206,7 @@ def build_valuation_extremes_html(
                 </tr>
                 """
         body += "</tbody></table>"
-    else:
+    elif rows:
         body += (
             "<p style='font-size: 13px; color: #94a3b8; margin: 0;'>"
             "No sector carried a median P/E this run.</p>"
@@ -222,14 +222,20 @@ def build_valuation_extremes_html(
         extra = len(suppressed) - len(shown)
         if extra > 0:
             listed += f", and {extra} more"
+        top_border = (
+            "padding-top: 12px; border-top: 1px dashed #374151; margin: 14px 0 0 0;"
+            if priced or rows
+            else "margin: 0;"
+        )
         body += f"""
-        <p style="font-size: 12px; color: #94a3b8; margin: 14px 0 0 0;
-                  padding-top: 12px; border-top: 1px dashed #374151;">
+        <p style="font-size: 12px; color: #94a3b8; {top_border}">
             <span style="color: #fbbf24;">Not valued this run:</span> {listed}.
         </p>
         """
 
-    return _section("Valuation Extremes", body)
+    return _section(
+        "Valuation Extremes" if priced or rows else "Unvalued Holdings", body
+    )
 
 
 def build_data_quality_html(
@@ -461,7 +467,40 @@ def _group_read_throughs(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             merged["strength_note"] = strength_note
         merged["_sectors"] = sectors
         grouped.append(merged)
-    return grouped
+
+    # Second pass (display-only): collapse rows targeting the exact same
+    # sector + ticker set + direction (e.g. 4 separate memory/PCB triggers all
+    # hitting CGPOWER, DIXON, KAYNES, PGEL, SYRMA) into one card with extra
+    # triggers listed compactly beneath the primary driver.
+    final: List[Dict[str, Any]] = []
+    by_target: Dict[tuple, Dict[str, Any]] = {}
+    for row in grouped:
+        tset = tuple(sorted(str(t).upper() for t in (row.get("tickers") or []) if t))
+        secs = tuple(
+            row.get("_sectors")
+            or ([str(row.get("sector") or "").strip()] if row.get("sector") else [])
+        )
+        tkey = (secs, tset, str(row.get("direction") or "").lower())
+        if not tset:
+            final.append(row)
+            continue
+        if tkey not in by_target:
+            by_target[tkey] = dict(row, _extra_triggers=[])
+            final.append(by_target[tkey])
+        else:
+            existing = by_target[tkey]
+            trig = str(row.get("trigger") or "").strip()
+            if (
+                trig
+                and trig.lower() != str(existing.get("trigger") or "").strip().lower()
+                and trig not in existing["_extra_triggers"]
+            ):
+                existing["_extra_triggers"].append(trig)
+            existing["weight"] = max(
+                float(existing.get("weight") or 0.0),
+                float(row.get("weight") or 0.0),
+            )
+    return final
 
 
 def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) -> str:
@@ -550,6 +589,22 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
             if unsure
             else ""
         )
+        extra_trigs = row.get("_extra_triggers") or []
+        extra_html = ""
+        if extra_trigs:
+            extra_li = "".join(
+                f"<li style='margin-bottom:2px;'>{_esc(t)}</li>"
+                for t in extra_trigs[:3]
+            )
+            if len(extra_trigs) > 3:
+                extra_li += (
+                    f"<li style='color:#6b7280;'>+{len(extra_trigs) - 3} more "
+                    f"trigger(s) affecting the same holdings</li>"
+                )
+            extra_html = (
+                "<ul style='font-size: 11px; color: #9ca3af; margin: 4px 0 6px 0; "
+                f"padding-left: 16px;'>{extra_li}</ul>"
+            )
         blocks.append(f"""
         <div style="border-left: 3px solid {colour}; padding: 4px 0 4px 10px;
                     margin-bottom: 14px;">
@@ -563,6 +618,7 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
                 {_esc(row.get('trigger', ''))}{_more_headlines(row)}</p>
             <ol style="font-size: 12px; color: #d1d5db; margin: 0 0 6px 0;
                        padding-left: 18px;">{chain}</ol>
+            {extra_html}
             <p style="font-size: 12px; color: #93c5fd; margin: 0;">{tickers_html}</p>
         </div>""")
 
@@ -588,6 +644,11 @@ def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
     blocks = []
     for s in scenarios[:limit]:
         stage = _esc(s.get("pipeline_stage") or "Proposed")
+        date_str = _esc(str(s.get("date") or "")[:10])
+        meta_parts = [stage, _esc(s.get("government") or "Centre")]
+        if date_str:
+            meta_parts.append(date_str)
+        meta_line = " &middot; ".join(meta_parts)
         headline = _esc(s.get("headline") or "")
         link = _safe_href(s.get("link"))
         hl_html = (
@@ -608,7 +669,7 @@ def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
         blocks.append(f"""
         <div style="border-left: 3px solid {colour}; padding: 4px 0 4px 10px; margin-bottom: 12px;">
             <div style="font-size: 11px; color: {colour}; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px;">
-                {stage} &middot; {_esc(s.get('government') or 'Centre')}
+                {meta_line}
             </div>
             <div style="font-size: 13px; margin-bottom: 4px;">{hl_html}</div>
             <div style="font-size: 12px; color: #d1d5db; margin-bottom: 3px;"><strong>Possible outcome:</strong> {upside}</div>

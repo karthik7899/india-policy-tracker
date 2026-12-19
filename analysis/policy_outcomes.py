@@ -22,14 +22,70 @@ from utils import to_float
 
 MAX_SCENARIOS = 18
 MAX_BENEFICIARIES_PER_SCENARIO = 6
+MAX_AGE_DAYS = 21
 
 # Signals where the equity reaction has already happened or a firm single-company
 # winner is already awarded.
 _ALREADY_REACTED_RE = re.compile(
-    r"\b(?:shares?\s+(?:jump|surge|rally|soar|gain|fall|slip|drop)|"
-    r"up\s+\d+(?:\.\d+)?%\s+on|gains?\s+up\s+to\s+\d+(?:\.\d+)?%)",
+    r"\b(?:shares?\s+(?:jump|surge|rally|soar|gain|fall|slip|drop|crack|climb|rise)s?|"
+    r"stocks?\s+(?:jump|surge|rally|rallies|soar|gain|fall|slip|slide|drop|crack|climb)|"
+    r"(?:jump|surge|soar|rall|gain|rise|climb)\w*\s+(?:up\s+to\s+|over\s+|nearly\s+)?\d+(?:\.\d+)?%|"
+    r"up\s+\d+(?:\.\d+)?%\s+on|"
+    r"gains?\s+up\s+to\s+\d+(?:\.\d+)?%|"
+    r"hits?\s+(?:upper\s+circuit|lower\s+circuit|day'?s?\s+high|52[-\s]week\s+high|record\s+high|fresh\s+high))",
     re.IGNORECASE,
 )
+
+# Media explainers and recap pieces analyse already-announced deals rather than
+# flagging an actionable pre-enactment pipeline event.
+_EXPLAINER_RE = re.compile(
+    r"(?:\s[-–|]\s*explained\b|\bexplained\s*:|\bhow\s+.{3,60}\s+will\s+impact\b.+\bstocks?\b)",
+    re.IGNORECASE,
+)
+
+_DEDUPE_STOPWORDS = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "from",
+    "india",
+    "indian",
+    "govt",
+    "government",
+    "centre",
+    "state",
+    "scheme",
+    "policy",
+    "approval",
+    "approves",
+    "approved",
+    "crore",
+    "lakh",
+    "india",
+    "technologies",
+    "technology",
+    "limited",
+    "ltd",
+    "joint",
+    "venture",
+    "deal",
+    "plan",
+    "plans",
+    "eyes",
+    "gets",
+    "inches",
+    "close",
+    "securing",
+    "final",
+    "buzz",
+    "hits",
+    "day",
+    "high",
+    "stocks",
+    "stock",
+    "shares",
+}
 
 _BUDGET_RE = re.compile(
     r"\b(?:budget\s*\d{4}|likely\s+to\s+get|extension\s+likely|eyes\s+₹)\b",
@@ -138,6 +194,8 @@ def _reaction_status(
 def _pipeline_stage(item: Dict[str, Any], kind: str) -> Optional[str]:
     headline = str(item.get("headline") or item.get("title") or "")
     status = str(item.get("status") or "").lower()
+    if _EXPLAINER_RE.search(headline):
+        return None
     if kind == "partnership":
         return "Soft Govt MoU"
     if _ALREADY_REACTED_RE.search(headline):
@@ -280,6 +338,9 @@ def build_policy_outcomes(
 ) -> Dict[str, Any]:
     """Build forward-looking Policy Outcome scenarios before market reaction sets in."""
     today = today or datetime.date.today().isoformat()
+    cutoff = (
+        datetime.date.fromisoformat(today) - datetime.timedelta(days=MAX_AGE_DAYS)
+    ).isoformat()
     digest = data.get("company_digest") or {}
     prices_by_ticker = {
         str(c.get("ticker") or "").upper(): c.get("prices")
@@ -289,13 +350,28 @@ def build_policy_outcomes(
     medians = {
         str(x.get("sector")): float(x["median_pe"])
         for x in (data.get("sector_valuation") or [])
-        if isinstance(x, dict) and x.get("sector") and to_float(x.get("median_pe"))
+        if isinstance(x, dict)
+        and x.get("sector")
+        and to_float(x.get("median_pe"))
+        and (x.get("stock_count") is None or int(x["stock_count"]) >= 2)
     }
+
+    from analysis.headline_text import classify as classify_headline, tidy
 
     scenarios: List[Dict[str, Any]] = []
     seen_headlines = set()
     seen_word_sets: List[set] = []
     already_reacted = 0
+
+    def _is_recent(date_str: str) -> bool:
+        d = str(date_str or "").strip()[:10]
+        if not d:
+            return True
+        try:
+            datetime.date.fromisoformat(d)
+        except ValueError:
+            return True
+        return d >= cutoff
 
     def _add_scenario(
         *,
@@ -309,22 +385,25 @@ def build_policy_outcomes(
         link: str,
         source: str,
     ) -> None:
-        if not headline or not sectors:
+        if not headline or not sectors or not _is_recent(date):
             return
-        norm = re.sub(r"[^a-z0-9]+", " ", headline.lower()).strip()
+        clean = tidy(headline)
+        if not clean or classify_headline(clean) == "routine":
+            return
+        if _EXPLAINER_RE.search(clean):
+            return
+        norm = re.sub(r"[^a-z0-9]+", " ", clean.lower()).strip()
         if norm in seen_headlines:
             return
-        words = {w for w in norm.split() if len(w) > 2} - {
-            "the",
-            "and",
-            "for",
-            "with",
-            "india",
-            "indian",
-        }
-        # Collapse near-identical stories reported by multiple outlets (e.g. UK IFEP LPD variants)
+        words = {w for w in norm.split() if len(w) > 2} - _DEDUPE_STOPWORDS
+        # Collapse near-identical stories reported by multiple outlets
+        # (including short-vs-long variants such as Dixon-Vivo JV approval pieces).
         if words and any(
             len(words & prev) / len(words | prev) >= 0.4
+            or (
+                len(words & prev) >= 2
+                and len(words & prev) / min(len(words), len(prev)) >= 0.45
+            )
             for prev in seen_word_sets
             if prev
         ):
@@ -334,12 +413,12 @@ def build_policy_outcomes(
             seen_word_sets.append(words)
         bull, alt, trigger, horizon = _MEASURE_SCENARIOS.get(measure, _DEFAULT_SCENARIO)
         benefs = _candidate_beneficiaries(
-            sectors, direction, headline, watchlist, graph, prices_by_ticker, medians
+            sectors, direction, clean, watchlist, graph, prices_by_ticker, medians
         )
         unpriced_cnt = sum(1 for b in benefs if "Unpriced" in b["reaction_status"])
         scenarios.append(
             {
-                "headline": headline[:200],
+                "headline": clean[:200],
                 "date": date,
                 "pipeline_stage": stage,
                 "measure": measure.replace("_", " "),

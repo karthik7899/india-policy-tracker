@@ -78,35 +78,29 @@ def test_build_html_email_success():
 
     today_str = datetime.date.today().strftime("%B %d, %Y")
 
-    # Header check
+    # Header check (Option C Weekly Digest)
     assert "India Policy &amp; Growth Sector Brief" in html
+    assert "Weekly Digest |" in html
     assert today_str in html
 
-    # News checks
+    # Option C KPI strip + 18-sector compact table (replaces duplicate full sector cards)
+    assert "Crit/High Risks" in html
+    assert "Signals, Policy Lean &amp; Median P/E" in html
+    assert "High-Growth Catalyst Watchlist" not in html
     assert "New Cyber Law" in html
     # "Positive Impact" is no longer badged: the keyword scorer marked nearly
     # every item positive, so the badge carried no information.
     assert "Positive Impact" not in html
-
-    # Stock table checks
-    assert "CYB" in html
-    assert "Cyber Sec Inc" in html
-    assert "₹150.00" in html
-    assert "₹200.00" in html
-    assert "+33.3%" in html
-    assert "Buy (5)" in html
-    assert "+20% YoY" in html
-    assert "EPS +15%" in html
-    # The fixed config description is not repeated in the daily email: it is
-    # identical every morning and lives on the dashboard.
+    # The fixed config description is not repeated in the email.
     assert "New government contract." not in html
 
-    # Emerging players check
-    assert "Emerging Competitor Radar" in html
+    # Emerging players check (kept compactly in the sector table footnote)
+    assert "Emerging Competitor Radar:" in html
     assert "New Cyber Startup" in html
 
     # Special sections checks
     assert "Corporate Agreements &amp; Partnerships" in html
+    assert "All 1 historical agreements stay in memory" in html
     assert "Tech Corp Acquires Startup" in html
 
     assert "Product Launches &amp; Innovations" in html
@@ -121,6 +115,8 @@ def test_build_html_email_success():
     assert "Wide" in html
 
     assert "Valuation Caution List &amp; Warnings" in html
+    assert "CYB" in html
+    assert "₹150.00" in html
     assert "High P/E" in html
 
 
@@ -486,8 +482,12 @@ def test_lean_daily_retains_template_without_clutter():
     daily_html = build_html_email(brief, watchlist, weekly=False)
     weekly_html = build_html_email(brief, watchlist, weekly=True)
 
-    # Retains template visual shell + high-signal triage cards + multi-sector summary
+    # Option B Lean Daily Triage: KPI pulse bar, top-12 sector table, priority
+    # risk radar (with top opportunities), policy direction, and read-throughs.
     assert "India Policy &amp; Growth Sector Brief" in daily_html
+    assert "Daily Intelligence Report |" in daily_html
+    assert "YoY Rivals" in daily_html
+    assert "Priority Risk Radar" in daily_html
     assert "Read-throughs" in daily_html
     assert "Policy Direction" in daily_html
     assert "Sector Summary" in daily_html
@@ -496,15 +496,17 @@ def test_lean_daily_retains_template_without_clutter():
     assert "Margin pressure on thermal equipment" in daily_html
     assert "Buyback tender &amp; FII accumulation" in daily_html
     assert "POWERINDIA" in daily_html
-    # Empty sector card must be omitted cleanly when _feed_rows drops all items
+    # Empty/routine-only sector card must be omitted cleanly
     assert '<span class="sector-icon">🏛️</span>' not in daily_html
+    assert "High-Growth Catalyst Watchlist" not in daily_html
+    assert "0 monitored" not in daily_html
     # Drops redundant banners, slow 30-day tables, static descriptions, and appendices
     assert '<div class="summary-strip"' not in daily_html
     assert "Policy by Sector (30 days)" not in daily_html
     assert "Core Value Investing Matrix" not in daily_html
     assert "Corporate Agreements &amp; Partnerships" not in daily_html
-    # Sector block headlines trimmed to daily limit (<=2), with dashboard overflow link
-    assert "Headline 0" in daily_html and "Headline 1" in daily_html
+    # Single top headline per sector in Option B table, with compact (+N) overflow count
+    assert "Headline 0" in daily_html
     assert "Headline 4" not in daily_html
-    assert "+ 3 more on the" in daily_html
+    assert "(+4)" in daily_html
     assert len(daily_html.encode()) < len(weekly_html.encode())

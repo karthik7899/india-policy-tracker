@@ -570,6 +570,15 @@ _CHALLENGER_STATUSES = {"Pipeline", "Watchlisted"}
 # A challenger must clear the high-growth bar to be treated as a real threat.
 _CHALLENGER_GROWTH_BAR = 15.0
 
+# Screener peer tables occasionally report base-effect or M&A spikes above 200%
+# YoY (e.g. +2198% on a tiny base); ignore those extreme prints in automated
+# alerts rather than turning every incumbent in the sector red.
+_CHALLENGER_MAX_GROWTH = 200.0
+
+# Minimum gap (percentage points) by which a challenger must outgrow an
+# incumbent on the same basis (QoQ vs QoQ, or YoY vs YoY) to trigger an alert.
+_CHALLENGER_GROWTH_GAP = 15.0
+
 
 def _market_share_shifts(watchlist: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Flag holdings whose share of tracked peer-group revenue is shifting.
@@ -711,10 +720,11 @@ def _competitive_threats(
     """Flag incumbents being out-grown by a high-growth challenger in their sector.
 
     Challengers come from two radars: the news-driven emerging-player scan
-    (``data["emerging_players"]``) and Screener's structured industry peer
-    tables (``data["peer_competitors"]``), which need no news coverage.
-    The strongest challenger in a sector is compared against the QoQ growth
-    of the holdings we already own.
+    (``data["emerging_players"]``, QoQ growth) and Screener's structured
+    industry peer tables (``data["peer_competitors"]``, YoY sales variation).
+    Each radar is compared on the matching growth basis — QoQ vs QoQ and YoY
+    vs YoY — never mixing the two, and extreme base-effect peer prints above
+    ``_CHALLENGER_MAX_GROWTH`` are ignored.
     """
     alerts: List[Dict[str, Any]] = []
     emerging = data.get("emerging_players", {})
@@ -724,52 +734,36 @@ def _competitive_threats(
     if not isinstance(peer_radar, dict):
         peer_radar = {}
 
-    for sector, stocks in (watchlist or {}).items():
-        if sector == "macro_indicators":
-            continue
-
-        challengers = []
-        for c in emerging.get(sector, []) or []:
-            if not isinstance(c, dict):
-                continue
-            if c.get("status") not in _CHALLENGER_STATUSES:
-                continue
-            growth = _to_float(c.get("qoq_growth"))
-            if growth is not None and growth >= _CHALLENGER_GROWTH_BAR:
-                challengers.append(
-                    (c.get("name") or c.get("ticker") or "A new entrant", growth)
-                )
-
-        for c in peer_radar.get(sector, []) or []:
-            if not isinstance(c, dict):
-                continue
-            growth = _to_float(c.get("sales_var_pct"))
-            if growth is not None and growth >= _CHALLENGER_GROWTH_BAR:
-                challengers.append(
-                    (c.get("name") or c.get("ticker") or "A listed peer", growth)
-                )
-
+    def _evaluate_pool(
+        sector: str,
+        sector_label: str,
+        stocks: List[Any],
+        challengers: List[tuple],
+        basis: str,
+        incumbent_field: str,
+    ) -> None:
         if not challengers:
-            continue
-
-        # Compare the single strongest challenger against each lagging holding.
-        challenger_name, challenger_growth = max(challengers, key=lambda x: x[1])
-        sector_label = SECTOR_METADATA.get(sector, {}).get("label", sector)
-
-        held_tickers = {
-            str(c[0]).upper() for c in challengers
-        }  # challenger names (avoid self-flagging)
+            return
+        challenger_name, challenger_ticker, challenger_growth = max(
+            challengers, key=lambda x: x[2]
+        )
+        challenger_names = {str(c[0]).strip().upper() for c in challengers if c[0]}
+        challenger_tickers = {str(c[1]).strip().upper() for c in challengers if c[1]}
 
         for stock in stocks or []:
             if not isinstance(stock, dict):
                 continue
             ticker = str(stock.get("ticker", "")).strip()
             name = str(stock.get("name", "")).strip()
-            if name.upper() in held_tickers or ticker.upper() in held_tickers:
+            if (
+                name.upper() in challenger_names
+                or ticker.upper() in challenger_names
+                or (ticker and ticker.upper() in challenger_tickers)
+            ):
                 continue
             sc = stock.get("screener")
             incumbent_growth = _to_float(
-                sc.get("qoq_sales_growth") if isinstance(sc, dict) else None
+                sc.get(incumbent_field) if isinstance(sc, dict) else None
             )
             if incumbent_growth is None:
                 # Data gap must not mute the radar entirely — a fast-growing
@@ -784,14 +778,14 @@ def _competitive_threats(
                         "category": "Competitive Threat",
                         "signal": (
                             f"{challenger_name} is growing at +{challenger_growth:.1f}% "
-                            f"QoQ in this sector (own growth data unavailable)."
+                            f"{basis} in this sector (own {basis} growth data unavailable)."
                         ),
                     }
                 )
                 continue
             if (
                 incumbent_growth < _CHALLENGER_GROWTH_BAR
-                and incumbent_growth < challenger_growth
+                and challenger_growth - incumbent_growth >= _CHALLENGER_GROWTH_GAP
             ):
                 alerts.append(
                     {
@@ -803,11 +797,69 @@ def _competitive_threats(
                         "category": "Competitive Threat",
                         "signal": (
                             f"{challenger_name} is growing faster "
-                            f"(QoQ {challenger_growth:+.1f}% vs {incumbent_growth:+.1f}%) "
+                            f"({basis} {challenger_growth:+.1f}% vs {incumbent_growth:+.1f}%) "
                             f"and could pressure market share."
                         ),
                     }
                 )
+
+    for sector, stocks in (watchlist or {}).items():
+        if sector == "macro_indicators":
+            continue
+        sector_label = SECTOR_METADATA.get(sector, {}).get("label", sector)
+
+        qoq_challengers = []
+        for c in emerging.get(sector, []) or []:
+            if not isinstance(c, dict):
+                continue
+            if c.get("status") not in _CHALLENGER_STATUSES:
+                continue
+            growth = _to_float(c.get("qoq_growth"))
+            if (
+                growth is not None
+                and _CHALLENGER_GROWTH_BAR <= growth <= _CHALLENGER_MAX_GROWTH
+            ):
+                qoq_challengers.append(
+                    (
+                        c.get("name") or c.get("ticker") or "A new entrant",
+                        c.get("ticker") or "",
+                        growth,
+                    )
+                )
+
+        yoy_challengers = []
+        for c in peer_radar.get(sector, []) or []:
+            if not isinstance(c, dict):
+                continue
+            growth = _to_float(c.get("sales_var_pct"))
+            if (
+                growth is not None
+                and _CHALLENGER_GROWTH_BAR <= growth <= _CHALLENGER_MAX_GROWTH
+            ):
+                yoy_challengers.append(
+                    (
+                        c.get("name") or c.get("ticker") or "A listed peer",
+                        c.get("ticker") or "",
+                        growth,
+                    )
+                )
+
+        _evaluate_pool(
+            sector,
+            sector_label,
+            stocks,
+            qoq_challengers,
+            "QoQ",
+            "qoq_sales_growth",
+        )
+        _evaluate_pool(
+            sector,
+            sector_label,
+            stocks,
+            yoy_challengers,
+            "YoY",
+            "revenue_yoy_pct",
+        )
 
     return alerts
 

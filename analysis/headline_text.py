@@ -104,7 +104,8 @@ _TOP_JOB = re.compile(
 _EMPTY = re.compile(
     r"^(?:presentation|press\s+release|intimation\s+of\s+press\s+release|"
     r"general\s+updates?|updates?|disclosure|intimation|clarification|"
-    r"outcome|inform|general\s+meeting|"
+    r"outcome|inform|general\s+meeting|acquisition|amalgamation|merger|"
+    r"news\s+item|"
     r"pursuant\s+to\s+(?:the\s+provisions\s+of\s+)?regulations?\s+30\b.*)$",
     re.IGNORECASE,
 )
@@ -118,15 +119,25 @@ _COMMENTARY = re.compile(
     r"top\s+(?:gainers?|losers?)|catalyst\s+picks|volume\s+gainers|"
     r"analysts\s+are\s+forecasting|tell\s+the\s+whole\s+story|"
     r"stocks?\s+slide|slides?\s+up\s+to|share\s+price(?:\s+today)?$|"
-    r"stock\s+prediction|bright\s+future|\d+\s+\w+\s+stocks\b|"
+    r"stock\s+prediction|stock\s+forecast|weekly\s+recap|bright\s+future|"
+    r"\d+\s+\w+\s+stocks\b|"
+    r"shares?\s+(?:crack|tumble|plunge|slide|slump|surge|soar|jump|rally|climb)s?\b|"
+    r"(?:sani\s+palan|horoscope|rashifal|astrolog\w*)\b|"
     r"share\s+price\s+(?:fall|falls|rise|rises|jumps?|slumps?|surges?|"
     r"drops?|gains?|live\s+updates?|highlights?|history)|"
-    r"stock\s+price\s+(?:history|highlights?)|"
+    r"share\s+price\s+(?:history|highlights?)|"
+    r"stock\s+price\s+(?:history|highlights?|today)|"
     r"(?:white\s+)?marubozu|rsi\s+trending|golden\s+cross|death\s+cross|"
     r"(?:best|top)\s+\d*\s*stocks\s+to\s+buy|"
     r"wealth\s+creators?|nifty\s+laggards|dividend\s+growth\s+streak|"
     r"stocks\s+showing\s+|buzzing\s+stocks\s*:|muhurat\s+trading\s+picks|"
     r"straight\s+(?:decline|gain|session)|fall\s+streak)",
+    re.IGNORECASE,
+)
+
+# Exchange envelope that arrived truncated with no body after "regarding/about/that".
+_TRUNCATED_ENVELOPE = re.compile(
+    r"^.{2,120}?\bhas\s+informed\s+the\s+exchanges?\s+(?:regarding|about|that)\s*\.{0,3}\s*$",
     re.IGNORECASE,
 )
 
@@ -181,7 +192,7 @@ def classify(text: str) -> str:
         return "adverse"
     if _PROCEDURAL.search(body) and not _TOP_JOB.search(body):
         return "routine"
-    if _EMPTY.match(body.strip(" .")):
+    if _EMPTY.match(body.strip(" .")) or _TRUNCATED_ENVELOPE.match(body):
         return "routine"
     if _COMMENTARY.search(body):
         return "routine"
@@ -216,7 +227,7 @@ def is_filing_noise(text: str) -> bool:
         return False
     if _PROCEDURAL.search(body) and not _TOP_JOB.search(body):
         return True
-    return bool(_EMPTY.match(body.strip(" .")))
+    return bool(_EMPTY.match(body.strip(" .")) or _TRUNCATED_ENVELOPE.match(body))
 
 
 def display(text: str, reading: dict = None, holdings=()) -> str:

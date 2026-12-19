@@ -88,6 +88,18 @@ def _news_kind(item: Dict[str, Any], critical_tickers: set) -> str:
     return "other"
 
 
+def _date_desc_key(date_str: str) -> int:
+    import datetime
+
+    from analysis.event_evidence import article_date
+
+    iso = article_date(date_str) or str(date_str or "").strip()[:10]
+    try:
+        return -datetime.date.fromisoformat(iso).toordinal()
+    except ValueError:
+        return 1
+
+
 def _build_news(
     key: str,
     brief: Dict[str, Any],
@@ -132,7 +144,9 @@ def _build_news(
                 ],
             }
         )
-    rows.sort(key=lambda r: (_NEWS_RANK.get(r["tags"][0], 9), r["date"]))
+    rows.sort(
+        key=lambda r: (_NEWS_RANK.get(r["tags"][0], 9), _date_desc_key(r["date"]))
+    )
     return rows[:MAX_NEWS]
 
 
