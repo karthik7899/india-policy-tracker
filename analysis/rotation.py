@@ -66,8 +66,33 @@ def detect_emerging_players(brief_data, watchlist):
         "pm",
         "cm",
     }
+    generic_industries = {
+        "heavy",
+        "light",
+        "key",
+        "core",
+        "major",
+        "domestic",
+        "small",
+        "large",
+        "mid",
+        "indian",
+        "all",
+        "defence",
+        "defense",
+        "capital",
+        "manufacturing",
+        "chemical",
+        "power",
+        "energy",
+        "clean",
+        "green",
+        "sector",
+        "new",
+        "top",
+    }
     corp_pattern = re.compile(
-        r"\b([A-Z][a-zA-Z0-9]+(?:\s+[A-Z][a-zA-Z0-9]+)*)\s+(?:Ltd|Limited|Corp|Corporation|Technologies|Enterprises|Solutions|Infrastructure)\b"
+        r"\b([A-Z][a-zA-Z0-9]+(?:\s+[A-Z][a-zA-Z0-9]+)*)\s+(?:Ltd|Limited|Corp|Corporation|Industries|Technologies|Enterprises|Solutions|Infrastructure)\b"
     )
     # Headlines rarely spell out corporate suffixes ("Dixon wins order", not
     # "Dixon Technologies Ltd wins order"), so also catch capitalized names
@@ -121,6 +146,10 @@ def detect_emerging_players(brief_data, watchlist):
                     captured_lower not in existing_ids
                     and len(captured) >= 3
                     and all(tok not in ignored for tok in tokens)
+                    and not (
+                        full.lower().endswith(" industries")
+                        and all(tok in generic_industries for tok in tokens)
+                    )
                 ):
                     if full not in detected:
                         detected.append(full)

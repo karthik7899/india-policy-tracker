@@ -451,6 +451,84 @@ def test_honorifics_not_detected_as_companies():
     assert detect_emerging_players(brief, _WATCHLIST) == {}
 
 
+def test_industries_suffix_catches_solar_industries_and_ignores_generic_prefixes():
+    brief = {
+        "sector": [
+            {
+                "title": (
+                    "Defence stocks set for fresh rally? BEL, Solar Industries, HAL "
+                    "- Motilal Oswal names 3 shares to buy"
+                )
+            },
+            {"title": "Heavy Industries ministry issues fresh capital goods update"},
+        ]
+    }
+    emerging = detect_emerging_players(brief, _WATCHLIST)
+    assert emerging.get("sector") == ["Solar Industries"]
+
+
+def test_parse_inline_peers_handles_tooltips_rowspan_and_unlinked_self_row():
+    html = """
+    <section id="peers">
+      <table>
+        <tr>
+          <th>Defence aerospace electronics</th>
+          <th>Order Book</th>
+          <th>CMP</th>
+          <th>P/E <span>Price to Earning</span></th>
+          <th>Rs.Cr. Mar Cap <span>Market Capitalization</span></th>
+          <th>Rs.Cr. NP Qtr <span>Net Profit latest quarter</span></th>
+          <th>Qtr Profit Var <span>YOY Quarterly profit growth</span></th>
+          <th>Rs.Cr. Sales Qtr <span>Sales latest quarter</span></th>
+          <th>Qtr Sales Var <span>YOY Quarterly sales growth</span></th>
+          <th>ROCE <span>Return on capital employed</span></th>
+        </tr>
+        <tr>
+          <td>
+            <a href="/company/HAL/consolidated/">Hind.Aeronautics</a>
+            <span class="tooltip">Huge OEM</span>
+          </td>
+          <td>2,54,538</td><td>5,562</td><td>38.8</td><td>3,71,939</td>
+          <td>1,936</td><td>16%</td><td>7,613</td><td>15%</td><td>32%</td>
+        </tr>
+        <tr>
+          <td>
+            Bharat Electron
+            <span class="tooltip"><a href="https://bseindia.com/doc.pdf">Source</a></span>
+          </td>
+          <td>68,717</td><td>419</td><td>47.9</td><td>3,06,426</td>
+          <td>1,540</td><td>20%</td><td>7,328</td><td>27%</td><td>36%</td>
+        </tr>
+        <tr>
+          <td><a href="/company/MAZDOCK/consolidated/">Mazagon Dock</a></td>
+          <td rowspan="2">Other similar companies</td>
+          <td>1,850</td><td>30.4</td><td>74,625</td>
+          <td>346</td><td>-54%</td><td>2,446</td><td>-16%</td><td>36%</td>
+        </tr>
+        <tr>
+          <td><a href="/company/APOLLO/consolidated/">Apollo Micro Sys</a></td>
+          <td>420</td><td>112.5</td><td>15,592</td>
+          <td>46</td><td>56%</td><td>388</td><td>72%</td><td>15%</td>
+        </tr>
+        <tr>
+          <td>Median: 4 Co.</td><td></td><td>1,850</td><td>47.9</td><td>74,625</td>
+          <td>346</td><td>16%</td><td>2,446</td><td>15%</td><td>32%</td>
+        </tr>
+      </table>
+    </section>
+    """
+    rows = parse_peer_table(html, self_ticker="BEL")
+    by_ticker = {r["ticker"]: r for r in rows}
+    assert set(by_ticker) == {"HAL", "BEL", "MAZDOCK", "APOLLO"}
+    assert by_ticker["BEL"]["name"] == "Bharat Electron"
+    assert by_ticker["BEL"]["sales_qtr"] == 7328.0
+    assert by_ticker["BEL"]["sales_var_pct"] == 27.0
+    assert by_ticker["MAZDOCK"]["market_cap"] == 74625.0
+    assert by_ticker["APOLLO"]["market_cap"] == 15592.0
+    assert by_ticker["APOLLO"]["sales_qtr"] == 388.0
+    assert by_ticker["APOLLO"]["sales_var_pct"] == 72.0
+
+
 # ---------------------------------------------------------------------------
 # industry-wide market share (full Screener peer-table denominator)
 # ---------------------------------------------------------------------------
@@ -676,6 +754,42 @@ def test_fetch_stops_once_the_channel_is_clearly_down():
         f"should stop after {sc._PEERS_ABORT_AFTER_EMPTY} empty holdings, "
         f"issued {len(fetched)}"
     )
+
+
+def test_fetch_industry_tables_prefers_inline_peers_over_peers_api():
+    import asyncio
+
+    import providers.screener as sc
+
+    http_calls = []
+
+    async def fail_if_called(session, ticker, warehouse_id):
+        http_calls.append(ticker)
+        return sc.PeerFetch(ticker, [], sc.OUTCOME_HTTP, "HTTP 405")
+
+    async def passthrough(coro):
+        return await coro
+
+    inline = {
+        "BEL": [
+            {"ticker": "BEL", "name": "Bharat Electron", "sales_qtr": 7328.0},
+            {"ticker": "HAL", "name": "Hind.Aeronautics", "sales_qtr": 7613.0},
+        ]
+    }
+    original = sc.fetch_peers_async
+    sc.fetch_peers_async = fail_if_called
+    try:
+        tables = asyncio.run(
+            sc._fetch_industry_tables(
+                [("BEL", "1"), ("HAL", "2")], passthrough, None, inline_peers=inline
+            )
+        )
+    finally:
+        sc.fetch_peers_async = original
+
+    assert http_calls == []
+    assert len(tables) == 1 and tables[0][0] == "BEL"
+    assert {r["ticker"] for r in tables[0][1]} == {"BEL", "HAL"}
 
 
 def test_a_run_of_empties_does_not_abort_a_channel_that_is_working():

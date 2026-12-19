@@ -134,6 +134,14 @@ async def find_slug(fetch, session, ticker, name):
     return slug_from_search(hits, name)
 
 
+# Inline peer tables captured while reading each holding's/entrant's company
+# page HTML (Screener disabled GET /api/company/{id}/peers/ with HTTP 405 on
+# 25 Nov 2026 and embedded the table directly inside <section id="peers">).
+# Kept outside ``sc`` so it never leaks into watchlist.json or breaks callers
+# expecting fetch_screener_async's 3-tuple return signature.
+_INLINE_PEERS = {}
+
+
 async def fetch_screener_async(
     session, ticker, sector, price, fetch=None, slug=None, name=None
 ):
@@ -210,6 +218,11 @@ async def _read_company(fetch, session, ticker, slug, sector):
             log.error(f"{ticker}: Screener {accounts} page: HTTP {status}.")
             break
         sc, warehouse_id = parse_company_page(text, ticker, sector)
+        peers_sec = BeautifulSoup(text, "lxml").find("section", id="peers")
+        if peers_sec is not None:
+            inline_rows = parse_peer_table(str(peers_sec), self_ticker=ticker)
+            if inline_rows:
+                _INLINE_PEERS[str(ticker).upper()] = inline_rows
         if has_figures(sc):
             sc["accounts"] = accounts
             return sc, warehouse_id, False
@@ -516,52 +529,115 @@ def _company_column(table):
     return None
 
 
-def parse_peer_table(html):
-    """Parses Screener's peers-API HTML fragment into industry peer rows.
+def _expand_table_rows(table):
+    """Expand ``colspan`` and ``rowspan`` cells into column-aligned grids.
+
+    Screener's inline peer tables place divider cells such as
+    ``<td colspan="5" rowspan="2">Other similar companies</td>`` across
+    adjacent peer rows; indexing raw ``find_all("td")`` shifts CMP, market
+    cap, sales and growth onto the wrong columns.
+    """
+    grid = []
+    span_carry = {}  # col_idx -> remaining rows carrying None
+    for row in table.find_all("tr"):
+        raw_cells = row.find_all(["td", "th"])
+        if not raw_cells:
+            continue
+        cells = []
+        col = 0
+        raw_idx = 0
+        while raw_idx < len(raw_cells) or col in span_carry:
+            if col in span_carry:
+                cells.append(None)
+                remaining = span_carry[col] - 1
+                if remaining > 0:
+                    span_carry[col] = remaining
+                else:
+                    del span_carry[col]
+                col += 1
+                continue
+            cell = raw_cells[raw_idx]
+            raw_idx += 1
+            try:
+                colspan = max(1, int(cell.get("colspan") or 1))
+            except (TypeError, ValueError):
+                colspan = 1
+            try:
+                rowspan = max(1, int(cell.get("rowspan") or 1))
+            except (TypeError, ValueError):
+                rowspan = 1
+            cells.append(cell)
+            if rowspan > 1:
+                span_carry[col] = rowspan - 1
+            for offset in range(1, colspan):
+                cells.append(None)
+                if rowspan > 1:
+                    span_carry[col + offset] = rowspan - 1
+            col += colspan
+        grid.append(cells)
+    return grid
+
+
+def _clean_company_name(cell):
+    """Read a company's short label without inline Screener tooltip blurbs."""
+    if cell is None:
+        return ""
+    link = cell.find("a")
+    if link and "/company/" in (link.get("href") or ""):
+        return " ".join(link.get_text(" ", strip=True).split())
+    clone = BeautifulSoup(str(cell), "lxml")
+    for noisy in clone.select(".tooltip, .icon-info, script, style"):
+        noisy.decompose()
+    return " ".join(clone.get_text(" ", strip=True).split())
+
+
+def parse_peer_table(html, self_ticker=None):
+    """Parses Screener's peer table (legacy API fragment or inline ``#peers``).
 
     The fragment is a table whose header names the columns; we locate the
     company, Mar Cap, absolute quarterly Sales and Sales-variation columns by
-    header text so a column being added or reordered upstream doesn't
-    silently corrupt values. Returns ALL rows — watchlist companies
-    included — as {name, ticker, sales_var_pct, market_cap, sales_qtr};
-    callers split candidates from holdings. The absolute quarterly sales
-    column is what makes a true industry-wide market-share denominator
-    possible (analysis/market_share.py).
-
-    The company column is the exception to header matching: it falls back to
-    finding the column by its link, because losing it costs every row rather
-    than one field.
+    header text so a column being added, wrapped in tooltip text, or reordered
+    upstream doesn't silently corrupt values. Returns ALL rows — watchlist
+    companies included (matching the unlinked anchor row when ``self_ticker``
+    is supplied) — as {name, ticker, sales_var_pct, market_cap, sales_qtr, ...}.
     """
     candidates = []
     soup = BeautifulSoup(html, "lxml")
-    table = soup.find("table")
+    section = soup.find("section", id="peers")
+    table = section.find("table") if section else soup.find("table")
     if not table:
         return candidates
 
-    # Joined with a space rather than concatenated: Screener nests units in
-    # their own elements, so strip-only gives "Mar CapRs.Cr." and "Qtr Sales
-    # Var%". The current matchers survive that, but only by luck.
+    header_row = None
+    for tr in table.find_all("tr"):
+        if tr.find("th"):
+            header_row = tr
+            break
+    if not header_row:
+        return candidates
+
     headers = [
         " ".join(th.get_text(" ", strip=True).split()).lower()
-        for th in table.find_all("th")
+        for th in header_row.find_all("th")
     ]
     idx = {}
     for i, h in enumerate(headers):
+        tokens = h.split()
         if h.startswith(_NAME_HEADERS):
             idx["name"] = i
         elif "sales var" in h:
             idx["sales_var"] = i
-        elif h.startswith("sales qtr"):
+        elif "sales qtr" in h:
             idx["sales_qtr"] = i
         elif "mar cap" in h or "market cap" in h:
             idx["mcap"] = i
         elif "profit var" in h:
             idx["profit_var"] = i
-        elif h.startswith("np qtr"):
+        elif "np qtr" in h:
             idx["np_qtr"] = i
-        elif h.startswith("p/e"):
+        elif h.startswith("p/e") or "p/e" in tokens:
             idx["pe"] = i
-        elif h.startswith("roce"):
+        elif h.startswith("roce") or "roce" in tokens:
             idx["roce"] = i
     name_idx = idx.get("name")
     if name_idx is None:
@@ -577,26 +653,47 @@ def parse_peer_table(html):
     if name_idx is None:
         return candidates
 
-    def _cell_float(cells, idx):
-        if idx is None or idx >= len(cells):
+    def _cell_float(cells, col_idx):
+        if col_idx is None or col_idx >= len(cells) or cells[col_idx] is None:
             return None
-        raw = cells[idx].get_text(strip=True).replace(",", "").replace("%", "")
+        raw = cells[col_idx].get_text(strip=True).replace(",", "").replace("%", "")
         try:
             return float(raw)
         except ValueError:
             return None
 
-    for row in table.find_all("tr"):
-        cells = row.find_all("td")
-        if len(cells) <= name_idx:
+    for cells in _expand_table_rows(table):
+        if len(cells) <= name_idx or cells[name_idx] is None:
             continue
-        link = cells[name_idx].find("a")
-        if not link:
+        if cells[name_idx].name == "th":
             continue
-        name = link.get_text(strip=True)
-        href = link.get("href", "")
-        parts = [p for p in href.split("/") if p]
-        peer_ticker = parts[1] if len(parts) >= 2 and parts[0] == "company" else None
+        name_cell = cells[name_idx]
+        link = next(
+            (
+                a
+                for a in name_cell.find_all("a")
+                if "/company/" in (a.get("href") or "")
+            ),
+            None,
+        )
+        peer_ticker = None
+        if link:
+            name = " ".join(link.get_text(" ", strip=True).split())
+            parts = [p for p in link.get("href", "").split("/") if p]
+            peer_ticker = (
+                parts[1] if len(parts) >= 2 and parts[0] == "company" else None
+            )
+        elif self_ticker:
+            # Screener's inline #peers table omits the /company/ anchor on the
+            # page's own holding row (tooltip links point to BSE PDFs). Keep
+            # the holding in the denominator so industry share stays complete.
+            name = _clean_company_name(name_cell)
+            low_name = name.lower()
+            if not name or low_name.startswith(("median", "total")):
+                continue
+            peer_ticker = self_ticker
+        else:
+            continue
         if not name or not peer_ticker:
             continue
         candidates.append(
@@ -606,9 +703,6 @@ def parse_peer_table(html):
                 "sales_var_pct": _cell_float(cells, idx.get("sales_var")),
                 "market_cap": _cell_float(cells, idx.get("mcap")),
                 "sales_qtr": _cell_float(cells, idx.get("sales_qtr")),
-                # Profit, valuation and returns travel in the same table and
-                # cost nothing extra to read. They are what makes a candidate
-                # screenable on fundamentals rather than on press coverage.
                 "profit_var_pct": _cell_float(cells, idx.get("profit_var")),
                 "np_qtr": _cell_float(cells, idx.get("np_qtr")),
                 "pe_ratio": _cell_float(cells, idx.get("pe")),
@@ -815,6 +909,7 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         # back of the queue instead of going out beside someone else's.
         return throttled(fetch_text_async(session, url))
 
+    _INLINE_PEERS.clear()
     async with aiohttp.ClientSession() as session:
         for sector, stocks in watchlist.items():
             for stock in stocks:
@@ -863,7 +958,9 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
                 )
             elif sc_data is not None:
                 blank.append(ticker)
-            if warehouse_id and ticker_to_sector.get(ticker):
+            if (
+                warehouse_id or ticker.upper() in _INLINE_PEERS
+            ) and ticker_to_sector.get(ticker):
                 holdings.append((ticker, warehouse_id))
         log.info(
             f"Screener: {len(standalone)} holding(s) read from standalone accounts"
@@ -905,9 +1002,15 @@ async def _fetch_entrant_rows(entrants, request, throttled, session, held):
             _, _fields, warehouse_id = await fetch_screener_async(
                 session, ticker, sector, 0.0, request, name=name
             )
-            if not warehouse_id:
-                continue
-            result = await throttled(fetch_peers_async(session, ticker, warehouse_id))
+            inline_rows = _INLINE_PEERS.pop(str(ticker).upper(), None)
+            if inline_rows:
+                result = PeerFetch(ticker, inline_rows, OUTCOME_OK, "inline")
+            else:
+                if not warehouse_id:
+                    continue
+                result = await throttled(
+                    fetch_peers_async(session, ticker, warehouse_id)
+                )
         except Exception as e:  # noqa: BLE001 - enhancement data, never fatal
             log.warning(f"Watched entrant {ticker}: Screener row unavailable ({e!r}).")
             continue
@@ -931,7 +1034,7 @@ async def _fetch_entrant_rows(entrants, request, throttled, session, held):
     return rows
 
 
-async def _fetch_industry_tables(holdings, throttled, session):
+async def _fetch_industry_tables(holdings, throttled, session, inline_peers=None):
     """Fetch one peer table per *industry* represented in the watchlist.
 
     Screener's peer table is industry-level, and the previous implementation
@@ -963,12 +1066,17 @@ async def _fetch_industry_tables(holdings, throttled, session):
     consecutive_unreachable = 0
     attempted = 0
 
+    peer_map = _INLINE_PEERS if inline_peers is None else inline_peers
     for index, (ticker, warehouse_id) in enumerate(holdings):
         if ticker in covered:
             continue
-        result = await throttled(fetch_peers_async(session, ticker, warehouse_id))
+        inline_rows = peer_map.get(str(ticker).upper())
+        if inline_rows:
+            result = PeerFetch(ticker, inline_rows, OUTCOME_OK, "inline")
+        else:
+            result = await throttled(fetch_peers_async(session, ticker, warehouse_id))
+            attempted += 1
         covered.add(ticker)
-        attempted += 1
         outcomes[result.outcome] += 1
 
         if result.outcome == OUTCOME_NO_ROWS and first_unreadable is None:
