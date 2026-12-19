@@ -1,6 +1,28 @@
 {
   "value": [
     {
+      "headline": "Key facts: Alphabet's $1 billion deal adds safeguards; Google says Helium cuts costs 20–30%",
+      "event_type": "capacity_add",
+      "phrase": "billion deal",
+      "certainty": "completed",
+      "domains": [],
+      "actors": [],
+      "external": [
+        "Google"
+      ],
+      "direction": "opportunity",
+      "date": "2026-12-19",
+      "first_seen": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxObTZ5RXFnOUJTcXdIc2tIb3ZuUjRZZG5JX3ZsRy1seW5Pb1cydFlOcnpQZmVYNnFQUTdGcjRGSDNxUGJtYzhDcDM5dkZKUXpIMWFJN0lHMVBVcGNLVlpOQzJRejNucU0yMmFNWm5YZWZXLTZWUlU0TkFFMXl6cWNZN3ZQWWtGNk82cFZtNEJGT2p5dmxnX2VEc2tSa1pQU3VhTDViNEFjdDZoRlQ2NGhjN3JXbGtiT2VzX1p6bnhHY2NHWUhHa3l3UWFiZ3gzN2FBT01oTVZLTjlBbDEwbUFPYkRwcw?oc=5",
+      "source": "TradingView",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "acquisition",
+        "actors": []
+      },
+      "amount_cr": 8300.0
+    },
+    {
       "headline": "Power Grid launches 14 MW sovereign data centre in Manesar",
       "event_type": "product_launch",
       "phrase": "launches",
@@ -137,6 +159,29 @@
         }
       },
       "story": "Diacabs wins Rs 483.51 crore order from Cemindia for Navi Mumbai data centre projects",
+      "reports": 1
+    },
+    {
+      "headline": "Indian Navy Inducts GRSE-Built INS Amini to Bolster Anti-Submarine Warfare Capabilities Across Shallow Coastal Waters",
+      "event_type": "capacity_add",
+      "phrase": "inducts grse-built ins amini to bolster anti-submarine",
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "GRSE"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQWVFmay1lSUdPLWlmbkZlejVKMDhMaGNoWVhpcURiZENiWkhmNjdlN1gzbGFZc3pFem5LeV90ZWJxM0UxZDg3UTdNUm8wTjlCeVF2cE9namZkaE91UjhiOEliajZRbVBKbnl2anNRbTFhMDF4NERBczk3ek9OT0VWM0QxdTg5UEZHTGVfa0dPQVVJRmp4U0QtUDBWWF9vZEhXSVBBdFYxaUFUX183YjFNaGFqZHdSNkdfejA5XzlEaTQwRWh5TUx3N1VDcHBRQnBPbTJfeFRCT0pRMFVEd2pvTmdiWC1OUQ?oc=5",
+      "source": "Defence.in",
+      "corroborated": false,
+      "llm_reading": {
+        "event_type": "capacity_add",
+        "actors": []
+      },
+      "story": "Indian Navy Inducts GRSE-Built INS Amini to Bolster Anti-Submarine Warfare Capabilities Across Shallow Coastal Waters",
       "reports": 1
     },
     {
@@ -280,32 +325,6 @@
       "corroborated": true
     },
     {
-      "headline": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on receipt of large customer order\".",
-      "event_type": "order_win",
-      "phrase": null,
-      "certainty": "completed",
-      "domains": [],
-      "actors": [
-        "BBOX"
-      ],
-      "external": [],
-      "direction": "opportunity",
-      "date": "2026-12-18",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://nsearchives.nseindia.in/corporate/BBOX_18122026074552_SE_PR_Signed.pdf",
-      "source": "NSE",
-      "story": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on ",
-      "reports": 1,
-      "confirmation": {
-        "ticker": "BBOX",
-        "source": "NSE",
-        "filing": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on receipt of large customer order\".",
-        "date": "2026-12-18",
-        "link": "https://nsearchives.nseindia.in/corporate/BBOX_18122026074552_SE_PR_Signed.pdf"
-      }
-    },
-    {
       "headline": "IOC, BPCL, HPCL, MRPL in Focus as India’s Gulf Oil Imports Fall 13.6%",
       "event_type": "supply_disruption",
       "phrase": null,
@@ -386,6 +405,32 @@
       "source": "Business Standard",
       "story": "On track to start commercial output from PCB unit in 2027: Syrma MD",
       "reports": 1
+    },
+    {
+      "headline": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on receipt of large customer order\".",
+      "event_type": "order_win",
+      "phrase": null,
+      "certainty": "completed",
+      "domains": [],
+      "actors": [
+        "BBOX"
+      ],
+      "external": [],
+      "direction": "opportunity",
+      "date": "2026-12-18",
+      "reader": "llm",
+      "corroborated": false,
+      "link": "https://nsearchives.nseindia.in/corporate/BBOX_18122026074552_SE_PR_Signed.pdf",
+      "source": "NSE",
+      "story": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on ",
+      "reports": 1,
+      "confirmation": {
+        "ticker": "BBOX",
+        "source": "NSE",
+        "filing": "Black Box Limited has informed the Exchange regarding a press release dated December 18, 2026, titled \"Press Release on receipt of large customer order\".",
+        "date": "2026-12-18",
+        "link": "https://nsearchives.nseindia.in/corporate/BBOX_18122026074552_SE_PR_Signed.pdf"
+      }
     },
     {
       "headline": "Primebook inks laptop manufacturing partnership with Zetwerk",
@@ -818,64 +863,22 @@
       "reports": 1
     },
     {
-      "headline": "Micron, Apple expand partnership with $8.5 billion deal for US-made memory chips",
-      "event_type": "tie_up",
-      "phrase": "partnership with",
+      "headline": "Relaxo Unveils Over 800 Footwear Designs for Spring-Summer 2027 Collection",
+      "event_type": "product_launch",
+      "phrase": "unveils",
       "certainty": "completed",
-      "domains": [],
-      "actors": [],
-      "external": [
-        "Apple",
-        "Micron"
-      ],
-      "counterparties": [],
-      "direction": "opportunity",
-      "date": "2026-12-16",
-      "first_seen": "2026-12-19",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTE9MR1dLNUFDN2xOWlVQMTRMdld6a25TcTZjaDRldkhJWGxCaDBGcWpaeEloc0tsbnVURDA1VXVNVnhMb2xfQ3VLQVIzMmVQamxYbkttTk5yWmRRTk5KMjdHWXNvMVpSWTBtTnotOVF3UVR6elhnLUl6TmlOTmRON1FsaTlJSG9nQjk0SEExQmZrUEt2OWFlcjdncHh0dHdVdFpRblpyV2ZvaGVyZWl6TkJ0N3NWdw?oc=5",
-      "source": "Reuters",
-      "corroborated": true
-    },
-    {
-      "headline": "Apple announces $8.5 billion deal with Micron for memory",
-      "event_type": "capacity_add",
-      "phrase": "billion deal",
-      "certainty": "completed",
-      "domains": [],
-      "actors": [],
-      "external": [
-        "Apple",
-        "Micron"
-      ],
-      "direction": "opportunity",
-      "date": "2026-12-16",
-      "first_seen": "2026-12-19",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XbjFZUDFaMC10VUx1YjY2YkFCUnk5WTM4OU1SSktrMGZRSl9rWGdUWmFOdXU0bXdfRkFuRENsTm1sc3poTWdXMzl0VlFNMVZmVkx3SE92OE1VeHh6d0VuTkd1OTZBYzFMQjNyYlVB0gFzQVVfeXFMUGJQYWdSM3V2VzZDQXRDMlhkMUo4dWNJQ2FfTkpZMkwxMUlzZHgyTkpzRVB1eUZyTmU4VUlDai1zZGlTMDNsVjBpb1pjbXNmT1phYVR5RF9FQzhYX1pQNndGYmRVMHpOcElYWDFmOHNwN0xjZw?oc=5",
-      "source": "CNBC",
-      "corroborated": false,
-      "llm_reading": {
-        "event_type": "order_win",
-        "actors": []
-      },
-      "amount_cr": 70550.0
-    },
-    {
-      "headline": "Gokaldas Exports shareholders approve BRFL Textiles amalgamation scheme",
-      "event_type": "acquisition",
-      "phrase": null,
-      "certainty": "announced",
       "domains": [],
       "actors": [
-        "GOKEX"
+        "RELAXO"
       ],
       "external": [],
       "direction": "opportunity",
       "date": "2026-12-16",
-      "reader": "llm",
-      "corroborated": false,
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONHpZWGZoOUhtR2N3ajlvdjJyVnVzbW1tQ0FmOGE5bTdaTVJhaEJMSzJ4Zi12RFNVR2gwUExZRF9ZWjBvZHdDSWVlSlBKdjlZa3kxTnVsQmFuV0otYXpERktQNXlVS1JxYWpBNVlRSEljVlN0REw4UzZXWk1WOFlvZ2F6YmRLMUJkYkdmY2lxaDd1Z25jYXJabW44VEtUT1ZXVTZJNVB2SXBaNlVaN1dpczUzU3lvR05WVzVKZkx4YnI?oc=5",
-      "source": "scanx.trade",
-      "story": "Gokaldas Exports shareholders approve BRFL Textiles amalgamation scheme",
+      "first_seen": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPc2VpSzRGTGd5NnRoOHhFNnZMalFxQnVNZWxWVTN5ajRBeWdxVmJRWUtHSjUtak96S0JFeVdCbVlrckI2SDVFWG1rSFhkVVFNd0UwLUFJMVVWdllsdWprZEY1MndHS0VxZTZZeUFtRUlPbGpHOUtuYkVKcVNSQmQ3ZkhRdzkwZE1lVXVxdnY5ZGFLTTN2TzJjZi1NY1N2LUY0MGc4UWhKVzRMUVZKNTM4VXJUM2oxRUhfVFVNcWVIVTRsaTJaYTBzX09QamxpeUk?oc=5",
+      "source": "Indian Retailer",
+      "corroborated": true,
+      "story": "Relaxo Unveils Over 800 Footwear Designs for Spring-Summer 2027 Collection",
       "reports": 1
     }
   ]
