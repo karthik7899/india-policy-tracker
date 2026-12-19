@@ -86,3 +86,75 @@ def test_dispatches_override_holiday_and_route_mode():
     assert should_run_briefing(
         holiday_fri, "repository_dispatch", event_action="run-weekly-brief"
     )[:2] == (True, "weekly")
+
+
+def test_external_daily_dispatch_respects_holidays_and_deduplicates():
+    import zoneinfo
+
+    ist = zoneinfo.ZoneInfo("Asia/Kolkata")
+    holiday_fri = datetime.datetime(2026, 12, 25, 7, 10, tzinfo=ist)
+    trading_thu = datetime.datetime(2026, 12, 24, 7, 10, tzinfo=ist)
+    thu_later = datetime.datetime(2026, 12, 24, 7, 30, tzinfo=ist)
+    sat_morning = datetime.datetime(2026, 12, 26, 7, 10, tzinfo=ist)
+    sat_later = datetime.datetime(2026, 12, 26, 7, 35, tzinfo=ist)
+
+    # Scheduled external repository_dispatch skips NSE holiday unless forced.
+    assert (
+        should_run_briefing(
+            holiday_fri, "repository_dispatch", event_action="run-daily-brief"
+        )[0]
+        is False
+    )
+    assert (
+        should_run_briefing(
+            holiday_fri,
+            "repository_dispatch",
+            event_action="run-daily-brief",
+            force=True,
+        )[0]
+        is True
+    )
+    # Scheduled external workflow_dispatch (Actions: write PAT) also skips holidays & dupes.
+    assert (
+        should_run_briefing(
+            holiday_fri,
+            "workflow_dispatch",
+            dispatch_mode="daily",
+            respect_calendar=True,
+        )[0]
+        is False
+    )
+    assert (
+        should_run_briefing(
+            thu_later,
+            "workflow_dispatch",
+            dispatch_mode="daily",
+            last_run_ist=trading_thu,
+            respect_calendar=True,
+        )[0]
+        is False
+    )
+    assert (
+        should_run_briefing(
+            thu_later,
+            "repository_dispatch",
+            event_action="run-daily-brief",
+            last_run_ist=trading_thu,
+        )[0]
+        is False
+    )
+    # Same-day weekly Saturday dispatch also deduplicates cleanly.
+    assert (
+        should_run_briefing(
+            sat_later,
+            "repository_dispatch",
+            event_action="run-weekly-brief",
+            last_run_ist=sat_morning,
+        )[0]
+        is False
+    )
+    # New earlier Saturday fallback cron routes to weekly mode.
+    assert should_run_briefing(sat_morning, "schedule", schedule="13 1 * * 6")[:2] == (
+        True,
+        "weekly",
+    )

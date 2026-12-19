@@ -55,13 +55,15 @@ def should_run_briefing(
     last_run_ist: datetime.datetime = None,
     dispatch_mode: str = "",
     event_action: str = "",
+    respect_calendar: bool = False,
+    force: bool = False,
 ):
     """Return ``(should_run, mode, reason)`` for daily-brief.yml.
 
     Uses a 04:00 AM IST rollover so delayed Friday crons arriving after
     midnight into Saturday morning recover Friday's daily brief instead of
-    getting dropped as Saturday, while duplicate scheduled fallback runs on the
-    same briefing day (after an external dispatch already delivered it) skip.
+    getting dropped as Saturday, while duplicate scheduled or external
+    dispatch runs on the same briefing day skip cleanly.
     """
     target_day = briefing_day(now_ist)
     last_day = briefing_day(last_run_ist) if last_run_ist is not None else None
@@ -73,6 +75,20 @@ def should_run_briefing(
             if chosen in ("daily", "weekly")
             else ("weekly" if now_ist.weekday() == 5 else "daily")
         )
+        if respect_calendar and not force:
+            if mode == "daily" and not is_trading_day(target_day):
+                return (
+                    False,
+                    mode,
+                    f"scheduled dispatch skipped: {target_day} is not a trading day",
+                )
+            if last_day == target_day and (mode == "daily" or now_ist.weekday() == 5):
+                return (
+                    False,
+                    mode,
+                    f"scheduled dispatch skipped: {target_day} {mode} briefing already delivered",
+                )
+            return True, mode, f"scheduled dispatch ({mode}), {target_day}"
         return True, mode, f"manual dispatch ({mode})"
 
     if event_name == "repository_dispatch":
@@ -83,9 +99,22 @@ def should_run_briefing(
             or (action != "run-daily-brief" and now_ist.weekday() == 5)
             else "daily"
         )
+        if not force:
+            if mode == "daily" and not is_trading_day(target_day):
+                return (
+                    False,
+                    mode,
+                    f"repository_dispatch:{action or 'default'} skipped: {target_day} is not a trading day",
+                )
+            if last_day == target_day and (mode == "daily" or now_ist.weekday() == 5):
+                return (
+                    False,
+                    mode,
+                    f"repository_dispatch:{action or 'default'} skipped: {target_day} {mode} briefing already delivered",
+                )
         return True, mode, f"repository_dispatch:{action or 'default'} ({mode})"
 
-    if schedule in ("17 2 * * 6", "30 3 * * 6"):
+    if schedule in ("13 1 * * 6", "17 2 * * 6", "30 3 * * 6"):
         if last_day == target_day and now_ist.weekday() == 5:
             return (
                 False,

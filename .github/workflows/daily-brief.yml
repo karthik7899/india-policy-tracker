@@ -2,12 +2,14 @@ name: Scheduled India Policy Briefing
 
 on:
   schedule:
-    # Off-peak UTC minutes (:17) avoid GitHub's :00/:30 queue spikes and start
-    # early enough to complete before 08:30 AM IST on Mon-Fri and Saturday.
-    # Run daily Mon-Fri at 01:17 AM UTC (06:47 AM IST)
-    - cron: '17 1 * * 1-5'
-    # Run weekly digest on Saturdays at 02:17 AM UTC (07:47 AM IST)
-    - cron: '17 2 * * 6'
+    # GitHub Actions cron is best-effort and routinely delayed by hours; use an
+    # external scheduler hitting workflow_dispatch (with respect_calendar=true)
+    # or repository_dispatch (run-daily-brief) around 07:10 AM IST for punctual
+    # pre-08:00 IST delivery. These crons act as safety-net fallbacks.
+    # Mon-Fri fallback at 00:43 UTC (06:13 AM IST)
+    - cron: '43 0 * * 1-5'
+    # Saturday weekly digest fallback at 01:13 UTC (06:43 AM IST)
+    - cron: '13 1 * * 6'
   repository_dispatch:
     types: [run-daily-brief, run-weekly-brief]
   workflow_dispatch:
@@ -21,6 +23,11 @@ on:
           - auto
           - daily
           - weekly
+      respect_calendar:
+        description: 'Skip holidays/duplicates (enable for external schedulers)'
+        required: false
+        default: false
+        type: boolean
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -65,6 +72,7 @@ jobs:
 
   run-briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write # Needed to commit dashboard_data.json back to repo
     steps:
@@ -95,6 +103,8 @@ jobs:
           GH_EVENT_SCHEDULE: ${{ github.event.schedule }}
           GH_DISPATCH_MODE: ${{ github.event.inputs.mode }}
           GH_DISPATCH_ACTION: ${{ github.event.action }}
+          GH_RESPECT_CALENDAR: ${{ github.event.inputs.respect_calendar }}
+          GH_DISPATCH_FORCE: ${{ github.event.client_payload.force }}
         run: |
           python3 - <<'PY'
           import datetime
@@ -142,6 +152,9 @@ jobs:
               except Exception:
                   pass
 
+          def _truthy(value):
+              return str(value or "").strip().lower() in ("1", "true", "yes")
+
           should_run, mode, reason = should_run_briefing(
               now_ist,
               os.environ.get("GH_EVENT_NAME", ""),
@@ -149,9 +162,16 @@ jobs:
               last_run_ist=last_run_ist,
               dispatch_mode=os.environ.get("GH_DISPATCH_MODE", ""),
               event_action=os.environ.get("GH_DISPATCH_ACTION", ""),
+              respect_calendar=_truthy(os.environ.get("GH_RESPECT_CALENDAR")),
+              force=_truthy(os.environ.get("GH_DISPATCH_FORCE")),
           )
 
           print(f"::notice::Market calendar gate: {reason}")
+          if should_run and now_ist.hour >= 8:
+              print(
+                  f"::warning::Briefing started late at {now_ist.strftime('%H:%M IST')} "
+                  f"(target: before 08:00 IST, event={os.environ.get('GH_EVENT_NAME', '')})"
+              )
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"should_run={'true' if should_run else 'false'}\n")
               f.write(f"mode={mode}\n")

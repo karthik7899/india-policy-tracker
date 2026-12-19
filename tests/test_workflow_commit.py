@@ -210,7 +210,9 @@ def test_no_one_points_at_a_probe_script_that_was_deleted():
 def test_daily_workflow_uses_early_offpeak_cron_and_gate_mode():
     with open(WORKFLOW, encoding="utf-8") as handle:
         source = handle.read()
-    assert "cron: '17 1 * * 1-5'" in source
-    assert "cron: '17 2 * * 6'" in source
+    assert "cron: '43 0 * * 1-5'" in source
+    assert "cron: '13 1 * * 6'" in source
     assert "repository_dispatch:" in source
+    assert "respect_calendar:" in source
+    assert "timeout-minutes: 30" in source
     assert "BRIEFING_MODE: ${{ steps.gate.outputs.mode }}" in source
