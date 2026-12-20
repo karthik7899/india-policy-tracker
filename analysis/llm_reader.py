@@ -102,7 +102,18 @@ DIRECTIONS = ("tailwind", "headwind", "mixed")
 # of the LLM event prompt hash until a PR labeled `reader-eval` re-records the
 # baseline takes with GEMINI_API_KEY, so CI's scorecard gate stays green without
 # discarding 225 recorded takes.
-_RECORDED_PENDING_SECTORS = {"rare_earth_critical_minerals"}
+_RECORDED_PENDING_SECTORS = {
+    "auto_ev_components",
+    "capital_markets_insurance",
+    "consumer_retail_platforms",
+    "pharma_cdmo_apis",
+    "power_grid_transmission",
+    "railways_metro_infra",
+    "rare_earth_critical_minerals",
+    "specialty_chemicals",
+    "specialty_steel_metals",
+    "telecom_spacetech",
+}
 
 
 def _sectors():

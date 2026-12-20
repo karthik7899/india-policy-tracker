@@ -51,6 +51,18 @@ KEYWORDS = {
     "critical_minerals": r"rare earth|critical mineral|lithium|cobalt|manganese|"
     r"superalloy|titanium|bauxite|mineral sand|permanent magnet|kabil|"
     r"multi[- ]mineral|copper",
+    "pharma_cdmo": r"cdmo|contract research|active pharmaceutical|\bapis?\b|"
+    r"medical device|biologics|drug discovery",
+    "grid_transmission": r"power transmission|electricity transmission|transformers?|"
+    r"switchgear|smart meter\w*|hvdc|conductors?|substation",
+    "rail_metro": r"\brail(?:way|road|s)?\b|\bmetro\b|rolling stock|wagons?|"
+    r"kavach|signaling|signalling|locomotive|vande bharat|train collision",
+    "specialty_chem": r"chemicals?|fluorochemical|fluoropolymer|agro ?chemical|"
+    r"electrolyte|refrigerant",
+    "capital_markets": r"registrar and transfer|mutual fund|depository|"
+    r"stock exchange|clearing|brokerage|wealth management",
+    "spacetech": r"\bspace\b|satellite|satcom|launch vehicle|isro|"
+    r"transponder|orbital",
 }
 _KEYWORD_RES = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()}
 
@@ -105,6 +117,13 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
         "industries": ["aerospace & defense"],
         "also_if": ["defence"],
     },
+    "auto_ev_components": {
+        "industries": [
+            "auto manufacturers",
+            "auto parts",
+            "recreational vehicles",
+        ],
+    },
     "banking_financials": {
         "industries": [
             "banks - regional",
@@ -136,6 +155,19 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
             "telecom services",
         ],
     },
+    "capital_markets_insurance": {
+        "industries": [
+            "financial data & stock exchanges",
+            "capital markets",
+            "asset management",
+            "insurance - life",
+            "insurance - diversified",
+            "insurance - property & casualty",
+            "insurance brokers",
+        ],
+        "also_if": ["capital_markets"],
+        "also_if_industries": ["information technology services"],
+    },
     "clean_energy": {
         "industries": [
             "utilities - renewable",
@@ -148,6 +180,18 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
         ],
         "require": ["renewable"],
         "exclude": ["thermal"],
+    },
+    "consumer_retail_platforms": {
+        "industries": [
+            "luxury goods",
+            "apparel retail",
+            "internet retail",
+            "discount stores",
+            "specialty retail",
+            "department stores",
+            "grocery stores",
+            "restaurants",
+        ],
     },
     "cybersecurity": {
         "industries": [
@@ -242,6 +286,33 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
             "health information services",
         ],
     },
+    "pharma_cdmo_apis": {
+        "industries": [
+            "drug manufacturers - specialty & generic",
+            "drug manufacturers - general",
+            "biotechnology",
+            "medical instruments & supplies",
+            "medical devices",
+        ],
+        "also_if": ["pharma_cdmo"],
+        "also_if_industries": ["diagnostics & research"],
+    },
+    "power_grid_transmission": {
+        "industries": [
+            "utilities - regulated electric",
+            "electrical equipment & parts",
+        ],
+        "require": ["grid_transmission"],
+    },
+    "railways_metro_infra": {
+        "industries": ["railroads"],
+        "also_if": ["rail_metro"],
+        "also_if_industries": [
+            "engineering & construction",
+            "electrical equipment & parts",
+            "conglomerates",
+        ],
+    },
     "rare_earth_critical_minerals": {
         "industries": [
             "other industrial metals & mining",
@@ -282,6 +353,20 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
             "specialty industrial machinery",
         ],
     },
+    "specialty_chemicals": {
+        "industries": [
+            "specialty chemicals",
+            "chemicals",
+        ],
+        "also_if": ["specialty_chem"],
+        "also_if_industries": [
+            "conglomerates",
+            "agricultural inputs",
+        ],
+    },
+    "specialty_steel_metals": {
+        "industries": ["steel"],
+    },
     "sports_athleisure": {
         "industries": [
             "footwear & accessories",
@@ -301,6 +386,18 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
             "scientific & technical instruments",
         ],
         "also_if": ["surveillance"],
+    },
+    "telecom_spacetech": {
+        "industries": [
+            "telecom services",
+            "communication equipment",
+        ],
+        "also_if": ["spacetech"],
+        "also_if_industries": [
+            "aerospace & defense",
+            "electronic components",
+            "scientific & technical instruments",
+        ],
     },
     "textiles_apparel": {
         "industries": [

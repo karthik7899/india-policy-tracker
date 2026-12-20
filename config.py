@@ -31,6 +31,33 @@ STOCK_WATCHLIST = {
             "catalyst": "High-end microwave sub-systems maker, critical supplier of radars and satellite payloads.",
         },
     ],
+    "auto_ev_components": [
+        {
+            "ticker": "M&M",
+            "name": "Mahindra & Mahindra",
+            "catalyst": "Leading SUV, tractor, and domestic electric passenger vehicle maker positioned under the Automobile PLI scheme.",
+        },
+        {
+            "ticker": "TVSMOTOR",
+            "name": "TVS Motor Company",
+            "catalyst": "Scaling electric two-wheeler volumes alongside export-oriented ICE and mobility platforms.",
+        },
+        {
+            "ticker": "MOTHERSON",
+            "name": "Samvardhana Motherson International",
+            "catalyst": "Global automotive wiring-harness, polymer, and EV module supplier expanding localization in India.",
+        },
+        {
+            "ticker": "EXIDEIND",
+            "name": "Exide Industries",
+            "catalyst": "Domestic battery leader investing in lithium-ion cell manufacturing aligned with ACC Battery PLI demand.",
+        },
+        {
+            "ticker": "SONACOMS",
+            "name": "Sona BLW Precision Forgings",
+            "catalyst": "Precision drivetrain and traction-motor components supplier geared to global and Indian EV platforms.",
+        },
+    ],
     "banking_financials": [
         {
             "ticker": "HDFCBANK",
@@ -60,6 +87,33 @@ STOCK_WATCHLIST = {
             "catalyst": "Consolidating 5G market share, scaling retail stores, and commissioning green energy gigafactories.",
         },
     ],
+    "capital_markets_insurance": [
+        {
+            "ticker": "BSE",
+            "name": "BSE",
+            "catalyst": "Stock exchange benefiting from rising retail equity participation, derivatives turnover, and mutual fund distribution.",
+        },
+        {
+            "ticker": "CDSL",
+            "name": "Central Depository Services (India)",
+            "catalyst": "Market depository leveraged to structural growth in demat accounts and capital-market activity.",
+        },
+        {
+            "ticker": "CAMS",
+            "name": "Computer Age Management Services",
+            "catalyst": "Largest mutual fund registrar and transfer agent compounding alongside domestic SIP and AUM growth.",
+        },
+        {
+            "ticker": "HDFCAMC",
+            "name": "HDFC Asset Management Company",
+            "catalyst": "Leading asset manager capturing equity-led mutual fund inflows with operating leverage.",
+        },
+        {
+            "ticker": "HDFCLIFE",
+            "name": "HDFC Life Insurance Company",
+            "catalyst": "Private life insurer exposed to long-term protection, annuity, and financial-savings penetration.",
+        },
+    ],
     "clean_energy": [
         {
             "ticker": "TATAPOWER",
@@ -75,6 +129,33 @@ STOCK_WATCHLIST = {
             "ticker": "ADANIGREEN",
             "name": "Adani Green Energy",
             "catalyst": "Developing the world's largest renewable energy park in Khavda, Gujarat (30 GW capacity target).",
+        },
+    ],
+    "consumer_retail_platforms": [
+        {
+            "ticker": "TITAN",
+            "name": "Titan Company",
+            "catalyst": "Organised jewellery, watches, and eyewear leader gaining share from unorganised retail.",
+        },
+        {
+            "ticker": "TRENT",
+            "name": "Trent",
+            "catalyst": "Value-fashion and apparel retailer expanding Zudio and Westside store footprints nationally.",
+        },
+        {
+            "ticker": "ETERNAL",
+            "name": "ETERNAL",
+            "catalyst": "Food-delivery and quick-commerce platform compounding urban convenience and dark-store density.",
+        },
+        {
+            "ticker": "DMART",
+            "name": "Avenue Supermarts",
+            "catalyst": "Everyday-low-price grocery and general-merchandise supermarket chain expanding across Indian towns.",
+        },
+        {
+            "ticker": "NYKAA",
+            "name": "FSN E-Commerce Ventures",
+            "catalyst": "Omnichannel beauty and fashion marketplace benefiting from premiumization and online adoption.",
         },
     ],
     "cybersecurity": [
@@ -242,6 +323,87 @@ STOCK_WATCHLIST = {
             "catalyst": "Engineering R&D services leader, scaling embedded software and semiconductor design-services wins.",
         },
     ],
+    "pharma_cdmo_apis": [
+        {
+            "ticker": "SUNPHARMA",
+            "name": "Sun Pharmaceutical Industries",
+            "catalyst": "India's largest specialty and generic pharma leader scaling global specialty dermatology and oncology franchises.",
+        },
+        {
+            "ticker": "DIVISLAB",
+            "name": "Divi's Laboratories",
+            "catalyst": "Global API and custom-synthesis leader positioned for China+1 outsourcing and Bulk Drugs PLI tailwinds.",
+        },
+        {
+            "ticker": "SYNGENE",
+            "name": "Syngene International",
+            "catalyst": "Integrated CRO and CDMO platform capturing global biopharma drug-discovery and manufacturing shifts.",
+        },
+        {
+            "ticker": "LAURUSLABS",
+            "name": "Laurus Labs",
+            "catalyst": "API, formulation, and CDMO manufacturer expanding synthesis capacity under pharmaceutical supply-chain localization.",
+        },
+        {
+            "ticker": "POLYMED",
+            "name": "Poly Medicure",
+            "catalyst": "Domestic medical-devices manufacturer expanding consumables and export reach under the Medical Devices PLI scheme.",
+        },
+    ],
+    "power_grid_transmission": [
+        {
+            "ticker": "POWERGRID",
+            "name": "Power Grid Corporation of India",
+            "catalyst": "Central transmission utility executing interstate renewable evacuation corridors and TBCB grid additions.",
+        },
+        {
+            "ticker": "POWERINDIA",
+            "name": "Hitachi Energy India",
+            "catalyst": "HVDC, grid automation, and high-voltage transformer leader serving renewable integration and data-center loads.",
+        },
+        {
+            "ticker": "APARINDS",
+            "name": "Apar Industries",
+            "catalyst": "Global supplier of conductors, transformer oils, and specialty cables geared to grid modernization.",
+        },
+        {
+            "ticker": "TARIL",
+            "name": "Transformers And Rectifiers (India)",
+            "catalyst": "Power and distribution transformer manufacturer benefiting from domestic utility and industrial capex cycles.",
+        },
+        {
+            "ticker": "GENUSPOWER",
+            "name": "Genus Power Infrastructures",
+            "catalyst": "Smart-meter manufacturer and AMISP executing multi-year RDSS smart-metering rollouts across states.",
+        },
+    ],
+    "railways_metro_infra": [
+        {
+            "ticker": "TITAGARH",
+            "name": "TITAGARH RAIL SYSTEMS",
+            "catalyst": "Freight-wagon, metro-coach, and Vande Bharat passenger rolling-stock manufacturer expanding domestic capacity.",
+        },
+        {
+            "ticker": "RVNL",
+            "name": "Rail Vikas Nigam",
+            "catalyst": "Railway EPC PSU executing electrification, track doubling, metro, and civil infrastructure orders.",
+        },
+        {
+            "ticker": "HBLENGINE",
+            "name": "HBL Engineering",
+            "catalyst": "Rail signaling electronics and Kavach train-collision-avoidance supplier alongside industrial and defence batteries.",
+        },
+        {
+            "ticker": "JWL",
+            "name": "Jupiter Wagons",
+            "catalyst": "Integrated rolling-stock maker expanding freight wagons, brake systems, and commercial mobility products.",
+        },
+        {
+            "ticker": "BEML",
+            "name": "BEML",
+            "catalyst": "PSU manufacturing metro coaches, rail cars, mining equipment, and defence mobility vehicles.",
+        },
+    ],
     "rare_earth_critical_minerals": [
         {
             "ticker": "GMDCLTD",
@@ -279,6 +441,60 @@ STOCK_WATCHLIST = {
             "ticker": "RIR",
             "name": "RIR Power Electronics",
             "catalyst": "Power semiconductor device supplier, building new SiC fab facility under semiconductor PLI.",
+        },
+    ],
+    "specialty_chemicals": [
+        {
+            "ticker": "SRF",
+            "name": "SRF",
+            "catalyst": "Fluorochemicals, specialty intermediates, and technical textiles leader leveraged to global chemical diversification.",
+        },
+        {
+            "ticker": "PIIND",
+            "name": "PI Industries",
+            "catalyst": "Custom-synthesis agrochemical and emerging pharma CSM leader serving global innovator pipelines.",
+        },
+        {
+            "ticker": "NAVINFLUOR",
+            "name": "Navin Fluorine International",
+            "catalyst": "Specialty fluorochemical and CDMO manufacturer scaling high-value fluorinated intermediates.",
+        },
+        {
+            "ticker": "DEEPAKNTR",
+            "name": "Deepak Nitrite",
+            "catalyst": "Domestic chemical intermediates and phenolics producer substituting imported chemical feedstocks.",
+        },
+        {
+            "ticker": "FLUOROCHEM",
+            "name": "Gujarat Fluorochemicals",
+            "catalyst": "Fluoropolymer manufacturer supplying EV battery materials, semiconductors, and clean-energy applications.",
+        },
+    ],
+    "specialty_steel_metals": [
+        {
+            "ticker": "APLAPOLLO",
+            "name": "APL Apollo Tubes",
+            "catalyst": "Structural steel tubes market leader expanding capacity for urban infrastructure and pre-engineered buildings.",
+        },
+        {
+            "ticker": "RATNAMANI",
+            "name": "Ratnamani Metals & Tubes",
+            "catalyst": "Stainless and carbon steel pipes/tubes specialist supplying energy, oil & gas, and industrial capex.",
+        },
+        {
+            "ticker": "JSL",
+            "name": "Jindal Stainless",
+            "catalyst": "India's largest stainless steel producer supplying railways, architecture, and process-industry demand.",
+        },
+        {
+            "ticker": "WELCORP",
+            "name": "Welspun Corp",
+            "catalyst": "Large-diameter line-pipe and specialty steel manufacturer exposed to global water and energy pipelines.",
+        },
+        {
+            "ticker": "JINDALSTEL",
+            "name": "JINDAL STEEL",
+            "catalyst": "Integrated steel producer investing in value-added flat and structural steel grades aligned with Specialty Steel PLI.",
         },
     ],
     "sports_athleisure": [
@@ -325,6 +541,33 @@ STOCK_WATCHLIST = {
             "catalyst": "Anti-drone systems and combat training simulators, winning repeat Ministry of Defence counter-drone orders.",
         },
     ],
+    "telecom_spacetech": [
+        {
+            "ticker": "BHARTIARTL",
+            "name": "Bharti Airtel",
+            "catalyst": "Leading telecom operator monetizing 5G rollout, ARPU expansion, and enterprise connectivity.",
+        },
+        {
+            "ticker": "INDUSTOWER",
+            "name": "Indus Towers",
+            "catalyst": "Telecom tower infrastructure operator leveraged to 5G densification and rural tower additions.",
+        },
+        {
+            "ticker": "TEJASNET",
+            "name": "Tejas Networks",
+            "catalyst": "Domestic telecom equipment maker supplying 4G/5G RAN and optical gear under Telecom PLI and BharatNet.",
+        },
+        {
+            "ticker": "TATACOMM",
+            "name": "Tata Communications",
+            "catalyst": "Global digital-fabric, subsea-cable, and enterprise cloud-connectivity provider.",
+        },
+        {
+            "ticker": "PARAS",
+            "name": "Paras Defence and Space Technologies",
+            "catalyst": "Space optics, deployable antennas, and defence engineering supplier benefiting from India's private space opening.",
+        },
+    ],
     "textiles_apparel": [
         {
             "ticker": "WELSPUNLIV",
@@ -363,6 +606,12 @@ SECTOR_METADATA = {
         "label": "Aerospace & Defence",
         "theme_tag": "defense_tech",
     },
+    "auto_ev_components": {
+        "desc": "EV OEMs, powertrains, wiring harnesses, batteries, and Automobile PLI.",
+        "icon": "🚗",
+        "label": "Auto, EV & Components",
+        "theme_tag": "re_industrialization",
+    },
     "banking_financials": {
         "desc": "Credit growth, RBI policy transmission, and "
         "infrastructure project financing.",
@@ -377,11 +626,23 @@ SECTOR_METADATA = {
         "label": "Big Cap Industries",
         "theme_tag": "re_industrialization",
     },
+    "capital_markets_insurance": {
+        "desc": "Exchanges, depositories, RTAs, AMCs, and insurance financialization.",
+        "icon": "📈",
+        "label": "Capital Markets & Insurance",
+        "theme_tag": "financials",
+    },
     "clean_energy": {
         "desc": "Solar, Wind, Green Hydrogen, and Grid " "Transmission initiatives.",
         "icon": "⚡",
         "label": "Clean Energy",
         "theme_tag": "energy",
+    },
+    "consumer_retail_platforms": {
+        "desc": "Organised retail, jewellery, value fashion, and quick-commerce platforms.",
+        "icon": "🛍️",
+        "label": "Consumer Retail & Platforms",
+        "theme_tag": "consumer",
     },
     "cybersecurity": {
         "desc": "Data protection, software defense systems, "
@@ -406,7 +667,6 @@ SECTOR_METADATA = {
         "theme_tag": "consumer",
     },
     "healthcare_hospitals": {
-        # Note: CDMO/API pharma suppliers are not yet split into a separate sector.
         "desc": "Hospital bed capacity, insurance penetration, "
         "and medical tourism policy.",
         "icon": "🏥",
@@ -455,6 +715,24 @@ SECTOR_METADATA = {
         "label": "Midcap IT",
         "theme_tag": "it_services",
     },
+    "pharma_cdmo_apis": {
+        "desc": "Bulk Drugs, Pharmaceuticals & Medical Devices PLI, APIs, CDMOs, and MedTech.",
+        "icon": "💊",
+        "label": "Pharma, CDMO & MedTech",
+        "theme_tag": "biopharma_chain",
+    },
+    "power_grid_transmission": {
+        "desc": "HVDC, transformers, conductors, smart meters, and interstate grid capex.",
+        "icon": "🔌",
+        "label": "Power Grid & Transmission",
+        "theme_tag": "energy",
+    },
+    "railways_metro_infra": {
+        "desc": "Rolling stock, freight wagons, metro coaches, EPC, and Kavach signaling.",
+        "icon": "🚆",
+        "label": "Railways & Metro Infra",
+        "theme_tag": "re_industrialization",
+    },
     "rare_earth_critical_minerals": {
         "desc": "Rare earth corridors, permanent magnet PLI, KABIL overseas "
         "lithium/cobalt sourcing, and domestic critical-mineral mining.",
@@ -480,6 +758,18 @@ SECTOR_METADATA = {
         "label": "Semiconductors & Equipment",
         "theme_tag": "frontier_tech",
     },
+    "specialty_chemicals": {
+        "desc": "Fluorochemicals, battery materials, agro-CSM, and China+1 chemical intermediates.",
+        "icon": "🧪",
+        "label": "Specialty Chemicals",
+        "theme_tag": "re_industrialization",
+    },
+    "specialty_steel_metals": {
+        "desc": "Specialty Steel PLI, stainless steel, structural tubes, and line pipes.",
+        "icon": "🔩",
+        "label": "Specialty Steel & Alloys",
+        "theme_tag": "re_industrialization",
+    },
     "sports_athleisure": {
         "desc": "Active footwear, fitness apparel, and " "sports licensing brands.",
         "icon": "👟",
@@ -493,6 +783,12 @@ SECTOR_METADATA = {
         "icon": "📷",
         "label": "Surveillance & CCTV",
         "theme_tag": "defense_tech",
+    },
+    "telecom_spacetech": {
+        "desc": "5G telecom gear, towers, subsea connectivity, and private space systems.",
+        "icon": "📡",
+        "label": "Telecom & SpaceTech",
+        "theme_tag": "frontier_tech",
     },
     "textiles_apparel": {
         "desc": "Textile PLI programs, technical textiles, " "and global export hubs.",
@@ -521,6 +817,11 @@ SECTOR_QUERIES = {
         '"Hindustan Aeronautics" OR "Bharat Electronics" '
         'OR "Astra Microwave" defence',
     ],
+    "auto_ev_components": [
+        'site:pib.gov.in "automobile PLI" OR "electric vehicle" OR "PM E-DRIVE"',
+        "India EV auto components battery localization policy sales",
+        '"Mahindra" OR "TVS Motor" OR "Motherson" OR "Exide" OR "Sona BLW" EV',
+    ],
     "banking_financials": [
         'site:pib.gov.in "banking" OR "credit growth" OR ' '"financial inclusion"',
         "India bank credit growth RBI policy deposit rates asset quality",
@@ -531,10 +832,20 @@ SECTOR_QUERIES = {
         "India infra capex budget Larsen Toubro Reliance " "industries",
         "L&T order book Reliance green energy",
     ],
+    "capital_markets_insurance": [
+        'site:pib.gov.in "SEBI" OR "IRDAI" OR "capital markets" OR "insurance"',
+        "India stock exchanges depositories mutual fund AUM insurance growth",
+        '"BSE" OR "CDSL" OR "CAMS" OR "HDFC AMC" OR "HDFC Life"',
+    ],
     "clean_energy": [
         'site:pib.gov.in "solar" OR "renewable" OR "green ' 'hydrogen"',
         "India clean energy policy ministry power",
         '"Adani Green" OR "Tata Power" OR "Suzlon" energy ' "order",
+    ],
+    "consumer_retail_platforms": [
+        'site:pib.gov.in "retail" OR "e-commerce" OR "consumer affairs" OR "hallmarking"',
+        "India organised retail quick commerce jewellery apparel demand",
+        '"Titan" OR "Trent" OR "Eternal" OR "DMart" OR "Nykaa"',
     ],
     "cybersecurity": [
         'site:pib.gov.in "cyber security" OR "cybersecurity" ' 'OR "CERT-In"',
@@ -588,6 +899,21 @@ SECTOR_QUERIES = {
         "India midcap IT services growth deal wins GenAI",
         '"Persistent Systems" OR "Coforge" OR "Mphasis" OR ' '"LTTS" IT services',
     ],
+    "pharma_cdmo_apis": [
+        'site:pib.gov.in "bulk drugs" OR "pharmaceutical" OR "medical devices"',
+        "India pharma PLI CDMO API exports USFDA approval medtech",
+        '"Sun Pharma" OR "Divi\'s Lab" OR "Syngene" OR "Laurus Labs" OR "Poly Medicure"',
+    ],
+    "power_grid_transmission": [
+        'site:pib.gov.in "power transmission" OR "RDSS" OR "smart meter"',
+        "India power grid transformer HVDC transmission tender capex",
+        '"Power Grid" OR "Hitachi Energy" OR "Apar Industries" OR "Genus Power"',
+    ],
+    "railways_metro_infra": [
+        'site:pib.gov.in "Kavach" OR "Vande Bharat" OR "Indian Railways" OR "metro rail"',
+        "India railway capex wagon tender metro rail order book",
+        '"Titagarh" OR "RVNL" OR "HBL Engineering" OR "Jupiter Wagons" OR "BEML"',
+    ],
     "rare_earth_critical_minerals": [
         'site:pib.gov.in "critical minerals" OR "rare earth" OR "permanent magnet"',
         "India rare earth corridor National Critical Mineral Mission KABIL",
@@ -604,6 +930,16 @@ SECTOR_QUERIES = {
         "India semiconductor fab equipment OSAT " "packaging plants",
         '"ASM Technologies" OR "RIR Power" OR ' '"SPEL Semiconductor"',
     ],
+    "specialty_chemicals": [
+        'site:pib.gov.in "chemicals" OR "petrochemicals" OR "PCPIR" OR "anti-dumping"',
+        "India specialty chemicals fluorochemicals CDMO agrochemical exports",
+        '"SRF" OR "PI Industries" OR "Navin Fluorine" OR "Deepak Nitrite" OR "Gujarat Fluorochemicals"',
+    ],
+    "specialty_steel_metals": [
+        'site:pib.gov.in "specialty steel" OR "steel PLI" OR "safeguard duty"',
+        "India specialty steel stainless pipes import duty capex",
+        '"APL Apollo" OR "Ratnamani" OR "Jindal Stainless" OR "Welspun Corp" OR "Jindal Steel"',
+    ],
     "sports_athleisure": [
         'site:pib.gov.in "sports" OR "Khelo India" OR ' '"footwear PLI"',
         "India sports brand athleisure market growth " "campus footwear",
@@ -614,6 +950,11 @@ SECTOR_QUERIES = {
         "India smart city CCTV cameras border defense " "drones",
         '"CP Plus" OR "Aditya Infotech" OR "Allied '
         'Digital" OR "IdeaForge" surveillance',
+    ],
+    "telecom_spacetech": [
+        'site:pib.gov.in "BharatNet" OR "telecom PLI" OR "IN-SPACe" OR "satellite"',
+        "India 5G telecom spectrum equipment satellite space startups",
+        '"Bharti Airtel" OR "Indus Towers" OR "Tejas Networks" OR "Tata Communications" OR "Paras Defence"',
     ],
     "textiles_apparel": [
         'site:pib.gov.in "textile PLI" OR "apparel ' 'manufacturing"',
@@ -684,7 +1025,12 @@ PLI_SCHEMES = [
     (
         "Telecom",
         ("telecom", "networking product"),
-        ("data_center_support", "surveillance_security", "manufacturing_electronics"),
+        (
+            "telecom_spacetech",
+            "data_center_support",
+            "surveillance_security",
+            "manufacturing_electronics",
+        ),
     ),
     (
         "White Goods",
@@ -704,12 +1050,12 @@ PLI_SCHEMES = [
     (
         "ACC Battery",
         ("advanced chemistry cell", "acc battery", "battery", "batteries"),
-        ("clean_energy", "big_cap_industries"),
+        ("auto_ev_components", "clean_energy", "big_cap_industries"),
     ),
     (
         "Automobile",
         ("automobile", "auto component", "automotive"),
-        ("logistics_heavy_capital", "industrial_manufacturing"),
+        ("auto_ev_components", "logistics_heavy_capital", "industrial_manufacturing"),
     ),
     (
         "Drones",
@@ -739,7 +1085,11 @@ PLI_SCHEMES = [
         ),
         ("rare_earth_critical_minerals",),
     ),
-    ("Specialty Steel", ("specialty steel", "speciality steel"), ()),
+    (
+        "Specialty Steel",
+        ("specialty steel", "speciality steel"),
+        ("specialty_steel_metals",),
+    ),
     (
         "Bulk Drugs",
         (
@@ -749,10 +1099,10 @@ PLI_SCHEMES = [
             "drug intermediate",
             "api",
         ),
-        (),
+        ("pharma_cdmo_apis",),
     ),
-    ("Medical Devices", ("medical device", "medtech"), ()),
-    ("Pharmaceuticals", ("pharmaceutical", "pharma"), ()),
+    ("Medical Devices", ("medical device", "medtech"), ("pharma_cdmo_apis",)),
+    ("Pharmaceuticals", ("pharmaceutical", "pharma"), ("pharma_cdmo_apis",)),
 ]
 
 

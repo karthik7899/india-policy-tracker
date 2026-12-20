@@ -97,10 +97,10 @@ def test_a_candidate_is_moved_to_the_one_sector_it_fits():
 
 
 def test_a_candidate_fitting_nothing_is_refused():
-    pharma = ("Drug Manufacturers - Specialty & Generic", keywords("makes generics"))
-    sector, reason = place("healthcare_hospitals", *pharma)
+    uncovered = ("Gambling", keywords("operates online gaming platforms"))
+    sector, reason = place("healthcare_hospitals", *uncovered)
     assert sector is None
-    assert reason == "Drug Manufacturers - Specialty & Generic fits none of our sectors"
+    assert reason == "Gambling fits none of our sectors"
 
 
 def test_a_developer_belongs_in_real_estate():

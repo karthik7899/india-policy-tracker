@@ -66,6 +66,9 @@ SECTOR_INDEX = {
     ),
     "real_estate": ("Nifty Realty", ("^CNXREALTY",)),
     "rare_earth_critical_minerals": ("Nifty Metal", ("^CNXMETAL",)),
+    "pharma_cdmo_apis": ("Nifty Pharma", ("^CNXPHARMA", "PHARMABEES.NS")),
+    "auto_ev_components": ("Nifty Auto", ("^CNXAUTO", "AUTOBEES.NS")),
+    "specialty_steel_metals": ("Nifty Metal", ("^CNXMETAL",)),
 }
 
 # Summary includes only decisions at least this old.

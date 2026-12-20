@@ -53,7 +53,7 @@ _CAPS_NORMAL = {
     # sector blocks used to be the only place for; six no longer fit the
     # Gmail budget at full detail.
     "sectors": 4,
-    "summary_sectors": 19,
+    "summary_sectors": 28,
     "stocks": 3,
     "news": 3,
     "warnings": 12,
@@ -121,7 +121,7 @@ _CAPS_TRIMMED = {
     **_CAPS_NORMAL,
     "companies": 4,
     "sectors": 3,
-    "summary_sectors": 14,
+    "summary_sectors": 18,
     "warnings": 10,
     "lists": 4,
     "research": 5,

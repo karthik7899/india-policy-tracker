@@ -69,5 +69,5 @@ def test_rare_earth_sector_fit_accepts_miners_and_rejects_unrelated():
 
 def test_weekly_email_includes_rare_earth_sector_and_all_19_sectors():
     html = build_html_email({}, {}, weekly=True)
-    assert "All 19 Sectors" in html
+    assert "All 28 Sectors" in html
     assert "Rare Earth &amp; Critical Minerals" in html

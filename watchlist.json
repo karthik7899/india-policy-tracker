@@ -1015,6 +1015,64 @@
       ]
     }
   ],
+  "auto_ev_components": [
+    {
+      "ticker": "M&M",
+      "name": "Mahindra & Mahindra",
+      "price": "3462.00",
+      "catalyst": "Leading SUV, tractor, and domestic electric passenger vehicle maker positioned under the Automobile PLI scheme.",
+      "yahoo_industry": "Auto Manufacturers",
+      "business_keywords": []
+    },
+    {
+      "ticker": "TVSMOTOR",
+      "name": "TVS Motor Company",
+      "price": "4350.30",
+      "catalyst": "Scaling electric two-wheeler volumes alongside export-oriented ICE and mobility platforms.",
+      "yahoo_industry": "Auto Manufacturers",
+      "business_keywords": []
+    },
+    {
+      "ticker": "MOTHERSON",
+      "name": "Samvardhana Motherson International",
+      "price": "166.17",
+      "catalyst": "Global automotive wiring-harness, polymer, and EV module supplier expanding localization in India.",
+      "yahoo_industry": "Auto Parts",
+      "business_keywords": [],
+      "capabilities": [
+        "dc_cooling_power"
+      ]
+    },
+    {
+      "ticker": "EXIDEIND",
+      "name": "Exide Industries",
+      "price": "401.75",
+      "catalyst": "Domestic battery leader investing in lithium-ion cell manufacturing aligned with ACC Battery PLI demand.",
+      "yahoo_industry": "Auto Parts",
+      "business_keywords": [
+        "critical_minerals",
+        "renewable"
+      ],
+      "capabilities": [
+        "dc_cooling_power",
+        "shipbuilding"
+      ]
+    },
+    {
+      "ticker": "SONACOMS",
+      "name": "Sona BLW Precision Forgings",
+      "price": "984.20",
+      "catalyst": "Precision drivetrain and traction-motor components supplier geared to global and Indian EV platforms.",
+      "yahoo_industry": "Auto Parts",
+      "business_keywords": [
+        "defence",
+        "rail_metro"
+      ],
+      "capabilities": [
+        "dc_cooling_power"
+      ]
+    }
+  ],
   "banking_financials": [
     {
       "ticker": "HDFCBANK",
@@ -3036,6 +3094,56 @@
       "estimate_method": "Analyst Consensus"
     }
   ],
+  "capital_markets_insurance": [
+    {
+      "ticker": "BSE",
+      "name": "BSE",
+      "price": "4317.10",
+      "catalyst": "Stock exchange benefiting from rising retail equity participation, derivatives turnover, and mutual fund distribution.",
+      "yahoo_industry": "Financial Data & Stock Exchanges",
+      "business_keywords": [
+        "capital_markets"
+      ]
+    },
+    {
+      "ticker": "CDSL",
+      "name": "Central Depository Services (India)",
+      "price": "1416.30",
+      "catalyst": "Market depository leveraged to structural growth in demat accounts and capital-market activity.",
+      "yahoo_industry": "Capital Markets",
+      "business_keywords": [
+        "capital_markets"
+      ]
+    },
+    {
+      "ticker": "CAMS",
+      "name": "Computer Age Management Services",
+      "price": "745.90",
+      "catalyst": "Largest mutual fund registrar and transfer agent compounding alongside domestic SIP and AUM growth.",
+      "yahoo_industry": "Information Technology Services",
+      "business_keywords": [
+        "capital_markets"
+      ]
+    },
+    {
+      "ticker": "HDFCAMC",
+      "name": "HDFC Asset Management Company",
+      "price": "2700.00",
+      "catalyst": "Leading asset manager capturing equity-led mutual fund inflows with operating leverage.",
+      "yahoo_industry": "Asset Management",
+      "business_keywords": [
+        "capital_markets"
+      ]
+    },
+    {
+      "ticker": "HDFCLIFE",
+      "name": "HDFC Life Insurance Company",
+      "price": "596.70",
+      "catalyst": "Private life insurer exposed to long-term protection, annuity, and financial-savings penetration.",
+      "yahoo_industry": "Insurance - Life",
+      "business_keywords": []
+    }
+  ],
   "clean_energy": [
     {
       "ticker": "SUZLON",
@@ -3999,6 +4107,56 @@
       "estimate_method": "Analyst Consensus",
       "capabilities": [
         "switchgear_grid"
+      ]
+    }
+  ],
+  "consumer_retail_platforms": [
+    {
+      "ticker": "TITAN",
+      "name": "Titan Company",
+      "price": "4662.60",
+      "catalyst": "Organised jewellery, watches, and eyewear leader gaining share from unorganised retail.",
+      "yahoo_industry": "Luxury Goods",
+      "business_keywords": [
+        "defence"
+      ]
+    },
+    {
+      "ticker": "TRENT",
+      "name": "Trent",
+      "price": "3195.90",
+      "catalyst": "Value-fashion and apparel retailer expanding Zudio and Westside store footprints nationally.",
+      "yahoo_industry": "Apparel Retail",
+      "business_keywords": [
+        "footwear"
+      ]
+    },
+    {
+      "ticker": "ETERNAL",
+      "name": "ETERNAL",
+      "price": "410.25",
+      "catalyst": "Food-delivery and quick-commerce platform compounding urban convenience and dark-store density.",
+      "yahoo_industry": "Internet Retail",
+      "business_keywords": []
+    },
+    {
+      "ticker": "DMART",
+      "name": "Avenue Supermarts",
+      "price": "3553.00",
+      "catalyst": "Everyday-low-price grocery and general-merchandise supermarket chain expanding across Indian towns.",
+      "yahoo_industry": "Discount Stores",
+      "business_keywords": [
+        "footwear"
+      ]
+    },
+    {
+      "ticker": "NYKAA",
+      "name": "FSN E-Commerce Ventures",
+      "price": "385.00",
+      "catalyst": "Omnichannel beauty and fashion marketplace benefiting from premiumization and online adoption.",
+      "yahoo_industry": "Internet Retail",
+      "business_keywords": [
+        "footwear"
       ]
     }
   ],
@@ -13033,6 +13191,209 @@
       ]
     }
   ],
+  "pharma_cdmo_apis": [
+    {
+      "ticker": "SUNPHARMA",
+      "name": "Sun Pharmaceutical Industries",
+      "price": "2170.80",
+      "catalyst": "India's largest specialty and generic pharma leader scaling global specialty dermatology and oncology franchises.",
+      "yahoo_industry": "Drug Manufacturers - Specialty & Generic",
+      "business_keywords": [
+        "pharma_cdmo"
+      ]
+    },
+    {
+      "ticker": "DIVISLAB",
+      "name": "Divi's Laboratories",
+      "price": "12655.00",
+      "catalyst": "Global API and custom-synthesis leader positioned for China+1 outsourcing and Bulk Drugs PLI tailwinds.",
+      "yahoo_industry": "Drug Manufacturers - Specialty & Generic",
+      "business_keywords": [
+        "pharma_cdmo"
+      ]
+    },
+    {
+      "ticker": "SYNGENE",
+      "name": "Syngene International",
+      "price": "443.10",
+      "catalyst": "Integrated CRO and CDMO platform capturing global biopharma drug-discovery and manufacturing shifts.",
+      "yahoo_industry": "Diagnostics & Research",
+      "business_keywords": [
+        "pharma_cdmo",
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "LAURUSLABS",
+      "name": "Laurus Labs",
+      "price": "2719.70",
+      "catalyst": "API, formulation, and CDMO manufacturer expanding synthesis capacity under pharmaceutical supply-chain localization.",
+      "yahoo_industry": "Drug Manufacturers - Specialty & Generic",
+      "business_keywords": [
+        "pharma_cdmo"
+      ]
+    },
+    {
+      "ticker": "POLYMED",
+      "name": "Poly Medicure",
+      "price": "1840.00",
+      "catalyst": "Domestic medical-devices manufacturer expanding consumables and export reach under the Medical Devices PLI scheme.",
+      "yahoo_industry": "Medical Instruments & Supplies",
+      "business_keywords": [
+        "pharma_cdmo",
+        "renewable"
+      ]
+    }
+  ],
+  "power_grid_transmission": [
+    {
+      "ticker": "POWERGRID",
+      "name": "Power Grid Corporation of India",
+      "price": "266.40",
+      "catalyst": "Central transmission utility executing interstate renewable evacuation corridors and TBCB grid additions.",
+      "yahoo_industry": "Utilities - Regulated Electric",
+      "business_keywords": [
+        "grid_transmission",
+        "renewable"
+      ],
+      "capabilities": [
+        "switchgear_grid"
+      ]
+    },
+    {
+      "ticker": "POWERINDIA",
+      "name": "Hitachi Energy India",
+      "price": "32000.00",
+      "catalyst": "HVDC, grid automation, and high-voltage transformer leader serving renewable integration and data-center loads.",
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "business_keywords": [
+        "data_centre",
+        "grid_transmission",
+        "renewable",
+        "security",
+        "semiconductor"
+      ],
+      "capabilities": [
+        "switchgear_grid"
+      ]
+    },
+    {
+      "ticker": "APARINDS",
+      "name": "Apar Industries",
+      "price": "16113.00",
+      "catalyst": "Global supplier of conductors, transformer oils, and specialty cables geared to grid modernization.",
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "business_keywords": [
+        "critical_minerals",
+        "grid_transmission",
+        "rail_metro"
+      ],
+      "capabilities": [
+        "optical_fiber",
+        "power_cables",
+        "switchgear_grid"
+      ]
+    },
+    {
+      "ticker": "TARIL",
+      "name": "Transformers And Rectifiers (India)",
+      "price": "283.70",
+      "catalyst": "Power and distribution transformer manufacturer benefiting from domestic utility and industrial capex cycles.",
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "business_keywords": [
+        "critical_minerals",
+        "grid_transmission",
+        "renewable",
+        "specialty_chem"
+      ],
+      "capabilities": [
+        "power_cables",
+        "switchgear_grid"
+      ]
+    },
+    {
+      "ticker": "GENUSPOWER",
+      "name": "Genus Power Infrastructures",
+      "price": "235.00",
+      "catalyst": "Smart-meter manufacturer and AMISP executing multi-year RDSS smart-metering rollouts across states.",
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "business_keywords": [
+        "grid_transmission",
+        "renewable",
+        "surveillance"
+      ],
+      "capabilities": [
+        "switchgear_grid"
+      ]
+    }
+  ],
+  "railways_metro_infra": [
+    {
+      "ticker": "TITAGARH",
+      "name": "TITAGARH RAIL SYSTEMS",
+      "price": "703.80",
+      "catalyst": "Freight-wagon, metro-coach, and Vande Bharat passenger rolling-stock manufacturer expanding domestic capacity.",
+      "yahoo_industry": "Railroads",
+      "business_keywords": [
+        "critical_minerals",
+        "defence",
+        "rail_metro"
+      ],
+      "capabilities": [
+        "shipbuilding"
+      ]
+    },
+    {
+      "ticker": "RVNL",
+      "name": "Rail Vikas Nigam",
+      "price": "185.60",
+      "catalyst": "Railway EPC PSU executing electrification, track doubling, metro, and civil infrastructure orders.",
+      "yahoo_industry": "Engineering & Construction",
+      "business_keywords": [
+        "grid_transmission",
+        "rail_metro",
+        "renewable"
+      ],
+      "capabilities": [
+        "power_cables"
+      ]
+    },
+    {
+      "ticker": "HBLENGINE",
+      "name": "HBL Engineering",
+      "price": "724.85",
+      "catalyst": "Rail signaling electronics and Kavach train-collision-avoidance supplier alongside industrial and defence batteries.",
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "business_keywords": [
+        "critical_minerals",
+        "defence",
+        "rail_metro"
+      ]
+    },
+    {
+      "ticker": "JWL",
+      "name": "Jupiter Wagons",
+      "price": "199.74",
+      "catalyst": "Integrated rolling-stock maker expanding freight wagons, brake systems, and commercial mobility products.",
+      "yahoo_industry": "Railroads",
+      "business_keywords": [
+        "defence",
+        "rail_metro",
+        "surveillance"
+      ]
+    },
+    {
+      "ticker": "BEML",
+      "name": "BEML",
+      "price": "2420.00",
+      "catalyst": "PSU manufacturing metro coaches, rail cars, mining equipment, and defence mobility vehicles.",
+      "yahoo_industry": "Conglomerates",
+      "business_keywords": [
+        "defence",
+        "rail_metro"
+      ]
+    }
+  ],
   "rare_earth_critical_minerals": [
     {
       "ticker": "GMDCLTD",
@@ -14475,6 +14836,124 @@
       "capabilities": [
         "semiconductor_fab",
         "switchgear_grid"
+      ]
+    }
+  ],
+  "specialty_chemicals": [
+    {
+      "ticker": "SRF",
+      "name": "SRF",
+      "price": "2666.50",
+      "catalyst": "Fluorochemicals, specialty intermediates, and technical textiles leader leveraged to global chemical diversification.",
+      "yahoo_industry": "Conglomerates",
+      "business_keywords": [
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "PIIND",
+      "name": "PI Industries",
+      "price": "1327.80",
+      "catalyst": "Custom-synthesis agrochemical and emerging pharma CSM leader serving global innovator pipelines.",
+      "yahoo_industry": "Agricultural Inputs",
+      "business_keywords": [
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "NAVINFLUOR",
+      "name": "Navin Fluorine International",
+      "price": "12090.00",
+      "catalyst": "Specialty fluorochemical and CDMO manufacturer scaling high-value fluorinated intermediates.",
+      "yahoo_industry": "Chemicals",
+      "business_keywords": [
+        "renewable",
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "DEEPAKNTR",
+      "name": "Deepak Nitrite",
+      "price": "1655.20",
+      "catalyst": "Domestic chemical intermediates and phenolics producer substituting imported chemical feedstocks.",
+      "yahoo_industry": "Chemicals",
+      "business_keywords": [
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "FLUOROCHEM",
+      "name": "Gujarat Fluorochemicals",
+      "price": "5590.00",
+      "catalyst": "Fluoropolymer manufacturer supplying EV battery materials, semiconductors, and clean-energy applications.",
+      "yahoo_industry": "Specialty Chemicals",
+      "business_keywords": [
+        "critical_minerals",
+        "grid_transmission",
+        "renewable",
+        "semiconductor",
+        "specialty_chem"
+      ]
+    }
+  ],
+  "specialty_steel_metals": [
+    {
+      "ticker": "APLAPOLLO",
+      "name": "APL Apollo Tubes",
+      "price": "1650.70",
+      "catalyst": "Structural steel tubes market leader expanding capacity for urban infrastructure and pre-engineered buildings.",
+      "yahoo_industry": "Steel",
+      "business_keywords": [
+        "data_centre"
+      ]
+    },
+    {
+      "ticker": "RATNAMANI",
+      "name": "Ratnamani Metals & Tubes",
+      "price": "2209.30",
+      "catalyst": "Stainless and carbon steel pipes/tubes specialist supplying energy, oil & gas, and industrial capex.",
+      "yahoo_industry": "Steel",
+      "business_keywords": [
+        "critical_minerals",
+        "defence",
+        "renewable",
+        "specialty_chem",
+        "thermal"
+      ]
+    },
+    {
+      "ticker": "JSL",
+      "name": "Jindal Stainless",
+      "price": "706.20",
+      "catalyst": "India's largest stainless steel producer supplying railways, architecture, and process-industry demand.",
+      "yahoo_industry": "Steel",
+      "business_keywords": [
+        "rail_metro"
+      ]
+    },
+    {
+      "ticker": "WELCORP",
+      "name": "Welspun Corp",
+      "price": "2331.80",
+      "catalyst": "Large-diameter line-pipe and specialty steel manufacturer exposed to global water and energy pipelines.",
+      "yahoo_industry": "Steel",
+      "business_keywords": [
+        "defence",
+        "renewable",
+        "spacetech",
+        "specialty_chem"
+      ]
+    },
+    {
+      "ticker": "JINDALSTEL",
+      "name": "JINDAL STEEL",
+      "price": "1099.30",
+      "catalyst": "Integrated steel producer investing in value-added flat and structural steel grades aligned with Specialty Steel PLI.",
+      "yahoo_industry": "Steel",
+      "business_keywords": [
+        "defence",
+        "footwear",
+        "rail_metro"
       ]
     }
   ],
@@ -16474,6 +16953,72 @@
         ]
       },
       "estimate_method": "Analyst Consensus"
+    }
+  ],
+  "telecom_spacetech": [
+    {
+      "ticker": "BHARTIARTL",
+      "name": "Bharti Airtel",
+      "price": "2002.40",
+      "catalyst": "Leading telecom operator monetizing 5G rollout, ARPU expansion, and enterprise connectivity.",
+      "yahoo_industry": "Telecom Services",
+      "business_keywords": [
+        "security"
+      ]
+    },
+    {
+      "ticker": "INDUSTOWER",
+      "name": "Indus Towers",
+      "price": "368.70",
+      "catalyst": "Telecom tower infrastructure operator leveraged to 5G densification and rural tower additions.",
+      "yahoo_industry": "Telecom Services",
+      "business_keywords": [
+        "defence",
+        "renewable",
+        "surveillance"
+      ]
+    },
+    {
+      "ticker": "TEJASNET",
+      "name": "Tejas Networks",
+      "price": "389.00",
+      "catalyst": "Domestic telecom equipment maker supplying 4G/5G RAN and optical gear under Telecom PLI and BharatNet.",
+      "yahoo_industry": "Communication Equipment",
+      "business_keywords": [
+        "defence",
+        "rail_metro",
+        "spacetech"
+      ]
+    },
+    {
+      "ticker": "TATACOMM",
+      "name": "Tata Communications",
+      "price": "1778.00",
+      "catalyst": "Global digital-fabric, subsea-cable, and enterprise cloud-connectivity provider.",
+      "yahoo_industry": "Telecom Services",
+      "business_keywords": [
+        "data_centre",
+        "rail_metro",
+        "security",
+        "spacetech"
+      ]
+    },
+    {
+      "ticker": "PARAS",
+      "name": "Paras Defence and Space Technologies",
+      "price": "1493.00",
+      "catalyst": "Space optics, deployable antennas, and defence engineering supplier benefiting from India's private space opening.",
+      "yahoo_industry": "Aerospace & Defense",
+      "business_keywords": [
+        "critical_minerals",
+        "defence",
+        "renewable",
+        "spacetech",
+        "surveillance"
+      ],
+      "capabilities": [
+        "shipbuilding"
+      ]
     }
   ],
   "textiles_apparel": [
