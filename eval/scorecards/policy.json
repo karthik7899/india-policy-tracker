@@ -2,30 +2,30 @@
  "format": 1,
  "metrics": {
   "all": {
-   "effect_precision": 0.882,
-   "effect_recall": 0.6,
+   "effect_precision": 0.842,
+   "effect_recall": 0.75,
    "pending": 0,
    "policy": 31,
-   "precision": 0.903,
-   "recall": 0.903,
+   "precision": 0.853,
+   "recall": 0.935,
    "rows": 76
   },
   "dev": {
-   "effect_precision": 0.923,
+   "effect_precision": 0.769,
    "effect_recall": 0.769,
    "pending": 0,
    "policy": 21,
-   "precision": 0.87,
+   "precision": 0.8,
    "recall": 0.952,
    "rows": 52
   },
   "holdout": {
-   "effect_precision": 0.75,
-   "effect_recall": 0.286,
+   "effect_precision": 1.0,
+   "effect_recall": 0.714,
    "pending": 0,
    "policy": 10,
    "precision": 1.0,
-   "recall": 0.8,
+   "recall": 0.9,
    "rows": 24
   }
  },
@@ -35,7 +35,7 @@
   }
  },
  "prompt": {
-  "events": "f0462eceb8e8"
+  "events": "30946acc8f9b"
  },
  "reader": "policy",
  "rows": {
@@ -64,7 +64,7 @@
    "want": "not policy"
   },
   "Andhra Pradesh CM Naidu unveils ₹1 lakh crore agribusiness plan": {
-   "got": "other fmcg:tailwind",
+   "got": "incentive_scheme",
    "outcome": "found",
    "split": "dev",
    "want": "policy (also fmcg:tailwind)"
@@ -76,13 +76,13 @@
    "want": "not policy"
   },
   "BEL approves JV with French company Safran for HAMMER Weapon System": {
-   "got": "none",
-   "outcome": "quiet",
+   "got": "approval aerospace_defence:tailwind",
+   "outcome": "false_alarm",
    "split": "dev",
    "want": "not policy"
   },
   "BEL, HAL, Bharat Dynamics: Defence stocks rally as DAC clears ₹52,000 crore defence acquisition proposals": {
-   "got": "procurement aerospace_defence:tailwind",
+   "got": "approval aerospace_defence:tailwind",
    "outcome": "found",
    "split": "holdout",
    "want": "policy aerospace_defence:tailwind (also surveillance_security:tailwind)"
@@ -124,8 +124,8 @@
    "want": "not policy"
   },
   "Declare all Dharwad taluks drought-hit, Arvind Bellad urges govt": {
-   "got": "none",
-   "outcome": "quiet",
+   "got": "other",
+   "outcome": "false_alarm",
    "split": "dev",
    "want": "not policy"
   },
@@ -136,14 +136,14 @@
    "want": "policy aerospace_defence:tailwind"
   },
   "Delhi Laxmi Yojana: Who can get ₹2,500 every month? Govt unveils final eligibility rules": {
-   "got": "other",
+   "got": "subsidy_or_funding",
    "outcome": "found",
    "split": "holdout",
    "want": "policy (also fmcg:tailwind)"
   },
   "Dixon Tech Up Almost 1% Intraday on Reports of Govt Approval Likely to Vivo Joint Venture": {
-   "got": "none",
-   "outcome": "missed",
+   "got": "approval manufacturing_electronics:tailwind",
+   "outcome": "found",
    "split": "holdout",
    "want": "policy manufacturing_electronics:tailwind"
   },
@@ -160,20 +160,20 @@
    "want": "policy manufacturing_electronics:tailwind"
   },
   "Dixon-Vivo joint venture inches close to securing final govt approval": {
-   "got": "approval",
-   "outcome": "effects_differ",
+   "got": "approval manufacturing_electronics:tailwind",
+   "outcome": "found",
    "split": "holdout",
    "want": "policy manufacturing_electronics:tailwind"
   },
   "Glenmark Pharmaceuticals Limited has informed the Exchange regarding a press release dated August 20, 2026, titled \"Glenmark Pharmaceuticals receives U.S. FDA approval for Fluticasone Propionate Nasal Spray, 0.05 mg (50 mcg)/spray\".": {
-   "got": "approval",
+   "got": "approval pharma_cdmo_apis:tailwind",
    "outcome": "false_alarm",
    "split": "dev",
    "want": "not policy"
   },
   "Gokaldas Exports, KPR Mill, other textile stocks drop up to 5% as US agrees to zero tariff on some...": {
-   "got": "trade_agreement textiles_apparel:tailwind",
-   "outcome": "effects_differ",
+   "got": "trade_agreement textiles_apparel:headwind",
+   "outcome": "found",
    "split": "holdout",
    "want": "policy textiles_apparel:headwind"
   },
@@ -334,7 +334,7 @@
    "want": "policy"
   },
   "NHAI Signs MoU with SSNNL to Simplify Approval Framework for National Highway and Irrigation Infrastructure Projects in Gujarat": {
-   "got": "approval big_cap_industries:tailwind",
+   "got": "approval",
    "outcome": "found",
    "split": "dev",
    "want": "policy (also big_cap_industries:tailwind logistics_heavy_capital:tailwind)"

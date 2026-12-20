@@ -175,9 +175,14 @@ policy_status — proposed (planned, likely, under consideration), approved, or 
 sector_effects — for each sector below that the measure DIRECTLY helps or hurts:
   sector (key from the list), direction (tailwind, headwind or mixed), and because:
   the words of the headline naming what is affected, copied EXACTLY.
+  Include the sector of a named company when the government approves, funds or
+  clears that company's JV, project or product (quoting the company or project
+  words for because), and every listed sector whose description matches a named
+  product or activity.
   Think about who is on each side: a duty CUT on imported components is a
   tailwind for assemblers and a headwind for domestic makers of that component;
-  a tariff cut by another country for India's competitors is a headwind.
+  a tariff cut by another country for India's competitors — or a rule change on
+  which sector stocks drop — is a headwind.
   [] when policy_measure is none or no listed sector is directly affected.
 
 SECTORS:
