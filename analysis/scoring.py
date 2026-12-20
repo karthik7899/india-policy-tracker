@@ -53,6 +53,94 @@ PENALTY_THIN_TRADING = 1
 
 _SCREEN_FAILURES = ("Debt Limit", "P/E Screen", "Hyper-Growth", "Current Ratio")
 
+# Munger's multiplicative "no zeros" thresholds. A single tripped gate flags
+# the holding so a high momentum/theme score never averages out a broken leg.
+_ZERO_DE_MAX = 2.0
+_ZERO_PROMOTER_EXIT = -3.0
+_ZERO_CR_MIN = 0.75
+_ZERO_ROCE_DROP_PP = 10.0
+_ZERO_ROCE_FLOOR = 10.0
+# Explicit "Buried Bodies" haircut applied to owner earnings before dividing
+# by market cap so valuation headroom is tested assuming hidden flaws exist.
+BURIED_BODIES_HAIRCUT = 0.75
+
+
+def evaluate_zero_gate(fin, val=None):
+    """Evaluate Munger's multiplicative "no zeros" veto gates.
+
+    Returns ``(status, reasons)`` where ``status`` is ``"zero_flag"`` if any
+    single fatal flaw fires, ``"pass"`` if checks ran cleanly, or ``"unknown"``
+    when financial data is absent. Missing fields on lenders (e.g. D/E or
+    current ratio) never fabricate a failure.
+    """
+    if fin is None:
+        return "unknown", []
+
+    reasons = []
+    de = getattr(fin, "debt_to_equity", None)
+    cr = getattr(fin, "current_ratio", None)
+    prom = getattr(fin, "promoter_change", None)
+    debt_trend = getattr(fin, "debt_trend", None) or []
+    roce_trend = getattr(fin, "roce_trend", None) or []
+    roce = getattr(fin, "roce", None)
+    oe = getattr(val, "owner_earnings", None) if val is not None else None
+
+    if de is not None and de > _ZERO_DE_MAX:
+        reasons.append(f"Balance sheet stress: Debt/Equity {de:.2f} > {_ZERO_DE_MAX}")
+    elif cr is not None and de is not None and cr < _ZERO_CR_MIN and de >= 1.0:
+        reasons.append(
+            f"Solvency risk: Current Ratio {cr:.2f} < {_ZERO_CR_MIN} with D/E {de:.2f}"
+        )
+
+    if prom is not None and prom <= _ZERO_PROMOTER_EXIT:
+        reasons.append(f"Governance/exodus flag: Promoter stake fell {prom:+.2f}% QoQ")
+
+    if (
+        oe is not None
+        and oe < 0
+        and isinstance(debt_trend, list)
+        and len(debt_trend) >= 2
+        and debt_trend[-1] is not None
+        and debt_trend[-2] is not None
+        and debt_trend[-1] > debt_trend[-2]
+    ):
+        reasons.append(
+            f"Cash burn with rising debt: Owner Earnings ₹{oe:,.0f} Cr while borrowings climbed"
+        )
+
+    if (
+        isinstance(roce_trend, list)
+        and len(roce_trend) >= 3
+        and roce is not None
+        and roce < _ZERO_ROCE_FLOOR
+    ):
+        valid_roce = [r for r in roce_trend if isinstance(r, (int, float))]
+        if len(valid_roce) >= 3:
+            peak = max(valid_roce)
+            if peak - roce >= _ZERO_ROCE_DROP_PP:
+                reasons.append(
+                    f"Structural moat decay: ROCE fell from {peak:.1f}% peak to {roce:.1f}%"
+                )
+
+    return ("zero_flag", reasons) if reasons else ("pass", [])
+
+
+def calculate_buried_bodies_yield(fin, val=None):
+    """Owner-earnings yield after a 25% haircut for assumed hidden flaws."""
+    if fin is None or val is None:
+        return None
+    oe = getattr(val, "owner_earnings", None)
+    mcap = getattr(fin, "market_cap", None)
+    if (
+        oe is None
+        or mcap is None
+        or isinstance(oe, bool)
+        or isinstance(mcap, bool)
+        or mcap <= 0
+    ):
+        return None
+    return round((float(oe) * BURIED_BODIES_HAIRCUT) / float(mcap) * 100.0, 2)
+
 
 def _normalize(text: str) -> str:
     """Collapse a headline to a comparison key.
@@ -172,6 +260,7 @@ def calculate_aggregate_score(company: Company) -> CompanyScore:
             fundamental_score=0,
             momentum_score=momentum,
             confidence="Very Low",
+            zero_gate_status="unknown",
             reasons=reasons,
             risks=["No financial data available for scoring."],
             recommendations=["Monitor (Data Unavailable)"],
@@ -311,6 +400,11 @@ def calculate_aggregate_score(company: Company) -> CompanyScore:
             fundamental -= PENALTY_FAILED_SCREEN
             risks.append(str(alert))
 
+    zero_status, zero_reasons = evaluate_zero_gate(fin, val)
+    stressed_oe_yield = calculate_buried_bodies_yield(fin, val)
+    if zero_reasons:
+        risks.extend(f"ZERO GATE: {r}" for r in zero_reasons)
+
     overall = fundamental + momentum
     if overall >= SCORING_CONFIG.strong_buy_threshold:
         recommendation = "Strong Buy Candidate"
@@ -321,11 +415,22 @@ def calculate_aggregate_score(company: Company) -> CompanyScore:
     else:
         recommendation = "Avoid / High Risk"
 
+    # Multiplicative veto: a high momentum or ROE score never promotes a
+    # holding carrying an active Zero Gate flaw into a Buy candidate.
+    if zero_status == "zero_flag" and recommendation in (
+        "Strong Buy Candidate",
+        "Buy Candidate",
+    ):
+        recommendation = "Hold / Review Zero Flag"
+
     return CompanyScore(
         overall_score=overall,
         fundamental_score=fundamental,
         momentum_score=momentum,
         confidence=confidence,
+        zero_gate_status=zero_status,
+        zero_gate_reasons=zero_reasons,
+        buried_bodies_yield_pct=stressed_oe_yield,
         reasons=reasons,
         risks=risks,
         recommendations=[recommendation],

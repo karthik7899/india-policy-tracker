@@ -3,6 +3,7 @@ import asyncio
 import json
 import re
 from collections import Counter, namedtuple
+from typing import Any, Dict, Optional
 from urllib.parse import quote
 from bs4 import BeautifulSoup
 from logger import log
@@ -223,6 +224,12 @@ async def _read_company(fetch, session, ticker, slug, sector):
             inline_rows = parse_peer_table(str(peers_sec), self_ticker=ticker)
             if inline_rows:
                 _INLINE_PEERS[str(ticker).upper()] = inline_rows
+        comp_el = BeautifulSoup(text, "lxml").find(attrs={"data-company-id": True})
+        if comp_el is not None and comp_el.get("data-company-id"):
+            _COMPANY_IDS[str(ticker).upper()] = (
+                str(comp_el.get("data-company-id")),
+                accounts,
+            )
         if has_figures(sc):
             sc["accounts"] = accounts
             return sc, warehouse_id, False
@@ -815,6 +822,93 @@ def describe_fragment(text, content_type="", limit=220):
     )
 
 
+# Populated alongside _INLINE_PEERS while parsing company pages so the
+# Expenses schedule endpoint (Material Cost %, Employee Cost %) can run
+# without changing fetch_screener_async's 3-tuple return contract.
+_COMPANY_IDS: Dict[str, tuple] = {}
+
+
+def _parse_pct(raw: Any) -> Optional[float]:
+    if raw is None or isinstance(raw, bool):
+        return None
+    cleaned = str(raw).replace("%", "").replace(",", "").strip()
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def parse_expenses_schedule(
+    payload: Any, *, opm_latest: Optional[float] = None
+) -> Dict[str, Any]:
+    """Extract Gross Margin Proxy (100 - Material Cost %) & Employee Cost %.
+
+    Reads Screener's ``/api/company/<id>/schedules/?parent=Expenses&section=profit-loss``
+    JSON response. Skips banks/lenders or missing rows cleanly by returning ``{}``.
+    """
+    if not isinstance(payload, dict):
+        return {}
+
+    def _series(row_name: str):
+        row = payload.get(row_name)
+        if not isinstance(row, dict):
+            return None, []
+        annual = []
+        ttm = None
+        for key, val in row.items():
+            if key in ("tooltips", "isExpandable"):
+                continue
+            num = _parse_pct(val)
+            if num is None:
+                continue
+            if str(key).strip().upper() == "TTM":
+                ttm = num
+            else:
+                annual.append(num)
+        latest = ttm if ttm is not None else (annual[-1] if annual else None)
+        return latest, annual[-5:]
+
+    out: Dict[str, Any] = {}
+    mat_latest, mat_annual = _series("Material Cost %")
+    if mat_latest is not None:
+        out["material_cost_pct"] = round(mat_latest, 1)
+        out["gross_margin_proxy_pct"] = round(100.0 - mat_latest, 1)
+        if mat_annual:
+            out["gross_margin_trend"] = [round(100.0 - v, 1) for v in mat_annual]
+        if (
+            out["gross_margin_proxy_pct"] > 0
+            and opm_latest is not None
+            and not isinstance(opm_latest, bool)
+        ):
+            out["opm_to_gross_margin_pct"] = round(
+                float(opm_latest) / out["gross_margin_proxy_pct"] * 100.0, 1
+            )
+
+    emp_latest, _ = _series("Employee Cost %")
+    if emp_latest is not None:
+        out["employee_cost_pct"] = round(emp_latest, 1)
+    return out
+
+
+async def fetch_expenses_schedule_async(
+    session, company_id: str, accounts: str = "consolidated"
+) -> Optional[Dict[str, Any]]:
+    """Fetch Screener's expanded Expenses P&L schedule JSON (best-effort)."""
+    suffix = "&consolidated=" if accounts == "consolidated" else ""
+    url = (
+        f"https://www.screener.in/api/company/{company_id}/schedules/"
+        f"?parent=Expenses&section=profit-loss{suffix}"
+    )
+    headers = {"X-Requested-With": "XMLHttpRequest"}
+    try:
+        async with session.get(url, headers=headers, timeout=12) as resp:
+            if resp.status != 200:
+                return None
+            return await resp.json(content_type=None)
+    except Exception:
+        return None
+
+
 async def fetch_peers_async(session, ticker, warehouse_id):
     """Fetches Screener's peer-comparison table for one company.
 
@@ -971,6 +1065,37 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         )
 
         peer_results = await _fetch_industry_tables(holdings, throttled, session)
+        # Best-effort Expenses schedule fetch for Gross Margin Proxy & Employee Cost %.
+        exp_targets = [
+            (tk, *_COMPANY_IDS[tk.upper()])
+            for tk, sc_data, _ in results
+            if tk.upper() in _COMPANY_IDS and has_figures(sc_data)
+        ]
+        if exp_targets:
+            exp_payloads = await asyncio.gather(
+                *[
+                    throttled(fetch_expenses_schedule_async(session, cid, acc))
+                    for _, cid, acc in exp_targets
+                ],
+                return_exceptions=True,
+            )
+            enriched = 0
+            for (tk, _, _), payload in zip(exp_targets, exp_payloads):
+                if isinstance(payload, Exception) or not payload:
+                    continue
+                targets = ticker_to_stocks.get(tk) or []
+                for target_stock in targets:
+                    sc = target_stock.get("screener") or {}
+                    opm_trend = sc.get("operating_margin_trend") or []
+                    opm_latest = opm_trend[-1] if opm_trend else sc.get("q_opm")
+                    metrics = parse_expenses_schedule(payload, opm_latest=opm_latest)
+                    if metrics:
+                        sc.update(metrics)
+                        enriched += 1
+            log.info(
+                f"Screener: Expenses schedule enriched {enriched} holding(s) "
+                "with Gross Margin Proxy / Employee Cost %."
+            )
         entrant_rows = await _fetch_entrant_rows(
             entrants, request, throttled, session, watchlist_tickers
         )

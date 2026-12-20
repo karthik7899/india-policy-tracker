@@ -318,34 +318,50 @@ STOCK_WATCHLIST = {
 }
 
 
+# Core five strategic themes inspired by the JPMorgan SIG / hard-industry thesis.
+# Sectors outside these five carry honest descriptive tags rather than being
+# forced into an unrelated bucket.
+COMBS_THEMES = {
+    "frontier_tech": "Frontier Tech",
+    "defense_tech": "Defense Tech",
+    "re_industrialization": "Re-Industrialization",
+    "energy": "Energy",
+    "biopharma_chain": "Biopharma & Healthcare Chain",
+}
+
 SECTOR_METADATA = {
     "aerospace_defence": {
         "desc": "Local aircraft assembly, BCD exemptions, " "and defense systems.",
         "icon": "✈️",
         "label": "Aerospace & Defence",
+        "theme_tag": "defense_tech",
     },
     "banking_financials": {
         "desc": "Credit growth, RBI policy transmission, and "
         "infrastructure project financing.",
         "icon": "🏦",
         "label": "Banking & Financials",
+        "theme_tag": "financials",
     },
     "big_cap_industries": {
         "desc": "Nation-building conglomerates, heavy "
         "engineering, and infrastructure giants.",
         "icon": "🏛️",
         "label": "Big Cap Industries",
+        "theme_tag": "re_industrialization",
     },
     "clean_energy": {
         "desc": "Solar, Wind, Green Hydrogen, and Grid " "Transmission initiatives.",
         "icon": "⚡",
         "label": "Clean Energy",
+        "theme_tag": "energy",
     },
     "cybersecurity": {
         "desc": "Data protection, software defense systems, "
         "and network security policies.",
         "icon": "🛡️",
         "label": "Cybersecurity",
+        "theme_tag": "frontier_tech",
     },
     "data_center_support": {
         "desc": "Power cooling, high-speed fiber "
@@ -353,30 +369,36 @@ SECTOR_METADATA = {
         "infrastructure.",
         "icon": "🖥️",
         "label": "Data Center Support",
+        "theme_tag": "frontier_tech",
     },
     "fmcg": {
         "desc": "Rural disposable income, food processing, and "
         "consumer product growth.",
         "icon": "🛒",
         "label": "FMCG & Consumption",
+        "theme_tag": "consumer",
     },
     "healthcare_hospitals": {
+        # Note: CDMO/API pharma suppliers are not yet split into a separate sector.
         "desc": "Hospital bed capacity, insurance penetration, "
         "and medical tourism policy.",
         "icon": "🏥",
         "label": "Healthcare & Hospitals",
+        "theme_tag": "biopharma_chain",
     },
     "hospitality_travel": {
         "desc": "Hotel occupancy, room rates, and tourism "
         "and air-connectivity infrastructure.",
         "icon": "🏨",
         "label": "Hospitality & Travel",
+        "theme_tag": "consumer",
     },
     "industrial_manufacturing": {
         "desc": "Capital goods, factory automation, and "
         "industrial engineering manufacturers.",
         "icon": "⚙️",
         "label": "Industrial Manufacturing",
+        "theme_tag": "re_industrialization",
     },
     "logistics_heavy_capital": {
         "desc": "Container manufacturing scheme, "
@@ -384,11 +406,13 @@ SECTOR_METADATA = {
         "logistics.",
         "icon": "📦",
         "label": "Logistics & Capital Goods",
+        "theme_tag": "re_industrialization",
     },
     "macro_indicators": {
         "desc": "Passive index funds and ETFs tracking " "sector GVA growth.",
         "icon": "📊",
         "label": "Macro Indicators",
+        "theme_tag": "macro",
     },
     "manufacturing_electronics": {
         "desc": "PLI programs, semiconductor "
@@ -396,11 +420,13 @@ SECTOR_METADATA = {
         "assembly.",
         "icon": "🏭",
         "label": "Manufacturing & Electronics",
+        "theme_tag": "re_industrialization",
     },
     "midcap_it": {
         "desc": "Mid-tier IT services and engineering " "R&D outsourcing firms.",
         "icon": "💻",
         "label": "Midcap IT",
+        "theme_tag": "it_services",
     },
     # Added 24 Oct, on the owner's decision, for Godrej Properties: filed
     # under Data Center Support, where no developer without a data-centre
@@ -410,6 +436,7 @@ SECTOR_METADATA = {
         "RERA and affordable-housing policy.",
         "icon": "🏙️",
         "label": "Real Estate",
+        "theme_tag": "real_estate",
     },
     "semiconductors_equipment": {
         "desc": "India Semiconductor Mission (ISM) "
@@ -417,11 +444,13 @@ SECTOR_METADATA = {
         "plants.",
         "icon": "💾",
         "label": "Semiconductors & Equipment",
+        "theme_tag": "frontier_tech",
     },
     "sports_athleisure": {
         "desc": "Active footwear, fitness apparel, and " "sports licensing brands.",
         "icon": "👟",
         "label": "Sports & Athleisure",
+        "theme_tag": "consumer",
     },
     "surveillance_security": {
         "desc": "Smart City CCTVs, border security "
@@ -429,11 +458,13 @@ SECTOR_METADATA = {
         "cameras.",
         "icon": "📷",
         "label": "Surveillance & CCTV",
+        "theme_tag": "defense_tech",
     },
     "textiles_apparel": {
         "desc": "Textile PLI programs, technical textiles, " "and global export hubs.",
         "icon": "👕",
         "label": "Textiles & Apparel",
+        "theme_tag": "re_industrialization",
     },
 }
 

@@ -2508,6 +2508,7 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         # table (no duplicate full sector cards), priority risk radar, newest
         # policy direction, pre-reaction bets, and grouped read-throughs.
         body_html += _build_kpi_strip_html(raw_brief, raw_watch, weekly=False)
+        body_html += exec_summary_html
         body_html += _build_weekly_sector_table_html(
             brief_data,
             raw_brief,

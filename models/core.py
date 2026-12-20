@@ -46,6 +46,14 @@ class CompanyFinancials(BaseModel):
     opm_expansion: Optional[float] = None
     quarterly_ebitda_margin: List[float] = Field(default_factory=list)
     operating_margin_trend: List[float] = Field(default_factory=list)
+    # Combs unit-economics proxies parsed from Screener's Expenses schedule
+    # (100 - Material Cost % -> gross margin proxy; OPM / gross margin shows
+    # operating leverage and pricing power). Absent for banks/lenders.
+    material_cost_pct: Optional[float] = None
+    employee_cost_pct: Optional[float] = None
+    gross_margin_proxy_pct: Optional[float] = None
+    opm_to_gross_margin_pct: Optional[float] = None
+    gross_margin_trend: List[float] = Field(default_factory=list)
 
     q_eps: Optional[float] = None
     q_net_profit: Optional[float] = None
@@ -107,6 +115,10 @@ class CompanyScore(BaseModel):
     fundamental_score: int = 0
     momentum_score: int = 0
     confidence: str = "Low"
+    # Munger multiplicative "no zeros" gate & 25% owner-earnings haircut yield.
+    zero_gate_status: str = "pass"
+    zero_gate_reasons: List[str] = Field(default_factory=list)
+    buried_bodies_yield_pct: Optional[float] = None
     reasons: List[str] = Field(default_factory=list)
     risks: List[str] = Field(default_factory=list)
     recommendations: List[str] = Field(default_factory=list)

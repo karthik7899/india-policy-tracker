@@ -23,6 +23,7 @@ from analysis.data_quality import (
     classify as dq_classify,
     is_trustworthy,
 )
+from config import SECTOR_METADATA
 from utils import to_float
 
 _PRE_SCALE_EVENT_RE = re.compile(
@@ -281,6 +282,22 @@ def _evaluate_holding(
     mcap = to_float(sc.get("market_cap"))
     rd_pct = to_float(sc.get("rd_pct"))
     opm_exp = to_float(sc.get("opm_expansion"))
+    gm_proxy = to_float(sc.get("gross_margin_proxy_pct"))
+    opm_to_gm = to_float(sc.get("opm_to_gross_margin_pct"))
+    emp_cost_pct = to_float(sc.get("employee_cost_pct"))
+    oe = to_float(val.get("owner_earnings"))
+    if oe is None:
+        oe = to_float(sc.get("owner_earnings"))
+    stressed_oe_yield = (
+        round((oe * 0.75) / mcap * 100.0, 2)
+        if (oe is not None and mcap is not None and mcap > 0)
+        else None
+    )
+    score_block = stock.get("score") or {}
+    zero_status = str(score_block.get("zero_gate_status") or "pass")
+    zero_reasons = list(score_block.get("zero_gate_reasons") or [])
+    if score_block.get("buried_bodies_yield_pct") is not None:
+        stressed_oe_yield = to_float(score_block.get("buried_bodies_yield_pct"))
     pct_above_low = to_float(sc.get("pct_above_low"))
     g_val = to_float(stock.get("fundamental_value")) or to_float(
         sc.get("graham_intrinsic_value")
@@ -380,6 +397,18 @@ def _evaluate_holding(
         moat_points += 1.4
         has_asset_or_tech_moat = True
 
+    if (
+        gm_proxy is not None
+        and opm_to_gm is not None
+        and gm_proxy >= 35.0
+        and opm_to_gm >= 45.0
+    ):
+        moat_pillars.append(
+            f"Strong pricing power & cost conversion (Gross {gm_proxy:.0f}% · {opm_to_gm:.0f}% kept as OPM)"
+        )
+        moat_points += 1.2
+        has_asset_or_tech_moat = True
+
     caps = {str(c).lower() for c in (stock.get("capabilities") or [])}
     matched_caps = sorted(caps & _HIGH_BARRIER_CAPS)
     if matched_caps:
@@ -429,6 +458,10 @@ def _evaluate_holding(
     elif cautions:
         moat_points -= 0.5 * len(cautions)
 
+    if zero_status == "zero_flag":
+        cautions = [*cautions, "Zero Gate Flag"]
+        moat_points -= 1.0
+
     if moat_points < 1.5:
         return None
 
@@ -447,6 +480,7 @@ def _evaluate_holding(
         "ticker": ticker,
         "name": name,
         "sector": sector,
+        "theme_tag": (SECTOR_METADATA.get(sector) or {}).get("theme_tag", "other"),
         "stage": stage,
         "price": price,
         "pe_ratio": pe,
@@ -454,6 +488,12 @@ def _evaluate_holding(
         "pe_discount_pct": pe_disc,
         "pct_above_low": pct_above_low,
         "intrinsic_upside_pct": intrinsic_upside,
+        "buried_bodies_yield_pct": stressed_oe_yield,
+        "gross_margin_proxy_pct": gm_proxy,
+        "opm_to_gross_margin_pct": opm_to_gm,
+        "employee_cost_pct": emp_cost_pct,
+        "zero_gate_status": zero_status,
+        "zero_gate_reasons": zero_reasons,
         "roce": roce,
         "roe": roe,
         "capex": capex,

@@ -707,6 +707,24 @@ def build_early_moat_html(early_moat: Any, limit: int = 4) -> str:
             if caut
             else ""
         )
+        uw_parts = []
+        if c.get("buried_bodies_yield_pct") is not None:
+            uw_parts.append(
+                f"Stressed OE yield {float(c['buried_bodies_yield_pct']):.2f}% (-25% haircut)"
+            )
+        if c.get("gross_margin_proxy_pct") is not None:
+            gm_txt = f"Gross {float(c['gross_margin_proxy_pct']):.0f}%"
+            if c.get("opm_to_gross_margin_pct") is not None:
+                gm_txt += f" ({float(c['opm_to_gross_margin_pct']):.0f}% kept as OPM)"
+            uw_parts.append(gm_txt)
+        if c.get("employee_cost_pct") is not None:
+            uw_parts.append(f"Emp cost {float(c['employee_cost_pct']):.0f}%")
+        uw_html = (
+            f"<div style='font-size: 11px; color: #cbd5e1; margin-top: 2px;'>"
+            f"<strong>Underwriting:</strong> {_esc(' · '.join(uw_parts))}</div>"
+            if uw_parts
+            else ""
+        )
         blocks.append(f"""
         <div style="border-left: 3px solid #a78bfa; padding: 4px 0 4px 10px; margin-bottom: 12px;">
             <div style="font-size: 13px; color: #f3f4f6;">
@@ -715,6 +733,7 @@ def build_early_moat_html(early_moat: Any, limit: int = 4) -> str:
             </div>
             <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">{why}</div>
             <div style="font-size: 11.5px; color: #9ca3af; margin-top: 2px;"><strong>Moat:</strong> {pillars}</div>
+            {uw_html}
             <div style="font-size: 11.5px; color: #93c5fd; margin-top: 2px;"><strong>Trigger:</strong> {trig}</div>
         </div>""")
 
