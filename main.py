@@ -883,9 +883,24 @@ async def run_pipeline():
         watchlist, weekly_closes, prior=prior.get("portfolio")
     )
 
-    # Pre-scale low-valuation future-moat candidates & pre-reaction policy outcomes.
+    # Pre-scale low-valuation future-moat candidates, human underwriting tags,
+    # Cut-Bait Review (Broken thesis / Zero Gate), and pre-reaction policy outcomes.
     from analysis.early_moat import build_early_moat
     from analysis.policy_outcomes import build_policy_outcomes
+    from analysis.underwriting import (
+        build_cut_bait_review,
+        enrich_watchlist_underwriting,
+        load_underwriting,
+    )
+
+    uw_notes = load_underwriting()
+    uw_count = enrich_watchlist_underwriting(watchlist, uw_notes)
+    data["cut_bait_review"] = build_cut_bait_review(watchlist, data)
+    log.info(
+        f"Underwriting: {uw_count} holding(s) enriched; "
+        f"Cut-Bait Review: {data['cut_bait_review']['count']} flagged "
+        f"({data['cut_bait_review']['critical_count']} Broken+Zero)."
+    )
 
     data["early_moat"] = build_early_moat(watchlist, data)
     log.info(

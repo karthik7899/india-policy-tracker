@@ -10,7 +10,7 @@
 // Assembled from the same section builders the other views use, so a fix to
 // how coverage or signals render reaches both places.
 
-import { el, mount } from "../core/dom.js";
+import { el, disclosure, mount } from "../core/dom.js";
 import { resolve, loadCoverage, loadGraph, loadProposals, safeUrl } from "../core/data.js";
 import { href, go } from "../core/router.js";
 import { panel, convictionToggle, isMissing } from "./table.js";
@@ -248,6 +248,232 @@ function companySwitcher(holdings, activeKey) {
         ),
       ),
     ),
+  );
+}
+
+const ENUM_LABEL = {
+  compounder: "Compounder",
+  tactical: "Tactical",
+  fixed_price_product: "Fixed-price Product",
+  ip_platform: "IP Platform",
+  cost_plus_psu: "Cost-plus PSU",
+  epc_l1: "EPC / L1",
+  regulated_utility: "Regulated Utility",
+  consumer_brand: "Consumer Brand",
+  services_tm: "Services (T&M)",
+  end_to_end_oem: "End-to-end OEM",
+  subassembly_specialist: "Subassembly Specialist",
+  assembler_only: "Assembler Only",
+  asset_light_platform: "Asset-light Platform",
+};
+
+function humanEnum(value) {
+  if (!value) return "";
+  const k = String(value).trim().toLowerCase();
+  return ENUM_LABEL[k] || k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/**
+ * Pure view-model for the 5-Minute Deal Card (Combs/Buffett/Munger framework).
+ * Never fabricates missing numbers: unavailable metrics return null so the
+ * template renders an em dash or honest fallback label.
+ */
+export function dealCardData(stock, health = null) {
+  const sc = stock?.screener || {};
+  const score = stock?.score || {};
+  const uw = stock?.underwriting || {};
+
+  const oe = typeof sc.owner_earnings === "number" ? sc.owner_earnings : null;
+  const mcap = typeof sc.market_cap === "number" && sc.market_cap > 0 ? sc.market_cap : null;
+  const stressedYield =
+    typeof score.buried_bodies_yield_pct === "number"
+      ? score.buried_bodies_yield_pct
+      : oe !== null && mcap !== null
+        ? Math.round(((oe * 0.75) / mcap) * 10000) / 100
+        : null;
+
+  const roceTrend = Array.isArray(sc.roce_trend)
+    ? sc.roce_trend.filter((v) => typeof v === "number")
+    : [];
+  const roceRange =
+    roceTrend.length >= 2
+      ? `${plain(roceTrend[0], 0)}% → ${plain(roceTrend[roceTrend.length - 1], 0)}%`
+      : null;
+
+  const gm = typeof sc.gross_margin_proxy_pct === "number" ? sc.gross_margin_proxy_pct : null;
+  const opmKeep =
+    typeof sc.opm_to_gross_margin_pct === "number" ? sc.opm_to_gross_margin_pct : null;
+  const qOpm = typeof sc.q_opm === "number" ? sc.q_opm : null;
+
+  const marginValue =
+    gm !== null
+      ? `${plain(gm, 0)}% gross${opmKeep !== null ? ` (${plain(opmKeep, 0)}% kept)` : ""}`
+      : qOpm !== null
+        ? `${plain(qOpm, 1)}% OPM`
+        : "—";
+
+  const empCost = typeof sc.employee_cost_pct === "number" ? sc.employee_cost_pct : null;
+  const revEmp =
+    typeof uw.revenue_per_employee_lakh === "number" ? uw.revenue_per_employee_lakh : null;
+  const oeEmp =
+    typeof uw.owner_earnings_per_employee_lakh === "number"
+      ? uw.owner_earnings_per_employee_lakh
+      : null;
+  const empValue =
+    revEmp !== null
+      ? `₹${plain(revEmp, 1)}L rev/emp${oeEmp !== null ? ` · ₹${plain(oeEmp, 1)}L OE` : ""}`
+      : empCost !== null
+        ? `${plain(empCost, 1)}% emp cost`
+        : "—";
+
+  const de = typeof sc.debt_to_equity === "number" ? sc.debt_to_equity : null;
+  const cr = typeof sc.current_ratio === "number" ? sc.current_ratio : null;
+  const debtParts = [];
+  if (de !== null) debtParts.push(`D/E ${plain(de, 2)}`);
+  if (cr !== null) debtParts.push(`CR ${plain(cr, 2)}`);
+  const debtValue = debtParts.length ? debtParts.join(" · ") : "—";
+
+  const zeroStatus = String(score.zero_gate_status || "unknown").toLowerCase();
+  const zeroReasons = Array.isArray(score.zero_gate_reasons)
+    ? score.zero_gate_reasons.filter(Boolean)
+    : [];
+
+  const triad = uw.triad && typeof uw.triad === "object" ? uw.triad : null;
+  const triadParts = triad
+    ? [
+        triad.business != null ? `B ${triad.business}` : null,
+        triad.management != null ? `M ${triad.management}` : null,
+        triad.valuation != null ? `V ${triad.valuation}` : null,
+      ].filter(Boolean)
+    : [];
+
+  const hasHardTech = Boolean(
+    uw.hard_tech &&
+      (uw.hard_tech.bom_bottleneck ||
+        uw.hard_tech.cost_down_target_pct != null ||
+        uw.hard_tech.channel_check_date),
+  );
+
+  return {
+    zeroStatus,
+    zeroReasons,
+    isCutBait: zeroStatus === "zero_flag" || health?.status === "Broken",
+    decisionType: uw.decision_type ? humanEnum(uw.decision_type) : null,
+    contractIncentive: uw.contract_incentive ? humanEnum(uw.contract_incentive) : null,
+    integrationDepth: uw.integration_depth ? humanEnum(uw.integration_depth) : null,
+    triadLabel: triadParts.length ? triadParts.join(" · ") : null,
+    buriedBodies: uw.buried_bodies || null,
+    killCriteria: uw.kill_criteria || null,
+    hardTech: hasHardTech ? uw.hard_tech : null,
+    metrics: [
+      {
+        label: "Stressed OE Yield (-25%)",
+        value: stressedYield !== null ? `${plain(stressedYield, 2)}%` : "—",
+        tone: stressedYield === null ? null : stressedYield < 0 ? "bad" : stressedYield >= 4 ? "good" : null,
+      },
+      {
+        label: "Owner Earnings",
+        value: oe !== null ? `₹${plain(oe, 0)} Cr` : "—",
+        tone: oe === null ? null : oe < 0 ? "bad" : null,
+      },
+      {
+        label: "ROCE / ROE",
+        value:
+          sc.roce != null || sc.roe != null
+            ? `${plain(sc.roce, 1)}% / ${plain(sc.roe, 1)}%${roceRange ? ` (${roceRange})` : ""}`
+            : "—",
+        tone: sc.roce != null ? (sc.roce >= 15 ? "good" : sc.roce < 8 ? "bad" : null) : null,
+      },
+      { label: "Gross / OPM Conversion", value: marginValue, tone: null },
+      { label: "People Efficiency", value: empValue, tone: null },
+      { label: "Balance Sheet", value: debtValue, tone: de !== null && de > 1.5 ? "bad" : null },
+    ],
+  };
+}
+
+function dealCardSection(stock, health) {
+  const d = dealCardData(stock, health);
+  const zeroBadge =
+    d.zeroStatus === "zero_flag"
+      ? el("span", { class: "pill pill-critical" }, "Zero Gate: Flagged")
+      : d.zeroStatus === "pass"
+        ? el("span", { class: "pill pill-good" }, "Zero Gate: Pass")
+        : el("span", { class: "pill" }, "Zero Gate: Unscored");
+
+  const metaPills = [
+    zeroBadge,
+    d.decisionType ? el("span", { class: "pill pill-info" }, d.decisionType) : null,
+    d.contractIncentive ? el("span", { class: "pill" }, d.contractIncentive) : null,
+    d.integrationDepth ? el("span", { class: "pill" }, d.integrationDepth) : null,
+    d.triadLabel
+      ? el("span", { class: "pill deal-triad-pill", title: "Qualitative 1-10: Business · Management · Valuation" }, d.triadLabel)
+      : el("span", { class: "deal-unwritten" }, "Triad not underwritten yet"),
+  ].filter(Boolean);
+
+  const htRows = d.hardTech
+    ? [
+        d.hardTech.bom_bottleneck ? ["BOM bottleneck", d.hardTech.bom_bottleneck] : null,
+        d.hardTech.cost_down_target_pct != null
+          ? ["Cost-down target", `${plain(d.hardTech.cost_down_target_pct, 1)}%`]
+          : null,
+        d.hardTech.channel_check_date ? ["Last channel check", d.hardTech.channel_check_date] : null,
+      ].filter(Boolean)
+    : [];
+
+  return el(
+    "article",
+    {
+      class: `deal-card${d.isCutBait ? " deal-card-flagged" : ""}`,
+      "aria-label": "5-Minute Deal Card",
+    },
+    el(
+      "header",
+      { class: "deal-card-head" },
+      el("h3", {}, "5-Minute Deal Card"),
+      el("div", { class: "deal-card-pills" }, metaPills),
+    ),
+    el(
+      "dl",
+      { class: "deal-card-grid" },
+      d.metrics.map((m) =>
+        el(
+          "div",
+          { class: "deal-card-cell" },
+          el("dt", {}, m.label),
+          el("dd", { class: m.tone === "good" ? "cell-good" : m.tone === "bad" ? "cell-bad" : "" }, m.value),
+        ),
+      ),
+    ),
+    d.zeroReasons.length || d.buriedBodies || d.killCriteria || htRows.length
+      ? el(
+          "footer",
+          { class: "deal-card-foot" },
+          d.zeroReasons.length
+            ? el(
+                "div",
+                { class: "deal-card-alert" },
+                el("strong", {}, "Zero Gate Flag: "),
+                d.zeroReasons.join(" · "),
+              )
+            : null,
+          d.buriedBodies
+            ? el("p", { class: "deal-card-note" }, el("strong", {}, "Buried bodies: "), d.buriedBodies)
+            : null,
+          d.killCriteria
+            ? el("p", { class: "deal-card-note" }, el("strong", {}, "Kill criteria: "), d.killCriteria)
+            : null,
+          htRows.length
+            ? disclosure(
+                `Hard-tech diligence (${htRows.length})`,
+                el(
+                  "dl",
+                  { class: "deal-ht-list" },
+                  htRows.map(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]),
+                ),
+              )
+            : null,
+        )
+      : null,
   );
 }
 
@@ -493,6 +719,7 @@ export async function render(container, { payload, route }) {
       el(
         "div",
         { class: "company-page-main" },
+        dealCardSection(stock, health),
         aiResearchSection(aiBrief, aiResearch.status, aiResearch.as_of),
         panel(
           "Why you own it",

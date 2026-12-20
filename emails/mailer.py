@@ -21,6 +21,7 @@ from emails.sections import (
     build_data_quality_html,
     build_read_through_html,
     build_early_moat_html,
+    build_cut_bait_review_html,
     build_policy_outcomes_html,
     build_cta_html,
     with_fragment,
@@ -2489,6 +2490,9 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
                 "Estimate bounds: " + ", ".join(capped_notes[:6]) + "</div>"
             )
         body_html += _build_weekly_risk_radar_html(warnings, render_caps)
+        body_html += build_cut_bait_review_html(
+            raw_brief.get("cut_bait_review"), limit=6, urgent_only=False
+        )
         body_html += _build_policy_direction_html(
             brief_data.get("policy_impacts"),
             render_caps,
@@ -2520,6 +2524,9 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
         )
         body_html += _build_weekly_risk_radar_html(
             warnings, render_caps, include_opps=True, max_risks=5
+        )
+        body_html += build_cut_bait_review_html(
+            raw_brief.get("cut_bait_review"), limit=3, urgent_only=True
         )
         body_html += _build_policy_direction_html(
             brief_data.get("policy_impacts"),

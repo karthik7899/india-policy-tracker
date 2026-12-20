@@ -1,0 +1,25 @@
+{
+  "_schema": {
+    "description": "Human-owned qualitative underwriting & hard-tech diligence notes (Combs/Buffett/Munger framework). Machine-computed numbers stay in watchlist.json/history.json. Missing or null fields are left blank rather than fabricated.",
+    "decision_type": ["compounder", "tactical"],
+    "contract_incentive": [
+      "fixed_price_product",
+      "ip_platform",
+      "cost_plus_psu",
+      "epc_l1",
+      "regulated_utility",
+      "consumer_brand",
+      "services_tm"
+    ],
+    "integration_depth": [
+      "end_to_end_oem",
+      "subassembly_specialist",
+      "assembler_only",
+      "asset_light_platform"
+    ],
+    "triad": "Optional 1-10 integers for business, management, valuation",
+    "employees": "Optional annual-report headcount (enables revenue/profit per employee)",
+    "hard_tech": "Optional {bom_bottleneck, cost_down_target_pct, channel_check_date}"
+  },
+  "holdings": {}
+}

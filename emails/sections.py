@@ -745,6 +745,86 @@ def build_early_moat_html(early_moat: Any, limit: int = 4) -> str:
     )
 
 
+def build_cut_bait_review_html(
+    cut_bait: Any, limit: int = 6, *, urgent_only: bool = False
+) -> str:
+    """Compact Cut-Bait Review card for Broken theses & Munger Zero Gate flags.
+
+    On weekday Daily emails (``urgent_only=True``), only double-tripped
+    ``Broken + Zero Gate`` holdings surface so routine capex-phase flags stay
+    quiet until the Saturday Weekly Digest.
+    """
+    if not isinstance(cut_bait, dict):
+        return ""
+    items = [x for x in (cut_bait.get("items") or []) if isinstance(x, dict)]
+    if urgent_only:
+        items = [x for x in items if x.get("tier") == "critical"]
+    if not items:
+        return ""
+
+    blocks = []
+    badge_map = {
+        "critical": ("#f87171", "Broken + Zero"),
+        "broken": ("#f87171", "Thesis Broken"),
+        "zero_flag": ("#fbbf24", "Zero Gate Review"),
+    }
+    for it in items[:limit]:
+        colour, label = badge_map.get(str(it.get("tier")), ("#fbbf24", "Review"))
+        tk = _esc(it.get("ticker"))
+        name = _esc(it.get("name") or tk)
+        meta = []
+        if it.get("decision_type"):
+            meta.append(_esc(str(it["decision_type"]).title()))
+        if it.get("contract_incentive"):
+            meta.append(_esc(str(it["contract_incentive"]).replace("_", " ")))
+        if it.get("buried_bodies_yield_pct") is not None:
+            meta.append(
+                f"Stressed OE yield {float(it['buried_bodies_yield_pct']):.2f}%"
+            )
+        meta_line = (
+            f" <span style='color:#94a3b8;font-size:11px;'>({_esc(' · '.join(meta))})</span>"
+            if meta
+            else ""
+        )
+        reasons = [
+            _esc(r)
+            for r in (
+                list(it.get("thesis_reasons") or [])[:1]
+                + list(it.get("zero_gate_reasons") or [])[:2]
+            )
+            if r
+        ]
+        reason_html = " · ".join(reasons) if reasons else "Review active risk signals"
+        kill = _esc(it.get("kill_criteria") or "")
+        kill_html = (
+            f"<div style='font-size:11px;color:#93c5fd;margin-top:2px;'><strong>Kill criteria:</strong> {kill}</div>"
+            if kill
+            else ""
+        )
+        blocks.append(f"""
+        <div style="border-left: 3px solid {colour}; padding: 4px 0 4px 10px; margin-bottom: 10px;">
+            <div style="font-size: 13px; color: #f3f4f6;">
+                <strong>{tk}</strong> &mdash; {name}
+                <span style="color:{colour};font-size:10.5px;text-transform:uppercase;font-weight:600;">&nbsp;{label}</span>{meta_line}
+            </div>
+            <div style="font-size: 11.5px; color: #cbd5e1; margin-top: 2px;">{reason_html}</div>
+            {kill_html}
+        </div>""")
+
+    extra = len(items) - limit
+    if extra > 0:
+        blocks.append(
+            f"<div style='font-size:11px;color:#6b7280;'>+ {extra} more flagged holding(s) on the Dashboard.</div>"
+        )
+
+    return _section(
+        "Cut-Bait Review · Broken / Zero Gate",
+        "".join(blocks),
+        "Holdings that tripped a Broken thesis or a Munger Zero Gate floor. "
+        "Review prompt — negative owner earnings during heavy capex still needs human judgment.",
+    )
+
+
 def build_cta_html(dashboard_url: str) -> str:
     """One primary action, three secondary. Never more.
 

@@ -476,6 +476,7 @@ def _evaluate_holding(
     elif pre_commercial_jcurve:
         why_parts.append("during capex/buildout before margin expansion")
 
+    uw = stock.get("underwriting") or {}
     return {
         "ticker": ticker,
         "name": name,
@@ -494,6 +495,19 @@ def _evaluate_holding(
         "employee_cost_pct": emp_cost_pct,
         "zero_gate_status": zero_status,
         "zero_gate_reasons": zero_reasons,
+        **({"decision_type": uw["decision_type"]} if uw.get("decision_type") else {}),
+        **(
+            {"contract_incentive": uw["contract_incentive"]}
+            if uw.get("contract_incentive")
+            else {}
+        ),
+        **(
+            {"integration_depth": uw["integration_depth"]}
+            if uw.get("integration_depth")
+            else {}
+        ),
+        **({"kill_criteria": uw["kill_criteria"]} if uw.get("kill_criteria") else {}),
+        **({"triad": uw["triad"]} if uw.get("triad") else {}),
         "roce": roce,
         "roe": roe,
         "capex": capex,
