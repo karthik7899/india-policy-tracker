@@ -195,7 +195,9 @@ def test_the_policy_section_puts_measures_in_force_before_proposals():
     html = _build_policy_direction_html(rows, {"lists": 5})
     assert "Policy Direction" in html and "not verified" in html
     assert html.index("solar glass") < html.index("drone parts")
-    assert "▲ Clean Energy" in html
+    assert "#/companies?sector=clean_energy" in html
+    assert ">Clean Energy</a>" in html
+    assert "▲ <a " in html
     assert _build_policy_direction_html([], {"lists": 5}) == ""
 
 
