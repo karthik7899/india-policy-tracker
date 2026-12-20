@@ -34,7 +34,8 @@ def test_all_nine_new_sectors_registered_everywhere():
         assert sec in SECTOR_QUERIES and len(SECTOR_QUERIES[sec]) >= 3
         assert sec in SECTOR_FIT
         assert sec in STOCK_WATCHLIST and len(STOCK_WATCHLIST[sec]) == 5
-        assert sec in wl and len(wl[sec]) == 5
+        assert sec in wl and len(wl[sec]) >= 1
+        assert all(isinstance(s.get("ticker"), str) and s["ticker"] for s in wl[sec])
         assert sec in _POLICY_SECTORS
         assert SECTOR_METADATA[sec].get("theme_tag")
 

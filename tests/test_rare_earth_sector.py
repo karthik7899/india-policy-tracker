@@ -26,10 +26,16 @@ def test_rare_earth_sector_registered_everywhere():
     assert SECTOR_INDEX[key] == ("Nifty Metal", ("^CNXMETAL",))
     assert any(key in targets for _, _, targets in PLI_SCHEMES)
 
+    seed_tickers = [s["ticker"] for s in STOCK_WATCHLIST[key]]
+    assert seed_tickers == ["GMDCLTD", "NATIONALUM", "HINDCOPPER", "MIDHANI", "MOIL"]
+
     with open("watchlist.json", "r", encoding="utf-8") as f:
         wl = json.load(f)
-    tickers = [s["ticker"] for s in wl[key]]
-    assert tickers == ["GMDCLTD", "NATIONALUM", "HINDCOPPER", "MIDHANI", "MOIL"]
+    # watchlist.json is live-rotated by daily runs (e.g. NATIONALUM -> VAML),
+    # so assert the sector stays populated with valid tickers instead of
+    # pinning rotated holdings.
+    assert key in wl and len(wl[key]) >= 1
+    assert all(isinstance(s.get("ticker"), str) and s["ticker"] for s in wl[key])
 
 
 def test_rare_earth_sector_fit_accepts_miners_and_rejects_unrelated():
