@@ -2,26 +2,26 @@
  "format": 1,
  "metrics": {
   "all": {
-   "effect_precision": 0.929,
+   "effect_precision": 0.882,
    "effect_recall": 0.6,
    "pending": 0,
    "policy": 31,
-   "precision": 0.875,
+   "precision": 0.903,
    "recall": 0.903,
    "rows": 76
   },
   "dev": {
-   "effect_precision": 1.0,
-   "effect_recall": 0.692,
+   "effect_precision": 0.923,
+   "effect_recall": 0.769,
    "pending": 0,
    "policy": 21,
-   "precision": 0.833,
+   "precision": 0.87,
    "recall": 0.952,
    "rows": 52
   },
   "holdout": {
    "effect_precision": 0.75,
-   "effect_recall": 0.429,
+   "effect_recall": 0.286,
    "pending": 0,
    "policy": 10,
    "precision": 1.0,
@@ -31,11 +31,11 @@
  },
  "models": {
   "events": {
-   "gemini-flash-lite-latest": 225
+   "gemini-3.5-flash-lite": 225
   }
  },
  "prompt": {
-  "events": "b8609e790bd1"
+  "events": "f0462eceb8e8"
  },
  "reader": "policy",
  "rows": {
@@ -64,7 +64,7 @@
    "want": "not policy"
   },
   "Andhra Pradesh CM Naidu unveils ₹1 lakh crore agribusiness plan": {
-   "got": "incentive_scheme",
+   "got": "other fmcg:tailwind",
    "outcome": "found",
    "split": "dev",
    "want": "policy (also fmcg:tailwind)"
@@ -124,8 +124,8 @@
    "want": "not policy"
   },
   "Declare all Dharwad taluks drought-hit, Arvind Bellad urges govt": {
-   "got": "other",
-   "outcome": "false_alarm",
+   "got": "none",
+   "outcome": "quiet",
    "split": "dev",
    "want": "not policy"
   },
@@ -136,7 +136,7 @@
    "want": "policy aerospace_defence:tailwind"
   },
   "Delhi Laxmi Yojana: Who can get ₹2,500 every month? Govt unveils final eligibility rules": {
-   "got": "subsidy_or_funding",
+   "got": "other",
    "outcome": "found",
    "split": "holdout",
    "want": "policy (also fmcg:tailwind)"
@@ -154,14 +154,14 @@
    "want": "policy manufacturing_electronics:tailwind"
   },
   "Dixon shares rise as Vivo JV wins government approval": {
-   "got": "approval",
-   "outcome": "effects_differ",
+   "got": "approval manufacturing_electronics:tailwind",
+   "outcome": "found",
    "split": "dev",
    "want": "policy manufacturing_electronics:tailwind"
   },
   "Dixon-Vivo joint venture inches close to securing final govt approval": {
-   "got": "approval manufacturing_electronics:tailwind",
-   "outcome": "found",
+   "got": "approval",
+   "outcome": "effects_differ",
    "split": "holdout",
    "want": "policy manufacturing_electronics:tailwind"
   },
@@ -250,7 +250,7 @@
    "want": "not policy"
   },
   "Indian Railways Approves ₹493 Crore for 38.21 km New Rail Line between Mukutban (Adilabad) and Gadchandur": {
-   "got": "approval big_cap_industries:tailwind",
+   "got": "approval railways_metro_infra:tailwind",
    "outcome": "effects_differ",
    "split": "dev",
    "want": "policy logistics_heavy_capital:tailwind (also big_cap_industries:tailwind)"
@@ -328,14 +328,14 @@
    "want": "not policy"
   },
   "Ministry of Rural Development to Commence DDU-GKY 2.0 Training Batches Across Most States/UTs from October 2026": {
-   "got": "incentive_scheme",
+   "got": "other",
    "outcome": "found",
    "split": "dev",
    "want": "policy"
   },
   "NHAI Signs MoU with SSNNL to Simplify Approval Framework for National Highway and Irrigation Infrastructure Projects in Gujarat": {
-   "got": "none",
-   "outcome": "missed",
+   "got": "approval big_cap_industries:tailwind",
+   "outcome": "found",
    "split": "dev",
    "want": "policy (also big_cap_industries:tailwind logistics_heavy_capital:tailwind)"
   },
@@ -424,8 +424,8 @@
    "want": "not policy"
   },
   "Tata Consultancy Services Limited has informed the Exchange regarding 'Press Release - TCS wins Rs 122 crore bid to build AI-enabled digital governance platform for Odisha Government'.": {
-   "got": "procurement",
-   "outcome": "found",
+   "got": "none",
+   "outcome": "missed",
    "split": "dev",
    "want": "policy (also cybersecurity:tailwind midcap_it:tailwind)"
   },
@@ -490,7 +490,7 @@
    "want": "policy aerospace_defence:tailwind (also surveillance_security:tailwind)"
   },
   "ideaForge gets Rs 151 crore Govt funding to develop ‘Yeti’ drone for high-altitude military logistics": {
-   "got": "subsidy_or_funding",
+   "got": "subsidy_or_funding aerospace_defence:tailwind",
    "outcome": "effects_differ",
    "split": "holdout",
    "want": "policy surveillance_security:tailwind (also aerospace_defence:tailwind)"
