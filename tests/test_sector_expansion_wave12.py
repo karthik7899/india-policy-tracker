@@ -3,7 +3,7 @@
 import json
 import subprocess
 
-from analysis.llm_reader import _RECORDED_PENDING_SECTORS
+from analysis.llm_reader import _POLICY_SECTORS
 from analysis.sector_fit import SECTOR_FIT, fits
 from analysis.track_record import SECTOR_INDEX
 from config import PLI_SCHEMES, SECTOR_METADATA, SECTOR_QUERIES, STOCK_WATCHLIST
@@ -35,7 +35,7 @@ def test_all_nine_new_sectors_registered_everywhere():
         assert sec in SECTOR_FIT
         assert sec in STOCK_WATCHLIST and len(STOCK_WATCHLIST[sec]) == 5
         assert sec in wl and len(wl[sec]) == 5
-        assert sec in _RECORDED_PENDING_SECTORS
+        assert sec in _POLICY_SECTORS
         assert SECTOR_METADATA[sec].get("theme_tag")
 
 
