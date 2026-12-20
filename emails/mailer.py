@@ -53,7 +53,7 @@ _CAPS_NORMAL = {
     # sector blocks used to be the only place for; six no longer fit the
     # Gmail budget at full detail.
     "sectors": 4,
-    "summary_sectors": 18,
+    "summary_sectors": 19,
     "stocks": 3,
     "news": 3,
     "warnings": 12,
@@ -2222,8 +2222,14 @@ def _build_weekly_sector_table_html(
 
     ranked.sort(key=lambda x: (-x[0], x[1]))
     active_ranked = [r for r in ranked if r[0] > 0]
-    limit = max_sectors if max_sectors is not None else caps.get("summary_sectors", 18)
-    shown = (ranked if limit >= 18 else active_ranked)[:limit]
+    total_tracked = len(ranked)
+    limit = (
+        max_sectors
+        if max_sectors is not None
+        else caps.get("summary_sectors", total_tracked)
+    )
+    show_all = limit >= total_tracked
+    shown = (ranked if show_all else active_ranked)[:limit]
     if not shown:
         return ""
 
@@ -2254,8 +2260,7 @@ def _build_weekly_sector_table_html(
             f"<td style='font-size:11.5px;'>{lead_html or 'Quiet cycle'}</td></tr>"
         )
 
-    total_tracked = len(ranked)
-    eligible_count = len(active_ranked) if limit < 18 else total_tracked
+    eligible_count = total_tracked if show_all else len(active_ranked)
     hidden = eligible_count - len(shown)
     hidden_note = (
         f"<p style='font-size:11px;color:#6b7280;margin:8px 0 0 0;'>"

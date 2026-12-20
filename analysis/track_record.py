@@ -65,6 +65,7 @@ SECTOR_INDEX = {
         ("^CNXINFRA", "INFRABEES.NS"),
     ),
     "real_estate": ("Nifty Realty", ("^CNXREALTY",)),
+    "rare_earth_critical_minerals": ("Nifty Metal", ("^CNXMETAL",)),
 }
 
 # Summary includes only decisions at least this old.

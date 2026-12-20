@@ -653,7 +653,9 @@ def parse_peer_table(html, self_ticker=None):
         # identify it.
         name_idx = _company_column(table)
         if name_idx is not None:
-            log.info(
+            global _PEER_LINK_FALLBACK_COUNT
+            _PEER_LINK_FALLBACK_COUNT += 1
+            log.debug(
                 "Screener peers: no recognised company header in "
                 f"{headers!r}; using column {name_idx} found by its link."
             )
@@ -821,6 +823,11 @@ def describe_fragment(text, content_type="", limit=220):
         f"headers={headers!r}, text={visible!r}"
     )
 
+
+# Screener replaced "Name"/"Company" with the sub-industry group label (e.g.
+# "Defence aerospace electronics"). Count tables matched by link fallback and
+# emit one summary INFO line per run instead of 69 repetitive lines.
+_PEER_LINK_FALLBACK_COUNT = 0
 
 # Populated alongside _INLINE_PEERS while parsing company pages so the
 # Expenses schedule endpoint (Material Cost %, Employee Cost %) can run
@@ -1065,6 +1072,13 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         )
 
         peer_results = await _fetch_industry_tables(holdings, throttled, session)
+        global _PEER_LINK_FALLBACK_COUNT
+        if _PEER_LINK_FALLBACK_COUNT:
+            log.info(
+                f"Screener peers: {_PEER_LINK_FALLBACK_COUNT} table(s) used "
+                "link-based company column fallback."
+            )
+            _PEER_LINK_FALLBACK_COUNT = 0
         # Best-effort Expenses schedule fetch for Gross Margin Proxy & Employee Cost %.
         exp_targets = [
             (tk, *_COMPANY_IDS[tk.upper()])

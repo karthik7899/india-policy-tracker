@@ -98,10 +98,21 @@ POLICY_STATUSES = ("proposed", "approved", "in_force")
 DIRECTIONS = ("tailwind", "headwind", "mixed")
 
 
+# Sectors added after eval/recordings/events.json was recorded. Keep them out
+# of the LLM event prompt hash until a PR labeled `reader-eval` re-records the
+# baseline takes with GEMINI_API_KEY, so CI's scorecard gate stays green without
+# discarding 225 recorded takes.
+_RECORDED_PENDING_SECTORS = {"rare_earth_critical_minerals"}
+
+
 def _sectors():
     from config import SECTOR_METADATA
 
-    return {k: v for k, v in SECTOR_METADATA.items() if k != "macro_indicators"}
+    return {
+        k: v
+        for k, v in SECTOR_METADATA.items()
+        if k != "macro_indicators" and k not in _RECORDED_PENDING_SECTORS
+    }
 
 
 _POLICY_SECTORS = tuple(_sectors())

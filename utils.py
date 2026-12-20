@@ -220,8 +220,48 @@ def retry_network(max_retries=3, base_delay=1.0):
     return decorator
 
 
+import weakref  # noqa: E402
+
+# Google News RSS rate-limits bursts from GitHub Actions runners (28 HTTP 429s
+# in run #279, exhausting retries on the global anchor batch). Gate every
+# news.google.com request per event loop with low concurrency and mild pacing.
+_GNEWS_CONCURRENCY = 3
+_GNEWS_MIN_GAP_S = 0.35
+_GNEWS_GATES: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+
+
+def _gnews_gate():
+    loop = asyncio.get_running_loop()
+    state = _GNEWS_GATES.get(loop)
+    if state is None:
+        state = {
+            "sem": asyncio.Semaphore(_GNEWS_CONCURRENCY),
+            "lock": asyncio.Lock(),
+            "next_at": 0.0,
+        }
+        _GNEWS_GATES[loop] = state
+    return state
+
+
 @retry_network(max_retries=3, base_delay=2.0)
 async def fetch_text_async(session, url, headers=None, timeout=15):
+    if "news.google.com" in str(url):
+        gate = _gnews_gate()
+        async with gate["sem"]:
+            async with gate["lock"]:
+                now = time.monotonic()
+                wait = gate["next_at"] - now
+                if wait > 0:
+                    await asyncio.sleep(wait)
+                    now = time.monotonic()
+                gate["next_at"] = now + _GNEWS_MIN_GAP_S
+            async with session.get(url, headers=headers, timeout=timeout) as response:
+                if response.status in (408, 429, 500, 502, 503, 504):
+                    raise TransientNetworkError(
+                        f"HTTP {response.status} for {url}",
+                        retry_after=retry_after_of(response),
+                    )
+                return response.status, await response.text()
     async with session.get(url, headers=headers, timeout=timeout) as response:
         if response.status in (408, 429, 500, 502, 503, 504):
             raise TransientNetworkError(

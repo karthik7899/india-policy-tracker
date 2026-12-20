@@ -242,6 +242,33 @@ STOCK_WATCHLIST = {
             "catalyst": "Engineering R&D services leader, scaling embedded software and semiconductor design-services wins.",
         },
     ],
+    "rare_earth_critical_minerals": [
+        {
+            "ticker": "GMDCLTD",
+            "name": "Gujarat Mineral Development Corporation",
+            "catalyst": "State mining PSU expanding into multi-mineral and rare-earth exploration blocks alongside lignite operations.",
+        },
+        {
+            "ticker": "NATIONALUM",
+            "name": "National Aluminium Company",
+            "catalyst": "Integrated alumina/aluminium PSU and co-promoter of KABIL overseas lithium and cobalt sourcing JV.",
+        },
+        {
+            "ticker": "HINDCOPPER",
+            "name": "Hindustan Copper",
+            "catalyst": "India's only vertically integrated copper producer and KABIL co-promoter supplying EV, grid, and data-centre electrification demand.",
+        },
+        {
+            "ticker": "MIDHANI",
+            "name": "Mishra Dhatu Nigam",
+            "catalyst": "Defence PSU producing titanium, superalloys, and specialty magnetic alloys downstream of critical minerals.",
+        },
+        {
+            "ticker": "MOIL",
+            "name": "MOIL",
+            "catalyst": "Largest domestic manganese ore producer leveraged to steel demand and battery-grade manganese processing.",
+        },
+    ],
     "semiconductors_equipment": [
         {
             "ticker": "ASMTEC",
@@ -428,6 +455,13 @@ SECTOR_METADATA = {
         "label": "Midcap IT",
         "theme_tag": "it_services",
     },
+    "rare_earth_critical_minerals": {
+        "desc": "Rare earth corridors, permanent magnet PLI, KABIL overseas "
+        "lithium/cobalt sourcing, and domestic critical-mineral mining.",
+        "icon": "⛏️",
+        "label": "Rare Earth & Critical Minerals",
+        "theme_tag": "re_industrialization",
+    },
     # Added 24 Oct, on the owner's decision, for Godrej Properties: filed
     # under Data Center Support, where no developer without a data-centre
     # business fits, and refused by every other sector.
@@ -553,6 +587,12 @@ SECTOR_QUERIES = {
         'site:pib.gov.in "IT services" OR "digital ' 'engineering" OR "GCC"',
         "India midcap IT services growth deal wins GenAI",
         '"Persistent Systems" OR "Coforge" OR "Mphasis" OR ' '"LTTS" IT services',
+    ],
+    "rare_earth_critical_minerals": [
+        'site:pib.gov.in "critical minerals" OR "rare earth" OR "permanent magnet"',
+        "India rare earth corridor National Critical Mineral Mission KABIL",
+        '"GMDC" OR "NALCO" OR "Hindustan Copper" OR "Midhani" OR "MOIL" '
+        "critical minerals",
     ],
     "real_estate": [
         'site:pib.gov.in "PMAY" OR "affordable housing" OR ' '"real estate"',
@@ -686,6 +726,18 @@ PLI_SCHEMES = [
         "Food Processing",
         ("food processing", "food product", "processed food"),
         ("fmcg",),
+    ),
+    (
+        "Rare Earth & Critical Minerals",
+        (
+            "rare earth",
+            "permanent magnet",
+            "critical mineral",
+            "lithium",
+            "cobalt",
+            "graphite",
+        ),
+        ("rare_earth_critical_minerals",),
     ),
     ("Specialty Steel", ("specialty steel", "speciality steel"), ()),
     (

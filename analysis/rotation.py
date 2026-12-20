@@ -28,7 +28,13 @@ def detect_emerging_players(brief_data, watchlist):
         for s in stocks:
             existing_ids.add(s["ticker"].lower())
             existing_ids.add(s["name"].lower())
-            for part in s["name"].split():
+            # Also register parenthetical brand aliases like "Aditya Infotech (CP PLUS)"
+            # so headlines using the brand do not trigger unresolved ticker lookups.
+            for alias in re.findall(r"\(([^)]+)\)", s["name"]):
+                alias_clean = " ".join(alias.split()).strip().lower()
+                if len(alias_clean) >= 3:
+                    existing_ids.add(alias_clean)
+            for part in re.sub(r"[()]", " ", s["name"]).split():
                 if len(part) > 3:
                     existing_ids.add(part.lower())
 
@@ -65,6 +71,23 @@ def detect_emerging_players(brief_data, watchlist):
         "dr",
         "pm",
         "cm",
+        "aayog",
+    }
+    generic_infrastructure = {
+        "maritime",
+        "improve",
+        "public",
+        "rural",
+        "urban",
+        "social",
+        "physical",
+        "digital",
+        "key",
+        "core",
+        "major",
+        "national",
+        "india",
+        "indian",
     }
     generic_industries = {
         "heavy",
@@ -149,6 +172,10 @@ def detect_emerging_players(brief_data, watchlist):
                     and not (
                         full.lower().endswith(" industries")
                         and all(tok in generic_industries for tok in tokens)
+                    )
+                    and not (
+                        full.lower().endswith(" infrastructure")
+                        and all(tok in generic_infrastructure for tok in tokens)
                     )
                 ):
                     if full not in detected:

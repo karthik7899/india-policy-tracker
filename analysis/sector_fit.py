@@ -48,6 +48,9 @@ KEYWORDS = {
     "surveillance": r"surveillance|cctv|video security|drone|unmanned|safe city|"
     r"smart city|smart cities|command and control",
     "footwear": r"footwear|shoe",
+    "critical_minerals": r"rare earth|critical mineral|lithium|cobalt|manganese|"
+    r"superalloy|titanium|bauxite|mineral sand|permanent magnet|kabil|"
+    r"multi[- ]mineral|copper",
 }
 _KEYWORD_RES = {k: re.compile(v, re.IGNORECASE) for k, v in KEYWORDS.items()}
 
@@ -238,6 +241,20 @@ SECTOR_FIT: Dict[str, Dict[str, Any]] = {
             "software - infrastructure",
             "health information services",
         ],
+    },
+    "rare_earth_critical_minerals": {
+        "industries": [
+            "other industrial metals & mining",
+            "copper",
+            "aluminum",
+            "other precious metals & mining",
+            "uranium",
+            "specialty chemicals",
+        ],
+        # GMDC sits under Thermal Coal and Midhani under Steel on Yahoo; accept
+        # them only when the business summary names critical-mineral exposure.
+        "also_if": ["critical_minerals"],
+        "also_if_industries": ["thermal coal", "steel", "coking coal"],
     },
     # Developers and their services; not REITs, which are units of rented
     # property rather than companies building it.

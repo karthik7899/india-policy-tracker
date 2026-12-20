@@ -50,7 +50,7 @@ def update_single_stock(stock, prefetched_prices=None, prefetched_liquidity=None
         prefetched_liquidity = {}
 
     ticker = stock["ticker"]
-    yahoo_ticker = f"{ticker}.NS"
+    yahoo_ticker = stock.get("yahoo_symbol") or f"{ticker}.NS"
 
     try:
         # ⚡ Bolt Optimization: Skip redundant API calls to Yahoo Finance
@@ -63,11 +63,17 @@ def update_single_stock(stock, prefetched_prices=None, prefetched_liquidity=None
         data = fetch_stock_data(yahoo_ticker, fetch_price=not has_prefetched)
 
         # BSE-only listings 404 under the NSE suffix every run; fall back to
-        # the BSE symbol before giving up on the ticker.
-        if data.get("price") is None and not has_prefetched:
-            bse_data = fetch_stock_data(f"{ticker}.BO")
+        # the BSE symbol and remember it so future runs hit .BO directly.
+        if (
+            data.get("price") is None
+            and not has_prefetched
+            and yahoo_ticker.endswith(".NS")
+        ):
+            bse_symbol = f"{ticker}.BO"
+            bse_data = fetch_stock_data(bse_symbol)
             if bse_data.get("price") is not None:
                 log.info(f"{ticker}: no NSE data, using BSE listing instead.")
+                stock["yahoo_symbol"] = bse_symbol
                 data = bse_data
 
         # Override price if prefetched
@@ -238,7 +244,7 @@ def update_live_stock_prices(watchlist):
             if not isinstance(stock, dict) or not stock.get("ticker"):
                 continue
             all_stocks.append(stock)
-            yahoo_tickers.append(f"{stock['ticker']}.NS")
+            yahoo_tickers.append(stock.get("yahoo_symbol") or f"{stock['ticker']}.NS")
 
     prefetched_prices = {}
     prefetched_liquidity = {}
@@ -305,7 +311,7 @@ def update_live_stock_prices(watchlist):
             )
             ranged = 0
             for stock in all_stocks:
-                symbol = f"{stock['ticker']}.NS"
+                symbol = stock.get("yahoo_symbol") or f"{stock['ticker']}.NS"
                 frame = (
                     year[symbol]
                     if (len(yahoo_tickers) > 1 and symbol in year)
