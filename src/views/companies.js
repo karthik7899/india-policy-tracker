@@ -14,7 +14,7 @@
 import { el, mount, disclosure } from "../core/dom.js";
 import { shortDate, thesisStatus, callLine, LLM_MARK } from "../core/format.js";
 import { href } from "../core/router.js";
-import { resolve } from "../core/data.js";
+import { resolve, safeUrl } from "../core/data.js";
 import * as filters from "../core/filters.js";
 import { panel, tickerLink, catalystTag } from "./table.js";
 import { isHighConviction } from "../core/catalyst.js";
@@ -32,6 +32,351 @@ const ARROW = { tailwind: "▲", headwind: "▼", mixed: "◆" };
 
 export function label(sector, labels) {
   return labels?.[sector]?.label || String(sector || "").replace(/_/g, " ");
+}
+
+/**
+ * Pure data assembler for the sector landing view (`#/companies?sector=<slug>`).
+ * Combines every company in the sector with sector headlines, directed policy
+ * actions, pre-reaction policy outcomes, and second-order read-throughs so a
+ * click from the email immediately answers "which companies in this sector
+ * benefit (or face pressure) from these headlines?".
+ */
+export function sectorBriefingData(
+  slug,
+  {
+    sectors = {},
+    watchlist = {},
+    sectorBlocks = [],
+    policyImpacts = [],
+    policyOutcomes = null,
+    readThroughs = [],
+    policyBalance = {},
+  } = {},
+) {
+  const key = String(slug || "").trim();
+  const meta = sectors?.[key] || {};
+  const list = Array.isArray(watchlist?.[key]) ? watchlist[key] : [];
+  const holdings = list
+    .filter((s) => s && typeof s === "object" && s.ticker)
+    .map((s) => ({ ticker: String(s.ticker).toUpperCase(), name: String(s.name || s.ticker) }))
+    .sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const heldSet = new Set(holdings.map((h) => h.ticker));
+
+  const blockList = Array.isArray(sectorBlocks) ? sectorBlocks : sectorBlocks?.blocks || [];
+  const block = blockList.find((b) => b && b.id === key) || null;
+  const headlines = (block?.news || []).map((n) => ({
+    headline: String(n?.headline || ""),
+    url: n?.url || "",
+    source: n?.source || "",
+    date: n?.date || "",
+    policy: n?.policy || null,
+    affected_tickers: [...new Set((n?.affected_tickers || []).map((t) => String(t).toUpperCase()).filter(Boolean))],
+  }));
+
+  const impactsList = Array.isArray(policyImpacts) ? policyImpacts : [];
+  const policies = [];
+  for (const row of impactsList) {
+    if (!row || typeof row !== "object") continue;
+    const eff = (row.effects || []).find((e) => e && e.sector === key);
+    if (!eff) continue;
+    const hlLow = String(row.headline || "").toLowerCase();
+    const matched = holdings
+      .filter((h) => {
+        const tkLow = h.ticker.toLowerCase();
+        const shortName = h.name.replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase();
+        return (
+          (tkLow.length >= 3 && new RegExp(`\\b${tkLow.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(hlLow)) ||
+          (shortName.length >= 4 && hlLow.includes(shortName))
+        );
+      })
+      .map((h) => h.ticker);
+    policies.push({
+      headline: String(row.headline || ""),
+      link: row.link || "",
+      date: row.date || "",
+      state: row.state || "",
+      status: row.status || "",
+      strength: row.strength || "",
+      direction: eff.direction || "",
+      because: eff.because || "",
+      matched_tickers: matched,
+    });
+  }
+
+  const scenarios = Array.isArray(policyOutcomes?.scenarios) ? policyOutcomes.scenarios : [];
+  const outcomes = scenarios
+    .filter((s) => s && Array.isArray(s.sectors) && s.sectors.includes(key))
+    .map((s) => {
+      const po = s.possible_outcomes || {};
+      const benefs = (s.beneficiaries || []).filter((b) => b && b.ticker);
+      return {
+        headline: String(s.headline || ""),
+        link: s.link || "",
+        date: s.date || "",
+        pipeline_stage: s.pipeline_stage || "Proposed",
+        government: s.government || "Centre",
+        direction: s.direction || "",
+        upside_path: po.upside_path || "",
+        confirmation_trigger: po.confirmation_trigger || "",
+        beneficiaries: benefs.slice(0, 6).map((b) => ({
+          ticker: String(b.ticker).toUpperCase(),
+          hop: b.hop || "",
+          reaction_status: b.reaction_status || "",
+          in_sector: heldSet.has(String(b.ticker).toUpperCase()),
+        })),
+      };
+    });
+
+  const rtList = Array.isArray(readThroughs) ? readThroughs : [];
+  const matchedRt = rtList
+    .filter((r) => r && (r.sector === key || (Array.isArray(r.sectors) && r.sectors.includes(key))))
+    .map((r) => ({
+      trigger: String(r.trigger || ""),
+      link: r.link || r.url || "",
+      date: r.date || "",
+      direction: r.direction || "",
+      transmission: r.transmission || "",
+      mechanism: r.mechanism || "",
+      chain: Array.isArray(r.chain) ? r.chain : [],
+      tickers: (r.tickers || []).map((t) => String(t).toUpperCase()).filter(Boolean),
+    }));
+
+  const bal = policyBalance?.[key] || {};
+  return {
+    slug: key,
+    label: meta.label || key.replace(/_/g, " "),
+    icon: meta.icon || "",
+    desc: meta.desc || "",
+    holdings,
+    balance: {
+      tailwind: Number(bal.tailwind || 0),
+      headwind: Number(bal.headwind || 0),
+      mixed: Number(bal.mixed || 0),
+      net: Number(bal.net || 0),
+    },
+    headlines,
+    policies,
+    outcomes,
+    readThroughs: matchedRt,
+  };
+}
+
+function directionTag(dir) {
+  if (!dir) return null;
+  const cls =
+    dir === "headwind" || dir === "risk"
+      ? "tag-risk"
+      : dir === "tailwind" || dir === "opportunity"
+        ? "tag-opp"
+        : "";
+  const mark =
+    dir === "headwind" || dir === "risk"
+      ? "▼"
+      : dir === "tailwind" || dir === "opportunity"
+        ? "▲"
+        : "◆";
+  return el("span", { class: `tag ${cls}` }, `${mark} ${dir}`);
+}
+
+function sectorBriefingPanel(data, params) {
+  const { tailwind, headwind } = data.balance;
+  const balText = tailwind || headwind ? `30d policy: ▲${tailwind} / ▼${headwind}` : "";
+  const backParams = { ...params };
+  delete backParams.sector;
+
+  const tickersBar = data.holdings.length
+    ? el(
+        "div",
+        { class: "sector-chip-row", "aria-label": "Companies in this sector" },
+        data.holdings.map((h) =>
+          el(
+            "a",
+            { class: "sector-ticker-chip", href: href("company", { focus: h.ticker }), title: h.name },
+            el("strong", {}, h.ticker),
+            el("span", { class: "sector-chip-name" }, h.name),
+          ),
+        ),
+      )
+    : el("p", { class: "company-empty" }, "No holdings listed in this sector yet.");
+
+  const headlinesList = data.headlines.length
+    ? el(
+        "ul",
+        { class: "evidence" },
+        data.headlines.slice(0, 8).map((n) => {
+          const safe = safeUrl(n.url);
+          const pol = n.policy?.direction ? directionTag(n.policy.direction) : null;
+          return el(
+            "li",
+            {},
+            pol,
+            safe
+              ? el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, n.headline)
+              : n.headline,
+            n.affected_tickers.length
+              ? el(
+                  "span",
+                  { class: "sector-benef-row" },
+                  "Affects / benefits: ",
+                  n.affected_tickers.map((tk, i) => [i ? " · " : "", tickerLink(tk)]),
+                )
+              : null,
+            el("span", { class: "evidence-meta" }, [n.source, shortDate(n.date)].filter(Boolean).join(" · ")),
+          );
+        }),
+      )
+    : el("p", { class: "company-empty" }, "No sector headlines captured in the latest run.");
+
+  const policyList = data.policies.length
+    ? el(
+        "ul",
+        { class: "evidence" },
+        data.policies.slice(0, 8).map((p) => {
+          const safe = safeUrl(p.link);
+          return el(
+            "li",
+            {},
+            directionTag(p.direction),
+            safe
+              ? el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, p.headline)
+              : p.headline,
+            p.matched_tickers.length
+              ? el(
+                  "span",
+                  { class: "sector-benef-row" },
+                  "Named: ",
+                  p.matched_tickers.map((tk, i) => [i ? " · " : "", tickerLink(tk)]),
+                )
+              : el("span", { class: "sector-benef-row sector-benef-all" }, "Applies across sector holdings"),
+            el(
+              "span",
+              { class: "evidence-meta" },
+              [
+                p.state ? `${p.state} government` : "Centre",
+                String(p.status || "").replace(/_/g, " "),
+                p.because ? `“${p.because}”` : "",
+                shortDate(p.date),
+                LLM_MARK,
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            ),
+          );
+        }),
+      )
+    : null;
+
+  const outcomeList = data.outcomes.length
+    ? el(
+        "div",
+        { class: "sector-outcomes-list" },
+        data.outcomes.slice(0, 5).map((o) => {
+          const safe = safeUrl(o.link);
+          return el(
+            "article",
+            { class: `sector-subcard ${o.direction === "headwind" ? "is-risk" : "is-opp"}` },
+            el(
+              "div",
+              { class: "sector-subcard-meta" },
+              directionTag(o.direction),
+              el("span", {}, `${o.pipeline_stage} · ${o.government}${o.date ? ` · ${shortDate(o.date)}` : ""}`),
+            ),
+            el(
+              "p",
+              { class: "sector-subcard-head" },
+              safe
+                ? el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, o.headline)
+                : o.headline,
+            ),
+            o.upside_path ? el("p", { class: "sector-subcard-body" }, `Possible outcome: ${o.upside_path}`) : null,
+            o.beneficiaries.length
+              ? el(
+                  "div",
+                  { class: "sector-benef-row" },
+                  "Beneficiaries / exposed: ",
+                  o.beneficiaries.map((b, i) => [
+                    i ? " · " : "",
+                    tickerLink(b.ticker),
+                    b.reaction_status ? el("span", { class: "evidence-meta" }, ` (${b.reaction_status})`) : null,
+                  ]),
+                )
+              : null,
+          );
+        }),
+      )
+    : null;
+
+  const rtList = data.readThroughs.length
+    ? el(
+        "div",
+        { class: "sector-outcomes-list" },
+        data.readThroughs.slice(0, 5).map((r) => {
+          const safe = safeUrl(r.link);
+          return el(
+            "article",
+            { class: `sector-subcard ${r.direction === "risk" ? "is-risk" : "is-opp"}` },
+            el(
+              "div",
+              { class: "sector-subcard-meta" },
+              directionTag(r.direction),
+              el("span", {}, [r.transmission, r.mechanism].filter(Boolean).map((x) => x.replace(/_/g, " ")).join(" · ")),
+            ),
+            el(
+              "p",
+              { class: "sector-subcard-head" },
+              safe
+                ? el("a", { href: safe, target: "_blank", rel: "noopener noreferrer" }, r.trigger)
+                : r.trigger,
+            ),
+            r.chain.length
+              ? el("ol", { class: "rt-chain" }, r.chain.map((step) => el("li", {}, step)))
+              : null,
+            r.tickers.length
+              ? el(
+                  "div",
+                  { class: "sector-benef-row" },
+                  "Affected holdings: ",
+                  r.tickers.slice(0, 8).map((tk, i) => [i ? " · " : "", tickerLink(tk)]),
+                )
+              : null,
+          );
+        }),
+      )
+    : null;
+
+  return el(
+    "section",
+    { class: "panel sector-briefing" },
+    el(
+      "div",
+      { class: "sector-briefing-head" },
+      el(
+        "div",
+        {},
+        el("h3", { class: "sector-briefing-title" }, `${data.icon ? `${data.icon} ` : ""}${data.label}`),
+        data.desc ? el("p", { class: "sector-briefing-desc" }, data.desc) : null,
+      ),
+      el(
+        "div",
+        { class: "sector-briefing-badges" },
+        el("span", { class: "pill pill-neutral" }, `${data.holdings.length} holding${data.holdings.length === 1 ? "" : "s"}`),
+        balText
+          ? el("span", { class: `pill ${data.balance.net > 0 ? "pill-positive" : data.balance.net < 0 ? "pill-critical" : "pill-neutral"}` }, balText)
+          : null,
+        el("a", { class: "more-link", href: href("companies", backParams) }, "← All sectors"),
+      ),
+    ),
+    el("h4", { class: "sub-head" }, "Companies in this sector"),
+    tickersBar,
+    el(
+      "div",
+      { class: "sector-briefing-grid" },
+      el("div", {}, el("h4", { class: "sub-head" }, "Sector headlines & affected companies"), headlinesList),
+      policyList ? el("div", {}, el("h4", { class: "sub-head" }, "Policy tailwinds & headwinds"), policyList) : null,
+    ),
+    outcomeList ? el("div", {}, el("h4", { class: "sub-head" }, "Pre-reaction policy pipeline & beneficiaries"), outcomeList) : null,
+    rtList ? el("div", {}, el("h4", { class: "sub-head" }, "Second-order read-throughs"), rtList) : null,
+  );
 }
 
 const count = (c, dir) => (c.policies || []).filter((p) => p.direction === dir).length;
@@ -380,10 +725,13 @@ export async function render(container, { payload, route }) {
   const params = (route && route.params) || {};
   const active = filters.read(route);
   const sort = SORTS.some(([k]) => k === params.sort) ? params.sort : "recent";
-  const [digest, calendar, results] = await Promise.all([
+  const [digest, calendar, results, sectorBlocks, policyImpacts, policyOutcomes] = await Promise.all([
     resolve(b, "company_digest"),
     resolve(b, "event_calendar"),
     resolve(b, "results"),
+    active.sector ? resolve(b, "sector_blocks") : Promise.resolve(null),
+    active.sector ? resolve(b, "policy_impacts") : Promise.resolve(null),
+    active.sector ? resolve(b, "policy_outcomes") : Promise.resolve(null),
   ]);
   // The watchlist record behind each card, for the data inspector.
   const stocks = {};
@@ -409,17 +757,34 @@ export async function render(container, { payload, route }) {
   const { busy, quiet } = companyRows(digest, active, sort, filters.thesisIndex(b));
   const windowDays = digest.window_days || 30;
   const anyFilter = filters.activeCount(active) > 0;
+  const sectorView = active.sector
+    ? sectorBriefingData(active.sector, {
+        sectors: labels,
+        watchlist: payload?.watchlist || {},
+        sectorBlocks,
+        policyImpacts,
+        policyOutcomes,
+        readThroughs: b.read_throughs || [],
+        policyBalance: b.policy_balance || {},
+      })
+    : null;
 
   mount(
     container,
     el(
       "header",
       { class: "view-head" },
-      el("h2", { class: "view-title" }, "Companies"),
+      el(
+        "h2",
+        { class: "view-title" },
+        sectorView ? `${sectorView.icon ? `${sectorView.icon} ` : ""}${sectorView.label}` : "Companies",
+      ),
       el(
         "p",
         { class: "view-sub" },
-        `Each holding's news and the policies touching it, last ${windowDays} days · ${busy.length} with something new, ${quiet.length} quiet`,
+        sectorView
+          ? `All ${sectorView.holdings.length} companies, sector headlines, and beneficiaries · last ${windowDays} days`
+          : `Each holding's news and the policies touching it, last ${windowDays} days · ${busy.length} with something new, ${quiet.length} quiet`,
       ),
     ),
     filterBar({
@@ -430,6 +795,7 @@ export async function render(container, { payload, route }) {
       sectors,
       summary: anyFilter ? `${busy.length + quiet.length} of ${digest.companies.length} holdings` : "",
     }),
+    sectorView ? sectorBriefingPanel(sectorView, params) : null,
     el(
       "nav",
       { class: "lens-nav" },
@@ -445,8 +811,10 @@ export async function render(container, { payload, route }) {
       ? el("div", { class: "company-grid" }, busy.map((c) => card(c, labels, windowDays, dates)))
       : panel(null, null, anyFilter ? filteredEmpty("companies", params, "holdings") : "Nothing new for any holding."),
     quiet.length
-      ? disclosure(
-          `${quiet.length} quiet — no attributed news or policy in ${windowDays} days`,
+      ? el(
+          "details",
+          { class: "disclosure", open: sectorView ? "" : null },
+          el("summary", {}, `${quiet.length} quiet — no attributed news or policy in ${windowDays} days`),
           el(
             "p",
             { class: "company-quiet" },

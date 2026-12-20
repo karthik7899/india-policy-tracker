@@ -3,6 +3,7 @@ import re
 import datetime
 import html as html_lib
 import smtplib
+import urllib.parse
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from logger import log
@@ -288,6 +289,24 @@ def coverage_link(ticker, count, dashboard_url=None):
     )
 
 
+def sector_link(
+    sector,
+    text_html,
+    dashboard_url=None,
+    style="color:#e2e8f0;text-decoration:underline;",
+):
+    """Deep link a sector name to its companies & beneficiary-headlines view."""
+    base = _safe_href(dashboard_url or DASHBOARD_URL, fallback="#")
+    raw_sector = html_lib.unescape(str(sector or "").strip())
+    if not raw_sector or raw_sector == "macro_indicators":
+        return text_html
+    slug = urllib.parse.quote(raw_sector, safe="")
+    return (
+        f'<a href="{base}#/companies?sector={slug}" target="_blank" '
+        f'style="{style}">{text_html}</a>'
+    )
+
+
 # Review prompts, mirroring app.js. Research tooling: "verify", "confirm",
 # "re-check" — never "buy" or "sell".
 _REVIEW_NOTE = {
@@ -501,7 +520,12 @@ def _build_partnerships_html(partnerships, caps):
                     else whose if whose == "Centre" else ""
                 ),
                 ", ".join(
-                    html_lib.escape(_sector_label(s)) for s in r.get("sectors") or []
+                    sector_link(
+                        s,
+                        html_lib.escape(_sector_label(s)),
+                        style="color:#93c5fd;text-decoration:underline;",
+                    )
+                    for s in r.get("sectors") or []
                 ),
                 ", ".join(r.get("tickers") or []),
             )
@@ -550,7 +574,7 @@ def _build_policy_direction_html(impacts, caps, partnerships=None):
     for r in rows[: caps.get("lists", 5)]:
         effects = ", ".join(
             f"{'▲' if e['direction'] == 'tailwind' else '▼' if e['direction'] == 'headwind' else '◆'} "
-            f"{html_lib.escape(_sector_label(e['sector']))}"
+            f"{sector_link(e['sector'], html_lib.escape(_sector_label(e['sector'])), style='color:#93c5fd;text-decoration:underline;')}"
             for e in r["effects"]
         )
         head = r["headline"]
@@ -1973,7 +1997,7 @@ def _build_sector_summary_html(brief_data, watchlist, sector_keys, raw_blocks_by
         ):
             continue
         rows_html += (
-            f"<tr><td>{icon} {label}</td>"
+            f"<tr><td>{sector_link(sector, f'{icon} {label}', style='color:#f1f5f9;text-decoration:underline;font-weight:700;')}</td>"
             f"<td>{sig_cell}</td>"
             f"<td>{pol_cell}</td>"
             f"<td style='font-size:12px;color:#cbd5e1;'>{lead_html or '&mdash;'}</td></tr>"
@@ -2218,7 +2242,9 @@ def _build_weekly_sector_table_html(
             pe_cell = "<span style='color:#6b7280;'>&mdash;</span>"
 
         score = r_n * 2 + o_n + tw + hw + (2 if has_news else 0)
-        ranked.append((score, label, icon, r_n, o_n, tw, hw, pe_cell, lead_html))
+        ranked.append(
+            (score, label, icon, r_n, o_n, tw, hw, pe_cell, lead_html, sector)
+        )
 
     ranked.sort(key=lambda x: (-x[0], x[1]))
     active_ranked = [r for r in ranked if r[0] > 0]
@@ -2234,7 +2260,7 @@ def _build_weekly_sector_table_html(
         return ""
 
     rows_html = ""
-    for _, label, icon, r_n, o_n, tw, hw, pe_cell, lead_html in shown:
+    for _, label, icon, r_n, o_n, tw, hw, pe_cell, lead_html, sector in shown:
         sig_parts = []
         if r_n:
             sig_parts.append(f"<span style='color:#f87171;'>&#9660;{r_n}</span>")
@@ -2253,7 +2279,7 @@ def _build_weekly_sector_table_html(
         )
         pe_td = f"<td style='white-space:nowrap;'>{pe_cell}</td>" if show_pe else ""
         rows_html += (
-            f"<tr><td><strong>{icon} {label}</strong></td>"
+            f"<tr><td>{sector_link(sector, f'<strong>{icon} {label}</strong>', style='color:#f1f5f9;text-decoration:underline;')}</td>"
             f"<td>{sig_cell}</td>"
             f"<td>{pol_cell}</td>"
             f"{pe_td}"
@@ -2504,13 +2530,17 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
             brief_data.get("policy_partnerships"),
         )
         body_html += build_policy_outcomes_html(
-            raw_brief.get("policy_outcomes"), limit=min(caps.get("lists", 5), 5)
+            raw_brief.get("policy_outcomes"),
+            limit=min(caps.get("lists", 5), 5),
+            dashboard_url=DASHBOARD_URL,
         )
         body_html += build_early_moat_html(
             raw_brief.get("early_moat"), limit=min(caps.get("lists", 5), 5)
         )
         body_html += build_read_through_html(
-            raw_brief.get("read_throughs"), limit=min(caps.get("lists", 5), 4)
+            raw_brief.get("read_throughs"),
+            limit=min(caps.get("lists", 5), 4),
+            dashboard_url=DASHBOARD_URL,
         )
     else:
         # Option B — Lean Daily Triage: KPI pulse bar, top-12 active sectors
@@ -2539,9 +2569,15 @@ def _render_email(brief_data, watchlist, caps, weekly=True):
             brief_data.get("policy_partnerships"),
         )
         body_html += build_policy_outcomes_html(
-            raw_brief.get("policy_outcomes"), limit=3
+            raw_brief.get("policy_outcomes"),
+            limit=3,
+            dashboard_url=DASHBOARD_URL,
         )
-        body_html += build_read_through_html(raw_brief.get("read_throughs"), limit=3)
+        body_html += build_read_through_html(
+            raw_brief.get("read_throughs"),
+            limit=3,
+            dashboard_url=DASHBOARD_URL,
+        )
     selected_sectors, eligible_total = [], 0
     sectors_candidate = []
     sectors_rendered = []

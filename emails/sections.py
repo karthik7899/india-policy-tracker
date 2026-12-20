@@ -15,6 +15,7 @@ withheld one as "Suppressed" with the reason attached.
 """
 
 import html as html_lib
+import urllib.parse
 from typing import Any, Dict, List
 
 # Rows per closing section. These are the last thing in the document, so they
@@ -503,7 +504,26 @@ def _group_read_throughs(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return final
 
 
-def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) -> str:
+def _sector_link(
+    sector: Any, text_html: str, dashboard_url: str = "", style: str = ""
+) -> str:
+    raw = html_lib.unescape(str(sector or "").strip())
+    if not dashboard_url or not raw or raw == "macro_indicators":
+        return text_html
+    base = _safe_href(dashboard_url)
+    if not base:
+        return text_html
+    slug = urllib.parse.quote(raw, safe="")
+    css = style or "color:inherit;text-decoration:underline;"
+    return (
+        f"<a href='{with_fragment(base, f'#/companies?sector={slug}')}' target='_blank' "
+        f"style='{css}'>{text_html}</a>"
+    )
+
+
+def build_read_through_html(
+    read_throughs: Any, limit: int = MAX_READ_THROUGHS, dashboard_url: str = ""
+) -> str:
     """Second-order flags, with the chain that produced them.
 
     The chain travels into the email rather than being left on the dashboard.
@@ -555,12 +575,25 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
         if len(sectors) > 1:
             heading = _esc(f"Cross-Sector ({len(sectors)} sectors)")
             sector_detail = ", ".join(
-                _esc(s.replace("_", " ").title()) for s in sectors[:4]
+                _sector_link(
+                    s,
+                    _esc(s.replace("_", " ").title()),
+                    dashboard_url=dashboard_url,
+                    style="color:#93c5fd;text-decoration:underline;",
+                )
+                for s in sectors[:4]
             )
             if len(sectors) > 4:
                 sector_detail += f" +{len(sectors) - 4} more"
         else:
-            heading = _esc(str(row.get("sector", "")).replace("_", " ")).title()
+            sec_key = sectors[0] if sectors else str(row.get("sector", ""))
+            sec_label = _esc(sec_key.replace("_", " ")).title()
+            heading = _sector_link(
+                sec_key,
+                sec_label,
+                dashboard_url=dashboard_url,
+                style="color:#e5e7eb;text-decoration:underline;",
+            )
             sector_detail = ""
         all_tickers = [str(t) for t in (row.get("tickers") or []) if t]
         tickers = ", ".join(_esc(t) for t in all_tickers[:_MAX_EMAIL_TICKERS])
@@ -631,7 +664,9 @@ def build_read_through_html(read_throughs: Any, limit: int = MAX_READ_THROUGHS) 
     )
 
 
-def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
+def build_policy_outcomes_html(
+    policy_outcomes: Any, limit: int = 4, dashboard_url: str = ""
+) -> str:
     """Compact summary of pre-enactment policy pipelines & unpriced beneficiaries."""
     if not isinstance(policy_outcomes, dict):
         return ""
@@ -645,9 +680,22 @@ def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
     for s in scenarios[:limit]:
         stage = _esc(s.get("pipeline_stage") or "Proposed")
         date_str = _esc(str(s.get("date") or "")[:10])
+        colour = "#f87171" if s.get("direction") == "headwind" else "#38bdf8"
         meta_parts = [stage, _esc(s.get("government") or "Centre")]
         if date_str:
             meta_parts.append(date_str)
+        sec_links = [
+            _sector_link(
+                sec,
+                _esc(str(sec).replace("_", " ").title()),
+                dashboard_url=dashboard_url,
+                style=f"color:{colour};text-decoration:underline;",
+            )
+            for sec in (s.get("sectors") or [])[:2]
+            if sec
+        ]
+        if sec_links:
+            meta_parts.append(", ".join(sec_links))
         meta_line = " &middot; ".join(meta_parts)
         headline = _esc(s.get("headline") or "")
         link = _safe_href(s.get("link"))
@@ -665,7 +713,6 @@ def build_policy_outcomes_html(policy_outcomes: Any, limit: int = 4) -> str:
             if b.get("ticker")
         ]
         b_line = ", ".join(benefs) if benefs else "Watchlist sector exposure"
-        colour = "#f87171" if s.get("direction") == "headwind" else "#38bdf8"
         blocks.append(f"""
         <div style="border-left: 3px solid {colour}; padding: 4px 0 4px 10px; margin-bottom: 12px;">
             <div style="font-size: 11px; color: {colour}; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px;">
