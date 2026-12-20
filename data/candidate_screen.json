@@ -15,6 +15,47 @@
         "basis": "profit growth"
       }
     ],
+    "auto_ev_components": [
+      {
+        "ticker": "TMPV",
+        "name": "Tata Motors PVeh",
+        "sector": "auto_ev_components",
+        "market_cap": 94691.0,
+        "industry_share_pct": 35.35,
+        "growth_pct": 110.0,
+        "profit_var_pct": 110.0,
+        "sales_var_pct": 34.0,
+        "pe_ratio": 19.9,
+        "roce": 3.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "ATHERENERG",
+        "name": "Ather Energy",
+        "sector": "auto_ev_components",
+        "market_cap": 87426.0,
+        "industry_share_pct": 2.12,
+        "growth_pct": 101.0,
+        "profit_var_pct": 101.0,
+        "sales_var_pct": 63.0,
+        "pe_ratio": null,
+        "roce": -20.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "TMCV",
+        "name": "Tata Motors",
+        "sector": "auto_ev_components",
+        "market_cap": 156871.0,
+        "industry_share_pct": 9.24,
+        "growth_pct": 81.0,
+        "profit_var_pct": 81.0,
+        "sales_var_pct": 36.0,
+        "pe_ratio": 21.9,
+        "roce": 36.0,
+        "basis": "profit growth"
+      }
+    ],
     "banking_financials": [
       {
         "ticker": "KOTAKBANK",
@@ -71,20 +112,48 @@
         "basis": "profit growth"
       }
     ],
-    "clean_energy": [
+    "capital_markets_insurance": [
       {
-        "ticker": "TARIL",
-        "name": "T R I L",
-        "sector": "clean_energy",
-        "market_cap": 8492.0,
-        "industry_share_pct": 6.44,
-        "growth_pct": 135.0,
-        "profit_var_pct": 135.0,
-        "sales_var_pct": 61.0,
-        "pe_ratio": 27.9,
-        "roce": 23.0,
+        "ticker": "MCX",
+        "name": "Multi Commodity Exchange of India",
+        "sector": "capital_markets_insurance",
+        "market_cap": 105579.0,
+        "industry_share_pct": 10.8,
+        "growth_pct": 130.0,
+        "profit_var_pct": 130.0,
+        "sales_var_pct": 114.0,
+        "pe_ratio": 58.7,
+        "roce": 71.0,
         "basis": "profit growth"
       },
+      {
+        "ticker": "ICICILIFE",
+        "name": "ICICI Life Insurance",
+        "sector": "capital_markets_insurance",
+        "market_cap": 65583.0,
+        "industry_share_pct": 3.53,
+        "growth_pct": 25.0,
+        "profit_var_pct": 25.0,
+        "sales_var_pct": 1.0,
+        "pe_ratio": 37.3,
+        "roce": 8.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "CRAMC",
+        "name": "Canara Robeco",
+        "sector": "capital_markets_insurance",
+        "market_cap": 4225.0,
+        "industry_share_pct": 2.21,
+        "growth_pct": 22.0,
+        "profit_var_pct": 22.0,
+        "sales_var_pct": 19.0,
+        "pe_ratio": 18.5,
+        "roce": 40.0,
+        "basis": "profit growth"
+      }
+    ],
+    "clean_energy": [
       {
         "ticker": "KANOHAR",
         "name": "Kanohar Electricals",
@@ -110,6 +179,60 @@
         "pe_ratio": 67.1,
         "roce": 46.0,
         "basis": "profit growth"
+      },
+      {
+        "ticker": "QPOWER",
+        "name": "Quality Power Electrical Equipments",
+        "sector": "clean_energy",
+        "market_cap": 14364.0,
+        "industry_share_pct": 2.38,
+        "growth_pct": 74.0,
+        "profit_var_pct": 74.0,
+        "sales_var_pct": 32.0,
+        "pe_ratio": 94.9,
+        "roce": 32.0,
+        "basis": "profit growth"
+      }
+    ],
+    "consumer_retail_platforms": [
+      {
+        "ticker": "ABLBL",
+        "name": "Source",
+        "sector": "consumer_retail_platforms",
+        "market_cap": 8859.0,
+        "industry_share_pct": 18.86,
+        "growth_pct": 126.0,
+        "profit_var_pct": 126.0,
+        "sales_var_pct": 11.0,
+        "pe_ratio": 36.4,
+        "roce": 15.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "SHOPERSTOP",
+        "name": "Shoppers Stop",
+        "sector": "consumer_retail_platforms",
+        "market_cap": 4389.0,
+        "industry_share_pct": 7.79,
+        "growth_pct": 115.0,
+        "profit_var_pct": 115.0,
+        "sales_var_pct": 9.0,
+        "pe_ratio": 995.3,
+        "roce": 7.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "HONASA",
+        "name": "Honasa Consumer",
+        "sector": "consumer_retail_platforms",
+        "market_cap": 18673.0,
+        "industry_share_pct": 4.17,
+        "growth_pct": 86.0,
+        "profit_var_pct": 86.0,
+        "sales_var_pct": 36.0,
+        "pe_ratio": 65.2,
+        "roce": 19.0,
+        "basis": "profit growth"
       }
     ],
     "cybersecurity": [
@@ -128,19 +251,6 @@
       }
     ],
     "data_center_support": [
-      {
-        "ticker": "APARINDS",
-        "name": "Apar Industries",
-        "sector": "data_center_support",
-        "market_cap": 67473.0,
-        "industry_share_pct": 48.1,
-        "growth_pct": 78.0,
-        "profit_var_pct": 78.0,
-        "sales_var_pct": 21.0,
-        "pe_ratio": 48.2,
-        "roce": 32.0,
-        "basis": "profit growth"
-      },
       {
         "ticker": "LUMINO",
         "name": "Lumino Industries",
@@ -166,22 +276,22 @@
         "pe_ratio": 17.0,
         "roce": 12.0,
         "basis": "profit growth"
+      },
+      {
+        "ticker": "DLF",
+        "name": "DLF",
+        "sector": "data_center_support",
+        "market_cap": 196292.0,
+        "industry_share_pct": 15.65,
+        "growth_pct": 29.0,
+        "profit_var_pct": 29.0,
+        "sales_var_pct": -23.0,
+        "pe_ratio": 42.7,
+        "roce": 6.0,
+        "basis": "profit growth"
       }
     ],
     "fmcg": [
-      {
-        "ticker": "ZYDUSWELL",
-        "name": "Zydus Wellness",
-        "sector": "fmcg",
-        "market_cap": 13800.0,
-        "industry_share_pct": 2.68,
-        "growth_pct": 121.0,
-        "profit_var_pct": 121.0,
-        "sales_var_pct": 73.0,
-        "pe_ratio": 54.9,
-        "roce": 5.0,
-        "basis": "profit growth"
-      },
       {
         "ticker": "NESTLEIND",
         "name": "Nestle India",
@@ -206,6 +316,19 @@
         "sales_var_pct": 13.0,
         "pe_ratio": 62.6,
         "roce": 47.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "CCL",
+        "name": "CCL Products",
+        "sector": "fmcg",
+        "market_cap": 12727.0,
+        "industry_share_pct": 88.27,
+        "growth_pct": 29.0,
+        "profit_var_pct": 29.0,
+        "sales_var_pct": 7.0,
+        "pe_ratio": 27.6,
+        "roce": 16.0,
         "basis": "profit growth"
       }
     ],
@@ -252,19 +375,6 @@
     ],
     "industrial_manufacturing": [
       {
-        "ticker": "BHEL",
-        "name": "Bharat Heavy Electricals",
-        "sector": "industrial_manufacturing",
-        "market_cap": 158347.0,
-        "industry_share_pct": 50.7,
-        "growth_pct": 119.0,
-        "profit_var_pct": 119.0,
-        "sales_var_pct": 24.0,
-        "pe_ratio": 55.0,
-        "roce": 9.0,
-        "basis": "profit growth"
-      },
-      {
         "ticker": "UNIMECH",
         "name": "Unimech Aerospace and Manufacturing",
         "sector": "industrial_manufacturing",
@@ -289,6 +399,19 @@
         "pe_ratio": 67.1,
         "roce": 46.0,
         "basis": "profit growth"
+      },
+      {
+        "ticker": "ROTO",
+        "name": "Roto Pumps",
+        "sector": "industrial_manufacturing",
+        "market_cap": 1482.0,
+        "industry_share_pct": 2.97,
+        "growth_pct": 55.0,
+        "profit_var_pct": 245.0,
+        "sales_var_pct": 55.0,
+        "pe_ratio": 35.0,
+        "roce": 15.0,
+        "basis": "revenue growth"
       }
     ],
     "logistics_heavy_capital": [
@@ -362,19 +485,6 @@
     ],
     "midcap_it": [
       {
-        "ticker": "FRACTAL",
-        "name": "Fractal Analytics",
-        "sector": "midcap_it",
-        "market_cap": 14990.0,
-        "industry_share_pct": 44.9,
-        "growth_pct": 115.0,
-        "profit_var_pct": 115.0,
-        "sales_var_pct": 20.0,
-        "pe_ratio": 39.9,
-        "roce": 13.0,
-        "basis": "profit growth"
-      },
-      {
         "ticker": "RATEGAIN",
         "name": "Rategain Travel",
         "sector": "midcap_it",
@@ -398,6 +508,159 @@
         "sales_var_pct": 13.0,
         "pe_ratio": 20.0,
         "roce": 30.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "BBOX",
+        "name": "Black Box",
+        "sector": "midcap_it",
+        "market_cap": 19563.0,
+        "industry_share_pct": 52.45,
+        "growth_pct": 23.0,
+        "profit_var_pct": 23.0,
+        "sales_var_pct": 22.0,
+        "pe_ratio": 64.9,
+        "roce": 22.0,
+        "basis": "profit growth"
+      }
+    ],
+    "pharma_cdmo_apis": [
+      {
+        "ticker": "PPLPHARMA",
+        "name": "Piramal Pharma",
+        "sector": "pharma_cdmo_apis",
+        "market_cap": 36448.0,
+        "industry_share_pct": 42.64,
+        "growth_pct": 106.0,
+        "profit_var_pct": 106.0,
+        "sales_var_pct": 28.0,
+        "pe_ratio": null,
+        "roce": 3.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "BLUEJET",
+        "name": "Blue Jet Healthcare",
+        "sector": "pharma_cdmo_apis",
+        "market_cap": 9335.0,
+        "industry_share_pct": 4.35,
+        "growth_pct": 97.0,
+        "profit_var_pct": 97.0,
+        "sales_var_pct": 127.0,
+        "pe_ratio": 32.7,
+        "roce": 26.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "ALIVUS",
+        "name": "Alivus Life",
+        "sector": "pharma_cdmo_apis",
+        "market_cap": 17826.0,
+        "industry_share_pct": 7.89,
+        "growth_pct": 51.0,
+        "profit_var_pct": 51.0,
+        "sales_var_pct": 16.0,
+        "pe_ratio": 25.9,
+        "roce": 24.0,
+        "basis": "profit growth"
+      }
+    ],
+    "power_grid_transmission": [
+      {
+        "ticker": "ADANIENSOL",
+        "name": "Adani Energy Solutions",
+        "sector": "power_grid_transmission",
+        "market_cap": 160819.0,
+        "industry_share_pct": 42.84,
+        "growth_pct": 148.0,
+        "profit_var_pct": 148.0,
+        "sales_var_pct": 53.0,
+        "pe_ratio": 43.4,
+        "roce": 10.0,
+        "basis": "profit growth"
+      }
+    ],
+    "railways_metro_infra": [
+      {
+        "ticker": "EIMCOELECO",
+        "name": "Eimco Elecon (I)",
+        "sector": "railways_metro_infra",
+        "market_cap": 1579.0,
+        "industry_share_pct": 1.25,
+        "growth_pct": 46.0,
+        "profit_var_pct": 46.0,
+        "sales_var_pct": 71.0,
+        "pe_ratio": 37.5,
+        "roce": 10.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "ACE",
+        "name": "Action Construction Equipment",
+        "sector": "railways_metro_infra",
+        "market_cap": 16444.0,
+        "industry_share_pct": 19.4,
+        "growth_pct": 41.0,
+        "profit_var_pct": 41.0,
+        "sales_var_pct": 19.0,
+        "pe_ratio": 34.7,
+        "roce": 32.0,
+        "basis": "profit growth"
+      }
+    ],
+    "rare_earth_critical_minerals": [
+      {
+        "ticker": "HINDZINC",
+        "name": "Hindustan Zinc",
+        "sector": "rare_earth_critical_minerals",
+        "market_cap": 231040.0,
+        "industry_share_pct": 11.13,
+        "growth_pct": 140.0,
+        "profit_var_pct": 140.0,
+        "sales_var_pct": 76.0,
+        "pe_ratio": 11.2,
+        "roce": 69.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "VAML",
+        "name": "Vedanta Aluminium Metal",
+        "sector": "rare_earth_critical_minerals",
+        "market_cap": 136531.0,
+        "industry_share_pct": 16.61,
+        "growth_pct": 126.0,
+        "profit_var_pct": 126.0,
+        "sales_var_pct": 40.0,
+        "pe_ratio": 9.1,
+        "roce": null,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "NLCINDIA",
+        "name": "NLC India",
+        "sector": "rare_earth_critical_minerals",
+        "market_cap": 31862.0,
+        "industry_share_pct": 8.5,
+        "growth_pct": 108.0,
+        "profit_var_pct": 108.0,
+        "sales_var_pct": 13.0,
+        "pe_ratio": 8.1,
+        "roce": 8.0,
+        "basis": "profit growth"
+      }
+    ],
+    "real_estate": [
+      {
+        "ticker": "DLF",
+        "name": "DLF",
+        "sector": "real_estate",
+        "market_cap": 196292.0,
+        "industry_share_pct": 10.88,
+        "growth_pct": 29.0,
+        "profit_var_pct": 29.0,
+        "sales_var_pct": -23.0,
+        "pe_ratio": 42.7,
+        "roce": 6.0,
         "basis": "profit growth"
       }
     ],
@@ -426,6 +689,62 @@
         "sales_var_pct": 26.0,
         "pe_ratio": 37.9,
         "roce": 10.0,
+        "basis": "revenue growth"
+      }
+    ],
+    "specialty_chemicals": [
+      {
+        "ticker": "POLYPLEX",
+        "name": "Polyplex Corporation",
+        "sector": "specialty_chemicals",
+        "market_cap": 2905.0,
+        "industry_share_pct": 15.13,
+        "growth_pct": 30.0,
+        "profit_var_pct": 306.0,
+        "sales_var_pct": 30.0,
+        "pe_ratio": 12.6,
+        "roce": 1.0,
+        "basis": "revenue growth"
+      }
+    ],
+    "specialty_steel_metals": [
+      {
+        "ticker": "MANINDS",
+        "name": "Man Industries",
+        "sector": "specialty_steel_metals",
+        "market_cap": 4862.0,
+        "industry_share_pct": 13.39,
+        "growth_pct": 77.0,
+        "profit_var_pct": 77.0,
+        "sales_var_pct": 45.0,
+        "pe_ratio": 20.9,
+        "roce": 16.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "VISL",
+        "name": "Vedanta Iron & Steel",
+        "sector": "specialty_steel_metals",
+        "market_cap": 8693.0,
+        "industry_share_pct": 1.58,
+        "growth_pct": 41.0,
+        "profit_var_pct": 41.0,
+        "sales_var_pct": -2.0,
+        "pe_ratio": null,
+        "roce": null,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "JSWSTEEL",
+        "name": "JSW Steel",
+        "sector": "specialty_steel_metals",
+        "market_cap": 324120.0,
+        "industry_share_pct": 40.38,
+        "growth_pct": 21.0,
+        "profit_var_pct": 225.0,
+        "sales_var_pct": 21.0,
+        "pe_ratio": 20.6,
+        "roce": 11.0,
         "basis": "revenue growth"
       }
     ],
@@ -511,6 +830,21 @@
         "basis": "profit growth"
       }
     ],
+    "telecom_spacetech": [
+      {
+        "ticker": "BHARTIHEXA",
+        "name": "Bharti Hexacom",
+        "sector": "telecom_spacetech",
+        "market_cap": 74025.0,
+        "industry_share_pct": 2.23,
+        "growth_pct": 34.0,
+        "profit_var_pct": 34.0,
+        "sales_var_pct": 11.0,
+        "pe_ratio": 37.1,
+        "roce": 21.0,
+        "basis": "profit growth"
+      }
+    ],
     "textiles_apparel": [
       {
         "ticker": "BIL",
@@ -549,21 +883,6 @@
         "sales_var_pct": 16.0,
         "pe_ratio": 14.9,
         "roce": 9.0,
-        "basis": "profit growth"
-      }
-    ],
-    "real_estate": [
-      {
-        "ticker": "DLF",
-        "name": "DLF",
-        "sector": "real_estate",
-        "market_cap": 196292.0,
-        "industry_share_pct": 10.88,
-        "growth_pct": 29.0,
-        "profit_var_pct": 29.0,
-        "sales_var_pct": -23.0,
-        "pe_ratio": 42.7,
-        "roce": 6.0,
         "basis": "profit growth"
       }
     ]
