@@ -504,7 +504,7 @@
         "policy_status": "proposed",
         "sector_effects": []
       },
-      "seen": "2026-12-18",
+      "seen": "2026-12-20",
       "model": "gemini-3.1-flash-lite"
     },
     "00b745bda4ef15e7": {
@@ -6721,6 +6721,23 @@
       "seen": "2026-11-05",
       "model": "gemini-3.1-flash-lite"
     },
+    "0864d213ed2fe9d7": {
+      "v": "4",
+      "headline": "HDFC Defence Fund increases exposure in HAL, Bharat Electronics and 5 otherstocks; cuts stake in Premier E",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "HDFC Defence Fund increases exposure in HAL, Bharat Electronics and 5 otherstocks",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "086812f7ef81a028": {
       "v": "4",
       "headline": "Coforge Limited has informed the Exchange regarding a press release dated October 05, 2026, titled \" Coforge Introduces Intent Engineering Framework to Help Enterprises Build Outcome-Aligned AI Agents",
@@ -12229,6 +12246,23 @@
       },
       "seen": "2026-11-10",
       "model": "gemini-flash-lite-latest"
+    },
+    "0f7f8228ae36715c": {
+      "v": "4",
+      "headline": "Year End review of Department of Pharmaceuticals for the year 2026",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Year End review of Department of Pharmaceuticals",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "0f8257f494d42b5b": {
       "v": "4",
@@ -24055,6 +24089,25 @@
       "seen": "2026-11-05",
       "model": "gemini-3.1-flash-lite"
     },
+    "1ed7c90ade97dc58": {
+      "v": "4",
+      "headline": "Apar Industries Announces Major US Manufacturing Push With $31 Million Investment and 280 New Jobs in South Carolina",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Apar Industries"
+        ],
+        "certainty": "announced",
+        "amount_text": "$31 Million",
+        "material": true,
+        "gist": "Apar Industries Announces Major US Manufacturing Push",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "1eddf09652711291": {
       "v": "3",
       "headline": "Please find herewith Press Release.",
@@ -24245,6 +24298,23 @@
       },
       "seen": "2026-12-05",
       "model": "gemini-3.8-flash"
+    },
+    "1f228367ea3ababb": {
+      "v": "4",
+      "headline": "Adani Green Energy Limited (ADANIGREEN.NS) Stock Price, News, Quote & History",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "1f2922f5e8636c7c": {
       "v": "4",
@@ -27371,6 +27441,23 @@
       "seen": "2026-10-09",
       "model": "gemini-3.8-flash"
     },
+    "232882d403de8b9b": {
+      "v": "4",
+      "headline": "GIFT Nifty up 35 pts; IndiGo, OYO, Tata Steel, BSE, Atomberg, TMPV, Paytm among top stocks in focus",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "GIFT Nifty up 35 pts",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "232c668deaf687dc": {
       "v": "4",
       "headline": "Arvind acquires stake in two Torrent Urja entities for renewable power",
@@ -27489,7 +27576,7 @@
       "model": "gemini-flash-lite-latest"
     },
     "2348a8f040d83207": {
-      "v": "3",
+      "v": "4",
       "headline": "PM E-DRIVE Scheme",
       "reading": {
         "event_type": "none",
@@ -27499,11 +27586,17 @@
         "material": true,
         "gist": "",
         "policy_measure": "incentive_scheme",
-        "policy_status": "approved",
-        "sector_effects": []
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "auto_ev_components",
+            "direction": "tailwind",
+            "because": "PM E-DRIVE Scheme"
+          }
+        ]
       },
-      "seen": "2026-10-06",
-      "model": "gemini-flash-lite-latest"
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "235255fd611fe531": {
       "v": "4",
@@ -30247,7 +30340,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-13",
+      "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
     },
     "26bdbad82c8ae681": {
@@ -35235,6 +35328,25 @@
       },
       "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
+    },
+    "2ceae445a213f5af": {
+      "v": "4",
+      "headline": "Welspun Corp Shares Climb 3% After US Subsidiary Wins ₹2,200 Crore Line Pipe Order for Execution in FY30",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Welspun Corp"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹2,200 Crore",
+        "material": true,
+        "gist": "Welspun Corp Shares Climb 3% After US Subsidiary Wins ₹2,200 Crore Line Pipe Order",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "2cf57bcfb7fd1f2f": {
       "v": "4",
@@ -47348,6 +47460,23 @@
       "seen": "2026-11-18",
       "model": "gemini-flash-lite-latest"
     },
+    "3be6867d2df07947": {
+      "v": "4",
+      "headline": "INDIA MUST MOVE FROM 'PHARMACY OF THE WORLD' TO GLOBAL PHARMA POWERHOUSE BY 2047 WITH ZERO COMPROMISE ON QUALITY: LOK SABHA SPEAKER",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "3bee6adef3812f8c": {
       "v": "3",
       "headline": "Tamil Nadu plans Single Window 3.0 for faster business clearance",
@@ -48446,6 +48575,26 @@
       "seen": "2026-10-22",
       "model": "gemini-flash-latest"
     },
+    "3ceb58048888f519": {
+      "v": "4",
+      "headline": "VAML Expands Billet Production at BALCO, Boosting India's Position in Global Aluminium Manufacturing",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "VAML",
+          "BALCO"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "VAML Expands Billet Production at BALCO",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "3ceba89423f4f597": {
       "v": "4",
       "headline": "Govt issues show-cause notices to Nagarjuna Sagar engineers after KTR questions inaction on AP diversion",
@@ -48702,6 +48851,23 @@
       },
       "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
+    },
+    "3d402b538ef77226": {
+      "v": "4",
+      "headline": "MIDHANI board approves FY26 results, recommends dividend",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "3d43fbe3d71f1de9": {
       "v": "4",
@@ -61717,6 +61883,23 @@
       },
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
+    },
+    "4d25348d600a5285": {
+      "v": "4",
+      "headline": "India's FMCG sector eyes consumption recovery in 2027 as rural demand improves",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "FMCG sector eyes consumption recovery in 2027",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "4d263745d6324552": {
       "v": "3",
@@ -77810,6 +77993,25 @@
       "seen": "2026-12-05",
       "model": "gemini-3.8-flash"
     },
+    "616269303ab7eb14": {
+      "v": "4",
+      "headline": "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Welspun Corp"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹2,200 crore",
+        "material": true,
+        "gist": "Welspun Corp wins ₹2,200 crore US line pipe order",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "61641a218503e710": {
       "v": "4",
       "headline": "HNLU Workshop Focuses on Expanding Access to Justice for Indigenous Communities",
@@ -82954,6 +83156,23 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "67e443ed37411858": {
+      "v": "4",
+      "headline": "Hitachi Energy vs GE Vernova T&D: margins, growth and valuation",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "67e82b33297bdb81": {
       "v": "4",
       "headline": "Geothermal Energy",
@@ -83316,6 +83535,23 @@
       },
       "seen": "2026-10-19",
       "model": "gemini-3.8-flash"
+    },
+    "684604d0d0af6c21": {
+      "v": "4",
+      "headline": "FMCG consumption turns value-conscious in 2026; sector bets on broader recovery in 2027",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "FMCG consumption turns value-conscious in 2026",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "684755d6516d35b5": {
       "v": "4",
@@ -87241,6 +87477,23 @@
       "seen": "2026-10-15",
       "model": "gemini-flash-lite-latest"
     },
+    "6d4c32d966535d0d": {
+      "v": "4",
+      "headline": "Tata Motors Share Price",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
     "6d4f323e93b910d1": {
       "v": "4",
       "headline": "Community colleges rush to expand semiconductor training as labour shortage looms US chip industry",
@@ -87345,6 +87598,23 @@
       },
       "seen": "2026-12-12",
       "model": "gemini-flash-latest"
+    },
+    "6d6a75c2d21383f6": {
+      "v": "4",
+      "headline": "Jindal Steel & Power Share Price",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "6d760da697eb2b44": {
       "v": "4",
@@ -103261,7 +103531,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-11-16",
+      "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
     },
     "813e7787263eecb6": {
@@ -141963,7 +142233,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-19",
+      "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
     },
     "afdebb249bd26711": {
@@ -159225,6 +159495,25 @@
       },
       "seen": "2026-12-20",
       "model": "gemini-flash-lite-latest"
+    },
+    "c494176764852a78": {
+      "v": "4",
+      "headline": "Power Grid inaugurates ₹440 crore data centre in Haryana, starts with 250 racks",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Power Grid"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹440 crore",
+        "material": true,
+        "gist": "Power Grid inaugurates ₹440 crore data centre",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
     },
     "c494fdfe3cf90b8e": {
       "v": "3",
@@ -186712,7 +187001,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-18",
+      "seen": "2026-12-20",
       "model": "gemini-3.5-flash-lite"
     },
     "e647345e63049f9b": {

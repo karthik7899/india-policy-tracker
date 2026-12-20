@@ -2,6 +2,19 @@
   "ticker": "PIIND",
   "items": [
     {
+      "date": "17 Dec 2026",
+      "headline": "PIIND Share Price Today",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iZ3dkQ0xuTS1sZ2pzTjFWeFN2Nll2U1dWd3NJejg4ZXI2YjlQc2FSaDBqYUVHb2NWXzU3NDVuS2ZhNURWVXJYSzBBN29JNHlpY2hpX3JrNm0?oc=5",
+      "source_label": "scanx.trade",
+      "event_type": "",
+      "source_kind": "Sector news",
+      "event_tags": [
+        "Sector news"
+      ],
+      "confidence": "M",
+      "status": "counted"
+    },
+    {
       "date": "Thu, 17 Dec 2026 20:02:14 GMT",
       "headline": "PIIND Share Price Today",
       "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iZ3dkQ0xuTS1sZ2pzTjFWeFN2Nll2U1dWd3NJejg4ZXI2YjlQc2FSaDBqYUVHb2NWXzU3NDVuS2ZhNURWVXJYSzBBN29JNHlpY2hpX3JrNm0?oc=5",
@@ -12,7 +25,8 @@
         "Filing"
       ],
       "confidence": "M",
-      "status": "counted"
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “PIIND Share Price Today”"
     }
   ]
 }

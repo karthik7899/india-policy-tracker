@@ -153,8 +153,8 @@
         "zero_gate_reasons": [],
         "buried_bodies_yield_pct": 1.55,
         "reasons": [
-          "Government Contract/MoU: William Grant & Sons sees India among fastest-growing markets globally",
           "Government Contract/MoU: Hindalco, FIAT India, Suzlon Energy Among Top Honorees…",
+          "Government Contract/MoU: William Grant & Sons sees India among fastest-growing markets globally",
           "Strong revenue growth (TTM +16.1%)",
           "Operating Margin Expansion (+11.0%)",
           "High Return on Capital (ROCE: 32.0%)",
@@ -1795,33 +1795,31 @@
       }
     },
     {
-      "ticker": "NATIONALUM",
-      "name": "National Aluminium Company",
-      "owner_earnings": 6260.8,
-      "moat": "Strong (Wide Moat)",
-      "moat_status": "Strong (Wide Moat)",
+      "ticker": "MIDHANI",
+      "name": "Mishra Dhatu Nigam",
+      "owner_earnings": 76.8,
+      "moat": "Weak/None",
+      "moat_status": "Weak/None",
       "retained_earnings_ratio": 2.86,
       "passed_retained_test": true,
       "score": {
         "overall_score": 6,
-        "fundamental_score": 5,
-        "momentum_score": 1,
+        "fundamental_score": -2,
+        "momentum_score": 8,
         "confidence": "High",
         "zero_gate_status": "pass",
         "zero_gate_reasons": [],
-        "buried_bodies_yield_pct": 8.41,
+        "buried_bodies_yield_pct": 0.81,
         "reasons": [
-          "Sector benefits from macro policy tailwinds (Fallback)",
-          "High Return on Capital (ROCE: 39.6%)",
-          "High Return on Equity (ROE: 29.4%)",
-          "Liquid (Rs 198 Cr traded daily)",
-          "DII Accumulation (+0.49%)",
-          "Wide Economic Moat (Sustained Margin Expansion)",
-          "Trading below Graham Intrinsic Value (943.1)"
+          "Government Contract/MoU: MIDHANI board approves FY26 results, recommends dividend",
+          "Government Contract/MoU: BARC, HWB and MIDHANI Sign Tripartite MoU for Recovery of Cobalt and Nickel from Plant Reverts",
+          "Strong revenue growth (TTM +32.6%)",
+          "Operating Margin Expansion (+2.0%)",
+          "Liquid (Rs 34 Cr traded daily)"
         ],
         "risks": [
-          "Operating margin contracted (-7.0pp)",
-          "Fails Debt Limit (Debt > Net Assets)"
+          "Fails Debt Limit (Debt > Net Assets)",
+          "Fails P/E Screen (P/E 47.7 > 15 & Price > Intrinsic)"
         ],
         "recommendations": [
           "Hold / Monitor"
@@ -2320,6 +2318,39 @@
       }
     },
     {
+      "ticker": "ADANIGREEN",
+      "name": "Adani Green Energy",
+      "owner_earnings": 11606.2,
+      "moat": "Weak/None",
+      "moat_status": "Weak/None",
+      "retained_earnings_ratio": 2.86,
+      "passed_retained_test": true,
+      "score": {
+        "overall_score": 4,
+        "fundamental_score": -4,
+        "momentum_score": 8,
+        "confidence": "High",
+        "zero_gate_status": "pass",
+        "zero_gate_reasons": [],
+        "buried_bodies_yield_pct": 4.71,
+        "reasons": [
+          "Policy Notification: Adani Green Energy H1 FY27 Operational Update and Q2 Date",
+          "Policy Notification: Provisional Operational Update: H1 FY27",
+          "Strong revenue growth (TTM +21.2%)",
+          "Liquid (Rs 510 Cr traded daily)",
+          "DII Accumulation (+0.48%)"
+        ],
+        "risks": [
+          "Fails Debt Limit (Debt > Net Assets)",
+          "Fails P/E Screen (P/E 94.7 > 15 & Price > Intrinsic)",
+          "Hyper-Growth Reality Check (P/E > 30 & revenue growth decelerating)"
+        ],
+        "recommendations": [
+          "Avoid / High Risk"
+        ]
+      }
+    },
+    {
       "ticker": "TRENT",
       "name": "Trent",
       "owner_earnings": 883.6,
@@ -2627,6 +2658,40 @@
         "risks": [
           "Fails Debt Limit (Debt > Net Assets)",
           "Fails P/E Screen (P/E 34.7 > 15 & Price > Intrinsic)"
+        ],
+        "recommendations": [
+          "Avoid / High Risk"
+        ]
+      }
+    },
+    {
+      "ticker": "VAML",
+      "name": "Vedanta Aluminium Metal",
+      "owner_earnings": 22911.1,
+      "moat": "Medium (Narrow Moat)",
+      "moat_status": "Medium (Narrow Moat)",
+      "retained_earnings_ratio": 2.86,
+      "passed_retained_test": true,
+      "score": {
+        "overall_score": 4,
+        "fundamental_score": 1,
+        "momentum_score": 3,
+        "confidence": "Medium",
+        "zero_gate_status": "pass",
+        "zero_gate_reasons": [],
+        "buried_bodies_yield_pct": 12.59,
+        "reasons": [
+          "Capacity/Product Launch: VAML Expands Billet Production at BALCO, Boosting India's Position in Global Aluminium Manufacturing",
+          "High Return on Equity (ROE: 88.8%)",
+          "Liquid (Rs 446 Cr traded daily)",
+          "DII Accumulation (+1.45%)",
+          "Narrow Economic Moat",
+          "Trading below Graham Intrinsic Value (8479155.6)"
+        ],
+        "risks": [
+          "Operating margin contracted (-3.0pp)",
+          "FII Selling (-1.51%)",
+          "Fails Debt Limit (Debt > Net Assets)"
         ],
         "recommendations": [
           "Avoid / High Risk"
@@ -3179,37 +3244,6 @@
       }
     },
     {
-      "ticker": "MIDHANI",
-      "name": "Mishra Dhatu Nigam",
-      "owner_earnings": 76.8,
-      "moat": "Weak/None",
-      "moat_status": "Weak/None",
-      "retained_earnings_ratio": 2.86,
-      "passed_retained_test": true,
-      "score": {
-        "overall_score": 2,
-        "fundamental_score": -2,
-        "momentum_score": 4,
-        "confidence": "High",
-        "zero_gate_status": "pass",
-        "zero_gate_reasons": [],
-        "buried_bodies_yield_pct": 0.81,
-        "reasons": [
-          "Government Contract/MoU: BARC, HWB and MIDHANI Sign Tripartite MoU for Recovery of Cobalt and Nickel from Plant Reverts",
-          "Strong revenue growth (TTM +32.6%)",
-          "Operating Margin Expansion (+2.0%)",
-          "Liquid (Rs 34 Cr traded daily)"
-        ],
-        "risks": [
-          "Fails Debt Limit (Debt > Net Assets)",
-          "Fails P/E Screen (P/E 47.7 > 15 & Price > Intrinsic)"
-        ],
-        "recommendations": [
-          "Avoid / High Risk"
-        ]
-      }
-    },
-    {
       "ticker": "MOIL",
       "name": "MOIL",
       "owner_earnings": 174.2,
@@ -3547,37 +3581,6 @@
       }
     },
     {
-      "ticker": "SONACOMS",
-      "name": "Sona BLW Precision Forgings",
-      "owner_earnings": 637.8,
-      "moat": "Weak/None",
-      "moat_status": "Weak/None",
-      "retained_earnings_ratio": 2.86,
-      "passed_retained_test": true,
-      "score": {
-        "overall_score": 0,
-        "fundamental_score": -1,
-        "momentum_score": 1,
-        "confidence": "High",
-        "zero_gate_status": "pass",
-        "zero_gate_reasons": [],
-        "buried_bodies_yield_pct": 0.78,
-        "reasons": [
-          "Sector benefits from macro policy tailwinds (Fallback)",
-          "Strong revenue growth (TTM +42.1%)",
-          "Liquid (Rs 186 Cr traded daily)",
-          "FII Accumulation (+0.25%)"
-        ],
-        "risks": [
-          "Fails Debt Limit (Debt > Net Assets)",
-          "Fails P/E Screen (P/E 79.3 > 15 & Price > Intrinsic)"
-        ],
-        "recommendations": [
-          "Avoid / High Risk"
-        ]
-      }
-    },
-    {
       "ticker": "ETERNAL",
       "name": "ETERNAL",
       "owner_earnings": -3867.0,
@@ -3886,42 +3889,6 @@
       }
     },
     {
-      "ticker": "GVT&D",
-      "name": "GE Vernova T&D",
-      "owner_earnings": 1390.3,
-      "moat": "Medium (Narrow Moat)",
-      "moat_status": "Medium (Narrow Moat)",
-      "retained_earnings_ratio": 2.86,
-      "passed_retained_test": true,
-      "score": {
-        "overall_score": -1,
-        "fundamental_score": -2,
-        "momentum_score": 1,
-        "confidence": "Medium",
-        "zero_gate_status": "pass",
-        "zero_gate_reasons": [],
-        "buried_bodies_yield_pct": 0.96,
-        "reasons": [
-          "Sector benefits from macro policy tailwinds (Fallback)",
-          "Strong revenue growth (TTM +41.3%)",
-          "Operating Margin Expansion (+2.0%)",
-          "High Return on Equity (ROE: 18.6%)",
-          "Liquid (Rs 293 Cr traded daily)",
-          "DII Accumulation (+3.72%)",
-          "Narrow Economic Moat"
-        ],
-        "risks": [
-          "FII Selling (-3.73%)",
-          "Fails Debt Limit (Debt > Net Assets)",
-          "Fails P/E Screen (P/E 581.0 > 15 & Price > Intrinsic)",
-          "Hyper-Growth Reality Check (P/E > 30 & revenue growth decelerating)"
-        ],
-        "recommendations": [
-          "Avoid / High Risk"
-        ]
-      }
-    },
-    {
       "ticker": "TATACONSUM",
       "name": "Tata Consumer Products",
       "owner_earnings": 948.1,
@@ -4047,6 +4014,43 @@
           "Fails Debt Limit (Debt > Net Assets)",
           "ZERO GATE: Cash burn with rising debt: Owner Earnings ₹-512 Cr while borrowings climbed",
           "ZERO GATE: Structural moat decay: ROCE fell from 15.0% peak to -14.6%"
+        ],
+        "recommendations": [
+          "Avoid / High Risk"
+        ]
+      }
+    },
+    {
+      "ticker": "TMPV",
+      "name": "Tata Motors PVeh",
+      "owner_earnings": -34086.2,
+      "moat": "Weak/None",
+      "moat_status": "Weak/None",
+      "retained_earnings_ratio": 1.2,
+      "passed_retained_test": true,
+      "score": {
+        "overall_score": -2,
+        "fundamental_score": -3,
+        "momentum_score": 1,
+        "confidence": "Medium",
+        "zero_gate_status": "zero_flag",
+        "zero_gate_reasons": [
+          "Cash burn with rising debt: Owner Earnings ₹-34,086 Cr while borrowings climbed",
+          "Structural moat decay: ROCE fell from 19.0% peak to 2.7%"
+        ],
+        "buried_bodies_yield_pct": -27.0,
+        "reasons": [
+          "Sector benefits from macro policy tailwinds (Fallback)",
+          "High Return on Equity (ROE: 75.7%)",
+          "Liquid (Rs 301 Cr traded daily)",
+          "DII Accumulation (+0.96%)"
+        ],
+        "risks": [
+          "FII Selling (-1.79%)",
+          "Fails Debt Limit (Debt > Net Assets)",
+          "Fails P/E Screen (P/E 19.9 > 15; no intrinsic value to justify it)",
+          "ZERO GATE: Cash burn with rising debt: Owner Earnings ₹-34,086 Cr while borrowings climbed",
+          "ZERO GATE: Structural moat decay: ROCE fell from 19.0% peak to 2.7%"
         ],
         "recommendations": [
           "Avoid / High Risk"

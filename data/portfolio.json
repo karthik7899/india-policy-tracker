@@ -189,15 +189,15 @@
           "exitable": [
             {
               "days": 1,
-              "pct": 59.3
+              "pct": 60.9
             },
             {
               "days": 5,
-              "pct": 67.8
+              "pct": 70.3
             },
             {
               "days": 20,
-              "pct": 69.6
+              "pct": 72.2
             }
           ],
           "pro_rata": [
@@ -248,6 +248,13 @@
               "days_to_exit": 4.8
             },
             {
+              "ticker": "ASMTEC",
+              "value_cr": 7.29,
+              "advt_cr": 11.74,
+              "pct_of_adv": 62.1,
+              "days_to_exit": 3.1
+            },
+            {
               "ticker": "TVSSCS",
               "value_cr": 6.45,
               "advt_cr": 10.24,
@@ -274,19 +281,10 @@
               "advt_cr": 13.98,
               "pct_of_adv": 48.3,
               "days_to_exit": 2.4
-            },
-            {
-              "ticker": "CHALET",
-              "value_cr": 7.79,
-              "advt_cr": 18.76,
-              "pct_of_adv": 41.5,
-              "days_to_exit": 2.1
             }
           ],
           "unmeasured": [
             "ACMESOLAR",
-            "ADANIGREEN",
-            "ASMTEC",
             "BATAINDIA",
             "BPCL",
             "CONCOR",
@@ -312,45 +310,44 @@
           "from": "2025-12-15",
           "to": "2026-12-18",
           "no_history": [
-            "ASMTEC",
             "INDOMIM",
             "SPELS"
           ],
-          "vol_pct": 19.7,
+          "vol_pct": 19.8,
           "var_95": {
-            "pct": 3.97,
-            "cr": 20.94,
-            "shortfall_pct": 5.06
+            "pct": 3.96,
+            "cr": 20.9,
+            "shortfall_pct": 5.08
           },
           "worst_week": {
             "week_of": "2026-10-19",
-            "pct": -5.63,
+            "pct": -5.73,
             "benchmark_pct": -2.36
           },
           "max_drawdown": {
-            "pct": -13.06,
+            "pct": -13.22,
             "peak": "2026-01-02",
             "trough": "2026-03-27"
           },
           "beta": 0.94,
           "correlation": 0.75,
-          "tracking_error_pct": 13.0,
+          "tracking_error_pct": 13.2,
           "benchmark_vol_pct": 15.9,
           "benchmark_max_drawdown_pct": -14.84,
           "worst_4_weeks": {
             "from": "2025-12-29",
             "to": "2026-01-23",
-            "pct": -10.17,
-            "cr": -53.61,
+            "pct": -10.25,
+            "cr": -54.04,
             "benchmark_pct": -3.82,
             "contributors": [
               {
                 "ticker": "QUICKHEAL",
-                "pct": -0.9
+                "pct": -0.89
               },
               {
                 "ticker": "GOKEX",
-                "pct": -0.55
+                "pct": -0.54
               },
               {
                 "ticker": "FAZE3Q",
@@ -358,7 +355,7 @@
               },
               {
                 "ticker": "GODREJPROP",
-                "pct": -0.38
+                "pct": -0.37
               },
               {
                 "ticker": "LEMONTREE",
@@ -377,7 +374,7 @@
             {
               "ticker": "FAZE3Q",
               "weight_pct": 2.21,
-              "risk_share_pct": 4.8,
+              "risk_share_pct": 4.7,
               "vol_pct": 70.9,
               "beta": 2.43
             },
@@ -405,7 +402,7 @@
             {
               "ticker": "PGIL",
               "weight_pct": 1.74,
-              "risk_share_pct": 2.4,
+              "risk_share_pct": 2.3,
               "vol_pct": 48.5,
               "beta": 1.26
             },
@@ -431,11 +428,11 @@
               "beta": 1.41
             },
             {
-              "ticker": "BHEL",
+              "ticker": "ASMTEC",
               "weight_pct": 1.38,
               "risk_share_pct": 1.9,
-              "vol_pct": 38.2,
-              "beta": 1.15
+              "vol_pct": 58.0,
+              "beta": 0.88
             }
           ],
           "correlated_pairs": [
@@ -477,33 +474,28 @@
               "label": "1 month",
               "weeks": 4,
               "from": "2026-11-16",
-              "portfolio_pct": 5.97,
+              "portfolio_pct": 6.12,
               "benchmark_pct": -0.28,
-              "active_pct": 6.25,
-              "unpriced": [
-                "ASMTEC"
-              ]
+              "active_pct": 6.4,
+              "unpriced": []
             },
             {
               "label": "3 months",
               "weeks": 13,
               "from": "2026-09-14",
-              "portfolio_pct": 8.22,
+              "portfolio_pct": 8.13,
               "benchmark_pct": 10.2,
-              "active_pct": -1.98,
-              "unpriced": [
-                "ASMTEC"
-              ]
+              "active_pct": -2.07,
+              "unpriced": []
             },
             {
               "label": "6 months",
               "weeks": 26,
               "from": "2026-06-15",
-              "portfolio_pct": 8.38,
+              "portfolio_pct": 9.4,
               "benchmark_pct": 7.14,
-              "active_pct": 1.24,
+              "active_pct": 2.26,
               "unpriced": [
-                "ASMTEC",
                 "INDOMIM",
                 "SPELS"
               ]
@@ -512,11 +504,10 @@
               "label": "1 year",
               "weeks": 52,
               "from": "2025-12-15",
-              "portfolio_pct": 27.36,
+              "portfolio_pct": 28.72,
               "benchmark_pct": -0.92,
-              "active_pct": 28.28,
+              "active_pct": 29.64,
               "unpriced": [
-                "ASMTEC",
                 "INDOMIM",
                 "SPELS"
               ]
@@ -526,23 +517,23 @@
           "best": [
             {
               "ticker": "STLTECH",
-              "pct": 3.12
+              "pct": 3.08
             },
             {
               "ticker": "DIACABS",
-              "pct": 2.96
+              "pct": 2.92
             },
             {
               "ticker": "CPPLUS",
-              "pct": 2.75
+              "pct": 2.71
             },
             {
               "ticker": "MTARTECH",
-              "pct": 2.6
+              "pct": 2.56
             },
             {
               "ticker": "WELSPUNLIV",
-              "pct": 2.04
+              "pct": 2.02
             }
           ],
           "worst": [
@@ -556,49 +547,53 @@
             },
             {
               "ticker": "RELAXO",
-              "pct": -0.44
-            },
-            {
-              "ticker": "ADSL",
               "pct": -0.43
             },
             {
+              "ticker": "ADSL",
+              "pct": -0.42
+            },
+            {
               "ticker": "KAYNES",
-              "pct": -0.41
+              "pct": -0.4
             }
           ],
           "by_sector": [
             {
               "sector": "data_center_support",
-              "pct": 7.24
+              "pct": 7.14
             },
             {
               "sector": "textiles_apparel",
-              "pct": 6.76
+              "pct": 6.67
             },
             {
               "sector": "surveillance_security",
-              "pct": 5.7
+              "pct": 5.62
             },
             {
               "sector": "industrial_manufacturing",
-              "pct": 4.39
+              "pct": 4.33
             },
             {
               "sector": "aerospace_defence",
-              "pct": 2.07
+              "pct": 2.04
+            },
+            {
+              "sector": "semiconductors_equipment",
+              "pct": 1.75
             },
             {
               "sector": "manufacturing_electronics",
-              "pct": 1.63
+              "pct": 1.61
             },
             {
               "sector": "clean_energy",
-              "pct": 1.11
+              "pct": 1.1
             },
             {
               "sector": "healthcare_hospitals",
-              "pct": 0.77
+              "pct": 0.76
             },
             {
               "sector": "banking_financials",
@@ -606,7 +601,7 @@
             },
             {
               "sector": "hospitality_travel",
-              "pct": 0.15
+              "pct": 0.14
             },
             {
               "sector": "cybersecurity",
@@ -622,24 +617,24 @@
             },
             {
               "sector": "big_cap_industries",
-              "pct": -0.17
+              "pct": -0.16
             },
             {
               "sector": "midcap_it",
-              "pct": -0.33
+              "pct": -0.32
             },
             {
               "sector": "fmcg",
-              "pct": -0.42
+              "pct": -0.41
             },
             {
               "sector": "sports_athleisure",
-              "pct": -1.7
+              "pct": -1.68
             }
           ],
           "week": {
             "week_of": "2026-12-14",
-            "portfolio_pct": 1.28,
+            "portfolio_pct": 1.23,
             "benchmark_pct": -0.75
           }
         },
@@ -647,9 +642,9 @@
           {
             "key": "market_fall",
             "label": "Nifty 50 falls 10%",
-            "pct": -9.47,
-            "cr": -49.92,
-            "basis": "Each holding moves by its beta to the benchmark; 3 holdings without 26 weeks of prices are taken at 1.0.",
+            "pct": -9.45,
+            "cr": -49.83,
+            "basis": "Each holding moves by its beta to the benchmark; 2 holdings without 26 weeks of prices are taken at 1.0.",
             "contributors": [
               {
                 "ticker": "FAZE3Q",
@@ -676,9 +671,9 @@
           {
             "key": "week52_lows",
             "label": "Every holding back at its 52-week low",
-            "pct": -20.75,
-            "cr": -109.42,
-            "basis": "Each holding's lowest weekly close of the last year; 21 holdings without a range are left unchanged.",
+            "pct": -22.07,
+            "cr": -116.39,
+            "basis": "Each holding's lowest weekly close of the last year; 19 holdings without a range are left unchanged.",
             "contributors": [
               {
                 "ticker": "QUICKHEAL",
@@ -697,25 +692,25 @@
                 "pct": -0.98
               },
               {
-                "ticker": "IDEAFORGE",
-                "pct": -0.94
+                "ticker": "ASMTEC",
+                "pct": -0.95
               }
             ]
           },
           {
             "key": "worst_4_weeks",
             "label": "The worst 4 weeks of the last year again",
-            "pct": -10.17,
-            "cr": -53.61,
+            "pct": -10.25,
+            "cr": -54.04,
             "basis": "Today's weights through the weeks of 2025-12-29 to 2026-01-23.",
             "contributors": [
               {
                 "ticker": "QUICKHEAL",
-                "pct": -0.9
+                "pct": -0.89
               },
               {
                 "ticker": "GOKEX",
-                "pct": -0.55
+                "pct": -0.54
               },
               {
                 "ticker": "FAZE3Q",
@@ -723,7 +718,7 @@
               },
               {
                 "ticker": "GODREJPROP",
-                "pct": -0.38
+                "pct": -0.37
               },
               {
                 "ticker": "LEMONTREE",
@@ -776,8 +771,6 @@
         ],
         "unmeasured": [
           "ACMESOLAR: no traded value on record, so days to exit are unknown",
-          "ADANIGREEN: no traded value on record, so days to exit are unknown",
-          "ASMTEC: no traded value on record, so days to exit are unknown",
           "BATAINDIA: no traded value on record, so days to exit are unknown",
           "BPCL: no traded value on record, so days to exit are unknown",
           "CONCOR: no traded value on record, so days to exit are unknown",
@@ -797,7 +790,6 @@
           "SPELS: no traded value on record, so days to exit are unknown",
           "WELSPUNLIV: no traded value on record, so days to exit are unknown",
           "ACMESOLAR: no market value on record, so the share owned is unknown",
-          "ADANIGREEN: no market value on record, so the share owned is unknown",
           "BATAINDIA: no market value on record, so the share owned is unknown",
           "BPCL: no market value on record, so the share owned is unknown",
           "CONCOR: no market value on record, so the share owned is unknown",
@@ -1034,18 +1026,6 @@
               "price": 402.35,
               "value_cr": 6.31,
               "weight_now_pct": 1.2,
-              "target_pct": 0.0,
-              "days_to_trade": null,
-              "reason": "no longer on the watchlist"
-            },
-            {
-              "ticker": "ADANIGREEN",
-              "name": "ADANIGREEN",
-              "side": "SELL",
-              "quantity": 55237,
-              "price": 1122.9,
-              "value_cr": 6.2,
-              "weight_now_pct": 1.18,
               "target_pct": 0.0,
               "days_to_trade": null,
               "reason": "no longer on the watchlist"
@@ -1371,7 +1351,7 @@
               "value_cr": 3.37,
               "weight_now_pct": 1.38,
               "target_pct": 0.74,
-              "days_to_trade": null,
+              "days_to_trade": 1.4,
               "reason": "drifted from its target"
             },
             {
@@ -1519,6 +1499,18 @@
               "reason": "drifted from its target"
             },
             {
+              "ticker": "ADANIGREEN",
+              "name": "Adani Green Energy",
+              "side": "SELL",
+              "quantity": 20296,
+              "price": 1122.9,
+              "value_cr": 2.28,
+              "weight_now_pct": 1.18,
+              "target_pct": 0.74,
+              "days_to_trade": 0.0,
+              "reason": "drifted from its target"
+            },
+            {
               "ticker": "CAPILLARY",
               "name": "Capillary Technologies India",
               "side": "SELL",
@@ -1630,7 +1622,7 @@
               "ticker": "UTLSOLAR",
               "name": "Fujiyama Power",
               "side": "SELL",
-              "quantity": 39777,
+              "quantity": 39778,
               "price": 308.25,
               "value_cr": 1.23,
               "weight_now_pct": 0.99,
@@ -1654,7 +1646,7 @@
               "ticker": "ANANTRAJ",
               "name": "Anant Raj",
               "side": "SELL",
-              "quantity": 24233,
+              "quantity": 24234,
               "price": 411.15,
               "value_cr": 1.0,
               "weight_now_pct": 0.95,
@@ -1999,18 +1991,6 @@
               "reason": "new to the targets"
             },
             {
-              "ticker": "GVT&D",
-              "name": "GE Vernova T&D",
-              "side": "BUY",
-              "quantity": 9260,
-              "price": 4237.0,
-              "value_cr": 3.92,
-              "weight_now_pct": 0.0,
-              "target_pct": 0.74,
-              "days_to_trade": 0.1,
-              "reason": "new to the targets"
-            },
-            {
               "ticker": "HBLENGINE",
               "name": "HBL Engineering",
               "side": "BUY",
@@ -2251,18 +2231,6 @@
               "reason": "new to the targets"
             },
             {
-              "ticker": "NATIONALUM",
-              "name": "National Aluminium Company",
-              "side": "BUY",
-              "quantity": 129042,
-              "price": 304.05,
-              "value_cr": 3.92,
-              "weight_now_pct": 0.0,
-              "target_pct": 0.74,
-              "days_to_trade": 0.1,
-              "reason": "new to the targets"
-            },
-            {
               "ticker": "NAVINFLUOR",
               "name": "Navin Fluorine International",
               "side": "BUY",
@@ -2404,18 +2372,6 @@
               "weight_now_pct": 0.0,
               "target_pct": 0.74,
               "days_to_trade": 0.2,
-              "reason": "new to the targets"
-            },
-            {
-              "ticker": "SONACOMS",
-              "name": "Sona BLW Precision Forgings",
-              "side": "BUY",
-              "quantity": 39865,
-              "price": 984.2,
-              "value_cr": 3.92,
-              "weight_now_pct": 0.0,
-              "target_pct": 0.74,
-              "days_to_trade": 0.1,
               "reason": "new to the targets"
             },
             {
@@ -2563,6 +2519,18 @@
               "reason": "new to the targets"
             },
             {
+              "ticker": "TMPV",
+              "name": "Tata Motors PVeh",
+              "side": "BUY",
+              "quantity": 152607,
+              "price": 257.1,
+              "value_cr": 3.92,
+              "weight_now_pct": 0.0,
+              "target_pct": 0.74,
+              "days_to_trade": 0.1,
+              "reason": "new to the targets"
+            },
+            {
               "ticker": "TRENT",
               "name": "Trent",
               "side": "BUY",
@@ -2580,6 +2548,18 @@
               "side": "BUY",
               "quantity": 9018,
               "price": 4350.3,
+              "value_cr": 3.92,
+              "weight_now_pct": 0.0,
+              "target_pct": 0.74,
+              "days_to_trade": 0.0,
+              "reason": "new to the targets"
+            },
+            {
+              "ticker": "VAML",
+              "name": "Vedanta Aluminium Metal",
+              "side": "BUY",
+              "quantity": 112373,
+              "price": 349.15,
               "value_cr": 3.92,
               "weight_now_pct": 0.0,
               "target_pct": 0.74,
@@ -2707,9 +2687,9 @@
               "reason": "new to the targets"
             }
           ],
-          "buy_cr": 327.4,
-          "sell_cr": 327.71,
-          "turnover_pct": 62.12,
+          "buy_cr": 323.48,
+          "sell_cr": 323.79,
+          "turnover_pct": 61.38,
           "cash_after_cr": 0.01,
           "capped": [
             {
@@ -2804,7 +2784,7 @@
             "target_pct": 0.74,
             "beta": 2.43,
             "vol_pct": 70.9,
-            "risk_share_pct": 4.8,
+            "risk_share_pct": 4.7,
             "return_pct": 54.3,
             "weeks": 52,
             "pnl_cr": 4.71,
@@ -2866,7 +2846,7 @@
             "target_pct": 0.0,
             "beta": 1.26,
             "vol_pct": 48.5,
-            "risk_share_pct": 2.4,
+            "risk_share_pct": 2.3,
             "return_pct": 107.3,
             "weeks": 52,
             "pnl_cr": 2.24,
@@ -2886,7 +2866,7 @@
             "target_pct": 0.0,
             "beta": 1.1,
             "vol_pct": 40.0,
-            "risk_share_pct": 1.8,
+            "risk_share_pct": 1.7,
             "return_pct": 114.5,
             "weeks": 52,
             "pnl_cr": 2.12,
@@ -3213,7 +3193,7 @@
             "target_pct": 0.74,
             "beta": 0.7,
             "vol_pct": 25.9,
-            "risk_share_pct": 1.0,
+            "risk_share_pct": 0.9,
             "return_pct": 2.2,
             "weeks": 52,
             "pnl_cr": 1.13,
@@ -3412,7 +3392,7 @@
             "target_pct": 0.74,
             "beta": 0.55,
             "vol_pct": 53.1,
-            "risk_share_pct": 1.3,
+            "risk_share_pct": 1.4,
             "return_pct": 195.6,
             "weeks": 52,
             "pnl_cr": 0.73,
@@ -3519,10 +3499,17 @@
             "price": 6983.05,
             "value_cr": 7.29,
             "avg_cost": 6650.0,
+            "advt_cr": 11.74,
             "weight_pct": 1.38,
+            "pct_of_adv": 62.1,
+            "days_to_exit": 3.1,
             "ownership_pct": 0.067,
             "target_pct": 0.74,
-            "weeks": 0,
+            "beta": 0.88,
+            "vol_pct": 58.0,
+            "risk_share_pct": 1.9,
+            "return_pct": 123.3,
+            "weeks": 52,
             "pnl_cr": 0.35,
             "pnl_pct": 5.01
           },
@@ -3629,7 +3616,7 @@
             "target_pct": 0.74,
             "beta": 1.29,
             "vol_pct": 36.4,
-            "risk_share_pct": 1.4,
+            "risk_share_pct": 1.3,
             "return_pct": -2.4,
             "weeks": 52,
             "pnl_cr": 0.1,
@@ -3676,7 +3663,7 @@
             "target_pct": 0.74,
             "beta": 0.71,
             "vol_pct": 46.4,
-            "risk_share_pct": 1.8,
+            "risk_share_pct": 1.9,
             "return_pct": 134.4,
             "weeks": 52,
             "pnl_cr": -0.06,
@@ -3950,16 +3937,20 @@
           },
           {
             "ticker": "ADANIGREEN",
-            "name": "ADANIGREEN",
+            "name": "Adani Green Energy",
             "sector": "clean_energy",
-            "in_watchlist": false,
+            "in_watchlist": true,
             "quantity": 55237,
             "price": 1122.9,
             "value_cr": 6.2,
             "group": "Adani",
             "avg_cost": 1257.2,
+            "advt_cr": 510.31,
             "weight_pct": 1.18,
-            "target_pct": 0.0,
+            "pct_of_adv": 1.2,
+            "days_to_exit": 0.1,
+            "ownership_pct": 0.003,
+            "target_pct": 0.74,
             "beta": 1.9,
             "vol_pct": 50.6,
             "risk_share_pct": 2.2,
@@ -4139,7 +4130,7 @@
             "target_pct": 0.67,
             "beta": 0.67,
             "vol_pct": 42.6,
-            "risk_share_pct": 0.6,
+            "risk_share_pct": 0.5,
             "return_pct": -30.1,
             "weeks": 52,
             "pnl_cr": -1.15,
