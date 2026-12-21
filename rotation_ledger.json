@@ -1178,8 +1178,8 @@
     "name": "GE Vernova T&D",
     "price_at_decision": 4014.7,
     "target_at_decision": 5296.0,
-    "scored": false,
-    "outcome": null,
+    "scored": true,
+    "outcome": "Left Watchlist (unscored)",
     "realized_return_pct": null
   },
   {
@@ -1190,9 +1190,9 @@
     "name": "M R P L",
     "price_at_decision": 175.35,
     "target_at_decision": 197.5,
-    "scored": false,
-    "outcome": null,
-    "realized_return_pct": null
+    "scored": true,
+    "outcome": "Underperforming",
+    "realized_return_pct": -13.0
   },
   {
     "date": "2026-11-07",
@@ -1526,6 +1526,42 @@
     "name": "Tata Motors PVeh",
     "price_at_decision": 257.1,
     "target_at_decision": 297.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-21",
+    "action": "rotated_in",
+    "sector": "pharma_cdmo_apis",
+    "ticker": "BLUEJET",
+    "name": "Blue Jet Healthcare",
+    "price_at_decision": 493.2,
+    "target_at_decision": 620.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-21",
+    "action": "rotated_in",
+    "sector": "textiles_apparel",
+    "ticker": "VTL",
+    "name": "Vardhman Textiles",
+    "price_at_decision": 523.95,
+    "target_at_decision": 601.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-21",
+    "action": "rotated_in",
+    "sector": "auto_ev_components",
+    "ticker": "TMCV",
+    "name": "Tata Motors",
+    "price_at_decision": 425.95,
+    "target_at_decision": 502.0,
     "scored": false,
     "outcome": null,
     "realized_return_pct": null

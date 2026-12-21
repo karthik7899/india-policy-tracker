@@ -30,19 +30,6 @@
         "basis": "profit growth"
       },
       {
-        "ticker": "TMCV",
-        "name": "Tata Motors",
-        "sector": "auto_ev_components",
-        "market_cap": 156871.0,
-        "industry_share_pct": 9.24,
-        "growth_pct": 81.0,
-        "profit_var_pct": 81.0,
-        "sales_var_pct": 36.0,
-        "pe_ratio": 21.9,
-        "roce": 36.0,
-        "basis": "profit growth"
-      },
-      {
         "ticker": "MINDACORP",
         "name": "Minda Corporation",
         "sector": "auto_ev_components",
@@ -53,6 +40,19 @@
         "sales_var_pct": 43.0,
         "pe_ratio": 44.4,
         "roce": 13.0,
+        "basis": "profit growth"
+      },
+      {
+        "ticker": "BAJAJ-AUTO",
+        "name": "Bajaj Auto",
+        "sector": "auto_ev_components",
+        "market_cap": 284449.0,
+        "industry_share_pct": 36.34,
+        "growth_pct": 62.0,
+        "profit_var_pct": 62.0,
+        "sales_var_pct": 60.0,
+        "pe_ratio": 21.7,
+        "roce": 28.0,
         "basis": "profit growth"
       }
     ],
@@ -539,6 +539,19 @@
     ],
     "pharma_cdmo_apis": [
       {
+        "ticker": "LAURUSLABS",
+        "name": "Laurus Labs",
+        "sector": "pharma_cdmo_apis",
+        "market_cap": 146949.0,
+        "industry_share_pct": 25.52,
+        "growth_pct": 126.0,
+        "profit_var_pct": 126.0,
+        "sales_var_pct": 33.0,
+        "pe_ratio": 109.7,
+        "roce": 18.0,
+        "basis": "profit growth"
+      },
+      {
         "ticker": "PPLPHARMA",
         "name": "Piramal Pharma",
         "sector": "pharma_cdmo_apis",
@@ -549,19 +562,6 @@
         "sales_var_pct": 28.0,
         "pe_ratio": null,
         "roce": 3.0,
-        "basis": "profit growth"
-      },
-      {
-        "ticker": "BLUEJET",
-        "name": "Blue Jet Healthcare",
-        "sector": "pharma_cdmo_apis",
-        "market_cap": 9335.0,
-        "industry_share_pct": 4.35,
-        "growth_pct": 97.0,
-        "profit_var_pct": 97.0,
-        "sales_var_pct": 127.0,
-        "pe_ratio": 32.7,
-        "roce": 26.0,
         "basis": "profit growth"
       },
       {
@@ -860,19 +860,6 @@
     ],
     "textiles_apparel": [
       {
-        "ticker": "BIL",
-        "name": "Bhartiya International",
-        "sector": "textiles_apparel",
-        "market_cap": 1557.0,
-        "industry_share_pct": 12.26,
-        "growth_pct": 125.0,
-        "profit_var_pct": 125.0,
-        "sales_var_pct": 27.0,
-        "pe_ratio": 41.0,
-        "roce": 10.0,
-        "basis": "profit growth"
-      },
-      {
         "ticker": "SANGAMIND",
         "name": "Sangam India",
         "sector": "textiles_apparel",
@@ -886,17 +873,30 @@
         "basis": "profit growth"
       },
       {
-        "ticker": "VTL",
-        "name": "Vardhman Textiles",
+        "ticker": "PGIL",
+        "name": "Pearl Global Industries",
         "sector": "textiles_apparel",
-        "market_cap": 15174.0,
-        "industry_share_pct": 28.14,
-        "growth_pct": 91.0,
-        "profit_var_pct": 91.0,
-        "sales_var_pct": 16.0,
-        "pe_ratio": 14.9,
-        "roce": 9.0,
+        "market_cap": 15704.0,
+        "industry_share_pct": 17.69,
+        "growth_pct": 74.0,
+        "profit_var_pct": 74.0,
+        "sales_var_pct": 37.0,
+        "pe_ratio": 42.7,
+        "roce": 20.0,
         "basis": "profit growth"
+      },
+      {
+        "ticker": "ICIL",
+        "name": "Indo Count Industries",
+        "sector": "textiles_apparel",
+        "market_cap": 14020.0,
+        "industry_share_pct": 29.79,
+        "growth_pct": 57.0,
+        "profit_var_pct": 238.0,
+        "sales_var_pct": 57.0,
+        "pe_ratio": 57.5,
+        "roce": 8.0,
+        "basis": "revenue growth"
       }
     ]
   }
