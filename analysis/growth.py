@@ -231,24 +231,33 @@ def update_live_stock_prices(watchlist):
     consumers (email, dashboard) can surface how much of the watchlist
     actually got live data instead of silently presenting stale prices.
     """
+    from analysis.last_good import mark
+    from providers.yahoo import frame_for_symbol
+
     log.info(
         "Fetching live stock prices and metrics from Yahoo Finance (Parallelized)..."
     )
     all_stocks = []
     yahoo_tickers = []
+    macro_stocks = []
     weekly = {}
     for sector, stocks in (watchlist or {}).items():
-        if sector == "macro_indicators" or not isinstance(stocks, list):
+        if not isinstance(stocks, list):
             continue
         for stock in stocks:
             if not isinstance(stock, dict) or not stock.get("ticker"):
                 continue
-            all_stocks.append(stock)
-            yahoo_tickers.append(stock.get("yahoo_symbol") or f"{stock['ticker']}.NS")
+            symbol = stock.get("yahoo_symbol") or f"{stock['ticker']}.NS"
+            if sector == "macro_indicators":
+                macro_stocks.append((stock, symbol))
+            else:
+                all_stocks.append(stock)
+                yahoo_tickers.append(symbol)
 
+    batch_symbols = yahoo_tickers + [sym for _, sym in macro_stocks]
     prefetched_prices = {}
     prefetched_liquidity = {}
-    if yahoo_tickers:
+    if batch_symbols:
         try:
             log.info("Batch downloading live prices...")
             # ⚡ Bolt Optimization: Batch fetch history for all tickers at once using yf.download.
@@ -260,36 +269,36 @@ def update_live_stock_prices(watchlist):
             # request answers both "what is it worth" and "can it be traded";
             # the latest close is still the last row.
             data = yf.download(
-                yahoo_tickers,
+                batch_symbols,
                 period="1mo",
                 group_by="ticker",
                 threads=True,
                 timeout=15,
                 progress=False,
             )
-            if len(yahoo_tickers) == 1:
+            for ticker in yahoo_tickers:
+                frame = frame_for_symbol(data, ticker)
                 if (
-                    not data.empty
-                    and "Close" in data
-                    and not data["Close"].isna().all()
+                    frame is not None
+                    and not frame.empty
+                    and "Close" in frame
+                    and not frame["Close"].isna().all()
                 ):
-                    prefetched_prices[yahoo_tickers[0]] = (
-                        data["Close"].dropna().iloc[-1]
-                    )
-                    prefetched_liquidity[yahoo_tickers[0]] = _liquidity_from_frame(data)
-            else:
-                for ticker in yahoo_tickers:
-                    if (
-                        ticker in data
-                        and not data[ticker].empty
-                        and "Close" in data[ticker]
-                        and not data[ticker]["Close"].isna().all()
-                    ):
-                        closes = data[ticker]["Close"].dropna()
-                        prefetched_prices[ticker] = closes.iloc[-1]
-                        prefetched_liquidity[ticker] = _liquidity_from_frame(
-                            data[ticker]
-                        )
+                    closes = frame["Close"].dropna()
+                    prefetched_prices[ticker] = closes.iloc[-1]
+                    prefetched_liquidity[ticker] = _liquidity_from_frame(frame)
+            for stock, symbol in macro_stocks:
+                frame = frame_for_symbol(data, symbol)
+                if (
+                    frame is not None
+                    and not frame.empty
+                    and "Close" in frame
+                    and not frame["Close"].isna().all()
+                ):
+                    close_val = to_float(frame["Close"].dropna().iloc[-1])
+                    if close_val is not None:
+                        stock["price"] = f"{close_val:.2f}"
+                        mark(stock, "price")
         except Exception as e:
             log.error(f"Error during batch price download: {e}")
 
@@ -312,11 +321,7 @@ def update_live_stock_prices(watchlist):
             ranged = 0
             for stock in all_stocks:
                 symbol = stock.get("yahoo_symbol") or f"{stock['ticker']}.NS"
-                frame = (
-                    year[symbol]
-                    if (len(yahoo_tickers) > 1 and symbol in year)
-                    else (year if len(yahoo_tickers) == 1 else None)
-                )
+                frame = frame_for_symbol(year, symbol)
                 staged = _range_from_frame(frame)
                 series = _weekly_closes(frame)
                 if series:

@@ -185,3 +185,21 @@ class TestConfigIntegrity:
         for key, cfg in COMMODITY_MAP.items():
             for sector, weight, _side in cfg["exposure"]:
                 assert 0 < weight <= 1.0, f"{key} -> {sector} weight {weight}"
+
+
+def test_fetch_input_prices_handles_single_symbol_multiindex(monkeypatch):
+    import pandas as pd
+    import yfinance as yf
+    from analysis.input_cost import fetch_input_prices
+
+    symbol = next(iter(COMMODITY_MAP.values()))["symbol"]
+    cols = pd.MultiIndex.from_product([[symbol], ["Close", "Volume"]])
+    df = pd.DataFrame(
+        [[100.0, 10.0], [110.0, 12.0]],
+        index=pd.date_range("2026-12-10", periods=2),
+        columns=cols,
+    )
+    monkeypatch.setattr(yf, "download", lambda *a, **kw: df)
+    res = fetch_input_prices(window_days=10)
+    first_key = next(iter(COMMODITY_MAP))
+    assert res[first_key] == {"first": 100.0, "last": 110.0, "sessions": 2}

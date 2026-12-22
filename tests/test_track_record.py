@@ -328,3 +328,18 @@ def test_a_series_that_covers_nothing_says_where_it_looked():
     assert r["index_unmeasured"] == (
         "Nifty Bank: no close within 7 days before 2026-07-10 in ^NSEBANK"
     )
+
+
+def test_yahoo_closes_handles_single_symbol_multiindex(monkeypatch):
+    import pandas as pd
+    import yfinance as yf
+
+    cols = pd.MultiIndex.from_product([["^NSEI"], ["Close", "Volume"]])
+    df = pd.DataFrame(
+        [[24000.0, 100.0], [24250.0, 120.0]],
+        index=pd.date_range("2026-12-10", periods=2),
+        columns=cols,
+    )
+    monkeypatch.setattr(yf, "download", lambda *a, **kw: df)
+    out = track_record.yahoo_closes(["^NSEI"], "2026-12-01")
+    assert out == {"^NSEI": [("2026-12-10", 24000.0), ("2026-12-11", 24250.0)]}

@@ -23,6 +23,22 @@ def get_cached_ticker(yahoo_ticker):
         return _TICKER_CACHE[yahoo_ticker]
 
 
+def frame_for_symbol(frame, symbol):
+    """Extract one symbol's OHLCV frame from a ``yf.download`` result.
+
+    yfinance 1.x keeps ``(ticker, field)`` MultiIndex columns even when a
+    single symbol is requested, so branching on ``len(symbols) == 1`` silently
+    returns no ``Close`` column. Inspecting ``columns.nlevels`` handles both
+    shapes.
+    """
+    cols = getattr(frame, "columns", None)
+    if cols is None:
+        return None
+    if getattr(cols, "nlevels", 1) > 1:
+        return frame[symbol] if symbol in cols.get_level_values(0) else None
+    return frame
+
+
 def fetch_stock_data(yahoo_ticker, timeout=10, fetch_price=True):
     """
     Fetches stock data from Yahoo Finance and normalizes the fields.

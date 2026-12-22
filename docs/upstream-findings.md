@@ -17,6 +17,17 @@ named.
 
 ---
 
+## Screener empty consolidated top ratios, NSE deal CSV headers, and MTF timeout
+
+**Measured 2026-12-21** directly from this environment (`urllib.request` / `curl`, bounded single checks).
+
+- **Screener standalone-reporting companies** (`BDL`, `PAGEIND`, `GRSE`, `VRLLOG`, `POWERINDIA`, `RELAXO`): `/company/{T}/consolidated/` now returns HTTP 200 with quarterly/annual tables (`q_sales`, `annual_sales_trend`, `q_opm`), **empty** `<span class="number">` cells inside `div.company-ratios` (`Market Cap`, `Current Price`, `Stock P/E`, etc.), and `data-warehouse-id=None`. Their standalone page `/company/{T}/` returns every ratio plus `data-warehouse-id` and `data-company-id` (`BDL`: `20137869`, `GRSE`: `24489267` / `cid=1274573`, `VRLLOG`: `5679559` / `cid=1270824`, `POWERINDIA`: `46849141` / `cid=1274744`, `PAGEIND`: `3073` / `cid=2389`, `RELAXO`: `3182` / `cid=2719`). All 6 were live-verified through `fetch_screener_async`, and `fetch_expenses_schedule_async` was live-verified for `GRSE` (`gross_margin_proxy_pct=34.0`, `employee_cost_pct=5.0`). Checking `has_figures()` alone stopped the fallback early; `providers/screener.py` now checks `has_top_ratios()` too before accepting consolidated.
+- **NSE daily `bulk.csv` and `block.csv`**: both files return HTTP 200 with exact headers `Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,Trade Price / Wght. Avg. Price` (plus `Remarks` in `bulk.csv`). `providers/nse_deals.py` previously searched for `Quantity` / `Traded Quantity` / `Qty` and `Wtd. Avg. Price`, silently dropping every row. Both actual column headers are now checked first. (`block.csv` returned `NO RECORDS` on 2026-12-21/22.)
+- **NSE shared session & delivery**: `fetch_filings_and_calendar` was live-verified on 2026-12-22 (`3` announcements, `90` event-calendar rows, `18` corporate actions, `0` errors over one Akamai handshake); `fetch_delivery_async` returned `2,986` securities (`165` trade-to-trade) for `2026-12-21`.
+- **`margintradingfacility.com/api/stocks?limit=1000`**: intermittently timed out (15–20s), and when answering HTTP 200 (2026-12-22) uses **camelCase** keys (`asOf`, `totalFundedStocks: 2262`, `count: 150`, `stocks[].sym`, `outstandingCr`, `exposureGrowth7`, `exposureGrowth30`) rather than the snake_case names `providers/mtf.py` expected — which silently yielded `0/138` matches. Note `chg7d`/`chg30d` are the underlying stock's price moves, not MTF book growth. The API also caps the response at the top `150` scrips (matching **`42/138`** watchlist holdings on `asOf="17 Dec 2026"`). `providers/mtf.py` now parses the live camelCase schema, warns on `totalFundedStocks > len(rows)`, routes through `utils.fetch_text_async`, logs failures at `WARNING`, and preserves values for 7 days via `analysis/last_good.py`.
+
+---
+
 ## Three publishers serve their markets feeds and articles; Business Standard refuses
 
 **Measured 2026-10-28**, run 40626161573 (`probe_upstream.py --source

@@ -462,3 +462,112 @@ def test_every_company_tied_to_a_holding_is_searched():
     assert all(q.count('" OR "') < 8 for q in queries)  # eight names at most
     # Results and demand, not only deals: "Corning sales fall" is the news.
     assert all("sales OR revenue" in q for q in queries)
+
+
+def test_fetch_query_feed_async_calls_utils_fetch_text_async(monkeypatch):
+    import asyncio
+    from providers.rss import fetch_query_feed_async
+
+    seen = []
+    xml = (
+        "<rss><channel><item>"
+        "<title>HAL - Tejas order boost - Livemint</title>"
+        "<link>https://example.com/1</link>"
+        "<pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>"
+        "<description>Order details</description>"
+        "</item></channel></rss>"
+    )
+
+    async def fake_fetch(session, url, timeout=15):
+        seen.append(url)
+        return 200, xml
+
+    monkeypatch.setattr("utils.fetch_text_async", fake_fetch)
+    sector, items = asyncio.run(fetch_query_feed_async(None, "defence", "HAL"))
+    assert sector == "defence"
+    assert len(seen) == 1 and "news.google.com" in seen[0]
+    assert items[0]["title"] == "HAL - Tejas order boost"
+    assert items[0]["source"] == "Livemint"
+
+
+def test_scraper_rss_parsers_preserve_internal_dashes(monkeypatch):
+    import asyncio
+    import scraper
+
+    rss_xml = (
+        "<rss><channel><item>"
+        "<title>HAL - Tejas block deal buys stake - Economic Times</title>"
+        "<link>https://example.com/2</link>"
+        "<pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>"
+        '<source url="https://et.example">Economic Times</source>'
+        "</item></channel></rss>"
+    )
+    sebi_xml = (
+        "<rss><channel><item>"
+        "<title>SEBI | ABC - Defence Fund SID - SEBI</title>"
+        "<link>https://www.sebi.gov.in/sid</link>"
+        "<pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>"
+        "</item></channel></rss>"
+    )
+
+    async def fake_fetch(session, url, timeout=15):
+        return 200, (sebi_xml if "sebi.gov.in" in url else rss_xml)
+
+    monkeypatch.setattr("utils.fetch_text_async", fake_fetch)
+    wl = {"aerospace_defence": [{"ticker": "HAL", "name": "Hindustan Aeronautics"}]}
+
+    g_items = asyncio.run(scraper.fetch_global_event_feeds_async(None))
+    assert any(i["title"] == "HAL - Tejas block deal buys stake" for i in g_items)
+
+    s_items = asyncio.run(
+        scraper.fetch_state_policy_async(None, today=datetime.date(2026, 12, 22))
+    )
+    assert any(i["title"] == "HAL - Tejas block deal buys stake" for i in s_items)
+
+    agrees, launches = asyncio.run(scraper.fetch_advanced_rss_feeds_async(None, wl))
+    assert any(a["title"] == "HAL - Tejas block deal buys stake" for a in agrees)
+    assert any(l["product"] == "HAL - Tejas block deal buys stake" for l in launches)
+
+    f_items = asyncio.run(scraper._fetch_filing_news_async(None, wl))
+    assert any(f["filing"] == "HAL - Tejas block deal buys stake" for f in f_items)
+
+    inst = asyncio.run(scraper.fetch_institutional_activity_async(None, wl))
+    assert any(i["headline"] == "HAL - Tejas block deal buys stake" for i in inst)
+
+    with patch("analysis.feed_filters.is_sebi_fund_filing", return_value=True):
+        sebi = asyncio.run(scraper.check_sebi_sid_filings_async(None))
+    assert sebi and sebi[0]["fund_name"] == "ABC - Defence Fund SID"
+
+
+def test_fetch_exchange_filings_uses_nse_override_without_calling_nse():
+    import asyncio
+    import scraper
+
+    wl = {"aerospace_defence": [{"ticker": "HAL", "name": "Hindustan Aeronautics"}]}
+    override = [
+        {
+            "company": "Hindustan Aeronautics",
+            "filing": "Override filing",
+            "industry": "aerospace_defence",
+            "date": "22 Dec 2026",
+            "source": "NSE",
+            "link": "https://nsearchives.nseindia.com/hal.pdf",
+        }
+    ]
+    held_out = []
+
+    async def no_news(session, watchlist):
+        return []
+
+    with patch.object(
+        scraper, "nse_fetch_filings", side_effect=AssertionError("NSE called")
+    ), patch.object(scraper, "_fetch_filing_news_async", no_news), patch.object(
+        scraper.bse_announcements, "BSE_ENABLED", False
+    ):
+        out = asyncio.run(
+            scraper.fetch_exchange_filings_async(
+                None, wl, held_out=held_out, nse_filings_override=override
+            )
+        )
+    assert len(out) == 1 and out[0]["filing"] == "Override filing"
+    assert len(held_out) == 1 and held_out[0]["ticker"] == "HAL"

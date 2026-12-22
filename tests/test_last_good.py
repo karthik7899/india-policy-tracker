@@ -227,3 +227,52 @@ def test_a_live_price_is_stamped_as_fetched(monkeypatch):
     stock = {"ticker": "HAL"}
     assert update_single_stock(stock) is False
     assert "_fetched" not in stock
+
+
+def test_expenses_and_mtf_fields_are_preserved_and_dated_by_source():
+    stock = _holding()
+    stock["screener"]["gross_margin_proxy_pct"] = 42.0
+    stock["screener"]["employee_cost_pct"] = 12.5
+    stock["screener"]["mtf_outstanding_cr"] = 150.0
+    stock["screener"]["mtf_status"] = "available"
+    stock["_fetched"]["expenses"] = "2026-10-12T09:00:00+00:00"
+    stock["_fetched"]["delivery"] = "2026-10-11T09:00:00+00:00"
+    stock["_fetched"]["mtf"] = "2026-10-10T09:00:00+00:00"
+    _run(stock, price=True, screener={"roce": 31.0})
+    sc = stock["screener"]
+    assert sc["gross_margin_proxy_pct"] == 42.0
+    assert sc["employee_cost_pct"] == 12.5
+    assert sc["mtf_outstanding_cr"] == 150.0
+    assert sc["mtf_status"] == "available"
+    assert stock["_stale_fields"]["gross_margin_proxy_pct"] == "2026-10-12"
+    assert stock["_stale_fields"]["deliv_pct"] == "2026-10-11"
+    assert stock["_stale_fields"]["mtf_outstanding_cr"] == "2026-10-10"
+
+
+def test_expenses_fields_are_dropped_when_accounts_view_switches():
+    stock = _holding()
+    stock["screener"]["accounts"] = "standalone"
+    stock["screener"]["gross_margin_proxy_pct"] = 42.0
+    stock["screener"]["mtf_outstanding_cr"] = 150.0
+    _run(stock, price=True, screener={"accounts": "consolidated", "roe": 25.0})
+    assert "gross_margin_proxy_pct" not in stock["screener"]
+    # MTF is exchange-level, not tied to consolidated vs standalone accounts.
+    assert stock["screener"]["mtf_outstanding_cr"] == 150.0
+
+
+def test_the_expenses_and_mtf_fields_match_their_parsers():
+    from providers.mtf import parse_mtf_payload
+    from providers.screener import parse_expenses_schedule
+
+    exp = parse_expenses_schedule(
+        {
+            "Material Cost %": {"Mar 2025": "55%", "TTM": "52%"},
+            "Employee Cost %": {"Mar 2025": "10%"},
+        },
+        opm_latest=20.0,
+    )
+    assert set(exp) == set(lg.EXPENSES_FIELDS)
+    mtf = parse_mtf_payload({"stocks": [{"symbol": "HAL", "outstanding_cr": 100.0}]})[
+        "HAL"
+    ]
+    assert set(mtf) == set(lg.MTF_FIELDS)

@@ -299,3 +299,11 @@ def test_a_reported_zero_trade_count_is_not_read_as_unreported():
     assert rows["UNTRADED"]["trades"] is not None
     assert rows["OMITTED"]["trades"] is None
     assert rows["BLANK"]["trades"] is None
+
+
+def test_apply_delivery_stamps_delivery_freshness():
+    watchlist = _watchlist()
+    nd.apply_delivery(watchlist, nd.parse_delivery_csv(CSV))
+    assert "delivery" in watchlist["Energy"][0]["_fetched"]
+    assert "delivery" in watchlist["Tech"][0]["_fetched"]
+    assert "_fetched" not in watchlist["Other"][0]

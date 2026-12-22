@@ -129,3 +129,67 @@ def test_rotation_skips_parenthetical_aliases_and_generic_phrases():
     assert "Maritime Infrastructure" not in found
     assert "Improve Infrastructure" not in found
     assert "Afcons Infrastructure" in found
+
+
+def test_clean_news_item_preserves_internal_dashes():
+    from providers.rss import clean_news_item
+
+    entry = {
+        "title": "HAL - Tejas order boost - Economic Times",
+        "link": "https://example.com",
+        "published": "",
+        "summary": "",
+        "source": {"title": "Economic Times"},
+    }
+    item = clean_news_item(entry, "HAL")
+    assert item["title"] == "HAL - Tejas order boost"
+    assert item["source"] == "Economic Times"
+
+
+def test_update_live_stock_prices_handles_single_ticker_multiindex_and_macro(
+    monkeypatch,
+):
+    import pandas as pd
+    import analysis.growth as growth
+
+    cols = pd.MultiIndex.from_product([["HAL.NS", "MAKEINDIA.NS"], ["Close", "Volume"]])
+    df = pd.DataFrame(
+        [[4000.0, 100000.0, 165.5, 5000.0], [4100.0, 120000.0, 167.25, 6000.0]],
+        index=pd.date_range("2026-12-10", periods=2),
+        columns=cols,
+    )
+    monkeypatch.setattr(growth.yf, "download", lambda *a, **kw: df)
+    monkeypatch.setattr(
+        "providers.yahoo.fetch_stock_data",
+        lambda sym, fetch_price=True: {"price": None},
+    )
+    wl = {
+        "aerospace_defence": [{"ticker": "HAL", "name": "Hindustan Aeronautics"}],
+        "macro_indicators": [{"ticker": "MAKEINDIA", "name": "ETF"}],
+    }
+    res = growth.update_live_stock_prices(wl)
+    assert res["updated"] == 1 and res["total"] == 1
+    assert wl["aerospace_defence"][0]["price"] == "4100.00"
+    assert wl["macro_indicators"][0]["price"] == "167.25"
+    assert "price" in wl["macro_indicators"][0]["_fetched"]
+
+
+def test_update_live_stock_prices_single_holding_multiindex(monkeypatch):
+    import pandas as pd
+    import analysis.growth as growth
+
+    cols = pd.MultiIndex.from_product([["HAL.NS"], ["Close", "Volume"]])
+    df = pd.DataFrame(
+        [[4000.0, 100000.0]],
+        index=pd.date_range("2026-12-10", periods=1),
+        columns=cols,
+    )
+    monkeypatch.setattr(growth.yf, "download", lambda *a, **kw: df)
+    monkeypatch.setattr(
+        "providers.yahoo.fetch_stock_data",
+        lambda sym, fetch_price=True: {"price": None},
+    )
+    wl = {"aerospace_defence": [{"ticker": "HAL", "name": "HAL"}]}
+    res = growth.update_live_stock_prices(wl)
+    assert res["updated"] == 1 and res["total"] == 1
+    assert wl["aerospace_defence"][0]["price"] == "4000.00"

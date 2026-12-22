@@ -180,83 +180,110 @@ async def run_pipeline():
     weekly_closes = live_prices.pop("weekly_closes", {}) or {}
     data["freshness"] = {"live_prices": live_prices}
 
-    # Fetch Screener.in fundamentals async; also returns Screener's industry
-    # peer tables — a competitor-discovery channel independent of headlines.
-    peer_competitors, industry_tables = await fetch_all_screener_fundamentals(
-        watchlist, entrants=entrant_watch.screener_entrants(watched_entrants)
-    )
-    # Screener's peer tables cut long names to about fifteen characters, and
-    # these rows are both shown and matched against headlines.
-    competitors_renamed = company_names.name_rows(peer_competitors, registered_names)
-    if competitors_renamed:
-        log.info(f"Names: {competitors_renamed} competitor(s) given registered names.")
-    data["peer_competitors"] = peer_competitors or {}
-    data["candidate_screen"] = screen_sector_candidates(
-        peer_competitors or {}, known_symbols=set(isin_master)
-    )
+    # Share one aiohttp session across Screener, delivery, MTF, and concurrent
+    # feeds; overlap delivery and MTF network I/O with Screener (only apply_*
+    # must wait until after Screener rebuilds stock["screener"]).
+    from providers.nse_announcements import fetch_filings_and_calendar
 
-    # The Screener fetch rebuilds each stock's screener dict from scratch,
-    # dropping the ISIN stamped above — re-annotate so identity survives
-    # into the duplicate check and the committed watchlist.
-    isin_covered = annotate_watchlist_isins(watchlist, isin_master)
-    log.info(f"ISIN coverage: {isin_covered} holdings keyed by ISIN.")
-
-    # Turnover is re-applied here for the same reason ISIN is: it was computed
-    # during the price fetch above, and the Screener fetch has just replaced
-    # the dict it lives in.
-    liquidity_applied = apply_liquidity(watchlist)
-    log.info(f"Liquidity: turnover attached to {liquidity_applied} holding(s).")
-
-    # Delivery percentage separates real accumulation from intraday churn,
-    # which volume-derived turnover cannot. Fetched and applied here, after
-    # the Screener rebuild, for the same reason turnover is: that fetch
-    # replaces the dict wholesale.
-    async with aiohttp.ClientSession() as delivery_session:
-        delivery_rows = await fetch_delivery_async(delivery_session)
-    delivery_applied = apply_delivery(watchlist, delivery_rows)
-    log.info(f"Delivery: attached to {delivery_applied} holding(s).")
-
-    # NSE's daily MTF disclosure is aggregated by a public API whose methodology
-    # links each figure back to the exchange file. Missing tickers stay unknown.
-    async with aiohttp.ClientSession() as mtf_session:
-        mtf_rows = await fetch_mtf_async(mtf_session, watchlist)
-    mtf_applied = apply_mtf(watchlist, mtf_rows)
-    log.info(
-        f"MTF: attached verified disclosed book values to {mtf_applied} holding(s)."
-    )
-
-    # Every live source has now written. A value one of them failed to
-    # deliver is put back if it is under a week old, and marked as kept, so
-    # nothing downstream reads a timeout as a company with no fundamentals.
-    kept = last_good.restore(watchlist, prior_values)
-    data["freshness"]["last_good"] = kept
-    log.info(last_good.describe(kept))
-
-    # True industry market share: each holding's slice of its FULL Screener
-    # industry peer group's quarterly sales, not just the watchlist subset.
-    data["industry_share"] = compute_industry_share(
-        watchlist, industry_tables, prior_industry_shares
-    )
-
-    # Safety net: ISIN identifies each holding uniquely, so the same company
-    # silently ending up tracked under two sectors — as DIXON was, until this
-    # check existed — surfaces as a log warning the same run it happens
-    # instead of persisting unnoticed.
-    duplicate_holdings = find_duplicate_holdings(watchlist)
-    for dup in duplicate_holdings:
-        holdings_desc = ", ".join(
-            f"{h['ticker']} ({h['sector']})" for h in dup["holdings"]
-        )
-        log.warning(f"Duplicate holding detected (ISIN {dup['isin']}): {holdings_desc}")
-
-    # Estimate each holding's share of tracked peer-group revenue and its trend
-    from analysis.market_share import compute_peer_market_share
-
-    data["market_share"] = compute_peer_market_share(watchlist)
-
-    # Gather additional policy and institutional feeds asynchronously
     async with aiohttp.ClientSession() as session:
+        (
+            (peer_competitors, industry_tables),
+            delivery_rows,
+            mtf_rows,
+        ) = await asyncio.gather(
+            fetch_all_screener_fundamentals(
+                watchlist,
+                entrants=entrant_watch.screener_entrants(watched_entrants),
+                session=session,
+            ),
+            fetch_delivery_async(session),
+            fetch_mtf_async(session, watchlist),
+        )
+        # Screener's peer tables cut long names to about fifteen characters, and
+        # these rows are both shown and matched against headlines.
+        competitors_renamed = company_names.name_rows(
+            peer_competitors, registered_names
+        )
+        if competitors_renamed:
+            log.info(
+                f"Names: {competitors_renamed} competitor(s) given registered names."
+            )
+        data["peer_competitors"] = peer_competitors or {}
+        data["candidate_screen"] = screen_sector_candidates(
+            peer_competitors or {}, known_symbols=set(isin_master)
+        )
+
+        # The Screener fetch rebuilds each stock's screener dict from scratch,
+        # dropping the ISIN stamped above — re-annotate so identity survives
+        # into the duplicate check and the committed watchlist.
+        isin_covered = annotate_watchlist_isins(watchlist, isin_master)
+        log.info(f"ISIN coverage: {isin_covered} holdings keyed by ISIN.")
+
+        # Turnover is re-applied here for the same reason ISIN is: it was computed
+        # during the price fetch above, and the Screener fetch has just replaced
+        # the dict it lives in.
+        liquidity_applied = apply_liquidity(watchlist)
+        log.info(f"Liquidity: turnover attached to {liquidity_applied} holding(s).")
+
+        # Delivery percentage separates real accumulation from intraday churn,
+        # which volume-derived turnover cannot. Applied here, after the Screener
+        # rebuild, for the same reason turnover is.
+        delivery_applied = apply_delivery(watchlist, delivery_rows)
+        log.info(f"Delivery: attached to {delivery_applied} holding(s).")
+
+        # NSE's daily MTF disclosure is aggregated by a public API whose methodology
+        # links each figure back to the exchange file. Missing tickers stay unknown.
+        mtf_applied = apply_mtf(watchlist, mtf_rows)
+        log.info(
+            f"MTF: attached verified disclosed book values to {mtf_applied} holding(s)."
+        )
+
+        # Every live source has now written. A value one of them failed to
+        # deliver is put back if it is under a week old, and marked as kept, so
+        # nothing downstream reads a timeout as a company with no fundamentals.
+        kept = last_good.restore(watchlist, prior_values)
+        data["freshness"]["last_good"] = kept
+        log.info(last_good.describe(kept))
+
+        # True industry market share: each holding's slice of its FULL Screener
+        # industry peer group's quarterly sales, not just the watchlist subset.
+        data["industry_share"] = compute_industry_share(
+            watchlist, industry_tables, prior_industry_shares
+        )
+
+        # Safety net: ISIN identifies each holding uniquely, so the same company
+        # silently ending up tracked under two sectors — as DIXON was, until this
+        # check existed — surfaces as a log warning the same run it happens
+        # instead of persisting unnoticed.
+        duplicate_holdings = find_duplicate_holdings(watchlist)
+        for dup in duplicate_holdings:
+            holdings_desc = ", ".join(
+                f"{h['ticker']} ({h['sector']})" for h in dup["holdings"]
+            )
+            log.warning(
+                f"Duplicate holding detected (ISIN {dup['isin']}): {holdings_desc}"
+            )
+
+        # Estimate each holding's share of tracked peer-group revenue and its trend
+        from analysis.market_share import compute_peer_market_share
+
+        data["market_share"] = compute_peer_market_share(watchlist)
+
+        # Gather additional policy and institutional feeds asynchronously
         log.info("Starting concurrent policy and institutional feeds scraping...")
+        calendar_symbols = [
+            st.get("ticker")
+            for sec, stocks in watchlist.items()
+            if sec != "macro_indicators" and isinstance(stocks, list)
+            for st in stocks
+            if isinstance(st, dict) and st.get("ticker")
+        ]
+        # One Akamai cookie handshake shared across NSE announcements and
+        # calendars, run in a single worker thread so the two never race two
+        # concurrent handshakes against www.nseindia.com.
+        nse_bundle_task = asyncio.to_thread(
+            fetch_filings_and_calendar, watchlist, calendar_symbols
+        )
         pli_task = scrape_pib_pli_approvals_async(
             session, watchlist, registered=registered_names
         )
@@ -264,10 +291,6 @@ async def run_pipeline():
         sebi_task = check_sebi_sid_filings_async(session)
         inst_task = fetch_institutional_activity_async(session, watchlist)
         nse_deals_task = fetch_nse_deals_async(session, watchlist)
-        held_exchange_filings: list = []
-        filings_task = fetch_exchange_filings_async(
-            session, watchlist, held_out=held_exchange_filings
-        )
         isin_refresh_task = refresh_isin_master_async(
             session, isin_master, names=registered_names
         )
@@ -288,45 +311,36 @@ async def run_pipeline():
         from providers.publisher_feeds import fetch_publisher_news_async
 
         publisher_task = fetch_publisher_news_async(session, watchlist)
-        # Results dates, ex-dates and AGMs ahead, from NSE's own calendars.
-        # Rotation has already run, so this is today's watchlist.
-        from providers.nse_calendar import fetch_calendar
-
-        calendar_task = asyncio.to_thread(
-            fetch_calendar,
-            [
-                st.get("ticker")
-                for sec, stocks in watchlist.items()
-                if sec != "macro_indicators" and isinstance(stocks, list)
-                for st in stocks
-                if isinstance(st, dict) and st.get("ticker")
-            ],
-        )
 
         (
+            (nse_filings, nse_calendar),
             pli_competitors,
             (agreements, launches),
             sebi_filings,
             inst_activity,
             nse_deals,
-            corp_filings,
             _isin_added,
             global_market_news,
             state_policy,
             publisher_news,
-            nse_calendar,
         ) = await asyncio.gather(
+            nse_bundle_task,
             pli_task,
             adv_rss_task,
             sebi_task,
             inst_task,
             nse_deals_task,
-            filings_task,
             isin_refresh_task,
             global_events_task,
             state_policy_task,
             publisher_task,
-            calendar_task,
+        )
+        held_exchange_filings: list = []
+        corp_filings = await fetch_exchange_filings_async(
+            session,
+            watchlist,
+            held_out=held_exchange_filings,
+            nse_filings_override=nse_filings,
         )
 
         from history.store import HistoryStore

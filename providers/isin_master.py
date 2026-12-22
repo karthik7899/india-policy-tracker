@@ -26,10 +26,11 @@ So this provider is offline-first:
     zero network — auto-discovered stocks get their ISIN the first run
     they appear, no manual seeding.
   - Once per run, a fail-safe fetch of the live archive CSV merges any
-    NEW symbols into the master (existing entries are never overwritten —
-    a transient bad row must not corrupt known-good identity data). If
-    the archive host also blocks CI, the committed snapshot simply keeps
-    serving; the auto-commit workflow persists whatever was learned.
+    NEW symbols into the master and lets NSE (authoritative for its own
+    namespace) correct stale post-split ISINs, guarded by
+    ``MAX_CORRECTION_FRACTION``. BSE keeps never-overwrite. If the archive
+    host blocks CI, the committed snapshot keeps serving; the auto-commit
+    workflow persists whatever was learned.
   - BSE's scrip master is merged after NSE's, for the same reason and under
     the same rule. It carries ~4,975 active equity scrips against NSE's
     ~2,000 and includes BSE-only listings, so it is the larger source of
@@ -351,9 +352,9 @@ async def refresh_isin_master_async(
 
     Mutates ``master`` in place and persists once, after both sources, so a
     run costs a single write rather than one per exchange. Never raises;
-    returns the total count added. Existing entries are never overwritten —
-    ISINs don't change, so a divergent live row is more likely a feed glitch
-    than news.
+    returns the total count added. NSE is authoritative for its own namespace
+    and corrects stale post-split entries up to ``MAX_CORRECTION_FRACTION``;
+    BSE keeps never-overwrite.
 
     NSE goes first deliberately: it is the namespace the watchlist speaks, so
     where the two exchanges disagree on a ticker, the NSE mapping is the one

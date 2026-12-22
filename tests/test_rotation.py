@@ -762,3 +762,62 @@ def test_a_candidate_whose_figures_were_not_read_is_unmeasured_not_at_zero():
     assert "NEW" not in held and decisions == []
     assert row["status"] == "Unresolved"
     assert "not measured" in row["reason"] and "0.0" not in row["reason"]
+
+
+def test_screener_quarterly_sales_uses_browser_ua_pacing_and_slug_fallback(
+    monkeypatch,
+):
+    import time
+    import analysis.rotation as rot
+    from providers import screener
+    from providers.exchange_api import BROWSER_HEADERS
+
+    calls = []
+    sleeps = []
+    page = _quarters_page(
+        [("Sales", ["100", "110", "120", "130", "140"])], _FIVE_QUARTERS
+    )
+
+    class _Resp:
+        def __init__(self, status, text="", json_data=None):
+            self.status_code = status
+            self.text = text
+            self._json = json_data
+
+        def json(self):
+            return self._json
+
+    class _Session:
+        def get(self, url, headers=None, timeout=10):
+            calls.append((url, headers))
+            if "/search/" in url:
+                return _Resp(
+                    200,
+                    json_data=[
+                        {
+                            "id": 300,
+                            "name": "ASM Technologies Ltd",
+                            "url": "/company/526433/consolidated/",
+                        }
+                    ],
+                )
+            if "/526433/consolidated/" in url:
+                return _Resp(200, page)
+            return _Resp(404, "")
+
+    monkeypatch.setattr(screener, "_SCREENER_REQUEST_INTERVAL_S", 0.25)
+    monkeypatch.setattr(time, "sleep", lambda s: sleeps.append(s))
+
+    # Without name: stops after consolidated + standalone 404, does not search.
+    assert rot._screener_quarterly_sales(_Session(), "ASMTEC") is None
+    assert not any("/search/" in u for u, _ in calls)
+
+    calls.clear()
+    sleeps.clear()
+    quarters = rot._screener_quarterly_sales(
+        _Session(), "ASMTEC", name="ASM Technologies"
+    )
+    assert quarters[-1] == ("Sep 2026", 140.0)
+    assert any("/search/" in u for u, _ in calls)
+    assert all(h == {"User-Agent": BROWSER_HEADERS["User-Agent"]} for _, h in calls)
+    assert sleeps and all(s == 0.25 for s in sleeps)

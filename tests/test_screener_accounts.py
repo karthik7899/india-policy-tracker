@@ -292,3 +292,125 @@ def test_the_batch_reads_where_the_last_run_found_the_page(monkeypatch):
     }
     asyncio.run(screener.fetch_all_screener_fundamentals({"x": [stock]}))
     assert seen["ASMTEC"] == {"slug": "526433", "name": "ASM Technologies"}
+
+
+EMPTY_RATIOS = (
+    '<div class="company-ratios"><ul>'
+    '<li><span class="name">Market Cap</span><span class="number"></span></li>'
+    '<li><span class="name">Stock P/E</span><span class="number"></span></li>'
+    "</ul></div>"
+)
+
+
+def test_consolidated_tables_with_empty_ratios_fall_back_to_standalone(pages):
+    """BDL/PAGEIND/GRSE/VRLLOG/POWERINDIA shape measured 2026-12-21:
+    /consolidated/ serves tables with empty company-ratios and no warehouse id,
+    while standalone serves every ratio and the peer warehouse id."""
+    partial = (
+        f'<html><body><div data-company-id="111"></div>'
+        f"{EMPTY_RATIOS}{QUARTERS}{SHAREHOLDING}</body></html>"
+    )
+    standalone = (
+        f'<html><body><div data-warehouse-id="20137869" data-company-id="222"></div>'
+        f"{RATIOS}{QUARTERS}{SHAREHOLDING}</body></html>"
+    )
+    bdl_cons = "https://www.screener.in/company/BDL/consolidated/"
+    bdl_std = "https://www.screener.in/company/BDL/"
+    pages[bdl_cons] = (200, partial)
+    pages[bdl_std] = (200, standalone)
+    screener._COMPANY_IDS.clear()
+    _t, sc, wid = _fetch("BDL")
+    assert sc["accounts"] == "standalone"
+    assert sc["market_cap"] == 41234.0 and sc["pe_ratio"] == 62.3
+    assert wid == "20137869"
+    assert screener._COMPANY_IDS["BDL"] == ("222", "standalone")
+    assert pages["asked"] == [bdl_cons, bdl_std]
+
+
+def test_partial_consolidated_is_kept_when_standalone_returns_404(pages):
+    partial = (
+        f'<html><body><div data-company-id="111"></div>'
+        f"{EMPTY_RATIOS}{QUARTERS}</body></html>"
+    )
+    pages[CONSOLIDATED] = (200, partial)
+    screener._COMPANY_IDS.clear()
+    _t, sc, wid = _fetch()
+    assert sc["accounts"] == "consolidated" and sc["q_sales"] == 1100.0
+    assert wid is None
+    assert screener._COMPANY_IDS["PAGEIND"] == ("111", "consolidated")
+
+
+def test_batch_clears_stale_company_ids(monkeypatch):
+    async def fake_fetch(session, ticker, sector, price, fetch=None, **kwargs):
+        return ticker, None, None
+
+    screener._COMPANY_IDS["OLD"] = ("999", "consolidated")
+    monkeypatch.setattr(screener, "fetch_screener_async", fake_fetch)
+    monkeypatch.setattr(screener, "_fetch_industry_tables", _no_tables)
+    monkeypatch.setattr(screener, "_assemble_peer_views", lambda *a: ({}, []))
+    asyncio.run(screener.fetch_all_screener_fundamentals({"x": [{"ticker": "HAL"}]}))
+    assert "OLD" not in screener._COMPANY_IDS
+
+
+def test_expenses_schedule_uses_fetch_text_async_and_parses_json(monkeypatch):
+    seen = {}
+
+    async def fake_fetch(session, url, headers=None, timeout=12):
+        seen.update(url=url, headers=headers, timeout=timeout)
+        return 200, '{"Material Cost %": {"TTM": "55%"}}'
+
+    monkeypatch.setattr(screener, "fetch_text_async", fake_fetch)
+    payload = asyncio.run(
+        screener.fetch_expenses_schedule_async(None, "300", "standalone")
+    )
+    assert payload == {"Material Cost %": {"TTM": "55%"}}
+    assert seen["headers"] == {"X-Requested-With": "XMLHttpRequest"}
+    assert "consolidated" not in seen["url"]
+
+    async def fake_bad(session, url, headers=None, timeout=12):
+        return 200, "not json"
+
+    monkeypatch.setattr(screener, "fetch_text_async", fake_bad)
+    assert asyncio.run(screener.fetch_expenses_schedule_async(None, "300")) is None
+
+
+def test_batch_stamps_expenses_freshness(monkeypatch):
+    page = (
+        f'<html><body><div data-company-id="77"></div>'
+        f"{RATIOS}{QUARTERS}</body></html>"
+    )
+
+    async def fake_fetch(session, url, headers=None, timeout=15):
+        if "/schedules/" in url:
+            return (
+                200,
+                '{"Material Cost %": {"TTM": "60%"}, "Employee Cost %": {"TTM": "10%"}}',
+            )
+        return 200, page
+
+    monkeypatch.setattr(screener, "fetch_text_async", fake_fetch)
+    monkeypatch.setattr(screener, "_SCREENER_REQUEST_INTERVAL_S", 0)
+    monkeypatch.setattr(screener, "_fetch_industry_tables", _no_tables)
+    monkeypatch.setattr(screener, "_assemble_peer_views", lambda *a: ({}, []))
+    wl = {"x": [{"ticker": "HAL", "name": "HAL"}]}
+    asyncio.run(screener.fetch_all_screener_fundamentals(wl))
+    stock = wl["x"][0]
+    assert stock["screener"]["gross_margin_proxy_pct"] == 40.0
+    assert stock["screener"]["employee_cost_pct"] == 10.0
+    assert "expenses" in stock["_fetched"]
+
+
+def test_read_company_parses_html_once_per_page(pages, monkeypatch):
+    calls = 0
+    real_bs = screener.BeautifulSoup
+
+    def counting_bs(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return real_bs(*args, **kwargs)
+
+    monkeypatch.setattr(screener, "BeautifulSoup", counting_bs)
+    pages[CONSOLIDATED] = (200, FULL)
+    _t, sc, _w = _fetch()
+    assert sc["accounts"] == "consolidated"
+    assert calls == 1

@@ -160,19 +160,10 @@ def yahoo_weekly(symbols: List[str]) -> Dict[str, List[List[Any]]]:
 
 
 def _frame_for(frame: Any, symbol: str) -> Any:
-    """One symbol's columns from a yf.download frame.
+    """One symbol's columns from a yf.download frame."""
+    from providers.yahoo import frame_for_symbol
 
-    yfinance 1.x keeps the (ticker, field) column levels even for a single
-    symbol, so "the frame is the symbol's when one was asked for" -- the
-    rule track_record.py relies on -- would find no Close column and return
-    nothing, silently. Which shape arrived is read off the columns instead.
-    """
-    cols = getattr(frame, "columns", None)
-    if cols is None:
-        return None
-    if getattr(cols, "nlevels", 1) > 1:
-        return frame[symbol] if symbol in cols.get_level_values(0) else None
-    return frame
+    return frame_for_symbol(frame, symbol)
 
 
 # --------------------------------------------------------------------------

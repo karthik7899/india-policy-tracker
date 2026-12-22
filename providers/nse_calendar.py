@@ -228,7 +228,7 @@ def fetch_calendar(
     owns = session is None
     try:
         session = session or nse.build_session()
-        if not nse.handshake(session):
+        if not session.cookies and not nse.handshake(session):
             out["errors"].append("NSE handshake yielded no cookies")
             return out
         for name, url, page, normalize in (

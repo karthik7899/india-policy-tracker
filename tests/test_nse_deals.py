@@ -34,3 +34,17 @@ def test_nse_deal_parser_does_not_guess_missing_price_or_action():
     assert rows[0]["action"] == "Sell"
     assert rows[0]["seller"] == "ABC Fund"
     assert rows[0]["value_cr"] is None
+
+
+def test_nse_deal_parser_supports_live_exchange_csv_headers():
+    """Exact headers from nsearchives.nseindia.com/content/equities/{bulk,block}.csv."""
+    body = (
+        "Date,Symbol,Security Name,Client Name,Buy/Sell,Quantity Traded,"
+        "Trade Price / Wght. Avg. Price,Remarks\n"
+        "21-DEC-2026,BDL,Bharat Dynamics Limited,ABC FUND,BUY,102000,98.08,-\n"
+    )
+    rows = parse_deal_csv(body, "Bulk", TRACKED)
+    assert len(rows) == 1
+    assert rows[0]["quantity"] == 102000
+    assert rows[0]["price"] == 98.08
+    assert rows[0]["value_cr"] == round(102000 * 98.08 / 1e7, 3)

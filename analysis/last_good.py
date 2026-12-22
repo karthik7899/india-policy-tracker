@@ -93,7 +93,30 @@ LIQUIDITY_FIELDS = (
     "pct_above_low",
 )
 DELIVERY_FIELDS = ("deliv_pct", "delivery_band", "series", "turnover_cr_last")
-KEPT_FIELDS = SCREENER_FIELDS + LIQUIDITY_FIELDS + DELIVERY_FIELDS
+# Screener's expanded Expenses P&L schedule (providers/screener.py) and
+# MTF book snapshots (providers/mtf.py), each fetched separately from the
+# main company page.
+EXPENSES_FIELDS = (
+    "material_cost_pct",
+    "employee_cost_pct",
+    "gross_margin_proxy_pct",
+    "opm_to_gross_margin_pct",
+    "gross_margin_trend",
+)
+MTF_FIELDS = (
+    "mtf_outstanding_cr",
+    "mtf_change_1m_pct",
+    "mtf_change_1w_pct",
+    "mtf_rank",
+    "mtf_as_of",
+    "mtf_source",
+    "mtf_source_url",
+    "mtf_attribution",
+    "mtf_status",
+)
+KEPT_FIELDS = (
+    SCREENER_FIELDS + EXPENSES_FIELDS + LIQUIDITY_FIELDS + DELIVERY_FIELDS + MTF_FIELDS
+)
 OPTIONAL_ROWS = (
     "pledged_pct",
     "pledged_change",
@@ -114,7 +137,7 @@ def _stamp(when: datetime.datetime) -> str:
 
 
 def mark(stock: Dict[str, Any], source: str, when=None) -> None:
-    """Record that ``source`` ("price" or "screener") delivered just now."""
+    """Record that ``source`` (e.g. "price", "screener", "delivery", "expenses", "mtf") delivered just now."""
     stock.setdefault("_fetched", {})[source] = _stamp(when or _now())
 
 
@@ -157,13 +180,28 @@ def _day(stamp: Optional[str]) -> Optional[datetime.date]:
         return None
 
 
+def _source_for(field: str) -> str:
+    if field in SCREENER_FIELDS:
+        return "screener"
+    if field in EXPENSES_FIELDS:
+        return "expenses"
+    if field in LIQUIDITY_FIELDS:
+        return "price"
+    if field in DELIVERY_FIELDS:
+        return "delivery"
+    if field in MTF_FIELDS:
+        return "mtf"
+    return "run"
+
+
 def restore(
     watchlist, prior: Dict[str, Any], when=None, ttl_days: int = TTL_DAYS
 ) -> Dict[str, Any]:
     """Put back what this run failed to refresh, and mark it as kept.
 
-    Runs after every live source has written (prices, Screener, turnover,
-    delivery) and before anything reads them. Returns counts for the log.
+    Runs after every live source has written (prices, Screener, expenses,
+    turnover, delivery, MTF) and before anything reads them. Returns counts
+    for the log.
     """
     now = when or _now()
     today = now.astimezone(datetime.timezone.utc).date()
@@ -224,13 +262,9 @@ def restore(
                     continue
                 if screener_fresh and field in OPTIONAL_ROWS:
                     continue
-                if switched and field in SCREENER_FIELDS:
+                if switched and (field in SCREENER_FIELDS or field in EXPENSES_FIELDS):
                     continue
-                source = (
-                    "screener"
-                    if field in SCREENER_FIELDS
-                    else "price" if field in LIQUIDITY_FIELDS else "run"
-                )
+                source = _source_for(field)
                 if keep(field, since(field, source)):
                     screener[field] = before["screener"][field]
         if stale:

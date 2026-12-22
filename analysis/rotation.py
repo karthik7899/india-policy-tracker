@@ -220,46 +220,80 @@ MIN_SALES_YOY_PCT = 15.0
 _QUARTER_RE = re.compile(r"^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$")
 
 
-def _screener_quarterly_sales(session, ticker):
+def _screener_quarterly_sales(session, ticker, name=None):
     """``[(quarter, sales), ...]`` from the candidate's Screener page, oldest
     first; None when no page showed figures.
 
     Read as providers/screener.py reads a holding: the consolidated
     accounts, then the standalone ones when the consolidated page is not
     there or shows no figures, and a lender's "Revenue" line as its sales.
-    This used a regex of its own that knew neither, and answered 0.0 for
-    anything it could not read: on 22 Oct 2026 ten candidates, three banks
-    among them, were turned away at a "growth" of exactly 0.0%.
+    Uses the shared browser headers from providers/exchange_api.py and falls
+    back to Screener's company search when neither view exists under ``ticker``
+    and ``name`` is supplied.
 
     Errors are swallowed, as before: a page that cannot be read leaves the
     candidate unmeasured, never the run failed.
     """
+    import time
+
     from bs4 import BeautifulSoup
-    from providers.screener import ACCOUNTS, SALES_ROW, company_url
+    from providers.exchange_api import BROWSER_HEADERS
+    from providers.screener import (
+        ACCOUNTS,
+        SALES_ROW,
+        SEARCH_URL,
+        _SCREENER_REQUEST_INTERVAL_S,
+        company_url,
+        slug_from_search,
+    )
+    from urllib.parse import quote
     from .parsing import extract_row_by_column
 
-    for accounts in ACCOUNTS:
-        try:
-            r = session.get(
-                company_url(ticker, accounts),
-                headers={"User-Agent": "Mozilla/5.0"},
-                timeout=10,
+    headers = {"User-Agent": BROWSER_HEADERS["User-Agent"]}
+
+    def _read_slug(slug):
+        missing = True
+        for accounts in ACCOUNTS:
+            if _SCREENER_REQUEST_INTERVAL_S > 0:
+                time.sleep(_SCREENER_REQUEST_INTERVAL_S)
+            try:
+                r = session.get(
+                    company_url(slug, accounts),
+                    headers=headers,
+                    timeout=10,
+                )
+            except Exception as e:  # noqa: BLE001 - one candidate, not the run
+                log.warning(f"{ticker}: Screener {accounts} page not read: {e!r}")
+                return None, False
+            if r.status_code == 404:
+                continue
+            missing = False
+            if r.status_code != 200:
+                # After a 429 or a 403 the other view would meet the same answer.
+                log.info(f"{ticker}: Screener {accounts} page: HTTP {r.status_code}.")
+                return None, False
+            quarters = extract_row_by_column(
+                BeautifulSoup(r.text, "lxml"), "quarters", SALES_ROW
             )
-        except Exception as e:  # noqa: BLE001 - one candidate, not the run
-            log.warning(f"{ticker}: Screener {accounts} page not read: {e!r}")
-            return None
-        if r.status_code == 404:
-            continue
-        if r.status_code != 200:
-            # After a 429 or a 403 the other view would meet the same answer.
-            log.info(f"{ticker}: Screener {accounts} page: HTTP {r.status_code}.")
-            return None
-        quarters = extract_row_by_column(
-            BeautifulSoup(r.text, "lxml"), "quarters", SALES_ROW
+            if quarters:
+                return quarters, False
+        return None, missing
+
+    quarters, missing = _read_slug(ticker)
+    if quarters or not missing or not name:
+        return quarters
+
+    # Neither view existed under the ticker; check Screener search (BSE-only).
+    try:
+        r = session.get(
+            SEARCH_URL.format(query=quote(ticker)), headers=headers, timeout=10
         )
-        if quarters:
-            return quarters
-    return None
+        found = slug_from_search(r.json(), name) if r.status_code == 200 else None
+    except Exception:  # noqa: BLE001 - optional fallback
+        found = None
+    if found and found != ticker:
+        quarters, _ = _read_slug(found)
+    return quarters
 
 
 def _quarter_key(label):

@@ -92,6 +92,7 @@ Fetcher = Callable[[List[str], str], Closes]
 def yahoo_closes(symbols: List[str], start: str) -> Closes:
     """Daily adjusted closes from ``start`` to today, one batched download."""
     import yfinance as yf
+    from providers.yahoo import frame_for_symbol
 
     out: Closes = {}
     if not symbols:
@@ -108,7 +109,9 @@ def yahoo_closes(symbols: List[str], start: str) -> Closes:
     )
     for symbol in symbols:
         try:
-            sub = frame[symbol] if len(symbols) > 1 else frame
+            sub = frame_for_symbol(frame, symbol)
+            if sub is None or getattr(sub, "empty", True):
+                continue
             series = sub["Close"].dropna()
         except (KeyError, TypeError):
             continue

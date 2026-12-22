@@ -52,8 +52,16 @@ def parse_deal_csv(text: str, deal_type: str, tracked: Dict[str, str]):
             action = (
                 _pick(row, "Buy/Sell", "Buy Sell", "Transaction Type") or ""
             ).upper()
-            quantity_raw = _pick(row, "Quantity", "Traded Quantity", "Qty")
-            price_raw = _pick(row, "Wtd. Avg. Price", "Weighted Average Price", "Price")
+            quantity_raw = _pick(
+                row, "Quantity Traded", "Quantity", "Traded Quantity", "Qty"
+            )
+            price_raw = _pick(
+                row,
+                "Trade Price / Wght. Avg. Price",
+                "Wtd. Avg. Price",
+                "Weighted Average Price",
+                "Price",
+            )
             try:
                 quantity = (
                     float(str(quantity_raw).replace(",", "")) if quantity_raw else None

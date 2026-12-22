@@ -159,9 +159,88 @@ def log_liquidity_coverage(watchlist: Dict[str, Any]) -> None:
         log.warning(f"Liquidity coverage summary failed safely: {e!r}")
 
 
+def summarize_sources(
+    data: Dict[str, Any], watchlist: Dict[str, Any]
+) -> Dict[str, Any]:
+    """Coverage counts for secondary/ratio scraping channels."""
+    from providers.screener import has_top_ratios
+
+    holdings = _holdings(watchlist)
+    missing_ratios = [
+        str(s.get("ticker") or "?")
+        for s in holdings
+        if not has_top_ratios(s.get("screener"))
+    ]
+    peers = sum(
+        1 for s in holdings if (s.get("screener") or {}).get("industry_peer_count")
+    )
+    expenses = sum(
+        1
+        for s in holdings
+        if (s.get("screener") or {}).get("gross_margin_proxy_pct") is not None
+        or (s.get("screener") or {}).get("employee_cost_pct") is not None
+    )
+    delivery = sum(
+        1 for s in holdings if (s.get("screener") or {}).get("deliv_pct") is not None
+    )
+    mtf = sum(
+        1
+        for s in holdings
+        if (s.get("screener") or {}).get("mtf_status") == "available"
+    )
+    inst = (data or {}).get("institutional_activity") or []
+    nse_deals = sum(
+        1
+        for row in inst
+        if isinstance(row, dict) and row.get("confidence") == "exchange_disclosed"
+    )
+    ex_filings = (data or {}).get("exchange_filings") or []
+    nse_filings = sum(
+        1 for row in ex_filings if isinstance(row, dict) and row.get("source") == "NSE"
+    )
+    return {
+        "total": len(holdings),
+        "with_top_ratios": len(holdings) - len(missing_ratios),
+        "missing_top_ratios": missing_ratios,
+        "peers": peers,
+        "expenses": expenses,
+        "delivery": delivery,
+        "mtf": mtf,
+        "nse_deals": nse_deals,
+        "nse_filings": nse_filings,
+    }
+
+
+def log_source_coverage(data: Dict[str, Any], watchlist: Dict[str, Any]) -> None:
+    """Log per-source coverage so silent channel collapses stand out."""
+    try:
+        s = summarize_sources(data, watchlist)
+        total = s["total"]
+        log.info(
+            f"Source coverage: {s['with_top_ratios']}/{total} top ratios, "
+            f"{s['peers']}/{total} peer tables, {s['expenses']}/{total} expenses, "
+            f"{s['delivery']}/{total} delivery, {s['mtf']}/{total} MTF, "
+            f"{s['nse_deals']} NSE bulk/block deal(s), "
+            f"{s['nse_filings']} NSE holding filing(s)."
+        )
+        if s["missing_top_ratios"]:
+            sample = ", ".join(s["missing_top_ratios"][:15])
+            log.warning(
+                f"Screener top ratios missing for {len(s['missing_top_ratios'])} "
+                f"holding(s): {sample}."
+            )
+        if total and s["mtf"] == 0:
+            log.warning(
+                "MTF coverage is 0 holdings this run; check MTF API reachability/schema."
+            )
+    except Exception as e:  # noqa: BLE001
+        log.warning(f"Source coverage summary failed safely: {e!r}")
+
+
 def log_run_health(data: Dict[str, Any], watchlist: Dict[str, Any]) -> bool:
     """Check health and log the verdict. Returns True when the run is sound."""
     log_liquidity_coverage(watchlist)
+    log_source_coverage(data, watchlist)
     healthy, problems = check_run_health(data, watchlist)
     if healthy:
         log.info("Run health: all coverage checks passed.")

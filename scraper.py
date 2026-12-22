@@ -523,7 +523,7 @@ async def fetch_global_event_feeds_async(session, holdings=(), watched=()):
         if not feed:
             continue
         for entry in feed.entries[:keep]:
-            title = entry.get("title", "").split(" - ")[0].strip()
+            title = entry.get("title", "").rsplit(" - ", 1)[0].strip()
             if not title or title.lower() in seen:
                 continue
             seen.add(title.lower())
@@ -616,7 +616,7 @@ async def fetch_state_policy_async(session, today=None):
         for _, entry in fresh:
             if taken >= STATE_ITEMS_PER_QUERY:
                 break
-            title = entry.get("title", "").split(" - ")[0].strip()
+            title = entry.get("title", "").rsplit(" - ", 1)[0].strip()
             from analysis.feed_filters import is_non_policy_state_noise
 
             if not title or title.lower() in seen or is_non_policy_state_noise(title):
@@ -1037,7 +1037,7 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
             if status == 200:
                 feed = feedparser.parse(xml_data)
                 for entry in feed.entries[:3]:
-                    title = entry.get("title", "").split(" - ")[0].strip()
+                    title = entry.get("title", "").rsplit(" - ", 1)[0].strip()
                     if is_off_topic_article(title):
                         continue
 
@@ -1076,7 +1076,7 @@ async def fetch_advanced_rss_feeds_async(session, watchlist):
             if status == 200:
                 feed = feedparser.parse(xml_data)
                 for entry in feed.entries[:3]:
-                    title = entry.get("title", "").split(" - ")[0].strip()
+                    title = entry.get("title", "").rsplit(" - ", 1)[0].strip()
                     if is_off_topic_article(title):
                         continue
 
@@ -1159,7 +1159,9 @@ def _interleave(*sources):
     return out
 
 
-async def fetch_exchange_filings_async(session, watchlist, cap=10, held_out=None):
+async def fetch_exchange_filings_async(
+    session, watchlist, cap=10, held_out=None, nse_filings_override=None
+):
     """Corporate filings from both exchanges and the press.
 
     The exchange APIs give the filing itself — exact identifier, the
@@ -1187,12 +1189,19 @@ async def fetch_exchange_filings_async(session, watchlist, cap=10, held_out=None
     async def no_filings():
         return []
 
+    async def _given_nse():
+        return list(nse_filings_override or [])
+
     # to_thread because both providers are sync requests (they need cookie-jar
     # persistence across the handshake) and this coroutine must not block the
     # event loop while they sleep out their rate-limit pauses. Gathered so the
     # two exchanges' pauses overlap instead of adding up.
     nse_filings, bse_filings, news_filings = await asyncio.gather(
-        asyncio.to_thread(nse_fetch_filings, watchlist),
+        (
+            _given_nse()
+            if nse_filings_override is not None
+            else asyncio.to_thread(nse_fetch_filings, watchlist)
+        ),
         (
             asyncio.to_thread(bse_fetch_filings, watchlist)
             if bse_announcements.BSE_ENABLED
@@ -1325,7 +1334,7 @@ async def _fetch_filing_news_async(session, watchlist):
                     filings.append(
                         {
                             "company": matched_company,
-                            "filing": title.split(" - ")[0],
+                            "filing": title.rsplit(" - ", 1)[0],
                             "industry": matched_industry,
                             "date": entry.get("published", ""),
                             "source": (entry.get("source") or {}).get(
@@ -1372,7 +1381,7 @@ async def check_sebi_sid_filings_async(session):
             feed = feedparser.parse(xml_data)
             for entry in feed.entries[:8]:
                 title = entry.get("title", "")
-                fund_name = title.split(" - ")[0].replace("SEBI | ", "").strip()
+                fund_name = title.rsplit(" - ", 1)[0].replace("SEBI | ", "").strip()
                 published = entry.get("published", "")
                 from analysis.feed_filters import is_sebi_fund_filing
 
@@ -1516,7 +1525,7 @@ async def fetch_institutional_activity_async(session, watchlist):
         if status == 200:
             feed = feedparser.parse(xml_data)
             for entry in feed.entries[:8]:  # Get top 8 entries
-                headline = entry.get("title", "").split(" - ")[0].strip()
+                headline = entry.get("title", "").rsplit(" - ", 1)[0].strip()
                 headline_lower = headline.lower()
 
                 parsed = _parse_block_deal_headline(

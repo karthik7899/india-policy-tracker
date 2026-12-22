@@ -53,8 +53,10 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
         return {}
     meta = payload.get("meta", {}) if isinstance(payload, dict) else {}
     as_of = (
-        meta.get("as_of")
+        meta.get("asOf")
+        or meta.get("as_of")
         or meta.get("date")
+        or payload.get("asOf")
         or payload.get("as_of")
         or payload.get("date")
         if isinstance(payload, dict)
@@ -65,7 +67,7 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
         if not isinstance(row, dict):
             continue
         ticker = (
-            str(_first(row, ("ticker", "symbol", "stock_symbol", "scrip")) or "")
+            str(_first(row, ("sym", "ticker", "symbol", "stock_symbol", "scrip")) or "")
             .strip()
             .upper()
         )
@@ -75,6 +77,7 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
             _first(
                 row,
                 (
+                    "outstandingCr",
                     "outstanding_cr",
                     "mtf_outstanding_cr",
                     "book_cr",
@@ -86,16 +89,30 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
         )
         if book is None or book < 0:
             continue
+        # Use exposureGrowth30 / exposureGrowth7 (MTF book change), NOT chg30d /
+        # chg7d (underlying stock price change).
         change_1m = _number(
             _first(
                 row,
-                ("change_1m_pct", "change_30d_pct", "1m_change_pct", "change_1m"),
+                (
+                    "exposureGrowth30",
+                    "change_1m_pct",
+                    "change_30d_pct",
+                    "1m_change_pct",
+                    "change_1m",
+                ),
             )
         )
         change_1w = _number(
             _first(
                 row,
-                ("change_1w_pct", "change_7d_pct", "1w_change_pct", "change_1w"),
+                (
+                    "exposureGrowth7",
+                    "change_1w_pct",
+                    "change_7d_pct",
+                    "1w_change_pct",
+                    "change_1w",
+                ),
             )
         )
         rank = _number(_first(row, ("rank", "mtf_rank")))
@@ -104,7 +121,10 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
             "mtf_change_1m_pct": round(change_1m, 2) if change_1m is not None else None,
             "mtf_change_1w_pct": round(change_1w, 2) if change_1w is not None else None,
             "mtf_rank": int(rank) if rank is not None else None,
-            "mtf_as_of": as_of or row.get("date") or row.get("as_of"),
+            "mtf_as_of": as_of
+            or row.get("asOf")
+            or row.get("date")
+            or row.get("as_of"),
             "mtf_source": SOURCE_NAME,
             "mtf_source_url": SOURCE_URL,
             "mtf_attribution": ATTRIBUTION,
@@ -115,12 +135,15 @@ def parse_mtf_payload(payload: Any) -> Dict[str, Dict[str, Any]]:
 
 async def fetch_mtf_async(session, watchlist):
     """Fetch once per run; fail closed so unavailable is never shown as zero."""
+    from utils import fetch_text_async
+    import json
+
     try:
-        async with session.get(API_URL, timeout=20) as response:
-            if response.status != 200:
-                log.info(f"MTF feed unavailable (HTTP {response.status}).")
-                return {}
-            payload = await response.json(content_type=None)
+        status, body = await fetch_text_async(session, API_URL, timeout=20)
+        if status != 200:
+            log.warning(f"MTF feed unavailable (HTTP {status}).")
+            return {}
+        payload = json.loads(body)
         rows = parse_mtf_payload(payload)
         tickers = {
             str(stock.get("ticker", "")).upper()
@@ -129,9 +152,15 @@ async def fetch_mtf_async(session, watchlist):
             for stock in stocks
             if isinstance(stock, dict) and stock.get("ticker")
         }
-        if len(rows) >= 1000:
+        total_funded = (
+            payload.get("totalFundedStocks") if isinstance(payload, dict) else None
+        )
+        if len(rows) >= 1000 or (
+            isinstance(total_funded, int) and total_funded > len(rows)
+        ):
             log.warning(
-                f"MTF feed returned {len(rows)} rows (limit=1000); results may be truncated."
+                f"MTF feed returned {len(rows)} of {total_funded or '1000+'} "
+                "funded NSE scrip(s); results are truncated by the API."
             )
         matched = {ticker: rows[ticker] for ticker in tickers if ticker in rows}
         log.info(
@@ -140,12 +169,14 @@ async def fetch_mtf_async(session, watchlist):
         )
         return matched
     except Exception as exc:  # noqa: BLE001 - optional enrichment
-        log.info(f"MTF feed unavailable ({type(exc).__name__}: {str(exc)[:100]}).")
+        log.warning(f"MTF feed unavailable ({type(exc).__name__}: {str(exc)[:100]}).")
         return {}
 
 
 def apply_mtf(watchlist, rows):
     """Attach only matched disclosed rows; leave unmatched stocks unknown."""
+    from analysis.last_good import mark
+
     applied = 0
     for stocks in (watchlist or {}).values():
         for stock in stocks or []:
@@ -158,5 +189,6 @@ def apply_mtf(watchlist, rows):
             if not isinstance(screener, dict):
                 continue
             screener.update(row)
+            mark(stock, "mtf")
             applied += 1
     return applied

@@ -339,3 +339,31 @@ def test_defaults_to_today():
     today = datetime.date.today().strftime("%d-%m-%Y")
     api_call = [c for c in session.get.call_args_list if c.args[0] == nse.API_URL][0]
     assert api_call.kwargs["params"]["from_date"] == today
+
+
+def test_fetch_filings_and_calendar_shares_one_handshake():
+    from providers import nse_calendar as cal
+
+    session = MagicMock()
+    session.cookies = {}
+
+    def fake_get(url, **kwargs):
+        if url in (nse.HOME_URL, nse.REFERER_PAGE):
+            session.cookies = {"nsit": "abc"}
+            return _response(content_type="text/html", text="ok", url=url)
+        return _response(payload=[], url=url)
+
+    session.get.side_effect = fake_get
+    with patch.object(nse, "build_session", return_value=session):
+        filings, calendar = nse.fetch_filings_and_calendar(WATCHLIST, ["TATAMOTORS"])
+
+    assert filings == []
+    assert calendar["errors"] == []
+    handshake_calls = [
+        c
+        for c in session.get.call_args_list
+        if c.args[0] in (nse.HOME_URL, nse.REFERER_PAGE)
+    ]
+    assert len(handshake_calls) == 2  # home + referer once total, not twice
+    assert any(c.args[0] == cal.EVENTS_URL for c in session.get.call_args_list)
+    session.close.assert_called_once()

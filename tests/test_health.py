@@ -194,3 +194,49 @@ def test_log_liquidity_coverage_handles_exceptions(mock_log, mock_summarize):
     mock_log.warning.assert_called_once_with(
         "Liquidity coverage summary failed safely: Exception('test error')"
     )
+
+
+@patch("health.log")
+def test_log_source_coverage_reports_counts_and_warns_on_gaps(mock_log):
+    from health import log_source_coverage, summarize_sources
+
+    wl = {
+        "sec": [
+            {
+                "ticker": "HAL",
+                "screener": {
+                    "market_cap": 1000.0,
+                    "industry_peer_count": 5,
+                    "gross_margin_proxy_pct": 40.0,
+                    "deliv_pct": 55.0,
+                },
+            },
+            {
+                "ticker": "BDL",
+                "screener": {"q_sales": 500.0},
+            },
+        ]
+    }
+    data = {
+        "institutional_activity": [
+            {"confidence": "exchange_disclosed"},
+            {"confidence": "headline_attributed"},
+        ],
+        "exchange_filings": [{"source": "NSE"}],
+    }
+    counts = summarize_sources(data, wl)
+    assert counts == {
+        "total": 2,
+        "with_top_ratios": 1,
+        "missing_top_ratios": ["BDL"],
+        "peers": 1,
+        "expenses": 1,
+        "delivery": 1,
+        "mtf": 0,
+        "nse_deals": 1,
+        "nse_filings": 1,
+    }
+    log_source_coverage(data, wl)
+    mock_log.info.assert_called_once()
+    assert any("BDL" in str(c) for c in mock_log.warning.call_args_list)
+    assert any("MTF coverage is 0" in str(c) for c in mock_log.warning.call_args_list)

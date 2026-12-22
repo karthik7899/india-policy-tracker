@@ -79,6 +79,21 @@ ACCOUNTS = ("consolidated", "standalone")
 # data loaded".
 FIGURE_FIELDS = ("market_cap", "pe_ratio", "roce", "q_sales", "annual_sales_trend")
 
+# Valuation and return fields populated by div.company-ratios. On 21 Dec 2026
+# standalone-reporting holdings (BDL, GRSE, VRLLOG, POWERINDIA, PAGEIND,
+# RELAXO) served quarterly/annual tables on /consolidated/ with EMPTY
+# company-ratios spans and no data-warehouse-id, while their standalone page
+# carried every ratio and the peer warehouse id. Checking has_figures() alone
+# stopped the fallback before standalone was ever read.
+TOP_RATIO_FIELDS = (
+    "market_cap",
+    "pe_ratio",
+    "roce",
+    "roe",
+    "current_price",
+    "dividend_yield",
+)
+
 
 def company_url(slug, accounts="consolidated"):
     base = f"https://www.screener.in/company/{slug}/"
@@ -88,6 +103,11 @@ def company_url(slug, accounts="consolidated"):
 def has_figures(sc):
     """Whether a parsed page showed the company's figures."""
     return any(key in (sc or {}) for key in FIGURE_FIELDS)
+
+
+def has_top_ratios(sc):
+    """Whether a parsed page populated Screener's top ratio box."""
+    return any(key in (sc or {}) for key in TOP_RATIO_FIELDS)
 
 
 # Screener's own company search, which answers with the page it files a
@@ -149,11 +169,10 @@ async def fetch_screener_async(
     """``(ticker, fields, warehouse_id)`` from the company's Screener page.
 
     The consolidated accounts first, then the standalone ones when the
-    consolidated page shows no figures or is not there (HTTP 404), as for a
-    company with no subsidiaries to consolidate. Every run until this read
-    only the consolidated page, and SCHNEIDER, PAGEIND and RELAXO came back
-    with their shareholding and nothing else: no ratios, no quarters, no
-    annual figures. ``accounts`` records which view the figures came from.
+    consolidated page shows no figures or is not there (HTTP 404), or shows
+    tables without the top ratio box (as Screener began serving for
+    standalone-reporting companies such as BDL, GRSE, PAGEIND and RELAXO).
+    ``accounts`` records which view the figures came from.
     Any other failure ends the attempt: after a 429 or a 403 the second
     request would only meet the same answer.
 
@@ -200,10 +219,22 @@ async def fetch_screener_async(
     return ticker, sc, warehouse_id
 
 
+def _record_view_meta(ticker, accounts, inline_rows, company_id):
+    key = str(ticker).upper()
+    if inline_rows:
+        _INLINE_PEERS[key] = inline_rows
+    else:
+        _INLINE_PEERS.pop(key, None)
+    if company_id:
+        _COMPANY_IDS[key] = (str(company_id), accounts)
+    else:
+        _COMPANY_IDS.pop(key, None)
+
+
 async def _read_company(fetch, session, ticker, slug, sector):
     """``(fields, warehouse_id, missing)`` from one company page's two views;
     ``missing`` when neither is there."""
-    fallback, blank, missing = None, [], True
+    partial, fallback, blank, missing = None, None, [], True
     for accounts in ACCOUNTS:
         try:
             status, text = await fetch(session, company_url(slug, accounts))
@@ -218,33 +249,49 @@ async def _read_company(fetch, session, ticker, slug, sector):
         if status != 200 or not text:
             log.error(f"{ticker}: Screener {accounts} page: HTTP {status}.")
             break
-        sc, warehouse_id = parse_company_page(text, ticker, sector)
-        peers_sec = BeautifulSoup(text, "lxml").find("section", id="peers")
-        if peers_sec is not None:
-            inline_rows = parse_peer_table(str(peers_sec), self_ticker=ticker)
-            if inline_rows:
-                _INLINE_PEERS[str(ticker).upper()] = inline_rows
-        comp_el = BeautifulSoup(text, "lxml").find(attrs={"data-company-id": True})
-        if comp_el is not None and comp_el.get("data-company-id"):
-            _COMPANY_IDS[str(ticker).upper()] = (
-                str(comp_el.get("data-company-id")),
-                accounts,
-            )
+        # Parse once per page instead of three separate BeautifulSoup passes.
+        soup = BeautifulSoup(text, "lxml")
+        sc, warehouse_id = parse_company_page(text, ticker, sector, soup=soup)
+        peers_sec = soup.find("section", id="peers")
+        inline_rows = (
+            parse_peer_table(str(peers_sec), self_ticker=ticker)
+            if peers_sec is not None
+            else []
+        )
+        comp_el = soup.find(attrs={"data-company-id": True})
+        company_id = comp_el.get("data-company-id") if comp_el is not None else None
         if has_figures(sc):
             sc["accounts"] = accounts
-            return sc, warehouse_id, False
+            if has_top_ratios(sc):
+                _record_view_meta(ticker, accounts, inline_rows, company_id)
+                return sc, warehouse_id, False
+            # Consolidated tables without top ratios (e.g. standalone-reporting
+            # companies): keep as partial fallback and check standalone.
+            if partial is None:
+                partial = (sc, warehouse_id, accounts, inline_rows, company_id)
+            log.info(
+                f"{ticker}: Screener {accounts} page has tables but empty top ratios; "
+                "checking next view."
+            )
+            continue
         # Kept in case the other view has nothing either: only keep if the page
         # actually yielded shareholding or other rows (not an empty/login wall).
-        if sc:
-            fallback = fallback or (sc, warehouse_id)
+        if sc and fallback is None:
+            fallback = (sc, warehouse_id, accounts, inline_rows, company_id)
         blank.append(accounts)
+    if partial is not None:
+        sc, warehouse_id, accounts, inline_rows, company_id = partial
+        _record_view_meta(ticker, accounts, inline_rows, company_id)
+        return sc, warehouse_id, False
     if fallback is None:
         return None, None, missing
+    sc, warehouse_id, accounts, inline_rows, company_id = fallback
+    _record_view_meta(ticker, accounts, inline_rows, company_id)
     log.warning(
         f"{ticker}: no figures on Screener's {' or '.join(blank)} page; "
         "only shareholding was read."
     )
-    return fallback[0], fallback[1], False
+    return sc, warehouse_id, False
 
 
 # A lender's page (Screener's template for banks and NBFCs) calls its top
@@ -273,7 +320,7 @@ def _spaced_requests():
     return fetch
 
 
-def parse_company_page(text, ticker, sector):
+def parse_company_page(text, ticker, sector, soup=None):
     """``(fields, warehouse_id)`` from one Screener company page."""
     sc = {}
     # lxml rather than html.parser, for correctness before speed. On the
@@ -282,7 +329,8 @@ def parse_company_page(text, ticker, sector):
     # "100" and "200" into a single value of 100200, and an unclosed <tr> let
     # the following row's figures bleed into the row above. lxml recovers both
     # correctly. See tests/test_html_parsing.py::TestParserRecovery.
-    soup = BeautifulSoup(text, "lxml")
+    if soup is None:
+        soup = BeautifulSoup(text, "lxml")
 
     # Screener's warehouse id enables the peers API (structured competitor list).
     warehouse_el = soup.find(attrs={"data-warehouse-id": True})
@@ -908,10 +956,10 @@ async def fetch_expenses_schedule_async(
     )
     headers = {"X-Requested-With": "XMLHttpRequest"}
     try:
-        async with session.get(url, headers=headers, timeout=12) as resp:
-            if resp.status != 200:
-                return None
-            return await resp.json(content_type=None)
+        status, body = await fetch_text_async(session, url, headers=headers, timeout=12)
+        if status != 200 or not body:
+            return None
+        return json.loads(body)
     except Exception:
         return None
 
@@ -971,7 +1019,7 @@ class _RequestPacer:
             await asyncio.sleep(delay)
 
 
-async def fetch_all_screener_fundamentals(watchlist, entrants=()):
+async def fetch_all_screener_fundamentals(watchlist, entrants=(), session=None):
     """Loads Screener fundamentals into each stock and discovers peer competitors.
 
     Returns (peer_competitors, industry_tables):
@@ -985,6 +1033,8 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         industry rather than across a sector's several industries.
     Both empty when peer data is unavailable.
     """
+    from contextlib import nullcontext
+
     log.info("Fetching actual filed fundamentals from Screener.in (Async)...")
     ticker_to_stocks = {}
     ticker_to_sector = {}
@@ -1011,7 +1061,11 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         return throttled(fetch_text_async(session, url))
 
     _INLINE_PEERS.clear()
-    async with aiohttp.ClientSession() as session:
+    _COMPANY_IDS.clear()
+    session_ctx = (
+        nullcontext(session) if session is not None else aiohttp.ClientSession()
+    )
+    async with session_ctx as active_session:
         for sector, stocks in watchlist.items():
             for stock in stocks:
                 ticker = stock["ticker"]
@@ -1023,7 +1077,7 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
                 stock["screener"] = {}
                 tasks.append(
                     fetch_screener_async(
-                        session,
+                        active_session,
                         ticker,
                         sector,
                         price,
@@ -1071,7 +1125,7 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
             + "."
         )
 
-        peer_results = await _fetch_industry_tables(holdings, throttled, session)
+        peer_results = await _fetch_industry_tables(holdings, throttled, active_session)
         global _PEER_LINK_FALLBACK_COUNT
         if _PEER_LINK_FALLBACK_COUNT:
             log.info(
@@ -1088,7 +1142,7 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
         if exp_targets:
             exp_payloads = await asyncio.gather(
                 *[
-                    throttled(fetch_expenses_schedule_async(session, cid, acc))
+                    throttled(fetch_expenses_schedule_async(active_session, cid, acc))
                     for _, cid, acc in exp_targets
                 ],
                 return_exceptions=True,
@@ -1105,13 +1159,14 @@ async def fetch_all_screener_fundamentals(watchlist, entrants=()):
                     metrics = parse_expenses_schedule(payload, opm_latest=opm_latest)
                     if metrics:
                         sc.update(metrics)
+                        mark(target_stock, "expenses")
                         enriched += 1
             log.info(
                 f"Screener: Expenses schedule enriched {enriched} holding(s) "
                 "with Gross Margin Proxy / Employee Cost %."
             )
         entrant_rows = await _fetch_entrant_rows(
-            entrants, request, throttled, session, watchlist_tickers
+            entrants, request, throttled, active_session, watchlist_tickers
         )
 
     peer_competitors, industry_tables = _assemble_peer_views(

@@ -45,6 +45,7 @@ def fetch_input_prices(window_days: int = WINDOW_DAYS) -> Dict[str, Dict[str, An
     symbols = {key: cfg["symbol"] for key, cfg in COMMODITY_MAP.items()}
     try:
         import yfinance as yf
+        from providers.yahoo import frame_for_symbol
 
         data = yf.download(
             list(symbols.values()),
@@ -65,7 +66,10 @@ def fetch_input_prices(window_days: int = WINDOW_DAYS) -> Dict[str, Dict[str, An
                 results[key] = {"error": "price fetch returned no data this run"}
                 continue
             try:
-                frame = data[symbol] if symbol in data else data
+                frame = frame_for_symbol(data, symbol)
+                if frame is None or getattr(frame, "empty", True):
+                    results[key] = {"error": "no sessions returned for this symbol"}
+                    continue
                 closes = frame["Close"].dropna()
                 if closes.empty:
                     results[key] = {"error": "no sessions returned for this symbol"}

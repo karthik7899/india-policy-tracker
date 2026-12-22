@@ -249,6 +249,8 @@ def apply_delivery(watchlist, delivery):
     attached here. The names must match exactly; turnover_cr_last is not
     turnover_cr.
     """
+    from analysis.last_good import mark
+
     applied = 0
     for _sector, stocks in (watchlist or {}).items():
         for stock in stocks or []:
@@ -270,5 +272,6 @@ def apply_delivery(watchlist, delivery):
             # session's turnover is a different measurement and conflating
             # them would make the dashboard's own numbers disagree.
             screener["turnover_cr_last"] = row.get("turnover_cr")
+            mark(stock, "delivery")
             applied += 1
     return applied

@@ -17,7 +17,7 @@ def clean_news_item(entry, query_term):
         else entry.get("title", "")
     )
     cleaned_title = html.unescape(re.sub(r"<[^>]+>", "", str(raw_title or ""))).strip()
-    parts = cleaned_title.split(" - ")
+    parts = cleaned_title.rsplit(" - ", 1)
     title = parts[0].strip()
 
     raw_source = (entry.get("source") or {}).get("title", "Finance Media")
@@ -69,21 +69,23 @@ def clean_news_item(entry, query_term):
 
 
 async def fetch_query_feed_async(session, sector, query):
-    """Asynchronously fetches news for a single query."""
+    """Asynchronously fetches news for a single query through the shared
+    Google News rate-limit gate and retry decorator."""
+    import utils
+
     query_with_time = f"{query} when:7d"
     encoded_query = urllib.parse.quote(query_with_time)
     rss_url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
 
     sector_news = []
     try:
-        async with session.get(rss_url, timeout=15) as response:
-            if response.status == 200:
-                xml_data = await response.text()
-                feed = feedparser.parse(xml_data)
-                for entry in feed.entries[:3]:
-                    cleaned = clean_news_item(entry, query)
-                    if cleaned is not None:
-                        sector_news.append(cleaned)
+        status, xml_data = await utils.fetch_text_async(session, rss_url, timeout=15)
+        if status == 200:
+            feed = feedparser.parse(xml_data)
+            for entry in feed.entries[:3]:
+                cleaned = clean_news_item(entry, query)
+                if cleaned is not None:
+                    sector_news.append(cleaned)
     except Exception as e:
         log.error(f"Error parsing feed for query '{query}': {e}")
     return sector, sector_news

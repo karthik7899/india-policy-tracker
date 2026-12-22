@@ -355,7 +355,9 @@ def fetch_announcements(
             session.close()
 
 
-def fetch_filings(watchlist=None, index=DEFAULT_INDEX, from_date=None, to_date=None):
+def fetch_filings(
+    watchlist=None, index=DEFAULT_INDEX, from_date=None, to_date=None, session=None
+):
     """Announcements as FilingEvent dicts. NEVER raises.
 
     This is the pipeline-facing entry point. NSE improves the filings
@@ -365,7 +367,9 @@ def fetch_filings(watchlist=None, index=DEFAULT_INDEX, from_date=None, to_date=N
     """
     symbol_index = build_symbol_index(watchlist)
     try:
-        raw = fetch_announcements(index=index, from_date=from_date, to_date=to_date)
+        raw = fetch_announcements(
+            session=session, index=index, from_date=from_date, to_date=to_date
+        )
     except NSEAnnouncementsError as e:
         log.warning(f"NSE announcements unavailable ({type(e).__name__}): {e}")
         return []
@@ -394,6 +398,19 @@ def fetch_filings(watchlist=None, index=DEFAULT_INDEX, from_date=None, to_date=N
         f"usable, {len(held)} from watchlist holdings."
     )
     return held + others
+
+
+def fetch_filings_and_calendar(watchlist, calendar_symbols=()):
+    """Fetch NSE announcements and calendars over one shared session/handshake."""
+    from providers.nse_calendar import fetch_calendar
+
+    session = build_session()
+    try:
+        filings = fetch_filings(watchlist, session=session)
+        calendar = fetch_calendar(calendar_symbols, session=session)
+        return filings, calendar
+    finally:
+        session.close()
 
 
 def build_symbol_index(watchlist):
