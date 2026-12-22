@@ -176,10 +176,28 @@ async function renderRoute(route) {
   }
 }
 
+function updateOfflineBanner() {
+  const banner = document.getElementById("offline-banner");
+  if (!banner) return;
+  const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+  if (!offline) {
+    banner.hidden = true;
+    banner.textContent = "";
+    return;
+  }
+  const stamp = payload?.last_updated ? ` (last updated ${payload.last_updated})` : "";
+  banner.textContent = `Offline — showing cached briefing${stamp}.`;
+  banner.hidden = false;
+}
+
 async function init() {
   const viewHost = document.getElementById("view");
+  updateOfflineBanner();
+  window.addEventListener("online", updateOfflineBanner);
+  window.addEventListener("offline", updateOfflineBanner);
   try {
     payload = await loadPayload();
+    updateOfflineBanner();
   } catch (err) {
     console.error(err);
     mount(

@@ -2,8 +2,16 @@
 <html lang="en" data-theme="">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Policy Tracker">
 <title>India Policy Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- The brand mark as a data URI rather than a file: a browser asks for
      /favicon.ico on every first load and, with nothing to serve, logs a 404
      that shows up in every console check as noise indistinguishable from a
@@ -37,6 +45,7 @@
 
 <div id="nav"></div>
 <nav id="crumbs" class="crumbs-bar" aria-label="Breadcrumb" hidden></nav>
+<div id="offline-banner" class="offline-banner" role="status" hidden></div>
 
 <main id="view" class="view" tabindex="-1">
   <p class="loading">Loading…</p>
@@ -54,9 +63,19 @@
   // and the page never flashes the wrong surface.
   (function () {
     var root = document.documentElement;
+    function syncThemeColor() {
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var isDark = root.dataset.theme === "dark" || (!root.dataset.theme && prefersDark);
+      var color = isDark ? "#1a1a19" : "#fcfcfb";
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
+    }
     var saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) { /* private mode */ }
-    if (saved) root.dataset.theme = saved;
+    if (saved) {
+      root.dataset.theme = saved;
+      syncThemeColor();
+    }
     document.addEventListener("click", function (e) {
       if (!e.target.closest("#theme-toggle")) return;
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -64,9 +83,17 @@
       var next = isDark ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch (e2) { /* ignore */ }
+      syncThemeColor();
       // Charts read their tokens at construction, so re-render on a swap.
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     });
+    // Register the PWA service worker on secure origins (HTTPS or localhost).
+    var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || isLocal)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () { /* non-fatal */ });
+      });
+    }
   })();
 </script>
 
