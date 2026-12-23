@@ -53,6 +53,7 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
     screener_started = asyncio.Event()
     delivery_done = asyncio.Event()
     mtf_done = asyncio.Event()
+    nse_mcp_done = asyncio.Event()
 
     class _FakeSession:
         async def __aenter__(self):
@@ -87,7 +88,8 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
         order.append("screener_start")
         screener_started.set()
         await asyncio.wait_for(
-            asyncio.gather(delivery_done.wait(), mtf_done.wait()), timeout=1.0
+            asyncio.gather(delivery_done.wait(), mtf_done.wait(), nse_mcp_done.wait()),
+            timeout=1.0,
         )
         watchlist["aerospace_defence"][0]["screener"] = {"pe_ratio": 35.0}
         order.append("screener_end")
@@ -114,6 +116,13 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
         mtf_done.set()
         return {"HAL": {"mtf_outstanding_cr": 120.0, "mtf_status": "available"}}
 
+    async def fake_nse_mcp(session, watchlist):
+        seen_sessions["nse_mcp"] = session
+        await asyncio.wait_for(screener_started.wait(), timeout=1.0)
+        order.append("nse_mcp_fetched")
+        nse_mcp_done.set()
+        return {"HAL": {"price": 4010.0, "date": "2026-12-23"}}, {"as_of": "2026-12-23"}
+
     def fake_apply_delivery(watchlist, rows):
         order.append("apply_delivery")
         watchlist["aerospace_defence"][0]["screener"]["deliv_pct"] = 55.0
@@ -123,6 +132,10 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
         order.append("apply_mtf")
         watchlist["aerospace_defence"][0]["screener"]["mtf_status"] = "available"
         return 1
+
+    def fake_apply_mcp_fallback(watchlist, quotes, fetched_since=None):
+        order.append("apply_mcp_fallback")
+        return []
 
     def fake_restore(watchlist, prior):
         order.append("last_good_restore")
@@ -171,8 +184,10 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
     monkeypatch.setattr(main, "fetch_all_screener_fundamentals", fake_screener)
     monkeypatch.setattr(main, "fetch_delivery_async", fake_delivery)
     monkeypatch.setattr(main, "fetch_mtf_async", fake_mtf)
+    monkeypatch.setattr(main, "fetch_nse_mcp_bundle_async", fake_nse_mcp)
     monkeypatch.setattr(main, "apply_delivery", fake_apply_delivery)
     monkeypatch.setattr(main, "apply_mtf", fake_apply_mtf)
+    monkeypatch.setattr(main, "apply_mcp_price_fallback", fake_apply_mcp_fallback)
     monkeypatch.setattr(main.last_good, "restore", fake_restore)
     monkeypatch.setattr(
         "providers.nse_announcements.fetch_filings_and_calendar", fake_nse_bundle
@@ -183,6 +198,12 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
     monkeypatch.setattr(main, "check_sebi_sid_filings_async", fake_empty_list)
     monkeypatch.setattr(main, "fetch_institutional_activity_async", fake_empty_list)
     monkeypatch.setattr(main, "fetch_nse_deals_async", fake_empty_list)
+
+    async def fake_bse_deals(session, watchlist):
+        seen_sessions["bse_deals"] = session
+        return []
+
+    monkeypatch.setattr(main, "fetch_bse_deals_async", fake_bse_deals)
     monkeypatch.setattr(main, "refresh_isin_master_async", fake_zero)
     monkeypatch.setattr(main, "fetch_global_event_feeds_async", fake_empty_list)
     monkeypatch.setattr(main, "fetch_state_policy_async", fake_empty_list)
@@ -258,11 +279,15 @@ def test_run_pipeline_shares_session_overlaps_io_and_reuses_nse_bundle(monkeypat
         "screener": fake_session,
         "delivery": fake_session,
         "mtf": fake_session,
+        "nse_mcp": fake_session,
+        "bse_deals": fake_session,
         "filings": fake_session,
     }
     assert order.index("screener_end") < order.index("apply_delivery")
     assert order.index("screener_end") < order.index("apply_mtf")
+    assert order.index("screener_end") < order.index("apply_mcp_fallback")
     assert order.index("apply_delivery") < order.index("last_good_restore")
     assert order.index("apply_mtf") < order.index("last_good_restore")
+    assert order.index("apply_mcp_fallback") < order.index("last_good_restore")
     assert ("nse_bundle", ("HAL",)) in order
     assert override_seen["filings"] == nse_filings_sample

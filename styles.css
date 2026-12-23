@@ -225,6 +225,13 @@ body {
 .tone-critical .stat-value { color: var(--critical); }
 .tone-serious .stat-value { color: var(--serious); }
 
+.market-indices-details { margin-top: 12px; }
+.market-indices-details summary {
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--ink-2); padding: 6px 0;
+}
+.market-indices-details summary:hover { color: var(--ink); }
+
 /* --- charts ------------------------------------------------------------ */
 
 .chart-frame { position: relative; width: 100%; margin-bottom: 12px; }

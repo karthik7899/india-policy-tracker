@@ -4,7 +4,7 @@
 // which sectors are growing, and how much of the book has an intact thesis.
 
 import { el, mount } from "../core/dom.js";
-import { num, pct, thesisStatus, LLM_MARK } from "../core/format.js";
+import { num, pct, crore, thesisStatus, LLM_MARK } from "../core/format.js";
 import { href } from "../core/router.js";
 import * as charts from "../charts/charts.js";
 import { dataTable, panel, chartFrame, tickerLink } from "./table.js";
@@ -162,6 +162,199 @@ function changesPanel(changes) {
   );
 }
 
+const BENCHMARK_ORDER = [
+  "Nifty 50",
+  "Nifty Next 50",
+  "Nifty 500",
+  "NIFTY Midcap 100",
+  "NIFTY Smallcap 100",
+];
+
+function _fmtNum(value, digits = 2) {
+  const n = num(value);
+  if (n === null) return "—";
+  return n.toLocaleString("en-IN", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+}
+
+function _signedPct(value) {
+  const n = num(value);
+  if (n === null) return "—";
+  return `${n > 0 ? "+" : ""}${n.toFixed(1)}%`;
+}
+
+/** Major NSE benchmarks in reading order, skipping malformed entries. */
+export function benchmarkRows(marketContext) {
+  const benchmarks = marketContext?.benchmarks;
+  if (!benchmarks || typeof benchmarks !== "object") return [];
+  const rank = (name) => {
+    const idx = BENCHMARK_ORDER.indexOf(name);
+    return idx === -1 ? BENCHMARK_ORDER.length : idx;
+  };
+  return Object.entries(benchmarks)
+    .map(([name, vals]) => ({
+      name,
+      close: num(vals?.close),
+      change_pct: num(vals?.change_pct),
+    }))
+    .filter((r) => r.close !== null)
+    .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+}
+
+/** Compact per-index rows from NSE MCP's daily index snapshot. */
+export function marketIndexRows(marketContext) {
+  const rows = marketContext?.indices;
+  if (!Array.isArray(rows)) return [];
+  return rows
+    .map((r) => ({
+      name: String(r?.name || "").trim(),
+      close: num(r?.close),
+      pct_change: num(r?.pct_change),
+      pe: num(r?.pe),
+      pb: num(r?.pb),
+      div_yield: num(r?.div_yield),
+      turnover_cr: num(r?.turnover_cr),
+    }))
+    .filter((r) => r.name && r.close !== null);
+}
+
+/** Four headline stat tiles summarizing NSE MCP market backdrop. */
+export function marketContextTiles(marketContext) {
+  if (!marketContext || typeof marketContext !== "object") return [];
+  const tiles = [];
+  const nifty = marketContext.benchmarks?.["Nifty 50"];
+  if (nifty && num(nifty.close) !== null) {
+    tiles.push({
+      label: "Nifty 50",
+      value: num(nifty.close).toLocaleString("en-IN", { maximumFractionDigits: 0 }),
+      detail: nifty.change_pct !== undefined && nifty.change_pct !== null ? `${_signedPct(nifty.change_pct)} 1D` : "",
+      tone: null,
+    });
+  }
+  const val = marketContext.nifty50_valuation;
+  if (val?.pe && num(val.pe.current) !== null) {
+    const parts = [];
+    if (num(val.pe.percentile) !== null) parts.push(`${num(val.pe.percentile).toFixed(1)} pctile (1Y)`);
+    if (num(val.pb?.current) !== null) parts.push(`P/B ${num(val.pb.current).toFixed(2)}`);
+    if (num(val.div_yield_pct?.current) !== null) parts.push(`DY ${num(val.div_yield_pct.current).toFixed(2)}%`);
+    tiles.push({
+      label: "Nifty 50 P/E",
+      value: num(val.pe.current).toFixed(2),
+      detail: parts.join(" \u00b7 "),
+      tone: null,
+    });
+  }
+  const vix = marketContext.india_vix;
+  if (vix && num(vix.level) !== null) {
+    const parts = [];
+    if (num(vix.change_1d_pct) !== null) parts.push(`${_signedPct(vix.change_1d_pct)} 1D`);
+    if (num(vix.range?.percentile) !== null) parts.push(`${num(vix.range.percentile).toFixed(1)} pctile (1Y)`);
+    tiles.push({
+      label: "India VIX",
+      value: num(vix.level).toFixed(2),
+      detail: parts.join(" \u00b7 "),
+      tone: null,
+    });
+  }
+  const mb = marketContext.market_breadth;
+  const sb = marketContext.stock_breadth;
+  if (mb && num(mb.ad_ratio) !== null) {
+    const up = num(mb.advances);
+    const down = num(mb.declines);
+    const parts = [];
+    if (up !== null && down !== null) {
+      parts.push(`${up.toLocaleString("en-IN")} up \u00b7 ${down.toLocaleString("en-IN")} down`);
+    }
+    if (sb?.reading) parts.push(sb.reading);
+    tiles.push({
+      label: "Market breadth",
+      value: `A/D ${num(mb.ad_ratio).toFixed(2)}`,
+      detail: parts.join(" \u00b7 "),
+      tone: null,
+    });
+  } else if (sb && num(sb.up_pct) !== null) {
+    tiles.push({
+      label: "Market breadth",
+      value: `${num(sb.up_pct).toFixed(1)}% up`,
+      detail: sb.reading || "",
+      tone: null,
+    });
+  }
+  return tiles;
+}
+
+function marketBackdropPanel(marketContext, route) {
+  const tiles = marketContextTiles(marketContext);
+  const benchmarks = benchmarkRows(marketContext);
+  const allIndices = marketIndexRows(marketContext);
+  if (!tiles.length && !benchmarks.length && !allIndices.length) return null;
+
+  const total = num(marketContext.indices_total) || allIndices.length;
+  return panel(
+    "Market backdrop",
+    `NSE end-of-day snapshot${marketContext.as_of ? ` as of ${marketContext.as_of}` : ""}: index valuation, volatility, and advance/decline breadth.`,
+    tiles.length
+      ? el(
+          "div",
+          { class: "stat-row" },
+          tiles.map((t) => statTile(t.label, t.value, t.detail, t.tone)),
+        )
+      : null,
+    benchmarks.length
+      ? dataTable(
+          benchmarks,
+          [
+            { key: "name", label: "Benchmark" },
+            { key: "close", label: "Close", numeric: true, render: (r) => _fmtNum(r.close) },
+            { key: "change_pct", label: "1D %", numeric: true, render: (r) => _signedPct(r.change_pct) },
+          ],
+          { view: "overview", route, empty: "" },
+        )
+      : null,
+    allIndices.length
+      ? el(
+          "details",
+          { class: "market-indices-details" },
+          el("summary", {}, `All ${total} NSE indices (P/E, P/B, turnover)`),
+          dataTable(
+            allIndices,
+            [
+              { key: "name", label: "Index" },
+              { key: "close", label: "Close", numeric: true, render: (r) => _fmtNum(r.close) },
+              { key: "pct_change", label: "1D %", numeric: true, render: (r) => _signedPct(r.pct_change) },
+              { key: "pe", label: "P/E", numeric: true, render: (r) => _fmtNum(r.pe) },
+              { key: "pb", label: "P/B", numeric: true, render: (r) => _fmtNum(r.pb) },
+              { key: "div_yield", label: "Div %", numeric: true, render: (r) => _fmtNum(r.div_yield) },
+              { key: "turnover_cr", label: "Turnover", numeric: true, render: (r) => crore(r.turnover_cr) },
+            ],
+            {
+              view: "overview",
+              route,
+              sortParam: "idx_sort",
+              dirParam: "idx_dir",
+              empty: "",
+            },
+          ),
+        )
+      : null,
+    el(
+      "p",
+      { class: "section-note" },
+      "Source: ",
+      marketContext.source_url
+        ? el(
+            "a",
+            { href: marketContext.source_url, target: "_blank", rel: "noopener noreferrer" },
+            marketContext.source || "NSE MCP",
+          )
+        : marketContext.source || "NSE MCP",
+      " — informational use only, unadjusted EOD prices.",
+    ),
+  );
+}
+
 export async function render(container, { payload, route }) {
   const b = payload?.briefing || {};
   const health = Object.values(b.thesis_health || {});
@@ -213,6 +406,7 @@ export async function render(container, { payload, route }) {
       ),
     ),
 
+    marketBackdropPanel(b.market_context, route),
     changesPanel(b.changes),
     comingUpPanel(await resolve(b, "event_calendar")),
 

@@ -32,7 +32,12 @@ from analysis.market_share import (
 )
 from entities import find_duplicate_holdings
 from providers.nse_delivery import apply_delivery, fetch_delivery_async
+from providers.bse_deals import fetch_bse_deals_async
 from providers.nse_deals import fetch_nse_deals_async
+from providers.nse_mcp import (
+    apply_mcp_price_fallback,
+    fetch_nse_mcp_bundle_async,
+)
 from providers.mtf import apply_mtf, fetch_mtf_async
 from providers.isin_master import (
     load_isin_master,
@@ -180,9 +185,9 @@ async def run_pipeline():
     weekly_closes = live_prices.pop("weekly_closes", {}) or {}
     data["freshness"] = {"live_prices": live_prices}
 
-    # Share one aiohttp session across Screener, delivery, MTF, and concurrent
-    # feeds; overlap delivery and MTF network I/O with Screener (only apply_*
-    # must wait until after Screener rebuilds stock["screener"]).
+    # Share one aiohttp session across Screener, delivery, MTF, NSE MCP, and
+    # concurrent feeds; overlap network I/O with Screener (only apply_* must
+    # wait until after Screener rebuilds stock["screener"]).
     from providers.nse_announcements import fetch_filings_and_calendar
 
     async with aiohttp.ClientSession() as session:
@@ -190,6 +195,7 @@ async def run_pipeline():
             (peer_competitors, industry_tables),
             delivery_rows,
             mtf_rows,
+            (mcp_quotes, market_context),
         ) = await asyncio.gather(
             fetch_all_screener_fundamentals(
                 watchlist,
@@ -198,6 +204,7 @@ async def run_pipeline():
             ),
             fetch_delivery_async(session),
             fetch_mtf_async(session, watchlist),
+            fetch_nse_mcp_bundle_async(session, watchlist),
         )
         # Screener's peer tables cut long names to about fifteen characters, and
         # these rows are both shown and matched against headlines.
@@ -237,6 +244,20 @@ async def run_pipeline():
         log.info(
             f"MTF: attached verified disclosed book values to {mtf_applied} holding(s)."
         )
+
+        # Fill any missing or stale price from NSE MCP's fast bulk quote snapshot
+        # without overwriting live Yahoo prices fetched earlier in this run.
+        mcp_fallbacks = apply_mcp_price_fallback(
+            watchlist, mcp_quotes, fetched_since=prior_values.get("started")
+        )
+        data["freshness"]["nse_mcp"] = {
+            "quotes": len(mcp_quotes or {}),
+            "price_fallbacks": mcp_fallbacks,
+            "market_context_ok": bool(market_context),
+            "as_of": (market_context or {}).get("as_of"),
+        }
+        if market_context:
+            data["market_context"] = market_context
 
         # Every live source has now written. A value one of them failed to
         # deliver is put back if it is under a week old, and marked as kept, so
@@ -291,6 +312,7 @@ async def run_pipeline():
         sebi_task = check_sebi_sid_filings_async(session)
         inst_task = fetch_institutional_activity_async(session, watchlist)
         nse_deals_task = fetch_nse_deals_async(session, watchlist)
+        bse_deals_task = fetch_bse_deals_async(session, watchlist)
         isin_refresh_task = refresh_isin_master_async(
             session, isin_master, names=registered_names
         )
@@ -319,6 +341,7 @@ async def run_pipeline():
             sebi_filings,
             inst_activity,
             nse_deals,
+            bse_deals,
             _isin_added,
             global_market_news,
             state_policy,
@@ -330,6 +353,7 @@ async def run_pipeline():
             sebi_task,
             inst_task,
             nse_deals_task,
+            bse_deals_task,
             isin_refresh_task,
             global_events_task,
             state_policy_task,
@@ -350,6 +374,7 @@ async def run_pipeline():
         # context, while deduplicating by transaction identity rather than
         # company/title (which is absent from the exchange schema).
         inst_activity.extend(nse_deals)
+        inst_activity.extend(bse_deals)
 
         merged_competitors = store.deduplicate_and_merge(
             "emerging_competitors", pli_competitors, ["name", "scheme"]

@@ -220,9 +220,17 @@ def test_log_source_coverage_reports_counts_and_warns_on_gaps(mock_log):
     data = {
         "institutional_activity": [
             {"confidence": "exchange_disclosed"},
+            {"confidence": "exchange_disclosed", "source": "BSE"},
             {"confidence": "headline_attributed"},
         ],
         "exchange_filings": [{"source": "NSE"}],
+        "freshness": {
+            "nse_mcp": {
+                "quotes": 2,
+                "price_fallbacks": ["BDL"],
+                "market_context_ok": True,
+            }
+        },
     }
     counts = summarize_sources(data, wl)
     assert counts == {
@@ -234,9 +242,17 @@ def test_log_source_coverage_reports_counts_and_warns_on_gaps(mock_log):
         "delivery": 1,
         "mtf": 0,
         "nse_deals": 1,
+        "bse_deals": 1,
         "nse_filings": 1,
+        "nse_mcp_quotes": 2,
+        "nse_mcp_fallbacks": 1,
+        "market_context": True,
     }
     log_source_coverage(data, wl)
     mock_log.info.assert_called_once()
+    assert "1 BSE bulk deal(s)" in str(mock_log.info.call_args)
+    assert "NSE MCP 2/2 quote(s) (1 fallback, context ok)" in str(
+        mock_log.info.call_args
+    )
     assert any("BDL" in str(c) for c in mock_log.warning.call_args_list)
     assert any("MTF coverage is 0" in str(c) for c in mock_log.warning.call_args_list)

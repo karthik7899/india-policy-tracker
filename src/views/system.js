@@ -49,6 +49,13 @@ const CHANNELS = [
   ["sector_growth", "Sector growth", "sectors ranked", true],
   ["read_throughs", "Read-throughs", "second-order flags", false],
   ["institutional_activity", "Institutional activity", "block deals and flows", false],
+  [
+    "market_context",
+    "Market context (NSE MCP)",
+    "benchmarks, VIX, breadth & indices",
+    false,
+    (v) => (v?.indices || []).length || Object.keys(v?.benchmarks || {}).length,
+  ],
 ];
 
 const DID_NOT_RUN = -1;

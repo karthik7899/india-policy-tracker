@@ -192,12 +192,22 @@ def summarize_sources(
     nse_deals = sum(
         1
         for row in inst
-        if isinstance(row, dict) and row.get("confidence") == "exchange_disclosed"
+        if isinstance(row, dict)
+        and row.get("confidence") == "exchange_disclosed"
+        and row.get("source", "NSE") == "NSE"
+    )
+    bse_deals = sum(
+        1
+        for row in inst
+        if isinstance(row, dict)
+        and row.get("confidence") == "exchange_disclosed"
+        and row.get("source") == "BSE"
     )
     ex_filings = (data or {}).get("exchange_filings") or []
     nse_filings = sum(
         1 for row in ex_filings if isinstance(row, dict) and row.get("source") == "NSE"
     )
+    nse_mcp = ((data or {}).get("freshness") or {}).get("nse_mcp") or {}
     return {
         "total": len(holdings),
         "with_top_ratios": len(holdings) - len(missing_ratios),
@@ -207,7 +217,11 @@ def summarize_sources(
         "delivery": delivery,
         "mtf": mtf,
         "nse_deals": nse_deals,
+        "bse_deals": bse_deals,
         "nse_filings": nse_filings,
+        "nse_mcp_quotes": int(nse_mcp.get("quotes") or 0),
+        "nse_mcp_fallbacks": len(nse_mcp.get("price_fallbacks") or []),
+        "market_context": bool(nse_mcp.get("market_context_ok")),
     }
 
 
@@ -216,12 +230,16 @@ def log_source_coverage(data: Dict[str, Any], watchlist: Dict[str, Any]) -> None
     try:
         s = summarize_sources(data, watchlist)
         total = s["total"]
+        ctx = "ok" if s["market_context"] else "missing"
         log.info(
             f"Source coverage: {s['with_top_ratios']}/{total} top ratios, "
             f"{s['peers']}/{total} peer tables, {s['expenses']}/{total} expenses, "
             f"{s['delivery']}/{total} delivery, {s['mtf']}/{total} MTF, "
             f"{s['nse_deals']} NSE bulk/block deal(s), "
-            f"{s['nse_filings']} NSE holding filing(s)."
+            f"{s['bse_deals']} BSE bulk deal(s), "
+            f"{s['nse_filings']} NSE holding filing(s), "
+            f"NSE MCP {s['nse_mcp_quotes']}/{total} quote(s) "
+            f"({s['nse_mcp_fallbacks']} fallback, context {ctx})."
         )
         if s["missing_top_ratios"]:
             sample = ", ".join(s["missing_top_ratios"][:15])
