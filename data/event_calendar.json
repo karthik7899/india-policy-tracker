@@ -1,20 +1,9 @@
 {
   "value": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
-      {
-        "ticker": "VAML",
-        "date": "2026-12-22",
-        "kind": "buyback",
-        "title": "Board meeting: Buyback",
-        "detail": "To consider buyback for equity shares",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Vedanta Aluminium Metal",
-        "sector": "rare_earth_critical_minerals"
-      },
       {
         "ticker": "RVNL",
         "date": "2026-12-24",
@@ -25,6 +14,17 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Rail Vikas Nigam",
         "sector": "railways_metro_infra"
+      },
+      {
+        "ticker": "AXISBANK",
+        "date": "2027-01-16",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Axis Bank",
+        "sector": "banking_financials"
       },
       {
         "ticker": "HDFCBANK",
@@ -38,18 +38,40 @@
         "sector": "banking_financials"
       },
       {
-        "ticker": "COFORGE",
-        "date": "2027-01-22",
+        "ticker": "ICICIBANK",
+        "date": "2027-01-16",
         "kind": "results",
         "title": "Board meeting: Financial Results",
-        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "detail": "To inter alia consider and approve the unaudited financial results (standalone and consolidated) for the quarter and nine months ending December 31, 2026",
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Coforge",
-        "sector": "midcap_it"
+        "name": "ICICI Bank",
+        "sector": "banking_financials"
+      },
+      {
+        "ticker": "M&M",
+        "date": "2027-02-02",
+        "kind": "results",
+        "title": "Board meeting: Financial Results/Other business matters",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026 and other business matters",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Mahindra & Mahindra",
+        "sector": "auto_ev_components"
       }
     ],
     "recent": [
+      {
+        "ticker": "VAML",
+        "date": "2026-12-22",
+        "kind": "buyback",
+        "title": "Board meeting: Buyback",
+        "detail": "To consider buyback for equity shares",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Vedanta Aluminium Metal",
+        "sector": "rare_earth_critical_minerals"
+      },
       {
         "ticker": "ELGIEQUIP",
         "date": "2026-12-14",
@@ -86,13 +108,15 @@
     ],
     "macro": [],
     "next_results": {
+      "AXISBANK": "2027-01-16",
       "HDFCBANK": "2027-01-16",
-      "COFORGE": "2027-01-22"
+      "ICICIBANK": "2027-01-16",
+      "M&M": "2027-02-02"
     },
     "sources": {
       "nse": {
-        "event_calendar": 90,
-        "corporate_actions": 18
+        "event_calendar": 106,
+        "corporate_actions": 17
       },
       "nse_errors": [],
       "filings": 3,
