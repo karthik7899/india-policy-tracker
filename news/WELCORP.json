@@ -2,14 +2,14 @@
   "ticker": "WELCORP",
   "items": [
     {
-      "date": "17 Dec 2026",
-      "headline": "Welspun Corp Shares Climb 3% After US Subsidiary Wins ₹2,200 Crore Line Pipe Order for Execution in FY30",
-      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWkFybjE1YjktaE9scUpwdGctc2tfMi1kTk9qQ1dGcEZ6ZFlRaFpqNWdwQ1FkNVkwbjMxa0l5WWRVUUpjaGE1cFlueTFzOG5MVzVURUJpUHY4bFRNTkcwR2R3RjRBdzlrWjduYVFJYXdDNW1OUWFQRUQ3cVhHQjh6V2xvTUlDaGh5MHJITFNob3FfcFkwdW5JU21LWGstTHdMVE52UjhfaDRTZXJ0SmlrN3N5Z0ZwR1V6OFBSOXl3a05IUDNUcnhDZWY4QlcxNDhuZEpJWWhvdDdreDZoVXA2NQ?oc=5",
+      "date": "22 Dec 2026",
+      "headline": "Welspun Corp, Other Group Stocks Fall up to 4.5% After the Company Reported Cybersecurity Breach at Subsidiaries",
+      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmlrZF9CVkdqemNkT0cxWlUwMmRQVlIyVkVzRnNoeWJfVEdqY3UtSElQRG1DNlA5dEJYa3p0VXJ2bDgtUmFkc3BGc1VtU0t3T0lZZUpaSXhRRUdzR0UwWjlxVldYcjAxSl9kRGhfQ3NXNXhOTUdhWjFLNXliS1VwUUtJTC12SU1sOHBLZGFXeFE4bDEweW5ZaUdCSVZHUmtMMGZvZWFQMVJVQThZUHY2eE4xV284aXFTYVRoTnNJZnZOYXhIV0paR3dsbGRfQXhOMmpzRTBFZTF2TkhMWFFTSFNPOXBTbEpuU0xMcg?oc=5",
       "source_label": "Kotak Neo",
-      "event_type": "order_win",
+      "event_type": "supply_disruption",
       "source_kind": "Sector news",
       "event_tags": [
-        "order_win",
+        "supply_disruption",
         "Sector news"
       ],
       "confidence": "M",
@@ -42,6 +42,21 @@
       "confidence": "M",
       "status": "excluded",
       "exclusion_reason": "aged >120d (379 days old)"
+    },
+    {
+      "date": "2026-12-22",
+      "headline": "Welspun Corp, Other Group Stocks Fall up to 4.5% After the Company Reported Cybersecurity Breach at Subsidiaries",
+      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOdmlrZF9CVkdqemNkT0cxWlUwMmRQVlIyVkVzRnNoeWJfVEdqY3UtSElQRG1DNlA5dEJYa3p0VXJ2bDgtUmFkc3BGc1VtU0t3T0lZZUpaSXhRRUdzR0UwWjlxVldYcjAxSl9kRGhfQ3NXNXhOTUdhWjFLNXliS1VwUUtJTC12SU1sOHBLZGFXeFE4bDEweW5ZaUdCSVZHUmtMMGZvZWFQMVJVQThZUHY2eE4xV284aXFTYVRoTnNJZnZOYXhIV0paR3dsbGRfQXhOMmpzRTBFZTF2TkhMWFFTSFNPOXBTbEpuU0xMcg?oc=5",
+      "source_label": "Kotak Neo",
+      "event_type": "supply_disruption",
+      "source_kind": "Event",
+      "event_tags": [
+        "supply_disruption",
+        "Event"
+      ],
+      "confidence": "L",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “Welspun Corp, Other Group Stocks Fall up to 4.5% After the C”"
     },
     {
       "date": "2026-12-20",
@@ -84,8 +99,7 @@
         "Event"
       ],
       "confidence": "H",
-      "status": "merged",
-      "exclusion_reason": "merged: duplicate phrasing of “Welspun Corp Shares Climb 3% After US Subsidiary Wins ₹2,200”"
+      "status": "counted"
     },
     {
       "date": "2026-12-17",

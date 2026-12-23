@@ -526,6 +526,25 @@
       "seen": "2026-12-21",
       "model": "gemini-3.1-flash-lite"
     },
+    "00b7142b2904baa8": {
+      "v": "4",
+      "headline": "Boeing Wins $6.8 Billion Jet Order From Taiwan’s Eva Air",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Boeing"
+        ],
+        "certainty": "completed",
+        "amount_text": "$6.8 Billion",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "00b745bda4ef15e7": {
       "v": "4",
       "headline": "Rare earth manufacturing ambitions need a new approach to trade deals | Policy Circle",
@@ -2478,6 +2497,23 @@
       "seen": "2026-11-28",
       "model": "gemini-flash-lite-latest"
     },
+    "02fec76c7283b624": {
+      "v": "4",
+      "headline": "Transline Technologies IPO: Beyond CCTV, How Does Its Business Model Compare with Aditya Infotech?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Transline Technologies IPO",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "030415ad8c326932": {
       "v": "3",
       "headline": "Indian Hotels Reports Demand Surpassing Supply, Guidance Signals Strong Second-Half Growth",
@@ -3972,6 +4008,25 @@
       "seen": "2026-12-14",
       "model": "gemini-3.5-flash-lite"
     },
+    "04d85d2c1b34ee7d": {
+      "v": "4",
+      "headline": "Hyundai secures 408 acres in Telangana as ₹8,250 crore automotive R&D project takes shape",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Hyundai"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹8,250 crore",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "04dc20d12fc69435": {
       "v": "3",
       "headline": "'Over 23,000 criminals arrested, Rs 15,233 cr mafia assets seized': UP govt highlights improved law and or",
@@ -4137,6 +4192,31 @@
       },
       "seen": "2026-11-04",
       "model": "gemini-flash-lite-latest"
+    },
+    "050f06f3eb348883": {
+      "v": "4",
+      "headline": "Micron Slips as New Chip Export Bill Clouds Memory Supply Outlook",
+      "reading": {
+        "event_type": "supply_disruption",
+        "parties": [
+          "Micron"
+        ],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "New Chip Export Bill Clouds Memory Supply Outlook",
+        "policy_measure": "ban_or_restriction",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "headwind",
+            "because": "New Chip Export Bill"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "05110fd2b77f4fab": {
       "v": "4",
@@ -5770,6 +5850,23 @@
       },
       "seen": "2026-12-04",
       "model": "gemini-flash-lite-latest"
+    },
+    "0726633a3d41919d": {
+      "v": "4",
+      "headline": "Vijay says Tamil Nadu government will work for everyone",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "072a5cb0e640c1be": {
       "v": "4",
@@ -8759,6 +8856,23 @@
       },
       "seen": "2026-12-14",
       "model": "gemini-3.8-flash"
+    },
+    "0a8c914c236cba22": {
+      "v": "4",
+      "headline": "INDIAN NAVY ASSISTS MAURITIUS NATIONAL COAST GUARD IN ANTI-NARCOTICS OPERATION OFF MAURITIUS",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "INDIAN NAVY ASSISTS MAURITIUS NATIONAL COAST GUARD IN ANTI-NARCOTICS OPERATION",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "0a97840f6bf61227": {
       "v": "4",
@@ -12096,7 +12210,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "0eca191fdc66577a": {
@@ -14553,6 +14667,25 @@
       "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
+    "11c3cf9844012ddd": {
+      "v": "4",
+      "headline": "Media: Intel Plans To Supply AI Chips to Chinese Companies Worth up to $22 Billion",
+      "reading": {
+        "event_type": "supply_disruption",
+        "parties": [
+          "Intel"
+        ],
+        "certainty": "announced",
+        "amount_text": "$22 Billion",
+        "material": true,
+        "gist": "Intel Plans To Supply AI Chips to Chinese Companies Worth up to $22 Billion",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "11c861d2a02c2cfb": {
       "v": "4",
       "headline": "Andhra Pradesh unveils semiconductor policy with up to 80% capital support, plans 5,000-acre chip park in Tirupati",
@@ -15551,6 +15684,23 @@
       "seen": "2026-10-17",
       "model": "gemini-flash-latest"
     },
+    "133ba4dfba77a2f2": {
+      "v": "4",
+      "headline": "Mastercard, Adobe Bullish on Holiday Sales Trends",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "133c63dea06705d1": {
       "v": "3",
       "headline": "\"Drought brought by Congress!!\": KTR slams Telangana govt over water crisis",
@@ -16079,7 +16229,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-20",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "13e62d05a58eaac2": {
@@ -16305,6 +16455,23 @@
       },
       "seen": "2026-11-02",
       "model": "gemini-flash-lite-latest"
+    },
+    "1425a0fea3818e75": {
+      "v": "4",
+      "headline": "EXCLUSIVE: Italy widens VAT crackdown to Spotify, TikTok and Google",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Italy widens VAT crackdown to Spotify, TikTok and Google",
+        "policy_measure": "tax",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "1427472aab0d83d0": {
       "v": "4",
@@ -16894,6 +17061,23 @@
       "seen": "2026-11-12",
       "model": "gemini-flash-lite-latest"
     },
+    "14ceabdbd3a6d081": {
+      "v": "4",
+      "headline": "Bank of Maharashtra shares recover 6% after cyber-attack scare. Can the PSU bank stock extend its 6-year winning streak?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Bank of Maharashtra shares recover 6%",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "14d0f166ff24573d": {
       "v": "4",
       "headline": "Siemens unveils technologies to accelerate the industrial AI revolution at CES 2026",
@@ -17225,6 +17409,23 @@
       },
       "seen": "2026-10-21",
       "model": "gemini-flash-lite-latest"
+    },
+    "15220761ba37105b": {
+      "v": "4",
+      "headline": "Suzlon Energy shares fall 4% to 52-week low, halves from June peak. What’s ahead?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Suzlon Energy shares fall 4% to 52-week low",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "152810eb57586c36": {
       "v": "4",
@@ -17633,6 +17834,23 @@
       },
       "seen": "2026-11-05",
       "model": "gemini-flash-lite-latest"
+    },
+    "15ca3fbbf99310c7": {
+      "v": "4",
+      "headline": "Gold Prices Down 16.8% Since April: Why Banks and NBFCs May Ask Gold Loan Borrowers to Pay More",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Gold Prices Down 16.8% Since April",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "15cdb391861b0b1a": {
       "v": "4",
@@ -18409,6 +18627,25 @@
       "seen": "2026-10-28",
       "model": "gemini-flash-lite-latest"
     },
+    "16b6418b086de386": {
+      "v": "4",
+      "headline": "Bharat Electronics shares in focus as it bags Rs 440 crore defence deal for two Shakti Electronic Warfare",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Bharat Electronics"
+        ],
+        "certainty": "completed",
+        "amount_text": "Rs 440 crore",
+        "material": true,
+        "gist": "bags Rs 440 crore defence deal for two Shakti Electronic Warfare",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "16bc0b0b27116808": {
       "v": "4",
       "headline": "Waymo Taps AMD Chips for Robotaxi Brains in Multiyear Partnership",
@@ -18694,6 +18931,23 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "1712b360a7a7e3fb": {
+      "v": "4",
+      "headline": "No fuel-proof plan for Karnataka’s ethanol levels",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "1713976706599253": {
       "v": "4",
@@ -21200,6 +21454,23 @@
       "seen": "2026-12-08",
       "model": "gemini-flash-lite-latest"
     },
+    "1a415cecf88c88ae": {
+      "v": "4",
+      "headline": "CM Kamal Yojana Beneficiary List: Name Missing? Check the Correction and Appeal Process",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Check the Correction and Appeal Process",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "1a45754d45109112": {
       "v": "4",
       "headline": "Nepal Unveils Vision 2040 to Transform Kathmandu Valley",
@@ -22358,7 +22629,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "1bf7e5a05f4243d1": {
@@ -24122,6 +24393,23 @@
       "seen": "2026-12-13",
       "model": "gemini-3.8-flash"
     },
+    "1dc995a1d501e0e7": {
+      "v": "4",
+      "headline": "Kaynes, Dixon, Avalon: Motilal Oswal’s 6 EMS stock picks with 23-35% upside",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Kaynes, Dixon, Avalon: Motilal Oswal’s 6 EMS stock picks",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "1dcca85da6e88e88": {
       "v": "4",
       "headline": "Aerospace Supply Chain Strain Persists, Making Contract Terms and Procurement Strategy Critical",
@@ -24157,6 +24445,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-15",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "1dce94172c415f2a": {
+      "v": "4",
+      "headline": "Chile Mines Boost Production Amid AI Copper Shortage",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Chile Mines Boost Production",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "1dd3a52fbec03357": {
@@ -25058,6 +25363,23 @@
       },
       "seen": "2026-11-11",
       "model": "gemini-flash-lite-latest"
+    },
+    "1f0c08a17be82261": {
+      "v": "4",
+      "headline": "Women voters outnumber men in 101 of 119 Telangana constituencies",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "1f0e52b97a2fb7ee": {
       "v": "3",
@@ -26108,6 +26430,23 @@
       },
       "seen": "2026-10-01",
       "model": "gemini-flash-lite-latest"
+    },
+    "2075b54b701405e8": {
+      "v": "4",
+      "headline": "BHARTIARTL Share Price Today - Bharti Airtel on NSE/BSE",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Bharti Airtel on NSE/BSE",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "2078fd826d23a794": {
       "v": "4",
@@ -27899,6 +28238,23 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "22b38f285a23a72c": {
+      "v": "4",
+      "headline": "What Is Network Security? Types, Threats, and Tools",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "What Is Network Security?",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "22b804f480232368": {
       "v": "4",
       "headline": "US equipment maker Heller Industries to export reflow ovens from India, make chip packaging gear",
@@ -28721,6 +29077,25 @@
       "seen": "2026-12-03",
       "model": "gemini-flash-lite-latest"
     },
+    "2374ba4431a19c3a": {
+      "v": "4",
+      "headline": "Fujiyama Power Systems Limited has informed the Exchange about Commissioning of 0.5 GWh Tubular Battery Manufacturing Facility at its Hathras Plant, Uttar Pradesh",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Fujiyama Power Systems Limited"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Commissioning of 0.5 GWh Tubular Battery Manufacturing Facility",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "237f634329715ee9": {
       "v": "4",
       "headline": "OnePlus 15 Available for Under Rs 81,000 on Amazon: Check the Deal",
@@ -28947,6 +29322,29 @@
       },
       "seen": "2026-12-04",
       "model": "gemini-flash-lite-latest"
+    },
+    "23c2ff911b195f12": {
+      "v": "4",
+      "headline": "Telangana may extend 100% EV tax exemption, says Ponnam Prabhakar",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Telangana may extend 100% EV tax exemption",
+        "policy_measure": "tax",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "auto_ev_components",
+            "direction": "tailwind",
+            "because": "EV tax exemption"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "23c572bcb7dd5abe": {
       "v": "4",
@@ -29989,6 +30387,25 @@
       "seen": "2026-11-30",
       "model": "gemini-flash-lite-latest"
     },
+    "24fa628efe7bb749": {
+      "v": "4",
+      "headline": "Adani Ports docks into distressed assets to chart expansion course",
+      "reading": {
+        "event_type": "acquisition",
+        "parties": [
+          "Adani Ports"
+        ],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Adani Ports docks into distressed assets",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "24fcb059480cee23": {
       "v": "3",
       "headline": "Naveen Patnaik Questions Odisha BJP Over Andhra Pradesh Polls in Disputed Kotia Villages",
@@ -30501,6 +30918,25 @@
       },
       "seen": "2026-11-05",
       "model": "gemini-3.1-flash-lite"
+    },
+    "25ad30a9f5f85e5a": {
+      "v": "4",
+      "headline": "POWERGRID opens US$ 47.6 million public-sector data center in Haryana",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "POWERGRID"
+        ],
+        "certainty": "completed",
+        "amount_text": "US$ 47.6 million",
+        "material": true,
+        "gist": "POWERGRID opens US$ 47.6 million public-sector data center",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "25b32e9054bacd4f": {
       "v": "4",
@@ -31459,6 +31895,23 @@
       "seen": "2026-10-31",
       "model": "gemini-flash-lite-latest"
     },
+    "26c14a57338e42f3": {
+      "v": "4",
+      "headline": "Rajasthan Hikes Pay for Probationary Co-op Bank Staff",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "26c1c9b639ac9df2": {
       "v": "4",
       "headline": "ITC Limited (NSE:ITC) Subsidiary ITC Infotech Acquires 11% Stake Under Share Purchase Agreement",
@@ -31580,6 +32033,23 @@
       },
       "seen": "2026-12-05",
       "model": "gemini-3.8-flash"
+    },
+    "26ea19463aa0a314": {
+      "v": "4",
+      "headline": "BYD India Sales Surge 227% in November 2026; Atto 3 and Sealion 7 Drive Growth",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "BYD India Sales Surge 227% in November 2026",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "26edc2c0d227c502": {
       "v": "4",
@@ -33760,6 +34230,23 @@
       "seen": "2026-11-14",
       "model": "gemini-flash-lite-latest"
     },
+    "2953a92c02e52d70": {
+      "v": "4",
+      "headline": "Blinkit Closes In On DMart As Quick Commerce Challenges Traditional Retail",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "2970ea90ecb72cb7": {
       "v": "4",
       "headline": "Maharashtra Issues Strict Rules for Spas, Bans Locks on Therapy Rooms",
@@ -34525,6 +35012,23 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "2a458a9b7dd90e50": {
+      "v": "4",
+      "headline": "Bharat Cluster Ventures Invites Global Manufacturers to Join MAHA-GFC, Shaping India’s Next Manufacturing Revolution",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "2a4d95207252b989": {
       "v": "4",
       "headline": "AMD Acquires Robotec.ai to Advance Physical AI and Robotics Simulation",
@@ -34629,6 +35133,29 @@
       },
       "seen": "2026-11-03",
       "model": "gemini-flash-lite-latest"
+    },
+    "2a6a397b4f40bdd2": {
+      "v": "4",
+      "headline": "SEBI clears automatic approval route for stock exchanges, depositories to undertake related activities",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "SEBI clears automatic approval route for stock exchanges, depositories",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "capital_markets_insurance",
+            "direction": "tailwind",
+            "because": "stock exchanges, depositories to undertake related activities"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "2a6cd51dd5f912be": {
       "v": "4",
@@ -37892,6 +38419,23 @@
       "seen": "2026-11-02",
       "model": "gemini-flash-lite-latest"
     },
+    "2e9ee40815718c6d": {
+      "v": "4",
+      "headline": "Stocks to Watch Today Dec 23: Maruti, L&T, VAML, Jio Financial",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "2e9f26cf174fa121": {
       "v": "4",
       "headline": "CoreWeave closes $4.3B investment-grade financing facility",
@@ -38816,6 +39360,23 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "2f98386e9069e7c6": {
+      "v": "4",
+      "headline": "YSRCP moves adjournment motion on Andhra Pradesh outsourcing plan",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "2f98c9fae9a83826": {
       "v": "4",
       "headline": "Rajasthan government tightens noose around IAS Shikhar Agarwal, files FIR against him and Ananta Resorts owners",
@@ -39059,6 +39620,25 @@
       "seen": "2026-11-02",
       "model": "gemini-flash-lite-latest"
     },
+    "2fdf542e06e54fc9": {
+      "v": "4",
+      "headline": "Welspun Corp, Other Group Stocks Fall up to 4.5% After the Company Reported Cybersecurity Breach at Subsidiaries",
+      "reading": {
+        "event_type": "supply_disruption",
+        "parties": [
+          "Welspun Corp"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Welspun Corp, Other Group Stocks Fall up to 4.5% After the Company Reported Cybersecurity Breach",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "2fe12ca56d5cc05b": {
       "v": "4",
       "headline": "NTPC signs MoU with NHPC, PTC and TCS",
@@ -39080,6 +39660,29 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "2fea3b4e830e4f7b": {
+      "v": "4",
+      "headline": "Gujarat CM Launches Viksit Gujarat Semiconductor Policy 2.0, Photo Gallery",
+      "reading": {
+        "event_type": "product_launch",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Gujarat CM Launches Viksit Gujarat Semiconductor Policy 2.0",
+        "policy_measure": "incentive_scheme",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "tailwind",
+            "because": "Semiconductor Policy 2.0"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "2fec93c9e61c954e": {
       "v": "4",
@@ -40223,6 +40826,23 @@
       },
       "seen": "2026-12-13",
       "model": "gemini-3.8-flash"
+    },
+    "31460abd0b7de98d": {
+      "v": "4",
+      "headline": "Karnataka yet to hand over land for Dharwad-Belagavi railway line, says Vaishnaw",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Karnataka yet to hand over land for Dharwad-Belagavi railway line",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "31463e7c27fc8aae": {
       "v": "4",
@@ -41852,6 +42472,23 @@
       "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
+    "332d928ca6dce2f2": {
+      "v": "4",
+      "headline": "Empowering Tribal India",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "3332ced9e55f2d7a": {
       "v": "4",
       "headline": "HFCL raises FY27 growth target to 40%, outlines ₹640 crore capex",
@@ -42925,6 +43562,29 @@
       },
       "seen": "2026-11-19",
       "model": "gemini-flash-lite-latest"
+    },
+    "34510fbb197d9716": {
+      "v": "4",
+      "headline": "Gujarat Unveils Semiconductor Policy 2.0 to Strengthen India's Chip Manufacturing Ambitions.",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Gujarat Unveils Semiconductor Policy 2.0",
+        "policy_measure": "incentive_scheme",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "tailwind",
+            "because": "Semiconductor Policy 2.0"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "3451cda9f5b1ab37": {
       "v": "4",
@@ -45134,6 +45794,25 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "36f4bb70b971bb26": {
+      "v": "4",
+      "headline": "Horizon Industrial Parks appoints Deepak Divecha as technology head",
+      "reading": {
+        "event_type": "management_change",
+        "parties": [
+          "Horizon Industrial Parks"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "36f8ff3e130c1ff5": {
       "v": "4",
       "headline": "HC questions minister’s role in restricting fresh auto permits, seeks e-rickshaw policy",
@@ -45202,6 +45881,25 @@
         "sector_effects": []
       },
       "seen": "2026-12-18",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "3705caa5737aaf92": {
+      "v": "4",
+      "headline": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+      "reading": {
+        "event_type": "acquisition",
+        "parties": [
+          "Intel"
+        ],
+        "certainty": "announced",
+        "amount_text": "$22 Billion",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "371b64db556ee1d4": {
@@ -45778,6 +46476,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-14",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "37dcf2a0079c5e2e": {
+      "v": "4",
+      "headline": "Erste Group upgrades Broadcom stock rating on AI revenue surge By Investing.com",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Erste Group upgrades Broadcom stock rating",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "37ddfefeda5b96d1": {
@@ -49703,6 +50418,29 @@
       "seen": "2026-10-28",
       "model": "gemini-flash-lite-latest"
     },
+    "3c84d3fe4d64fb76": {
+      "v": "4",
+      "headline": "UP government approves free land transfer for Lucknow Metro’s proposed East-West corridor",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "UP government approves free land transfer for Lucknow Metro",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "railways_metro_infra",
+            "direction": "tailwind",
+            "because": "Lucknow Metro’s proposed East-West corridor"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "3c88b27b76a524ac": {
       "v": "3",
       "headline": "Supreme Court orders probe into illegal factories along Rajasthan rivers",
@@ -49773,7 +50511,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "3c9d372f154c323f": {
@@ -51593,7 +52331,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-16",
+      "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
     "3e418ced1b7869fe": {
@@ -52336,6 +53074,23 @@
       "seen": "2026-11-11",
       "model": "gemini-flash-lite-latest"
     },
+    "3f06995563542d63": {
+      "v": "4",
+      "headline": "Gujarat Makes AI Foundation Course Mandatory For All First-Year College Students",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "regulation",
+        "policy_status": "approved",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "3f0e3e06aed9f1e2": {
       "v": "4",
       "headline": "Why Adani Power shares fell 9% in intraday today; buy or avoid? Stock up 33% in 1 year; know reason behind jump & slump",
@@ -52530,6 +53285,23 @@
       },
       "seen": "2026-12-01",
       "model": "gemini-flash-lite-latest"
+    },
+    "3f40853a7c1071b9": {
+      "v": "4",
+      "headline": "Mphasis promoter pledges full stake for USD 550 million refinancing",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "3f416426c18febde": {
       "v": "4",
@@ -53008,6 +53780,23 @@
       },
       "seen": "2026-11-07",
       "model": "gemini-3.1-flash-lite"
+    },
+    "3fab068807a7c9a2": {
+      "v": "4",
+      "headline": "DIGITIMES Insight: Taiwanese IPC makers' 2026 revenue to surge 33.9% as raw material price hikes widen gross-margin gap",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Taiwanese IPC makers' 2026 revenue to surge 33.9%",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "3fb4858a3d56fd30": {
       "v": "4",
@@ -53514,6 +54303,39 @@
       },
       "seen": "2026-11-25",
       "model": "gemini-3.6-flash"
+    },
+    "405fbd41c21635ca": {
+      "v": "4",
+      "headline": "Odisha clears ₹84,614 crore projects in power, metals, technology and textiles",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "power_grid_transmission",
+            "direction": "tailwind",
+            "because": "projects in power"
+          },
+          {
+            "sector": "specialty_steel_metals",
+            "direction": "tailwind",
+            "because": "metals"
+          },
+          {
+            "sector": "textiles_apparel",
+            "direction": "tailwind",
+            "because": "textiles"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "406694b7c44bf0ef": {
       "v": "4",
@@ -55116,6 +55938,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-16",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "423a8deacf27cdee": {
+      "v": "4",
+      "headline": "MeitY’s year in review: India’s electronics production reaches ₹13.11 lakh crore in FY26, supports 25 ..",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "India’s electronics production reaches ₹13.11 lakh crore in FY26",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "42427650a879c1bf": {
@@ -57469,6 +58308,25 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "4506bb8b43b7a28f": {
+      "v": "4",
+      "headline": "Lemon Tree Hotels Ltd signs Keys Lite by Lemon Tree Hotels, Sangli in Maharashtra | EquityBulls",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "Lemon Tree Hotels Ltd"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Lemon Tree Hotels Ltd signs Keys Lite by Lemon Tree Hotels, Sangli in Maharashtra",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "450c9c344479d087": {
       "v": "3",
       "headline": "Samsung Electro-Mechanics gets $2.8 billion chip investment from Tesla, Nvidia, report says",
@@ -57775,6 +58633,23 @@
       },
       "seen": "2026-10-13",
       "model": "gemini-flash-lite-latest"
+    },
+    "4576fa0a92c13775": {
+      "v": "4",
+      "headline": "EXPLAINED | Nvidia invested $5 billion in Intel. Can Intel now win over Nvidia’s AI chip customers in China?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Nvidia invested $5 billion in Intel",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "4577bdc0f4d39ec5": {
       "v": "4",
@@ -60338,6 +61213,23 @@
       },
       "seen": "2026-11-09",
       "model": "gemini-flash-lite-latest"
+    },
+    "48a34c99612dbf75": {
+      "v": "4",
+      "headline": "Karnataka rejects ESIC takeover proposal for Mangaluru Hospital, MP expresses concern",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Karnataka rejects ESIC takeover proposal for Mangaluru Hospital",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "48a42e34eba5b653": {
       "v": "4",
@@ -64717,6 +65609,23 @@
       "seen": "2026-10-07",
       "model": "gemini-flash-lite-latest"
     },
+    "4da05d7c190b3dd5": {
+      "v": "4",
+      "headline": "Mosque razed in two days: Kutch collector tenders unconditional apology to Gujarat HC, officer stripped of charge",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Mosque razed in two days: Kutch collector tenders unconditional apology",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "4dbc010faa2842ef": {
       "v": "4",
       "headline": "India's data protection spending reactive as AI raises storage demand",
@@ -66035,6 +66944,23 @@
       "seen": "2026-10-24",
       "model": "gemini-flash-lite-latest"
     },
+    "4f2f147152845957": {
+      "v": "4",
+      "headline": "CM Kamal Yojana 2nd Instalment Date 2027: When Will Women Get the Next ₹10,000?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "When Will Women Get the Next ₹10,000?",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "4f32016ba317682c": {
       "v": "4",
       "headline": "Uttar Pradesh Plans to Buy 676 INSAS Rifles for Prison Security",
@@ -66862,6 +67788,23 @@
       },
       "seen": "2026-12-05",
       "model": "gemini-3.8-flash"
+    },
+    "507660ed14be6014": {
+      "v": "4",
+      "headline": "Mukhyamantri Rozgar Utsav in Udaipur on Dec 25",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "5076d35f5f11c17c": {
       "v": "3",
@@ -68961,6 +69904,23 @@
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
+    "52e284f0b68d6359": {
+      "v": "4",
+      "headline": "Chips to AI, India advances digital transformation, tech self-reliance in 2026",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "India advances digital transformation, tech self-reliance in 2026",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "52e9b4d3a088bd24": {
       "v": "4",
       "headline": "BHEL appoints Chittimouj Gowri Shankar as Head of Visakhapatnam plant",
@@ -70435,6 +71395,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-21",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "54c7c122e2b5daf0": {
+      "v": "4",
+      "headline": "India Moves Towards Green Ammonia Production with USD 3.6 Billion ACME Project",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "USD 3.6 Billion",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "54ca0681780b5dce": {
@@ -75199,6 +76176,23 @@
         ]
       },
       "seen": "2026-12-18",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "59de55f1744813a9": {
+      "v": "4",
+      "headline": "India gold price December 23: MCX gold rate in ₹1.23 lakh to ₹1.27 lakh range; should you buy as rupee tumbles?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "59ea1871ff7ff499": {
@@ -80634,6 +81628,23 @@
       "seen": "2026-12-15",
       "model": "gemini-3.1-flash-lite"
     },
+    "60f99df0d8feae82": {
+      "v": "4",
+      "headline": "Pollution knows no borders: Telangana bears South India’s highest cross-border burden",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "60f9eadebad43d96": {
       "v": "3",
       "headline": "Palghar drought relief: Three talukas declared drought-hit, farmers to get loan and revenue concessions",
@@ -81187,6 +82198,23 @@
       "seen": "2026-12-12",
       "model": "gemini-flash-latest"
     },
+    "6179c923c0a35387": {
+      "v": "4",
+      "headline": "39 sarpanches, including 35 Gen Z representatives, join CJP in Rajasthan's Udaipur",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "617ae6d87a69d5c9": {
       "v": "3",
       "headline": "Odisha government approves building silicon carbide semiconductor plant worth Rs 34.06 billion near Bhubaneswar",
@@ -81548,6 +82576,23 @@
       },
       "seen": "2026-10-24",
       "model": "gemini-flash-lite-latest"
+    },
+    "621739a66cdb2bc3": {
+      "v": "4",
+      "headline": "Rajasthan CM Bhajan Lal Sharma meets Nitin Gadkari to push road project approvals",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "6219d9104a2b00eb": {
       "v": "4",
@@ -82236,6 +83281,23 @@
       "seen": "2026-10-15",
       "model": "gemini-flash-lite-latest"
     },
+    "62c9cfab867bd4b1": {
+      "v": "4",
+      "headline": "Laurus Labs Share Price - Live NSE: LAURUSLABS Stock Price & Chart",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Laurus Labs Share Price",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "62d527c9f4606145": {
       "v": "4",
       "headline": "Odisha govt removes caps on OCS examination attempts",
@@ -82840,6 +83902,23 @@
       },
       "seen": "2026-10-24",
       "model": "gemini-flash-latest"
+    },
+    "638b1194eafa376b": {
+      "v": "4",
+      "headline": "FMCG sector eyes consumption recovery in 2027 as rural demand improves",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "FMCG sector eyes consumption recovery in 2027",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "63978ad86200a162": {
       "v": "3",
@@ -83453,7 +84532,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
     "645699823a58564f": {
@@ -85295,6 +86374,23 @@
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
+    "669ca57d2937bdf4": {
+      "v": "4",
+      "headline": "Jhunjhunwala-backed Akasa Air eyes new jet order within two years, IPO by summer 2030",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Akasa Air eyes new jet order within two years",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "66a146eb96d8c110": {
       "v": "4",
       "headline": "5th India-Tanzania Joint Defence Cooperation Committee Meeting Concludes in Jaipur",
@@ -85642,6 +86738,34 @@
         "sector_effects": []
       },
       "seen": "2026-12-20",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "670912c2a68c1061": {
+      "v": "4",
+      "headline": "Odisha Clears Rs 13,898 Cr in Aluminium, Semiconductor and Alternative Fuel Projects",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "Rs 13,898 Cr",
+        "material": true,
+        "gist": "",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "tailwind",
+            "because": "Semiconductor"
+          },
+          {
+            "sector": "specialty_steel_metals",
+            "direction": "tailwind",
+            "because": "Aluminium"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "670cd9613bec16e6": {
@@ -86679,6 +87803,23 @@
       },
       "seen": "2026-12-03",
       "model": "gemini-flash-lite-latest"
+    },
+    "681bc23232de4ca9": {
+      "v": "4",
+      "headline": "Central Pollution Control Board guidelines cite 4 million boilers",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "682734b898b7dd03": {
       "v": "4",
@@ -89920,6 +91061,25 @@
       "seen": "2026-10-27",
       "model": "gemini-flash-lite-latest"
     },
+    "6c312da5011c4af6": {
+      "v": "4",
+      "headline": "Ion Exchange shares gain 5% after securing ₹199 crore order from Adani Power",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Ion Exchange"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹199 crore",
+        "material": true,
+        "gist": "securing ₹199 crore order from Adani Power",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "6c336070b9f2b150": {
       "v": "4",
       "headline": "Kaynes Technology shares gain 3% after Q1 fall; analysts flag elevated working capital days",
@@ -92472,7 +93632,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "6ef70b189198ce5c": {
@@ -94474,6 +95634,23 @@
       "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
+    "713305f27e1d9cc5": {
+      "v": "4",
+      "headline": "Tencent, Alibaba gain on reports of potential $22 bln Intel AI chip deal",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "reported",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "71333ddb17f7ec83": {
       "v": "4",
       "headline": "Top stocks to buy: Stock recommendations for April 13, 2026 week",
@@ -94996,6 +96173,29 @@
       "seen": "2026-10-06",
       "model": "gemini-flash-lite-latest"
     },
+    "71cb796bbe73a62f": {
+      "v": "4",
+      "headline": "SEBI Board to Weigh ₹1 Lakh SME IPO Limit and FPI Relief",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "regulation",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "capital_markets_insurance",
+            "direction": "tailwind",
+            "because": "SME IPO Limit and FPI Relief"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "71cf4ba97093692e": {
       "v": "4",
       "headline": "Cloud Ecosystem in India",
@@ -95381,7 +96581,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "725e705c368dc81f": {
@@ -95542,6 +96742,23 @@
         "amount_text": "",
         "material": false,
         "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "72989e91dea21a66": {
+      "v": "4",
+      "headline": "Weekly Recap: CoreWeave revenue rose 168% and announces $3 billion offering",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "CoreWeave revenue rose 168% and announces $3 billion offering",
         "policy_measure": "none",
         "policy_status": null,
         "sector_effects": []
@@ -98013,6 +99230,23 @@
       "seen": "2026-11-20",
       "model": "gemini-flash-lite-latest"
     },
+    "753663db887987ac": {
+      "v": "4",
+      "headline": "The Data-Driven City: How AI, GIS and Digital Twins Can Transform Urban Governance",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "754496aa705a9c3f": {
       "v": "4",
       "headline": "Monitoring Agency Report for the Quarter ended 30 September 2026",
@@ -100187,6 +101421,23 @@
       "seen": "2026-11-02",
       "model": "gemini-flash-lite-latest"
     },
+    "77ea8739ab085078": {
+      "v": "4",
+      "headline": "GIFT City emerges as a strong new destination in India’s GCC landscape; top 10 centres employ around 12,000 professionals",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "77eb7388a3406df4": {
       "v": "4",
       "headline": "CoreWeave secures USD 4.3 bln investment-grade financing facility",
@@ -100202,6 +101453,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-18",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "77ecbea60fc9d432": {
+      "v": "4",
+      "headline": "No BC, MBC quota for Christian converts in TN government jobs: Madras HC",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "No BC, MBC quota for Christian converts in TN government jobs",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "77ef00639f798d5a": {
@@ -100298,6 +101566,29 @@
         "sector_effects": []
       },
       "seen": "2026-12-15",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "78101a835a9c8772": {
+      "v": "4",
+      "headline": "UP CM Awas Yojana: 4.88 Lakh Families Get Permanent Homes; Tribal Communities, Acid Attack Survivors Included",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "4.88 Lakh Families Get Permanent Homes",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "real_estate",
+            "direction": "tailwind",
+            "because": "Permanent Homes"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "781d0a926d1e3b08": {
@@ -101927,6 +103218,25 @@
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
+    "7a4b28b1305c1b86": {
+      "v": "4",
+      "headline": "Fujiyama Power Systems Limited has informed the Exchange regarding a press release dated December 23, 2026, titled \"Fujiyama Commissions 0.5 GWh Tubular Battery Manufacturing Facility at Hathras, Utta",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Fujiyama Power Systems Limited"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Fujiyama Commissions 0.5 GWh Tubular Battery Manufacturing Facility",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "7a5d130c4fe39c62": {
       "v": "4",
       "headline": "Rising soda ash imports threaten India's clean energy manufacturing: Report",
@@ -103379,6 +104689,23 @@
       },
       "seen": "2026-10-03",
       "model": "gemini-flash-lite-latest"
+    },
+    "7c1ef66469544fdc": {
+      "v": "4",
+      "headline": "From Ladakh to the Oscars: WAVES Bazaar Connects Indian Filmmaking Talent to the Global Stage",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "WAVES Bazaar Connects Indian Filmmaking Talent to the Global Stage",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "7c2196a9318373e3": {
       "v": "4",
@@ -105209,6 +106536,23 @@
       "seen": "2026-10-29",
       "model": "gemini-flash-lite-latest"
     },
+    "7e51d3dc67f2ecee": {
+      "v": "4",
+      "headline": "Rajasthan High Court Rejects IAS Shikhar Agarwal's Petitions in ACB Case; Refuses Protection from Punitive Action",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "7e5452ba515ef48a": {
       "v": "3",
       "headline": "Madras High Court takes up suo motu PIL for removal of caste appellations from names of streets, roads, and localities in Tamil Nadu",
@@ -105406,6 +106750,25 @@
       },
       "seen": "2026-11-07",
       "model": "gemini-flash-lite-latest"
+    },
+    "7e9a33dfd9bcc859": {
+      "v": "4",
+      "headline": "Bharat Electronics Secures ₹440 Crore Defence Contract to Supply Two Shakti Electronic Warfare Systems to Indian Navy",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "Bharat Electronics"
+        ],
+        "certainty": "completed",
+        "amount_text": "₹440 Crore",
+        "material": true,
+        "gist": "Secures ₹440 Crore Defence Contract to Supply Two Shakti Electronic Warfare Systems",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "7e9b8f6c8ea792a7": {
       "v": "4",
@@ -108113,6 +109476,23 @@
       },
       "seen": "2026-10-24",
       "model": "gemini-flash-lite-latest"
+    },
+    "81a6e196a1656b1c": {
+      "v": "4",
+      "headline": "Tech Mahindra Global India Book Prize Unveils its Inaugural Shortlist",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "81abd42944467f92": {
       "v": "4",
@@ -111905,6 +113285,23 @@
       "seen": "2026-12-22",
       "model": "gemini-3.5-flash-lite"
     },
+    "8600a4e6bebe668b": {
+      "v": "4",
+      "headline": "Weekly Recap: Broadcom raises AI revenue outlook and faces patent infringement suit",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Broadcom raises AI revenue outlook and faces patent infringement suit",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "8608c0bde70feb50": {
       "v": "4",
       "headline": "BPCL launches next-generation diesel for Indian Army in India",
@@ -112092,7 +113489,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "864b522dce5beeee": {
@@ -113210,6 +114607,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-19",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "877967917c5c554b": {
+      "v": "4",
+      "headline": "AI is hungry for power: Can India's power and electrical equipment stocks deliver big returns in 2027?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "AI is hungry for power",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "877bdbe3f82ca1ed": {
@@ -115643,7 +117057,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "8a964b08091f5c5a": {
@@ -116095,7 +117509,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-05",
+      "seen": "2026-12-23",
       "model": "gemini-3.8-flash"
     },
     "8b29cda00799706d": {
@@ -117276,6 +118690,29 @@
       "seen": "2026-10-16",
       "model": "gemini-flash-latest"
     },
+    "8c51b79fa69a7a78": {
+      "v": "4",
+      "headline": "Textile stocks to gain from trade deals; ICICI Securities picks Gokaldas Exports, KPR Mill",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Textile stocks to gain from trade deals",
+        "policy_measure": "trade_agreement",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "textiles_apparel",
+            "direction": "tailwind",
+            "because": "Textile stocks to gain from trade deals"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "8c5577a54c7909b5": {
       "v": "3",
       "headline": "Telangana govt to review price of RTC-Metro common pass",
@@ -117553,6 +118990,29 @@
       },
       "seen": "2026-10-19",
       "model": "gemini-3.8-flash"
+    },
+    "8c971ccc27988e4c": {
+      "v": "4",
+      "headline": "Odisha government approves 37 investment proposals worth Rs 84,614.05 crore",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "specialty_steel_metals",
+            "direction": "tailwind",
+            "because": "investment proposals worth Rs 84,614.05 crore"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "8ca0684ee2bfdee1": {
       "v": "4",
@@ -118192,6 +119652,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-17",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "8d5c8c8d0ef29cd2": {
+      "v": "4",
+      "headline": "Karnataka Plans 3 New Elephant Reserves & More Railway Barricades To Keep Villages Safer",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "Karnataka Plans 3 New Elephant Reserves",
+        "policy_measure": "other",
+        "policy_status": "proposed",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "8d5e96561019096b": {
@@ -119239,6 +120716,23 @@
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
+    "8e7a189121e32fe8": {
+      "v": "4",
+      "headline": "Gujarat: Ex- Officer Sentenced to 7 Years in Jail in 1Cr Government Land Scam",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Ex- Officer Sentenced to 7 Years in Jail",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "8e87d9a8623c6e5b": {
       "v": "4",
       "headline": "VIMARSH 2026: Rajnath Singh unveils initiatives to empower MSMEs, start-ups in defence sector",
@@ -119572,6 +121066,29 @@
       },
       "seen": "2026-10-14",
       "model": "gemini-flash-lite-latest"
+    },
+    "8f03fb8b62ba30cc": {
+      "v": "4",
+      "headline": "Odisha ends 2026 on a high, clears Rs 84,614 crore plans",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "specialty_steel_metals",
+            "direction": "tailwind",
+            "because": "clears Rs 84,614 crore plans"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "8f09e1eabb00a1a8": {
       "v": "3",
@@ -120739,6 +122256,23 @@
         "amount_text": "",
         "material": true,
         "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "909a39bd2aa80891": {
+      "v": "4",
+      "headline": "HDFC Bank Q3 results date 2026: Check earnings schedule, share price history, dividend news, more; up 17% in 3 months",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "HDFC Bank Q3 results date 2026",
         "policy_measure": "none",
         "policy_status": null,
         "sector_effects": []
@@ -123391,6 +124925,23 @@
       "seen": "2026-10-16",
       "model": "gemini-flash-lite-latest"
     },
+    "9378c8d2b72d409c": {
+      "v": "4",
+      "headline": "Tamil Nadu declares 24 districts drought-hit, allocates Rs 1,000 crore for relief",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Tamil Nadu declares 24 districts drought-hit",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "937bee0e4c48cddc": {
       "v": "3",
       "headline": "Sādhana Shrinkhla 2026: An Initiative towards Transformation of Training Institutes Across the Regions",
@@ -123552,6 +125103,23 @@
       },
       "seen": "2026-10-30",
       "model": "gemini-flash-lite-latest"
+    },
+    "93a141c7d06042d4": {
+      "v": "4",
+      "headline": "Year End Review of Ministry of Housing and Urban Affairs 2026",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "93a6a87564475180": {
       "v": "4",
@@ -124092,7 +125660,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "9442583e923ab8df": {
@@ -124340,6 +125908,23 @@
       },
       "seen": "2026-11-09",
       "model": "gemini-flash-lite-latest"
+    },
+    "947d6e46b845bd26": {
+      "v": "4",
+      "headline": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis, Coforge And Persistent",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "IT Stocks Face A Tough Q3",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "947f620555484267": {
       "v": "3",
@@ -125417,6 +127002,23 @@
       },
       "seen": "2026-11-18",
       "model": "gemini-flash-lite-latest"
+    },
+    "95c2b7dcb96534ad": {
+      "v": "4",
+      "headline": "Union Minister Shri Manohar Lal hosts beneficiaries of household electrification schemes at ‘Urja Se Utkarsh Tak’ Utsav",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "95c48b8301ceaeef": {
       "v": "4",
@@ -127482,6 +129084,46 @@
       "seen": "2026-10-23",
       "model": "gemini-flash-lite-latest"
     },
+    "98a0fee425c516b9": {
+      "v": "4",
+      "headline": "Japan's Toray, AEMC form JV for semiconductor materials in Taiwan",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "Toray",
+          "AEMC"
+        ],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Toray, AEMC form JV for semiconductor materials in Taiwan",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "98a2be3655dc174e": {
+      "v": "4",
+      "headline": "Amazon Strikes AI Shopping Deal With Instinct. What It Means For Meta's Muse.",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "Amazon",
+          "Instinct"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Amazon Strikes AI Shopping Deal With Instinct",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "98b6b4d4785dfc22": {
       "v": "4",
       "headline": "Adani Power, HAL, Vedanta among 10 best all-round wealth creators in 5 years, up to 99% CAGR",
@@ -129122,6 +130764,29 @@
       "seen": "2026-12-08",
       "model": "gemini-flash-lite-latest"
     },
+    "9a7a453ff31d49a3": {
+      "v": "4",
+      "headline": "TRAI ends ceiling tariffs for leased circuits: What it means for India’s digital infrastructure",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "TRAI ends ceiling tariffs for leased circuits",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "telecom_spacetech",
+            "direction": "tailwind",
+            "because": "leased circuits"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "9a7cdfed3189ecf7": {
       "v": "4",
       "headline": "Adobe, Google expand AI partnership across creative tools",
@@ -130576,6 +132241,23 @@
       "seen": "2026-11-05",
       "model": "gemini-3.1-flash-lite"
     },
+    "9bee56979e373a07": {
+      "v": "4",
+      "headline": "NEW CRIMINAL LAWS",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "9bf0ce9195b0e5fd": {
       "v": "4",
       "headline": "Marvell Technology: The Deal With Lumentum Is Game-Changing; Earnings Preview (Rating Upgrade)",
@@ -131099,6 +132781,23 @@
       },
       "seen": "2026-11-30",
       "model": "gemini-flash-lite-latest"
+    },
+    "9c8b7dc8b5549e22": {
+      "v": "4",
+      "headline": "Gujarat Deputy CM Harsh Sanghavi reviews preparations for Vibrant Gujarat Global Summit",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "9c8eb0bdea7c6532": {
       "v": "4",
@@ -132088,6 +133787,23 @@
       },
       "seen": "2026-10-12",
       "model": "gemini-flash-lite-latest"
+    },
+    "9ddca08c4e6dd33a": {
+      "v": "4",
+      "headline": "Stock market holidays 2027 India full list: Check NSE, BSE calendar for trading and non-trading days - Download PDF",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "9df3d71fe8c0115f": {
       "v": "4",
@@ -133726,6 +135442,23 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "9faf76bf0bb2dcc0": {
+      "v": "4",
+      "headline": "Gujarat to appoint 3,000 new notaries with online applications",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "Gujarat to appoint 3,000 new notaries",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "9fbb7691ea21e291": {
       "v": "4",
@@ -137622,6 +139355,29 @@
       "seen": "2026-10-13",
       "model": "gemini-flash-lite-latest"
     },
+    "a485c2ab28f1b8d1": {
+      "v": "4",
+      "headline": "Maharashtra introduces policy to facilitate iconic buildings, allows additional FSI",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Maharashtra introduces policy to facilitate iconic buildings",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "real_estate",
+            "direction": "tailwind",
+            "because": "policy to facilitate iconic buildings, allows additional FSI"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "a489b8a0e3806fb3": {
       "v": "4",
       "headline": "Tukaram Mundhe withdraws petition after dragging Centre to the court",
@@ -137731,6 +139487,25 @@
       },
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
+    },
+    "a4bba36898e585fa": {
+      "v": "4",
+      "headline": "Thomas Cook India strengthens Tamil Nadu footprint Opens outlet in Perambur, Chennai | EquityBulls",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Thomas Cook India"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Thomas Cook India strengthens Tamil Nadu footprint Opens outlet in Perambur, Chennai",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "a4c08674b4014221": {
       "v": "4",
@@ -138088,6 +139863,23 @@
       "seen": "2026-10-30",
       "model": "gemini-flash-lite-latest"
     },
+    "a53f1b0610d2261b": {
+      "v": "4",
+      "headline": "CM Shri Bhupendra Patel Launches Gujarat Global Capability Centre (GCC) Policy 2.0 and Gujarat Fintech Policy",
+      "reading": {
+        "event_type": "product_launch",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "CM Shri Bhupendra Patel Launches Gujarat Global Capability Centre (GCC) Policy 2.0",
+        "policy_measure": "incentive_scheme",
+        "policy_status": "approved",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "a5475b369f75b2d8": {
       "v": "4",
       "headline": "Nvidia-China Controversy: AI Chips and US Security",
@@ -138336,6 +140128,23 @@
       },
       "seen": "2026-11-05",
       "model": "gemini-3.1-flash-lite"
+    },
+    "a5733617d9ae6f23": {
+      "v": "4",
+      "headline": "India bonds boxed in; oil spike adds to caution",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "a57fe49f8895318b": {
       "v": "4",
@@ -139056,6 +140865,23 @@
       },
       "seen": "2026-11-16",
       "model": "gemini-flash-lite-latest"
+    },
+    "a674162730c0bc88": {
+      "v": "4",
+      "headline": "India’s Sugar Industry",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "a6748530ed322358": {
       "v": "4",
@@ -142367,6 +144193,23 @@
       "seen": "2026-10-17",
       "model": "gemini-flash-latest"
     },
+    "a9ed33a0b640edc9": {
+      "v": "4",
+      "headline": "Nashik, Ratnagiri, Pune: Where Maharashtra's New Investment Proposals May Create Up To 4 Lakh Jobs",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Maharashtra's New Investment Proposals May Create Up To 4 Lakh Jobs",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "a9ef8af0a957cb46": {
       "v": "4",
       "headline": "Odisha Government plans long-term scientific flood management strategy in four districts",
@@ -142818,6 +144661,29 @@
       },
       "seen": "2026-11-26",
       "model": "gemini-flash-lite-latest"
+    },
+    "aab86f95553057a2": {
+      "v": "4",
+      "headline": "Tamil Nadu govt fixes charges for building approval",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "real_estate",
+            "direction": "mixed",
+            "because": "building approval"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "aabddba97a016040": {
       "v": "4",
@@ -143388,6 +145254,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-17",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "ab5f95751845e168": {
+      "v": "4",
+      "headline": "70th All India Police Duty Meet Concludes in Mumbai in the Presence of Maharashtra Governor Shri Jishnu Dev Varma",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "70th All India Police Duty Meet Concludes in Mumbai",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "ab621ef2a000e734": {
@@ -145724,6 +147607,23 @@
       "seen": "2026-11-14",
       "model": "gemini-flash-lite-latest"
     },
+    "ad825c54a004d875": {
+      "v": "4",
+      "headline": "No new Nipah case reported: Telangana govt",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "No new Nipah case reported",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "ad8c98227b967d13": {
       "v": "4",
       "headline": "Rajasthan government announces Rs 9,321 crore drought relief package",
@@ -146923,6 +148823,23 @@
       "seen": "2026-11-27",
       "model": "gemini-flash-lite-latest"
     },
+    "aebf10be1a59475e": {
+      "v": "4",
+      "headline": "How Siemens Technology & Services is making AI work on the factory floor",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "How Siemens Technology & Services is making AI work",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "aec105073a7b3372": {
       "v": "4",
       "headline": "Media Statement",
@@ -147304,6 +149221,26 @@
       },
       "seen": "2026-11-06",
       "model": "gemini-flash-lite-latest"
+    },
+    "af1b930a4350a97b": {
+      "v": "4",
+      "headline": "PTC Industries Secures HAL Order for Aerospace-Grade Titanium Alloys",
+      "reading": {
+        "event_type": "order_win",
+        "parties": [
+          "PTC Industries",
+          "HAL"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "af1d9a1174f28858": {
       "v": "3",
@@ -148639,6 +150576,40 @@
       "seen": "2026-11-21",
       "model": "gemini-flash-lite-latest"
     },
+    "b08f1b298006eb05": {
+      "v": "4",
+      "headline": "Maharashtra Water Crisis Puts Developers Under Pressure, Industry Seeks Support",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Maharashtra Water Crisis Puts Developers Under Pressure",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "b091849be0e921ab": {
+      "v": "4",
+      "headline": "Telangana: Experts call for AI-driven\neducation reforms",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "Experts call for AI-driven education reforms",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "b093ec5e6110cfe8": {
       "v": "4",
       "headline": "India signs Rs 770 crore deal with BEL for Army radars to counter drone threats",
@@ -148788,6 +150759,29 @@
       },
       "seen": "2026-11-28",
       "model": "gemini-flash-lite-latest"
+    },
+    "b0c6fe4ad2e0b1e4": {
+      "v": "4",
+      "headline": "BioPharma SHAKTI Under Policy Formulation; ₹5,000 Crore PRIP Scheme to Strengthen Pharmaceutical Research, Innovation and Development",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "₹5,000 Crore PRIP Scheme to Strengthen Pharmaceutical Research",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "pharma_cdmo_apis",
+            "direction": "tailwind",
+            "because": "PRIP Scheme to Strengthen Pharmaceutical Research, Innovation and Development"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "b0d9ba3de9b19797": {
       "v": "4",
@@ -149084,6 +151078,23 @@
       },
       "seen": "2026-11-17",
       "model": "gemini-flash-lite-latest"
+    },
+    "b15688c03f51cf2d": {
+      "v": "4",
+      "headline": "Odisha to implement PESA Act soon, recommend Ho and Munda languages for Eighth Schedule",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "Odisha to implement PESA Act soon",
+        "policy_measure": "regulation",
+        "policy_status": "proposed",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "b1642adfca31ef05": {
       "v": "4",
@@ -151317,6 +153328,23 @@
       "seen": "2026-11-25",
       "model": "gemini-3.6-flash"
     },
+    "b393c7384f9d669a": {
+      "v": "4",
+      "headline": "RELIEF Intervention Supports 1,383 Exporters Through Enhanced Export Credit Insurance Cover",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "b39a46ce23070a73": {
       "v": "4",
       "headline": "Godrej Properties Targets Rs. 415 bn Sales Bookings by FY27",
@@ -151880,6 +153908,23 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "b42e3c9775ea7c0f": {
+      "v": "4",
+      "headline": "CDSL registers over 20 crore demat accounts; shares fall 5% year-to-date",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "CDSL registers over 20 crore demat accounts",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "b437c9ed15d1136f": {
       "v": "4",
@@ -153420,6 +155465,23 @@
       "seen": "2026-12-13",
       "model": "gemini-3.8-flash"
     },
+    "b5b4ba8bff400ff0": {
+      "v": "4",
+      "headline": "Tata Communications Limited has informed the Exchange regarding issuance, allotment and listing of Commercial Paper amounting to Rs250 crore",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "issuance, allotment and listing of Commercial Paper amounting to Rs250 crore",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "b5bbc58b629c0282": {
       "v": "4",
       "headline": "Madras High Court Directs Tamil Nadu Govt To Constitute Permanent State-Level POSH Committee For...",
@@ -153506,6 +155568,23 @@
         "sector_effects": []
       },
       "seen": "2026-12-14",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "b5d7ed19fb73587f": {
+      "v": "4",
+      "headline": "U.S. MATCH Act Nears Enactment, but Implementation Challenges Emerge: Tools Are Lacking, and Allies May Not Be On Board",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "U.S. MATCH Act Nears Enactment",
+        "policy_measure": "regulation",
+        "policy_status": "proposed",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "b5d8a9891fb8f193": {
@@ -154168,7 +156247,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "b677947c26e94153": {
@@ -156989,6 +159068,23 @@
       "seen": "2026-11-17",
       "model": "gemini-flash-lite-latest"
     },
+    "b9d10b1e7bfb5f6c": {
+      "v": "4",
+      "headline": "Christmas holidays 2026: Telangana schools closed for 3 days, check full list and Christmas vacation dates in AP, Karnataka, TN and Kerala and more",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Telangana schools closed for 3 days",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "b9db5fe28fa7b84e": {
       "v": "4",
       "headline": "Nikshan Electronics Launches ‘Nikshan-il LA LA CHA, Laabhathinte Last Chance’ Year-End & Christmas Sale Across North Kerala with Major Discounts on Top Global Brands",
@@ -157559,6 +159655,23 @@
       },
       "seen": "2026-10-30",
       "model": "gemini-flash-lite-latest"
+    },
+    "ba42784f3c57101d": {
+      "v": "4",
+      "headline": "Union Environment Minister chairs the 93rd Meeting of the Standing Committee of the National Board for Wildlife",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Union Environment Minister chairs the 93rd Meeting",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "ba47a946193881b9": {
       "v": "4",
@@ -158887,6 +161000,23 @@
       "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
+    "bbc39ab625e2b97f": {
+      "v": "4",
+      "headline": "From 2,300 to 12,000 Professionals, GIFT City’s Top 10 GCCs Record More Than Fivefold Workforce Expansion",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "bbc7288d1111558f": {
       "v": "4",
       "headline": "‘Punjab will never forgive’: Rahul Gandhi attacks BJP over Gujarat gurdwara row",
@@ -159394,6 +161524,23 @@
       "seen": "2026-12-17",
       "model": "gemini-3.5-flash-lite"
     },
+    "bc32e4a173ce4a98": {
+      "v": "4",
+      "headline": "AP Govt Forms Panel To Boost Film Industry, Review Single Window System",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "AP Govt Forms Panel To Boost Film Industry",
+        "policy_measure": "other",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "bc3361cbb7c057f3": {
       "v": "3",
       "headline": "Odisha Pitches Chemical Investment Push at India Chem 2026",
@@ -159602,6 +161749,29 @@
       },
       "seen": "2026-12-04",
       "model": "gemini-flash-lite-latest"
+    },
+    "bc796cc810544858": {
+      "v": "4",
+      "headline": "Maharashtra Approves Transfer of Navale Medical College Students to 24 Colleges, Protects Fees and Scholarships",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Maharashtra Approves Transfer of Navale Medical College Students",
+        "policy_measure": "approval",
+        "policy_status": "approved",
+        "sector_effects": [
+          {
+            "sector": "healthcare_hospitals",
+            "direction": "mixed",
+            "because": "Navale Medical College"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "bc7a58956c7c92f1": {
       "v": "4",
@@ -160815,6 +162985,39 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "be1c167fa65764d7": {
+      "v": "4",
+      "headline": "Vibrant Gujarat Summit 2027 to focus on FTAs, defence, pharma, textiles",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "trade_agreement",
+        "policy_status": "proposed",
+        "sector_effects": [
+          {
+            "sector": "aerospace_defence",
+            "direction": "tailwind",
+            "because": "defence"
+          },
+          {
+            "sector": "pharma_cdmo_apis",
+            "direction": "tailwind",
+            "because": "pharma"
+          },
+          {
+            "sector": "textiles_apparel",
+            "direction": "tailwind",
+            "because": "textiles"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "be20b0272a40277f": {
       "v": "3",
@@ -162246,6 +164449,23 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "bfd7d9758c0ccf10": {
+      "v": "4",
+      "headline": "SPEL Semiconductor (BSE:517166) - Stock Analysis",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "bfda2dfe6bc93d97": {
       "v": "4",
       "headline": "Fadnavis orders probe into Adani Green's Tarali project proposal, says company was '100% at fault'",
@@ -162838,6 +165058,23 @@
       },
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
+    },
+    "c0c1916d1beb6d34": {
+      "v": "4",
+      "headline": "Why India Still Depends on Imports for Rare-Earth Magnets",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "c0c677cbadd0464b": {
       "v": "4",
@@ -163619,6 +165856,26 @@
       "seen": "2026-11-12",
       "model": "gemini-flash-lite-latest"
     },
+    "c19bc650841bae3b": {
+      "v": "4",
+      "headline": "BEL–Core Energy Nuclear AI MoU: Financials & Order Book",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "BEL",
+          "Core Energy Nuclear AI"
+        ],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "BEL–Core Energy Nuclear AI MoU",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "c1a00b01543efc30": {
       "v": "4",
       "headline": "Odisha launches statewide drive to rescue children from labour, begging and exploitation",
@@ -163758,6 +166015,23 @@
       },
       "seen": "2026-10-10",
       "model": "gemini-3.8-flash"
+    },
+    "c1db4e32c51a11e3": {
+      "v": "4",
+      "headline": "Services Sector Growth Touches 6-Month High In December",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Services Sector Growth Touches 6-Month High",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "c1ebf5cb148a2a5a": {
       "v": "4",
@@ -164335,6 +166609,23 @@
       "seen": "2026-12-22",
       "model": "gemini-3.5-flash-lite"
     },
+    "c2cce9ae75f32529": {
+      "v": "4",
+      "headline": "Andhra Pradesh to add AI tutors, 3,000 new teachers",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "c2da8b6334ae9f03": {
       "v": "4",
       "headline": "National Entrepreneurship Day",
@@ -164634,7 +166925,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "c3379efa08fcf28e": {
@@ -165086,6 +167377,25 @@
       },
       "seen": "2026-11-21",
       "model": "gemini-flash-lite-latest"
+    },
+    "c3a89bcd12265a91": {
+      "v": "4",
+      "headline": "TVS Supply Chain Solutions Limited has informed the Exchange about approval of Business Collaboration Agreement",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "TVS Supply Chain Solutions Limited"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "approval of Business Collaboration Agreement",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "c3b28028c0a52d24": {
       "v": "4",
@@ -168026,6 +170336,29 @@
       "seen": "2026-12-19",
       "model": "gemini-3.5-flash-lite"
     },
+    "c6f7a4822c641ede": {
+      "v": "4",
+      "headline": "Ministry of Heavy Industries (MHI) notified the Scheme to Promote Manufacturing of Electric Passenger Cars in India (SPMEPCI)",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "incentive_scheme",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "auto_ev_components",
+            "direction": "tailwind",
+            "because": "Scheme to Promote Manufacturing of Electric Passenger Cars in India"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "c6fc84b509c12f2b": {
       "v": "4",
       "headline": "Gujarat | A dark warning for 2027",
@@ -169151,6 +171484,23 @@
       },
       "seen": "2026-10-28",
       "model": "gemini-flash-lite-latest"
+    },
+    "c86ad3eab3118633": {
+      "v": "4",
+      "headline": "Campus Activewear (NSEI:CAMPUS) - Stock Analysis",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "c8744771a6d126f7": {
       "v": "4",
@@ -173639,6 +175989,25 @@
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
     },
+    "ce0d70b367bb4bd8": {
+      "v": "4",
+      "headline": "Bajaj Auto updates Pulsar NS125 with TFT display, Google Maps mirroring",
+      "reading": {
+        "event_type": "product_launch",
+        "parties": [
+          "Bajaj Auto"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Bajaj Auto updates Pulsar NS125 with TFT display",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "ce1827a952c8eba8": {
       "v": "4",
       "headline": "AMD and PsiQuantum expand partnership on quantum computing infrastructure",
@@ -174725,6 +177094,29 @@
       },
       "seen": "2026-10-20",
       "model": "gemini-flash-lite-latest"
+    },
+    "cf64b356441659e3": {
+      "v": "4",
+      "headline": "Chip sourcing is now a policy decision, and 2027 buying will show it",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Chip sourcing is now a policy decision",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "tailwind",
+            "because": "Chip sourcing"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "cf6c58912bef91f3": {
       "v": "4",
@@ -175874,6 +178266,23 @@
       },
       "seen": "2026-10-22",
       "model": "gemini-flash-lite-latest"
+    },
+    "d0d2cdafe9e383f5": {
+      "v": "4",
+      "headline": "Budget 2027: Tax Relief and Key Expectations",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "tax",
+        "policy_status": "proposed",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "d0da626e9ea0e375": {
       "v": "4",
@@ -178272,6 +180681,23 @@
       "seen": "2026-10-06",
       "model": "gemini-flash-lite-latest"
     },
+    "d3611694e9d4ed55": {
+      "v": "4",
+      "headline": "Telangana Govt opposes fertility centre's plea to unfreeze Rs 4.16 crore",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "d362afbe09aec07a": {
       "v": "4",
       "headline": "Gujarat, Rajasthan declare drought in 18 districts as rainfall deficit hits farmers",
@@ -179399,6 +181825,23 @@
       "seen": "2026-10-14",
       "model": "gemini-flash-lite-latest"
     },
+    "d46b97b2ff75f17b": {
+      "v": "4",
+      "headline": "From a $2.3 billion Intel deal to $153 million in funding, Israel’s quantum sector hits a milestone year",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Israel’s quantum sector hits a milestone year",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "d4799d84d03e479c": {
       "v": "4",
       "headline": "Dixon signs Rs 49.75 crore semi-automatic washer asset deal",
@@ -179609,6 +182052,34 @@
       },
       "seen": "2026-10-03",
       "model": "gemini-flash-lite-latest"
+    },
+    "d4b20f5d877c796b": {
+      "v": "4",
+      "headline": "Gujarat Launches Semiconductor Policy 2.0 for End-to-End Ecosystem",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "Gujarat Launches Semiconductor Policy 2.0",
+        "policy_measure": "other",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "semiconductors_equipment",
+            "direction": "tailwind",
+            "because": "Semiconductor Policy 2.0"
+          },
+          {
+            "sector": "manufacturing_electronics",
+            "direction": "tailwind",
+            "because": "Semiconductor Policy 2.0"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "d4bbb315653cfa6f": {
       "v": "3",
@@ -187067,6 +189538,23 @@
       "seen": "2026-10-13",
       "model": "gemini-flash-lite-latest"
     },
+    "dd91355160226957": {
+      "v": "4",
+      "headline": "UP Election 2027: Why Government Jobs And Teacher Recruitment Remain Big Questions",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Why Government Jobs And Teacher Recruitment Remain Big Questions",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "dd921e289be261de": {
       "v": "4",
       "headline": "Rahul Gandhi praises Karnataka's 'Ruthu Taare' health programme for women",
@@ -187241,6 +189729,25 @@
       },
       "seen": "2026-10-16",
       "model": "gemini-flash-lite-latest"
+    },
+    "ddb9e4d57f488f68": {
+      "v": "4",
+      "headline": "Lemon Tree Hotels signs 42-room Keys Lite property in Sangli, Maharashtra",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Lemon Tree Hotels"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "Lemon Tree Hotels signs 42-room Keys Lite property",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "ddc14183839a40b3": {
       "v": "4",
@@ -188362,7 +190869,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "df260d8aed9da1ce": {
@@ -191695,6 +194202,23 @@
       "seen": "2026-11-21",
       "model": "gemini-flash-lite-latest"
     },
+    "e2f6db71a1cb6578": {
+      "v": "4",
+      "headline": "How Telangana can advance its aerospace and defence hub",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "e2f911095592a229": {
       "v": "4",
       "headline": "Anant Raj Q2FY27 Results: Net profit up 13.4% to ₹156.5 crore",
@@ -191709,7 +194233,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-17",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "e2fe4adaa679b29b": {
@@ -192307,6 +194831,23 @@
       "seen": "2026-11-27",
       "model": "gemini-3.6-flash"
     },
+    "e391555eaf35b103": {
+      "v": "4",
+      "headline": "Maharashtra places seven Sinhgad colleges under government management for three years",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Maharashtra places seven Sinhgad colleges under government management",
+        "policy_measure": "other",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "e39d6be29ed28a32": {
       "v": "4",
       "headline": "Gujarat Declares Four Districts Drought-Affected; Farmers to Receive ₹8,500 per Hectare in Relief",
@@ -192713,7 +195254,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "e42e33caa897dda9": {
@@ -192819,6 +195360,23 @@
       },
       "seen": "2026-10-30",
       "model": "gemini-flash-lite-latest"
+    },
+    "e45e63ad848b897e": {
+      "v": "4",
+      "headline": "Telangana HC seeks govt reply on hospital’s plea to unfreeze bank accounts",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "e468d697aee5c5b7": {
       "v": "4",
@@ -193359,6 +195917,23 @@
       "seen": "2026-12-17",
       "model": "gemini-3.5-flash-lite"
     },
+    "e51ebcf1d1fc94fa": {
+      "v": "4",
+      "headline": "Northeast monsoon deficit: 24 Tamil Nadu districts declared drought-affected; CM Vijay orders ₹1,000 crore relief to farmers",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "24 Tamil Nadu districts declared drought-affected",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "e51f5c9916339872": {
       "v": "4",
       "headline": "ideaForge Technology terminates US joint venture agreement with First Breach",
@@ -193536,6 +196111,23 @@
       },
       "seen": "2026-10-14",
       "model": "gemini-flash-lite-latest"
+    },
+    "e5533709179c4c37": {
+      "v": "4",
+      "headline": "Vedanta vs Vedanta Oil & Gas vs Hindustan Zinc vs Vedanta Aluminium Metal: Best Vedanta stock to buy amid share buyback",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "e553ff383002e9a5": {
       "v": "3",
@@ -195109,6 +197701,23 @@
       "seen": "2026-12-09",
       "model": "gemini-3.6-flash"
     },
+    "e74044077789e0e2": {
+      "v": "4",
+      "headline": "Lokayukta raids 10 Karnataka government officials over alleged disproportionate assets",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Lokayukta raids 10 Karnataka government officials",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "e746799063aa6410": {
       "v": "4",
       "headline": "Tamil Nadu government bank holiday list 2027: State government announces public holiday calendar; check fu",
@@ -195356,7 +197965,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
     "e78629729c21a55f": {
@@ -197307,6 +199916,23 @@
       "seen": "2026-12-23",
       "model": "gemini-flash-lite-latest"
     },
+    "e9d0d5383336f91b": {
+      "v": "4",
+      "headline": "Karnataka government cannot reject law cleared by Parliament: BJP",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Karnataka government cannot reject law cleared by Parliament",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "e9d107b3175206b3": {
       "v": "4",
       "headline": "Press Note Details: Press Information Bureau",
@@ -197862,6 +200488,23 @@
       "seen": "2026-11-30",
       "model": "gemini-flash-lite-latest"
     },
+    "ea5ff9afb798aa10": {
+      "v": "4",
+      "headline": "ASEAN Power Grid (APG) Interconnections Project Profiles Update 2026",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "ea62ad95df94a88f": {
       "v": "4",
       "headline": "Weekly Recap: Q3 earnings outlook and NVIDIA data-center partnership",
@@ -198144,6 +200787,25 @@
       },
       "seen": "2026-11-18",
       "model": "gemini-flash-lite-latest"
+    },
+    "eacb385714668486": {
+      "v": "4",
+      "headline": "Avenue Supermarts Limited has informed the Exchange regarding Store Opening",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "Avenue Supermarts Limited"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "eaddfb6b0af30f90": {
       "v": "4",
@@ -198524,6 +201186,29 @@
       },
       "seen": "2026-10-30",
       "model": "gemini-flash-lite-latest"
+    },
+    "eb613781cf685f35": {
+      "v": "4",
+      "headline": "Model status for 8 Odisha villages under PM Surya Ghar scheme",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "subsidy_or_funding",
+        "policy_status": "in_force",
+        "sector_effects": [
+          {
+            "sector": "clean_energy",
+            "direction": "tailwind",
+            "because": "PM Surya Ghar scheme"
+          }
+        ]
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "eb69e0b142f94f38": {
       "v": "4",
@@ -199083,6 +201768,23 @@
       "seen": "2026-11-12",
       "model": "gemini-flash-lite-latest"
     },
+    "ebfb82d8b7d837f0": {
+      "v": "4",
+      "headline": "Nearly 1 Lakh Students Shift From Private To Government Schools In Andhra Pradesh: CM Naidu",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Nearly 1 Lakh Students Shift From Private To Government Schools",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "ebff9a44657d791b": {
       "v": "4",
       "headline": "HealthIQ Solutions and Eirion.ai Form Strategic Technology Innovation Partnership to Pioneer Predictive AI in Remote Care Management",
@@ -199254,6 +201956,25 @@
       },
       "seen": "2026-12-13",
       "model": "gemini-flash-lite-latest"
+    },
+    "ec32c276f61dd7fb": {
+      "v": "4",
+      "headline": "BYD begins assembling Yuan Up in Uzbekistan and plans capacity expansion",
+      "reading": {
+        "event_type": "capacity_add",
+        "parties": [
+          "BYD"
+        ],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "ec3b2758595ad4ac": {
       "v": "4",
@@ -201112,7 +203833,7 @@
         "policy_status": null,
         "sector_effects": []
       },
-      "seen": "2026-12-22",
+      "seen": "2026-12-23",
       "model": "gemini-3.5-flash-lite"
     },
     "ee7ae1b73e760b59": {
@@ -204348,6 +207069,23 @@
       "seen": "2026-10-01",
       "model": "gemini-flash-lite-latest"
     },
+    "f2b07bafd1afcbbc": {
+      "v": "4",
+      "headline": "The Government of Tamil Nadu must not allow the appointment of university Vice-Chancellors to fall under the control of the Union Government",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "announced",
+        "amount_text": "",
+        "material": false,
+        "gist": "The Government of Tamil Nadu must not allow the appointment",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "f2b48ef2fbf2902e": {
       "v": "3",
       "headline": "Telangana Government to Set Up MSME Centre of Excellence",
@@ -204606,6 +207344,23 @@
       },
       "seen": "2026-11-25",
       "model": "gemini-3.6-flash"
+    },
+    "f30ed58c75f4d9bf": {
+      "v": "4",
+      "headline": "Maharashtra Government Introduces New Rules for School Leaving Certificate Corrections",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "Introduces New Rules for School Leaving Certificate Corrections",
+        "policy_measure": "regulation",
+        "policy_status": "in_force",
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "f3253c3f5523277e": {
       "v": "4",
@@ -207040,6 +209795,23 @@
       },
       "seen": "2026-11-28",
       "model": "gemini-flash-lite-latest"
+    },
+    "f62803af753002ff": {
+      "v": "4",
+      "headline": "EXPLORATION AND EXCAVATION OF MARINE CULTURAL HERITAGE",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "f630cc4a9f5b5a32": {
       "v": "4",
@@ -212624,6 +215396,23 @@
       "seen": "2026-12-09",
       "model": "gemini-3.6-flash"
     },
+    "fcd32610bd876f0f": {
+      "v": "4",
+      "headline": "Copper prices have stumbled — why are BHP and Rio still spending billions?",
+      "reading": {
+        "event_type": "none",
+        "parties": [],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": false,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
+    },
     "fcd438482a48fe6d": {
       "v": "4",
       "headline": "India’s GDP Performance",
@@ -212956,6 +215745,26 @@
       },
       "seen": "2026-10-24",
       "model": "gemini-flash-lite-latest"
+    },
+    "fd41cb4be134f48e": {
+      "v": "4",
+      "headline": "Infineon and Resonac strengthen partnership with new multi-year agreement",
+      "reading": {
+        "event_type": "tie_up",
+        "parties": [
+          "Infineon",
+          "Resonac"
+        ],
+        "certainty": "completed",
+        "amount_text": "",
+        "material": true,
+        "gist": "",
+        "policy_measure": "none",
+        "policy_status": null,
+        "sector_effects": []
+      },
+      "seen": "2026-12-23",
+      "model": "gemini-3.5-flash-lite"
     },
     "fd41f5d7c346e745": {
       "v": "3",
