@@ -1214,9 +1214,9 @@
     "name": "Aster DM Quality",
     "price_at_decision": 733.5,
     "target_at_decision": 905.0,
-    "scored": false,
-    "outcome": null,
-    "realized_return_pct": null
+    "scored": true,
+    "outcome": "Thesis Playing Out",
+    "realized_return_pct": 19.3
   },
   {
     "date": "2026-11-09",
@@ -1226,9 +1226,9 @@
     "name": "VRL Logistics",
     "price_at_decision": 323.8,
     "target_at_decision": 390.0,
-    "scored": false,
-    "outcome": null,
-    "realized_return_pct": null
+    "scored": true,
+    "outcome": "Underperforming",
+    "realized_return_pct": -4.3
   },
   {
     "date": "2026-11-10",
@@ -1670,6 +1670,30 @@
     "name": "Sasken Technologies",
     "price_at_decision": 2168.6,
     "target_at_decision": null,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-24",
+    "action": "rotated_in",
+    "sector": "hospitality_travel",
+    "ticker": "INDHOTEL",
+    "name": "Indian Hotels Company",
+    "price_at_decision": 885.0,
+    "target_at_decision": 897.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-24",
+    "action": "rotated_in",
+    "sector": "logistics_heavy_capital",
+    "ticker": "MAHLOG",
+    "name": "Mahindra Logistics",
+    "price_at_decision": 343.2,
+    "target_at_decision": 506.0,
     "scored": false,
     "outcome": null,
     "realized_return_pct": null
