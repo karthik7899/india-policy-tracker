@@ -1,20 +1,9 @@
 {
   "value": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-26",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
-      {
-        "ticker": "RVNL",
-        "date": "2026-12-24",
-        "kind": "dividend",
-        "title": "Board meeting: Dividend",
-        "detail": "To consider, approve and declare Interim Dividend for FY 2026-27",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Rail Vikas Nigam",
-        "sector": "railways_metro_infra"
-      },
       {
         "ticker": "TCS",
         "date": "2027-01-12",
@@ -25,6 +14,17 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Tata Consultancy Services",
         "sector": "cybersecurity"
+      },
+      {
+        "ticker": "HDFCAMC",
+        "date": "2027-01-14",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "HDFC Asset Management Company",
+        "sector": "capital_markets_insurance"
       },
       {
         "ticker": "AXISBANK",
@@ -91,9 +91,31 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Mahindra & Mahindra",
         "sector": "auto_ev_components"
+      },
+      {
+        "ticker": "FRACTAL",
+        "date": "2027-02-03",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve unaudited standalone and consolidated financial results of the Company for the quarter and nine-months ending December 31, 2026.",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Fractal Analytics",
+        "sector": "midcap_it"
       }
     ],
     "recent": [
+      {
+        "ticker": "RVNL",
+        "date": "2026-12-24",
+        "kind": "dividend",
+        "title": "Board meeting: Dividend",
+        "detail": "To consider, approve and declare Interim Dividend for FY 2026-27",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Rail Vikas Nigam",
+        "sector": "railways_metro_infra"
+      },
       {
         "ticker": "VAML",
         "date": "2026-12-22",
@@ -115,33 +137,24 @@
         "link": "https://nsearchives.nseindia.in/corporate/ELGIEQUIP_14122026110157_Intimation_CFO_SMP.pdf",
         "name": "Elgi Equipments",
         "sector": "industrial_manufacturing"
-      },
-      {
-        "ticker": "NAVINFLUOR",
-        "date": "2026-12-11",
-        "kind": "split",
-        "title": "Board meeting: Stock Split",
-        "detail": "To consider stock split of equity shares",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Navin Fluorine International",
-        "sector": "specialty_chemicals"
       }
     ],
     "macro": [],
     "next_results": {
       "TCS": "2027-01-12",
+      "HDFCAMC": "2027-01-14",
       "AXISBANK": "2027-01-16",
       "HDFCBANK": "2027-01-16",
       "ICICIBANK": "2027-01-16",
       "CAMS": "2027-01-25",
       "NAVINFLUOR": "2027-01-28",
-      "M&M": "2027-02-02"
+      "M&M": "2027-02-02",
+      "FRACTAL": "2027-02-03"
     },
     "sources": {
       "nse": {
-        "event_calendar": 117,
-        "corporate_actions": 19
+        "event_calendar": 121,
+        "corporate_actions": 14
       },
       "nse_errors": [],
       "filings": 3,

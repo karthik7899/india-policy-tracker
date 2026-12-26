@@ -1238,8 +1238,8 @@
     "name": "Shadowfax Technologies",
     "price_at_decision": 284.95,
     "target_at_decision": 343.5,
-    "scored": false,
-    "outcome": null,
+    "scored": true,
+    "outcome": "Left Watchlist (unscored)",
     "realized_return_pct": null
   },
   {
@@ -1250,9 +1250,9 @@
     "name": "Aequs",
     "price_at_decision": 236.2,
     "target_at_decision": 245.0,
-    "scored": false,
-    "outcome": null,
-    "realized_return_pct": null
+    "scored": true,
+    "outcome": "Underperforming",
+    "realized_return_pct": -0.5
   },
   {
     "date": "2026-11-11",
@@ -1262,9 +1262,9 @@
     "name": "VRL Logistics",
     "price_at_decision": 337.05,
     "target_at_decision": 417.5,
-    "scored": false,
-    "outcome": null,
-    "realized_return_pct": null
+    "scored": true,
+    "outcome": "Underperforming",
+    "realized_return_pct": -8.3
   },
   {
     "date": "2026-11-13",
@@ -1694,6 +1694,42 @@
     "name": "Mahindra Logistics",
     "price_at_decision": 343.2,
     "target_at_decision": 506.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-26",
+    "action": "rotated_in",
+    "sector": "midcap_it",
+    "ticker": "COFORGE",
+    "name": "Coforge",
+    "price_at_decision": 2180.0,
+    "target_at_decision": 2290.0,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-26",
+    "action": "rotated_in",
+    "sector": "midcap_it",
+    "ticker": "BBOX",
+    "name": "Black Box",
+    "price_at_decision": 1021.9,
+    "target_at_decision": 1080.5,
+    "scored": false,
+    "outcome": null,
+    "realized_return_pct": null
+  },
+  {
+    "date": "2026-12-26",
+    "action": "rotated_in",
+    "sector": "specialty_steel_metals",
+    "ticker": "SAIL",
+    "name": "S A I L",
+    "price_at_decision": 153.25,
+    "target_at_decision": 181.0,
     "scored": false,
     "outcome": null,
     "realized_return_pct": null
