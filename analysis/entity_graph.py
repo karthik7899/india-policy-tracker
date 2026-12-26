@@ -726,7 +726,15 @@ def record_supply_chain_proposals(
             if isinstance(e, dict) and e.get("type") == "competitor"
         }
         rival_frame_re = re.compile(
-            r"\b(?:rival|rivals|competitor|competitors|takes\s+on|competing\s+with)\b",
+            r"\b(?:"
+            r"rival|rivals|competitor|competitors|takes\s+on|competing\s+with"
+            r"|beat(?:s|ing)?\b(?!\s+(?:q[1-4]|fy\d+|estimates?|expectations?|"
+            r"consensus|guidance|forecasts?|projections?|targets?|street|views?|"
+            r"numbers?|earnings?|profit|revenue|margin|market|analysts?))"
+            r"|edged\s+out|edging\s+out|loses\s+to|lost\s+to|defeats|defeating"
+            r"|lawsuit|copyright|patent\s+(?:dispute|suit|infringement|battle)"
+            r"|sued|sues|suing|(?:loses|lost)\s+[^.,;]{0,35}\s+against"
+            r")\b",
             re.IGNORECASE,
         )
         # Drop any pending supply-chain/partner proposal whose counterparty is now

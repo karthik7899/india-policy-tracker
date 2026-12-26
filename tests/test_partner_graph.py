@@ -939,3 +939,102 @@ def test_record_supply_chain_proposals_queues_and_applies_anchor_and_supplier(tm
         is True
     )
     assert ("supplier_customer", "CoreWeave", "Vast Data") in edge_types
+
+
+def test_generic_india_parenthetical_does_not_match_unrelated_headlines():
+    from analysis.parsing import title_matches_company
+
+    unrelated = (
+        "Kusumgar Signs Joint Venture Agreement with Certoplast to Make "
+        "Technical Adhesive Tapes in India"
+    )
+    assert not title_matches_company(
+        unrelated, "CDSL", "Central Depository Services (India)"
+    )
+    assert not title_matches_company(
+        unrelated, "TARIL", "Transformers And Rectifiers (India)"
+    )
+    assert title_matches_company(
+        "CDSL posts Q3 results", "CDSL", "Central Depository Services (India)"
+    )
+    assert title_matches_company(
+        "Transformers And Rectifiers (India) wins order",
+        "TARIL",
+        "Transformers And Rectifiers (India)",
+    )
+    # Real brand aliases stay active.
+    assert title_matches_company(
+        "STL wins fibre order", "STLTECH", "Sterlite Technologies (STL)"
+    )
+    assert title_matches_company(
+        "PepsiCo expands bottling tie-up", "VBL", "Varun Beverages (PepsiCo)"
+    )
+    assert title_matches_company(
+        "CP PLUS launches camera line", "CPPLUS", "Aditya Infotech (CP PLUS)"
+    )
+
+
+def test_nationalities_and_indian_states_are_not_counterparties():
+    from analysis.counterparty import _acceptable
+
+    for rejected in ("Polish", "Bengal", "West Bengal", "Gujarat"):
+        assert not _acceptable(rejected), f"Expected {rejected!r} to be rejected"
+    for allowed in ("Gujarat Gas", "Karnataka Bank", "Certoplast"):
+        assert _acceptable(allowed), f"Expected {allowed!r} to be allowed"
+
+
+def test_supply_chain_proposals_skip_competitive_loss_and_litigation(tmp_path):
+    from analysis.entity_graph import record_supply_chain_proposals
+
+    prop_path = tmp_path / "proposals.json"
+    graph = {
+        "edges": [
+            {"src": "Broadcom", "dst": "Meta", "type": "supplier_customer"},
+            {"src": "BYD", "dst": "auto_ev_components", "type": "anchor_demand"},
+        ],
+        "aliases": {},
+    }
+    events = [
+        {
+            "headline": (
+                "LG Electronics Wins Meta Instagram-Dedicated AI Chip Order, "
+                "Beating Broadcom as Partner"
+            ),
+            "event_type": "order_win",
+            "phrase": "wins",
+            "certainty": "completed",
+            "domains": ["semiconductors_equipment"],
+            "actors": [],
+            "external": ["Broadcom"],
+            "date": TODAY,
+        },
+        {
+            "headline": (
+                "Jaguar Land Rover loses copyright bid against BYD but EU sales ban stands"
+            ),
+            "event_type": "tie_up",
+            "phrase": "against",
+            "certainty": "completed",
+            "domains": ["auto_ev_components"],
+            "actors": [],
+            "external": ["BYD"],
+            "date": TODAY,
+        },
+        {
+            "headline": "Broadcom beats Q3 estimates and signs tie-up with Vast Data",
+            "event_type": "tie_up",
+            "phrase": "tie-up with",
+            "certainty": "completed",
+            "domains": ["semiconductors_equipment"],
+            "actors": [],
+            "external": ["Broadcom"],
+            "date": TODAY,
+        },
+    ]
+    counts = record_supply_chain_proposals(
+        events, graph, watchlist={}, path=str(prop_path), today=TODAY
+    )
+    assert counts["new"] == 1
+    assert [(p["holding"], p["counterparty"]) for p in _proposals(prop_path)] == [
+        ("BROADCOM", "Vast Data")
+    ]

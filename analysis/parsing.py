@@ -374,6 +374,31 @@ def _parse_title_seps(title):
     )
 
 
+# Parenthetical suffixes that qualify geography or legal form rather than
+# naming a brand alias: "Central Depository Services (India)" must not turn
+# "India" into a match for the company.
+_GENERIC_ALIASES = frozenset(
+    {
+        "india",
+        "indian",
+        "international",
+        "global",
+        "limited",
+        "ltd",
+        "holdings",
+        "holding",
+        "group",
+        "overseas",
+        "exports",
+        "imports",
+        "corporation",
+        "corp",
+        "inc",
+        "plc",
+    }
+)
+
+
 @functools.lru_cache(maxsize=256)
 def _parse_company_name(name):
     name_str = name or ""
@@ -383,8 +408,10 @@ def _parse_company_name(name):
     core_tokens = tuple(_clean_token(t) for t in _TOKEN_RE.findall(name_core))
 
     alias_tokens_list = tuple(
-        tuple(_clean_token(t) for t in _TOKEN_RE.findall(alias))
+        tokens
         for alias in re.findall(r"\(([^)]+)\)", name_str)
+        for tokens in (tuple(_clean_token(t) for t in _TOKEN_RE.findall(alias)),)
+        if tokens and not all(t in _GENERIC_ALIASES for t in tokens)
     )
 
     return own_name_tokens, core_tokens, alias_tokens_list
