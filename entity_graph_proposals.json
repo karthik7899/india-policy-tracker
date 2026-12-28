@@ -2,6 +2,26 @@
   "_how_to_review": "Partner edges proposed from completed tie-up headlines. Nothing here reaches the graph until you set status to 'accepted'; 'rejected' stops the pair being proposed again. You may correct 'counterparty' before accepting (e.g. 'Vivo Mobile' -> 'Vivo') — it is the name the graph will match in future headlines. Leave 'proposed_as' alone: it is how the pipeline recognises the same pair next time.",
   "proposals": [
     {
+      "holding": "ADANI",
+      "supplier": "Adani",
+      "edge_type": "supplier_customer",
+      "counterparty": "Ion Exchange",
+      "proposed_as": "Ion Exchange",
+      "status": "pending",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "seen_count": 1,
+      "evidence": [
+        {
+          "headline": "Ion Exchange India bags ₹199 crore order from Adani Power",
+          "date": "2026-12-22",
+          "event_type": "order_win",
+          "certainty": "completed",
+          "source": "CNBC TV18"
+        }
+      ]
+    },
+    {
       "holding": "BHEL",
       "counterparty": "Titagarh",
       "proposed_as": "Titagarh",

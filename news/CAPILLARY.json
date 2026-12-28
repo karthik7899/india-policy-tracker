@@ -2,6 +2,20 @@
   "ticker": "CAPILLARY",
   "items": [
     {
+      "date": "Sat, 26 Dec 2026 12:57:41 GMT",
+      "headline": "Capillary Technologies appoints Bill Swift as President, Americas",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUjdyMS1LS3FBMEV5VmYxSXU2QXdGdWI0Qkx3b29IXzR2akNZcXJURHp1dnIxb1N3dEJuTzY5azBSUW5nMDhKek9TSU9SUE0xU0Y2OElsN01ZZVZBSkRzXzNEaTZ1SEE0NkpnY1pQX2ZaWjZmODFvNWdBN3YtR2tvSkhGSFNiVmVJTkJQR2NmS3U5NkY2WUFJbEUzMHI1TG5DU1dldUQzNWYwLUFvMFIxM0l2akpjRzdPTnNlR2FB?oc=5",
+      "source_label": "scanx.trade",
+      "event_type": "management_change",
+      "source_kind": "Agreement",
+      "event_tags": [
+        "management_change",
+        "Agreement"
+      ],
+      "confidence": "M",
+      "status": "counted"
+    },
+    {
       "date": "Tue, 15 Dec 2026 07:31:30 GMT",
       "headline": "Kotak Mahindra Mutual Fund lifts Capillary holding above 5%",
       "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaFVxOGFXaFVTUGhSZzFKQWdFdi1IX3dXWnN3bWRlMGhldGVaN1hUZWF1Q3F3MHAzTDZEQ2FaOEo1Vi1udk1JcmFrNHRZdnVoTG9qUFowZHo5eUtyaVl3U0FMb1FUTnJvczEtWWItc0ZGTTFOVWVEcGdsSGQtNURSd1g4UFA1VnhXOG9EZEk1RFE0LW9qdDAxSWMzRQ?oc=5",
@@ -130,7 +144,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (144 days old)"
+      "exclusion_reason": "aged >120d (146 days old)"
     },
     {
       "date": "04 Nov 2026",
@@ -287,6 +301,21 @@
       ],
       "confidence": "M",
       "status": "counted"
+    },
+    {
+      "date": "2026-12-26",
+      "headline": "Capillary Technologies appoints Bill Swift as President, Americas",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUjdyMS1LS3FBMEV5VmYxSXU2QXdGdWI0Qkx3b29IXzR2akNZcXJURHp1dnIxb1N3dEJuTzY5azBSUW5nMDhKek9TSU9SUE0xU0Y2OElsN01ZZVZBSkRzXzNEaTZ1SEE0NkpnY1pQX2ZaWjZmODFvNWdBN3YtR2tvSkhGSFNiVmVJTkJQR2NmS3U5NkY2WUFJbEUzMHI1TG5DU1dldUQzNWYwLUFvMFIxM0l2akpjRzdPTnNlR2FB?oc=5",
+      "source_label": "scanx.trade",
+      "event_type": "management_change",
+      "source_kind": "Event",
+      "event_tags": [
+        "management_change",
+        "Event"
+      ],
+      "confidence": "L",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “Capillary Technologies appoints Bill Swift as President, Ame”"
     }
   ]
 }

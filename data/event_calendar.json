@@ -1,9 +1,31 @@
 {
   "value": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
+      {
+        "ticker": "VAML",
+        "date": "2026-12-29",
+        "kind": "buyback",
+        "title": "Ex-date: Buy Back",
+        "detail": "record date 2026-12-29",
+        "source": "NSE corporate actions",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+        "name": "Vedanta Aluminium Metal",
+        "sector": "rare_earth_critical_minerals"
+      },
+      {
+        "ticker": "RVNL",
+        "date": "2026-12-31",
+        "kind": "dividend",
+        "title": "Ex-date: Interim Dividend - Re 1 Per Share",
+        "detail": "record date 2026-12-31",
+        "source": "NSE corporate actions",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+        "name": "Rail Vikas Nigam",
+        "sector": "railways_metro_infra"
+      },
       {
         "ticker": "TCS",
         "date": "2027-01-12",
@@ -153,8 +175,8 @@
     },
     "sources": {
       "nse": {
-        "event_calendar": 121,
-        "corporate_actions": 14
+        "event_calendar": 123,
+        "corporate_actions": 17
       },
       "nse_errors": [],
       "filings": 3,
