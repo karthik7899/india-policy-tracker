@@ -2,7 +2,7 @@
   "ticker": "RVNL",
   "items": [
     {
-      "date": "24 Dec 2026",
+      "date": "28 Dec 2026",
       "headline": "RVNL Share Price",
       "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oTno4WHlIMjNCMXlhcElJc0U0dkVSNk1mVm5zWEk4Ym42eGtLd21IR05WdGNuWjFiMFNYTm9VLXBsZjRnbGRBYm1xNzJUeDRSaDB1MFM4dEdqSnhXTTRSWHpmRjl3NkNpaWp1MVlBamg?oc=5",
       "source_label": "Upstox",
@@ -10,6 +10,20 @@
       "source_kind": "Sector news",
       "event_tags": [
         "Sector news"
+      ],
+      "confidence": "M",
+      "status": "counted"
+    },
+    {
+      "date": "Mon, 28 Dec 2026 13:49:26 GMT",
+      "headline": "RVNL emerges as L1 bidder for Rs 144 crore railway electrification project in Uttar Pradesh",
+      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQR1VUZTBQSTZ5eHMzVXA1V0FfN1BDcVVnNkdLUjVSSm1IcV9EMU1CY0t4S3NTdDBLeG9RVVdzbm5qSGFEaXBibllYdzNMRUJDY3pJcDdLZVdzX2xoWDg1RlluTzdLRHNCeXNIVDRKYXdib2FWbF9EbEFmei1CX0JhOHNvWU10SGxZcndwU2lObVJUaEFIa042dGdpSzc1QnlhQ3NSbWlDdjJVZW5sWV8ySDQzZE0tRzBlVHRQNnc5REh2UdIBzwFBVV95cUxQRDRtSG5Zdm92OWotM3JfTWVkTGViYTZjc2Q5YUtybVhRS1JFaUNKNVdhYWVPUmtNcW00WFl2ejNUdHJyd0p6RlZBSWx1bUNZVk1laVB2VjVkYlYyY2xQRmdRWWhwY3c5WW51LURINndYUXB0VHl2UmQ1ZlJ2RkZiVktwNVJPaC1Oamo4WXZPTkdFSmt5bkR6ZGpyTDRDLW5hbzRWVm00VkFQWG1JQ2EyWjd1UWwyYUtXMHd1MFNGUFF2OERKM1FUTzJ2LTRWaE0?oc=5",
+      "source_label": "PSU Watch",
+      "event_type": "order_win",
+      "source_kind": "Agreement",
+      "event_tags": [
+        "order_win",
+        "Agreement"
       ],
       "confidence": "M",
       "status": "counted"
@@ -26,7 +40,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (122 days old)"
+      "exclusion_reason": "aged >120d (123 days old)"
     },
     {
       "date": "Fri, 09 Jan 2026 08:00:00 GMT",
@@ -40,7 +54,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (353 days old)"
+      "exclusion_reason": "aged >120d (354 days old)"
     },
     {
       "date": "Fri, 25 Dec 2026 21:15:13 +0530",
@@ -71,6 +85,21 @@
       "status": "counted",
       "article_url": "https://www.livemint.com/market/stock-market-news/rvnl-vs-irfc-vs-railtel-vs-irctc-which-railway-psu-delivered-better-dividend-in-2026-cash-payout-yield-other-details-11798171067686.html",
       "summary": "RVNL vs IRFC vs RailTel vs IRCTC: IRCTC FY26 annual report highlighted a total dividend of ₹9 per share for FY26, amounting to ₹720 crore."
+    },
+    {
+      "date": "2026-12-28",
+      "headline": "RVNL emerges as L1 bidder for Rs 144 crore railway electrification project in Uttar Pradesh",
+      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQR1VUZTBQSTZ5eHMzVXA1V0FfN1BDcVVnNkdLUjVSSm1IcV9EMU1CY0t4S3NTdDBLeG9RVVdzbm5qSGFEaXBibllYdzNMRUJDY3pJcDdLZVdzX2xoWDg1RlluTzdLRHNCeXNIVDRKYXdib2FWbF9EbEFmei1CX0JhOHNvWU10SGxZcndwU2lObVJUaEFIa042dGdpSzc1QnlhQ3NSbWlDdjJVZW5sWV8ySDQzZE0tRzBlVHRQNnc5REh2UdIBzwFBVV95cUxQRDRtSG5Zdm92OWotM3JfTWVkTGViYTZjc2Q5YUtybVhRS1JFaUNKNVdhYWVPUmtNcW00WFl2ejNUdHJyd0p6RlZBSWx1bUNZVk1laVB2VjVkYlYyY2xQRmdRWWhwY3c5WW51LURINndYUXB0VHl2UmQ1ZlJ2RkZiVktwNVJPaC1Oamo4WXZPTkdFSmt5bkR6ZGpyTDRDLW5hbzRWVm00VkFQWG1JQ2EyWjd1UWwyYUtXMHd1MFNGUFF2OERKM1FUTzJ2LTRWaE0?oc=5",
+      "source_label": "PSU Watch",
+      "event_type": "order_win",
+      "source_kind": "Event",
+      "event_tags": [
+        "order_win",
+        "Event"
+      ],
+      "confidence": "H",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “RVNL emerges as L1 bidder for Rs 144 crore railway electrifi”"
     }
   ]
 }

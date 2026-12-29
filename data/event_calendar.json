@@ -1,6 +1,6 @@
 {
   "value": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
@@ -82,6 +82,17 @@
         "sector": "banking_financials"
       },
       {
+        "ticker": "ADANIPOWER",
+        "date": "2027-01-20",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Adani Power",
+        "sector": "big_cap_industries"
+      },
+      {
         "ticker": "CAMS",
         "date": "2027-01-25",
         "kind": "results",
@@ -91,6 +102,17 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Computer Age Management Services",
         "sector": "capital_markets_insurance"
+      },
+      {
+        "ticker": "MAHLOG",
+        "date": "2027-01-25",
+        "kind": "results",
+        "title": "Board meeting: Financial Results/Other business matters",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026 and other business matters",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Mahindra Logistics",
+        "sector": "logistics_heavy_capital"
       },
       {
         "ticker": "NAVINFLUOR",
@@ -148,17 +170,6 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Vedanta Aluminium Metal",
         "sector": "rare_earth_critical_minerals"
-      },
-      {
-        "ticker": "ELGIEQUIP",
-        "date": "2026-12-14",
-        "kind": "outcome",
-        "title": "Board meeting held",
-        "detail": "Elgi Equipments Limited has informed the Exchange regarding Outcome of Board Meeting held on December 14, 2026.",
-        "source": "NSE filing",
-        "link": "https://nsearchives.nseindia.in/corporate/ELGIEQUIP_14122026110157_Intimation_CFO_SMP.pdf",
-        "name": "Elgi Equipments",
-        "sector": "industrial_manufacturing"
       }
     ],
     "macro": [],
@@ -168,18 +179,20 @@
       "AXISBANK": "2027-01-16",
       "HDFCBANK": "2027-01-16",
       "ICICIBANK": "2027-01-16",
+      "ADANIPOWER": "2027-01-20",
       "CAMS": "2027-01-25",
+      "MAHLOG": "2027-01-25",
       "NAVINFLUOR": "2027-01-28",
       "M&M": "2027-02-02",
       "FRACTAL": "2027-02-03"
     },
     "sources": {
       "nse": {
-        "event_calendar": 123,
+        "event_calendar": 137,
         "corporate_actions": 17
       },
       "nse_errors": [],
-      "filings": 3,
+      "filings": 2,
       "carried": 0
     }
   }
