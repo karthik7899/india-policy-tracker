@@ -286,7 +286,8 @@
         "Agreement"
       ],
       "confidence": "M",
-      "status": "counted"
+      "status": "excluded",
+      "exclusion_reason": "aged >120d (121 days old)"
     },
     {
       "date": "Tue, 25 Aug 2026 14:15:44 GMT",
@@ -300,7 +301,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (126 days old)"
+      "exclusion_reason": "aged >120d (127 days old)"
     },
     {
       "date": "Wed, 19 Aug 2026 05:26:27 GMT",
@@ -314,7 +315,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (132 days old)"
+      "exclusion_reason": "aged >120d (133 days old)"
     },
     {
       "date": "Wed, 19 Aug 2026 05:43:14 GMT",
@@ -328,7 +329,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (132 days old)"
+      "exclusion_reason": "aged >120d (133 days old)"
     },
     {
       "date": "Mon, 17 Aug 2026 14:25:14 GMT",
@@ -342,7 +343,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (134 days old)"
+      "exclusion_reason": "aged >120d (135 days old)"
     },
     {
       "date": "Mon, 17 Aug 2026 14:25:14 GMT",
@@ -356,7 +357,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (134 days old)"
+      "exclusion_reason": "aged >120d (135 days old)"
     },
     {
       "date": "Sun, 02 Aug 2026 20:16:04 GMT",
@@ -370,7 +371,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (149 days old)"
+      "exclusion_reason": "aged >120d (150 days old)"
     },
     {
       "date": "Fri, 31 Jul 2026 04:50:00 GMT",
@@ -384,7 +385,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (151 days old)"
+      "exclusion_reason": "aged >120d (152 days old)"
     },
     {
       "date": "Tue, 04 Aug 2026 07:00:00 GMT",
@@ -398,7 +399,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (147 days old)"
+      "exclusion_reason": "aged >120d (148 days old)"
     },
     {
       "date": "Thu, 06 Aug 2026 13:24:19 GMT",
@@ -412,7 +413,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (145 days old)"
+      "exclusion_reason": "aged >120d (146 days old)"
     },
     {
       "date": "Thu, 30 Jul 2026 07:44:28 GMT",
@@ -426,7 +427,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (152 days old)"
+      "exclusion_reason": "aged >120d (153 days old)"
     },
     {
       "date": "Fri, 31 Jul 2026 04:34:38 GMT",
@@ -440,7 +441,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (151 days old)"
+      "exclusion_reason": "aged >120d (152 days old)"
     },
     {
       "date": "Thu, 30 Jul 2026 15:50:50 GMT",
@@ -454,7 +455,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (152 days old)"
+      "exclusion_reason": "aged >120d (153 days old)"
     },
     {
       "date": "Fri, 18 Dec 2026 17:55:32 GMT",
@@ -670,7 +671,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (140 days old)"
+      "exclusion_reason": "aged >120d (141 days old)"
     },
     {
       "date": "Sat, 08 Aug 2026 07:00:00 GMT",
@@ -684,7 +685,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (143 days old)"
+      "exclusion_reason": "aged >120d (144 days old)"
     },
     {
       "date": "Mon, 03 Aug 2026 11:20:36 GMT",
@@ -698,7 +699,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (148 days old)"
+      "exclusion_reason": "aged >120d (149 days old)"
     },
     {
       "date": "Thu, 30 Jul 2026 06:42:59 GMT",
@@ -712,7 +713,7 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (152 days old)"
+      "exclusion_reason": "aged >120d (153 days old)"
     },
     {
       "date": "09 Dec 2026",
@@ -739,6 +740,21 @@
       ],
       "confidence": "M",
       "status": "counted"
+    },
+    {
+      "date": "Tue, 29 Dec 2026 08:58:03 +0530",
+      "headline": "Syrma SGS Technology among 6 stocks closing above VWAP",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/syrma-sgs-technology-among-6-stocks-closing-above-vwap/slideshow/137126854.cms",
+      "source_label": "Economic Times",
+      "event_type": "",
+      "source_kind": "Markets news",
+      "event_tags": [
+        "Markets news"
+      ],
+      "confidence": "M",
+      "status": "counted",
+      "article_url": "https://economictimes.indiatimes.com/markets/stocks/news/syrma-sgs-technology-among-6-stocks-closing-above-vwap/slideshow/137126854.cms",
+      "summary": "Six Nifty500 stocks, including Syrma SGS Technology, Tenneco Clean Air India and eClerx Services, closed over 1.5% above their respective volume-weighted average prices (VWAPs) on December 28, according to StockEdge technical scan data. The scan highlights stocks that ended the session above their volume-weighted average traded prices."
     },
     {
       "date": "Fri, 30 Oct 2026 22:05:53 +0530",

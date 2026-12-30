@@ -1,20 +1,9 @@
 {
   "value": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
-      {
-        "ticker": "VAML",
-        "date": "2026-12-29",
-        "kind": "buyback",
-        "title": "Ex-date: Buy Back",
-        "detail": "record date 2026-12-29",
-        "source": "NSE corporate actions",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-        "name": "Vedanta Aluminium Metal",
-        "sector": "rare_earth_critical_minerals"
-      },
       {
         "ticker": "RVNL",
         "date": "2026-12-31",
@@ -82,6 +71,17 @@
         "sector": "banking_financials"
       },
       {
+        "ticker": "ADANIENSOL",
+        "date": "2027-01-19",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the period ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Adani Energy Solutions",
+        "sector": "big_cap_industries"
+      },
+      {
         "ticker": "ADANIPOWER",
         "date": "2027-01-20",
         "kind": "results",
@@ -91,6 +91,17 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Adani Power",
         "sector": "big_cap_industries"
+      },
+      {
+        "ticker": "MPHASIS",
+        "date": "2027-01-21",
+        "kind": "results",
+        "title": "Board meeting: Financial Results",
+        "detail": "To consider and approve the financial results for the quarter ended December 31, 2026",
+        "source": "NSE event calendar",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
+        "name": "Mphasis",
+        "sector": "midcap_it"
       },
       {
         "ticker": "CAMS",
@@ -113,17 +124,6 @@
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Mahindra Logistics",
         "sector": "logistics_heavy_capital"
-      },
-      {
-        "ticker": "NAVINFLUOR",
-        "date": "2027-01-28",
-        "kind": "results",
-        "title": "Board meeting: Financial Results",
-        "detail": "Pursuant to Regulation 29 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015,this is to inform you that a Meeting of the Board of Directors of the Company is scheduled to be…",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Navin Fluorine International",
-        "sector": "specialty_chemicals"
       },
       {
         "ticker": "M&M",
@@ -149,6 +149,17 @@
       }
     ],
     "recent": [
+      {
+        "ticker": "VAML",
+        "date": "2026-12-29",
+        "kind": "buyback",
+        "title": "Ex-date: Buy Back",
+        "detail": "record date 2026-12-29",
+        "source": "NSE corporate actions",
+        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
+        "name": "Vedanta Aluminium Metal",
+        "sector": "rare_earth_critical_minerals"
+      },
       {
         "ticker": "RVNL",
         "date": "2026-12-24",
@@ -179,17 +190,18 @@
       "AXISBANK": "2027-01-16",
       "HDFCBANK": "2027-01-16",
       "ICICIBANK": "2027-01-16",
+      "ADANIENSOL": "2027-01-19",
       "ADANIPOWER": "2027-01-20",
+      "MPHASIS": "2027-01-21",
       "CAMS": "2027-01-25",
       "MAHLOG": "2027-01-25",
-      "NAVINFLUOR": "2027-01-28",
       "M&M": "2027-02-02",
       "FRACTAL": "2027-02-03"
     },
     "sources": {
       "nse": {
-        "event_calendar": 137,
-        "corporate_actions": 17
+        "event_calendar": 153,
+        "corporate_actions": 19
       },
       "nse_errors": [],
       "filings": 2,
