@@ -15,6 +15,20 @@
       "status": "counted"
     },
     {
+      "date": "Wed, 30 Dec 2026 11:21:00 GMT",
+      "headline": "Fujiyama Power Systems UTLSOLAR 25 MW Solar Capacity Addition",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQ0pLS0JnbGVNS2dxRmUwRmNVamJlVVZzV1lPdnRkbF9JRVB1SFFCeklSYXBocnFsS0Z6cFBQUjhub3JGSGtsTWNxa2RqT3N0WGgwWFBoQS02X0t0UWpsMjJ1NGd3QUhCclh6VDE5TFhQSnJWVWVEMEdZbmlWU2lzUHBfZUdCS21Fc0hnZ05xdTFEd0dqYXMxRzdfOHgzQWxZQkNfTGJkekIxRU9SY3hPaUlLRmptR1pfZWx5Sw?oc=5",
+      "source_label": "Kalkine India",
+      "event_type": "capacity_add",
+      "source_kind": "Filing",
+      "event_tags": [
+        "capacity_add",
+        "Filing"
+      ],
+      "confidence": "M",
+      "status": "counted"
+    },
+    {
       "date": "23 Dec 2026",
       "headline": "Fujiyama Power Systems Limited has informed the Exchange regarding a press release dated December 23, 2026, titled \"Fujiyama Commissions 0.5 GWh Tubular Battery Manufacturing Facility at Hathras, Uttar Pradesh\".",
       "source_url": "https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_23122026175030_NSE_PressReleaseHathras.pdf",
@@ -145,7 +159,22 @@
       ],
       "confidence": "M",
       "status": "excluded",
-      "exclusion_reason": "aged >120d (386 days old)"
+      "exclusion_reason": "aged >120d (387 days old)"
+    },
+    {
+      "date": "2026-12-30",
+      "headline": "Fujiyama Power Systems UTLSOLAR 25 MW Solar Capacity Addition",
+      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQ0pLS0JnbGVNS2dxRmUwRmNVamJlVVZzV1lPdnRkbF9JRVB1SFFCeklSYXBocnFsS0Z6cFBQUjhub3JGSGtsTWNxa2RqT3N0WGgwWFBoQS02X0t0UWpsMjJ1NGd3QUhCclh6VDE5TFhQSnJWVWVEMEdZbmlWU2lzUHBfZUdCS21Fc0hnZ05xdTFEd0dqYXMxRzdfOHgzQWxZQkNfTGJkekIxRU9SY3hPaUlLRmptR1pfZWx5Sw?oc=5",
+      "source_label": "Kalkine India",
+      "event_type": "capacity_add",
+      "source_kind": "Event",
+      "event_tags": [
+        "capacity_add",
+        "Event"
+      ],
+      "confidence": "L",
+      "status": "merged",
+      "exclusion_reason": "merged: duplicate phrasing of “Fujiyama Power Systems UTLSOLAR 25 MW Solar Capacity Additio”"
     },
     {
       "date": "2026-12-23",
