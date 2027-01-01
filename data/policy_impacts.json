@@ -1,224 +1,451 @@
 {
   "value": [
     {
-      "headline": "Telangana keeps EVs 100% tax-free till Dec 2027 after 2.33 lakh vehicles enjoyed waiver costing ₹2,577 crore",
-      "measure": "tax",
-      "status": "in_force",
-      "strength": "hard",
+      "headline": "Telangana seeks Centre's support for logistics and industrial infrastructure projects",
+      "measure": "subsidy_or_funding",
+      "status": "proposed",
+      "strength": "proposed",
       "effects": [
         {
-          "sector": "auto_ev_components",
+          "sector": "logistics_heavy_capital",
           "direction": "tailwind",
-          "because": "EVs 100% tax-free"
+          "because": "logistics and industrial infrastructure projects"
         }
       ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOdlNqd0F4TUtvOGt2WXFKY0NKdHJuTXRPU3VXU2g0ZFpxbW5fVkZZSy1zVURRWXhGcHM4SGVUZHZlR0Y0cmFiSEFzNTVVbEUzeTRKTV9zSDZJVDlQTkhEZ1dSUnRqV2FQNUlsb250VFBYRHk4UkR0QmFOR0MwSEl1MEExODRJT1B5eFVBSXJfNEZyUFEzbzU3TGJFVlRpWFhnQXAxNUxIYW9KbGczUURaOVRUN1lHZTFVNVk2VGlOdkJmX21SZ0VNRVBObkFjY1hDM0VoWW40cXNUMTRndzEyWllBaXQ3b0R0eUZMOVhLaUlEejZVaTctTDBOWEZpd9IBgwJBVV95cUxPMFdUVWJ4eEdZREx0RmNHY2VXOFFWdEJ2Zk5VTHRFQ1IzLUVYQ0dJaDRSSVRlZzZ1bi1lMmtBZHpqLUdZXzdaNktYZjVZTnNYbXRaZnR3Qmd4VmNQRFRFY0o4Wm4xc0wwWjkxek5BZ1Q0MklpNVRhdk55U2p5TmtYa3RJSlVoSlJ2TjVwNExpeEZZamNCUVo5cXh1bThrVHhiT0hhYk5lX2hUVGUzTzlaQmZCY2Npc3hLWWV2U0hHRXN5dXFrT0ozcnZpRmswWE5LNnNxMWVSUkwwNVZpcnBJcVVOUUpyUThUMkNNRHU2blZ5OE5BZEJPM0txYlV2cHZTRm1j?oc=5",
-      "source": "Livemint",
-      "reader": "llm",
-      "outlets": 2,
-      "also": [
-        {
-          "headline": "Telangana govt extends 100% road tax exemption for EVs until December 2027",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWVM3Y19tRElnNHB0VDZUSUc0bmx6ck9JWDRab2prM05UVmltYVAtYWY4NUszSEhwREhzVnpuVno0c2lhVi12WFpUckFtNk53cTdEMS04WXpnLWl1ZjloaWVzN1N6QzBhbzN6VGFEOUVyRnVDUWd1cW1uU2w0VVRHQTR4eWE5YnlsV1JUSUFjNUZaZ2hwMlliXzhFTGt1ekxZRHlqT2lxYWFGU25kb0pjT2hBWTJJa0xKbzIyZGZTSXVPRHJlTkdLSzBodHdzWEU4bUk5OXlR0gHbAUFVX3lxTE9nR1ZqTU9hSGlQLVN5TUUzS0ZyWGZWd0FZTkpCd2hFYy1IYWlXaTA1OG9zd3BrWC1UZlg2cDNqNnBZLVNQWDVBRE5FT1gtQzR0X2puQThnbE55ekJrMWRZbUZQYkJyX1FPVTVPTHlFb2dDSmlya21TY3V0c3dPUGVxSl9hMnJGRTZEMDhGb0lVOUNMdnJpVEJqSU9DeU8yck1UeURMbnVkeE54N1dycnFSNlVoUkM4U0tNVi1kcEdnSy1EYndxdkN1N1NQZk9uTUJEZmJWYm5kMWFYZw?oc=5",
-          "source": "ET Auto"
-        }
-      ],
-      "state": "Telangana"
-    },
-    {
-      "headline": "Telangana extends tax and fee waiver for EVs till end of 2027",
-      "measure": "tax",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "auto_ev_components",
-          "direction": "tailwind",
-          "because": "tax and fee waiver for EVs"
-        }
-      ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZjZBTklZY2pfbUtGc3hHVVJlbXFtRW1wSXpFNkJ6U18yb0NsRXdicV81NnBUMG93Qzk4YzBVaHA2SXRqc1AzdmhzVEFIUV9Cb1ItMXNVMVQzQnZEVTI1WkdzckJ0SzI0aDNDVXZYbVJoMndzUTQzQnktOXRxSk1fanRVTmlaVlJOa1RpWi1yUlNVb0ZmQVFkM3FMRWxjZFFzTmwtOUtPZThjc2hzVmRNbWtIOXBSVTF6UTF1RmxoRURZYnZaWXJISGtwYWJmUzh2UTFrONIB2gFBVV95cUxPZVJOLTBsc2FLaVpTQzloZVk4dFJ3eVhtaFM2VTI2MFExb3F1Q1JkVmlZdm5oT3owR3l1RnQwRklXQVlYN3puV19UWFdJTHI5dU5xMTNocVVYZklVVzUwU3FKLXc4S21IMVdremNsQ0lNMmN5MFdWRFhZUFo0ZU1BY2RzYkhzQjQwVVctVVVVamNZTlpRMkRRVHA4eVJuSFg0bFA0RlREUV9BaU84ejVZbXZJbjVxeXlpZDBKRlBEN2Y2cm5UTFhVQm90Q0dCU2NNMEJwc01mWW5NUQ?oc=5",
-      "source": "cfo.economictimes.indiatimes.com",
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPQWwxVDJPOW9CZENVVEtrSnJDeEJxSy1sdjlmM2FCaWwwcTNsMG5WMEg5OTJzS3p4YjlycHpPTkV2dTJHaFI3TXFfTERuckh5aU1jc2ZjNGhmdEpjRk9tNmlJSXpVUGJGMHRuLS12aFZCSWx4UlZCcUUzbHNFQTV4amZhbGROSWFBQWN6TEI4VGdhWG1DSXVTOFRhS3VvekllTXE4a3pteDBscjE2VnN3Njc4a25PUnZ3NExHQnFiendIMlNRbnVfbUI1bS03RDktR2Vj?oc=5",
+      "source": "PropNewsTime",
       "reader": "llm"
     },
     {
-      "headline": "Starlink, Jio Satellite and OneWeb clear security checks in India: What is still delaying satellite internet?",
-      "measure": "approval",
+      "headline": "Maharashtra plans to upgrade 11 MTDC tourism properties into star-category resorts",
+      "measure": "procurement",
+      "status": "proposed",
+      "strength": "proposed",
+      "effects": [
+        {
+          "sector": "hospitality_travel",
+          "direction": "tailwind",
+          "because": "upgrade 11 MTDC tourism properties into star-category resorts"
+        }
+      ],
+      "date": "2027-01-01",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNM3FpQkV2czg0aXA0eWxHMUM1bFJvRFNqeDBteUQwVlRLak41MGtfemZYdFdyS08wVEVGMVl3OUtUaUoyZ2NmYXpQQTJ3NVdoNlUzWjhxRk1Wd1pJNUdBU1gtempLT2E3ZWYxNVlEX1JRUG9jZGhHY1BuR1A4M2VSQjdIc0pIazNIbXBIQ2Fvenh2aHlJaUwydWpRZHotN1FLN3hlZUdzd0xINjQ2QXNPYUt5dGgtUFp3ajVDM056cjJGWV9vLXJHbUFhaGdPWGc?oc=5",
+      "source": "PropNewsTime",
+      "reader": "llm"
+    },
+    {
+      "headline": "UP tweaks semiconductor policy to align with Semicon 2.0",
+      "measure": "regulation",
       "status": "approved",
       "strength": "hard",
       "effects": [
         {
-          "sector": "telecom_spacetech",
+          "sector": "semiconductors_equipment",
           "direction": "tailwind",
-          "because": "Starlink, Jio Satellite and OneWeb clear security checks"
+          "because": "semiconductor policy"
         }
       ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNG9Gd2dhM1lCZ1REQ2JFbW96WUh3ckNkSXFIX29GU3p3SFZ1U0JLZzZxQ1hOaWRqMndUcFA2bzlfUGM2OHRHdDFMRFN0dXZERVJZSzZ1Q3dtWVBadkVGRnNVel9mdGF1Y2U0Q1lmTjZQd29qUTFsbXlJOTFab3pKVGd0empHeUVWWC00dTlzbklKNHBSdUFwZF9YUWVsdkNSMDY40gGoAUFVX3lxTE9KanY2czdGMVEzbUJMV1FYam03QTAzbDQ1Ym1YenhxcU5BQ2xLV0pBbjU0aW9vdXFsVWtmUnJlWHNQVUFqM25TLU9iUzFqcVNRakx2SmJKNWt3MWkwbGoxUVBxREc4cFFmWjFxbnRXTDMxS2U1VEZDN3hENFE2TUQ0NFBkeVF5S0FIR0x0c0NyYm0zRGxfZ1RHV3luVk9xYi0xbmRSOFJVdA?oc=5",
-      "source": "Mathrubhumi English",
+      "state": "Uttar Pradesh",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZ2kwMk5qUGgyekszZTlDUlBvbWp3UnE2YmE5UzFBNWZWYXBkdjZsOHR3amJObnhCU292UDRnT1c1aXVtQUhpcGFybUplZm9ZaWZZV2t1NW8ydm91V0trbW9vM3IzbXg1eEplSFBTTlhEc3ByVVN2ODRxSTBwZmxJdW9tdkNoVld5ZU9mZHlZOVJFTXBLcndvVUw3MXhWM0h1NVN6YkNFazFCOFJFZXBaNHAzS25WWUpEbkd5UGhvNHR2WXRUWjdGbDBsd9IB0AFBVV95cUxPRk5lN0ZjaGNJVTlUbl8wM0tLWWF3SzZvZXJxRXJSOHNTbDE3RDJPTDBlX185VEpzdHhxMzhUekU1eUtqMzRQMFdseE14OTk5ZmV3YVZ5eGpaRG1SalhxeURZaE1WRjBuc1g4NEtZUzF2aVdnUmZ2a0hlWUwwSFF3bmhDeG9ySHk0bXdFVmQ4R2M4ckRfYk1la09fT3BXWXMtaXpWZWEyb0p0Uzh4SVQ4X1h1cVppeXpHeFlMS0tfTUZNOWFyYzFoME5uSG5yZS10?oc=5",
+      "source": "The Times of India",
       "reader": "llm"
     },
     {
-      "headline": "SEBI’s big reforms: ₹1 lakh minimum SME IPO application, FPI disclosures and market infrastructure governance overhaul approved",
+      "headline": "Trump's 15% copper tariff sends prices soaring worldwide",
+      "measure": "duty_or_tariff",
+      "status": "proposed",
+      "strength": "proposed",
+      "effects": [
+        {
+          "sector": "specialty_steel_metals",
+          "direction": "mixed",
+          "because": "copper tariff"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPaVN1Q19FSzFKOGFuYzdVdWJKOFl0S2tlX1dsUVJDS1dQNmVxaVpwNTNJUkw2SVA3c0Y3bjJFTUl3Q2J2SnhRYlZtSGlqSXc4andaTWx2V2dtUm00OWlXZi1KdkIxa21vU0VkZ2ZMcjRNODk4Zmg3RTJ4d3Fuc1FROGgzZ3FtR1E1M0lNUlVCUHdPR0tiZWNwa1d2a043czB0YXhnRzJ5enZ1RllFSXRrdWJMMGhSamRNMEI4MVVEeUgyQlFz?oc=5",
+      "source": "Euronews.com",
+      "reader": "llm",
+      "outlets": 2,
+      "also": [
+        {
+          "headline": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyblBzTS1ycnBSUHFMZ3g4aXBLS2NySU4xeW4xbHZMOGtaSW5DUk1OdkVUeGZINzVPN1hta0NYbm45Z3lqUDdWX2kxQ3g4UFBSeUNzOG9UVWRsUkt5Rnoyam5CSkhjM1ZaNVdVeDVxaWLSAXZBVV95cUxOWmdpdXdCZmVCZUJSam1wRWhyam84U3N3eDNxT0plbG9qZmwzRTZScTFxWHN3dENEX2hzTXdKSy1SLTdTMUVwaWJKY2MwMFhVWmNUQWI0anhjWFY4eHJIekhYY2dpcndwUjhGM3N4Zko5OXBFOFZR?oc=5",
+          "source": "CNBC"
+        }
+      ]
+    },
+    {
+      "headline": "SEBI notifies eight-year tenure cap for depository MDs, tighter gold and silver ETF storage norms",
       "measure": "regulation",
       "status": "approved",
       "strength": "hard",
       "effects": [
         {
           "sector": "capital_markets_insurance",
-          "direction": "tailwind",
-          "because": "SEBI’s big reforms"
+          "direction": "mixed",
+          "because": "eight-year tenure cap for depository MDs, tighter gold and silver ETF storage norms"
         }
       ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUFNNcG9md2VjZXFQb2tCdWFOSGNQdVFNMldOdVFaU3NUc2JibXlRSlVqUHdmaURZNVh2LVZFelRxYmloQTZPdlRSaTI4cnVURXQzdGhxMC1qQlY3MjhCNDQxdkFrMkdvY1g1TWFhWkloYWJQRk9lYnlYMHFOdmZ1VnZR?oc=5",
-      "source": "SCC Online",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSTZwaHZHNGVWZThhQjRQbHhZd3M3NFhtM0FYTXRTUk01aS0tN3pMU0psaHloSmhtNFE1czFibFZQWjByeEpyUC0tcjQ4OVN1VWRNLWF3eEgydkd1ZDZHSnlBNUdjRzJ4eGJ3SzJJNFNRTmFzakM2VVVtRDduRmlObFktb1RnSnBkdnFKTnZURkpVZVQ2OEg4NzFzbGxmNW1MR2ZUWmZtSURUUk8yakZKX0lBMzNfV1lkejY2WFhOc05zVDF3X3U2RXVTR1NBUUJwcS14OGlqTXdSZ19oRWxTRS13?oc=5",
+      "source": "ANI News",
       "reader": "llm"
     },
     {
-      "headline": "Odisha government to set up green energy CoE at Bhubaneswar WSC",
+      "headline": "Rs 100 an hour for H100: Andhra Pradesh opens state-run AI compute to students and startups",
       "measure": "subsidy_or_funding",
-      "status": "approved",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "data_center_support",
+          "direction": "tailwind",
+          "because": "AI compute"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObWlieTk1VGxHYzJocnpwaDNDNFcweDVRZjNDTnB0Wml3dXJDVTNXMTBoNnc0Qm1sTV9VaENRUXYydkVnVGY2SjF0T2w2SUhlOEdoU3ZJWDdaQ1VUSmtMRkRMMllIRE5BZkdOU2k1b1lJN3VpTFdoS2NwSGJxZElKQXk3aDh2b0VkVzZLYkZNcnNrT3djZHFUc1NpN1NXcDNqd3JsdnVEQjBYRVZ6RURFTmZESVVmM0FwRXFvYk5nUWRjS0NxQ1h3dWU0clFGTjTSAc8BQVVfeXFMTm1pYnk5NVRsR2MyaHJ6cGgzQzRXMHg1UWYzQ05wdFppd3VyQ1UzVzEwaDZ3NEJtbE1fVWhDUVF2MnZFZ1RmNkoxdE9sNklIZThHaFN2SVg3WkNVVEprTEZETDJZSEROQWZHTlNpNW9ZSTd1aUxXaEtjcEhicWRJSkF5N2g4dm9FZFc2S2JGTXJza093Y2RxVHNTaTdTV3AzandybHZ1REIwWEVWekVERU5mRElVZjNBcEVxb2JOZ1FkY0tDcUNYd3VlNHJRRk40?oc=5",
+      "source": "Indian Startup News",
+      "reader": "llm",
+      "outlets": 2,
+      "also": [
+        {
+          "headline": "Andhra Pradesh government has opened its AI computing facilities to students and startups through its AI Living Labs initiative and offered access to Nvidia H100 GPUs at Rs 100 an hour. Chief Minister",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5MaVdib2VaNXNYNXNlZ0x2anVDLTBRdm9ySEt6VFVpX2sxYTMzYXpVMHhYQ1JyR2w0STJRc2duTTUwVW91QmVRbGU4eWhFcFJzckE?oc=5",
+          "source": "Instagram"
+        }
+      ],
+      "state": "Andhra Pradesh"
+    },
+    {
+      "headline": "Rajasthan to set up farm machinery rental centres in every gram panchayat",
+      "measure": "incentive_scheme",
+      "status": "proposed",
+      "strength": "proposed",
+      "effects": [
+        {
+          "sector": "industrial_manufacturing",
+          "direction": "tailwind",
+          "because": "farm machinery rental centres"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaDhhdkZnNGh5YnlkdjlHaXRaU2lRb2loM0ZNdDJ0M3F4VXBOdm8zOVhhUFFic0o3b2FHSG1VSUZTTVhYUURDRWJ0ZVdYOHc2QzBXWk1nUDJkZGxoR1p3b2ZRbUNCNzlQbUhLcnIyTnpoUXEteXpnbXJsMkZLVHBPUU14MUFja25sT0twMmdHWnVvUUM3dE5LZjVtWGlSUTdlWnZEVVpUTXRPLWszTzNxZUdXOGI2eTRnN0pGVkRvREtjRHJsOG1IY19ZT1R3OGhjRjRqV1hrcEhhcDBzQjBjZzV30gHnAUFVX3lxTE1NcW4xSl9VOUdZTWlmdnJpRjFjMjVXMWo5REQyRVk0UWM4cE1QMnBTX2t6MWxlRERsQUZQVDE0RU9PN2t6eE1uR2hOejF0TVdhTXRJbV9uM0oxUVJIUENwdldUMWhXdWpYNXRzQ0hqMkpUdkY1S1BXUDNQVEp1ZFhFTVhWR2oxNW4zTDJfdGQ0dFYwNXZJcnBRM1J5SkNaTHBHLTk3S1Y1SW1ja3d5R2hkb2ptZXd0ZDZBV2xCS1pXVFdmYWFUZ3FqNWNFenNuOTdyaVQ4alRST1NZVTVDQW9fSmw5RWFlcw?oc=5",
+      "source": "Business Standard",
+      "reader": "llm"
+    },
+    {
+      "headline": "Odisha govt puts cork on Zero Night plan, no booze sale after 11 pm",
+      "measure": "ban_or_restriction",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "consumer_retail_platforms",
+          "direction": "headwind",
+          "because": "no booze sale after 11 pm"
+        }
+      ],
+      "state": "Odisha",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZHIwS3hmQWd5R1dhaHliMy1tYjE5RDZmM0F1U05oaHZMV0IweFNEWkxnRFc2NW1tVHJLWVJQdjBjNlcxSEUtRS1QaTNTd3VmcHhTVk9NQUtWSHhVeDZqZFhPaWF2bk1tSzNPZkFSSUxrbmV6TE4zV1NaNFYzRVpoaUk5UmZSV3I5QlNva3UzUFJWcWxuYWRVakJJM2tjQUs1VVhyc3I5RlFiaG9uaWNpR1EwcVlzc2dLamtCT0NGcVV0MmvSAdABQVVfeXFMT0pqVG1paEtWZFRCUnd4a2F4bEhOR3M3V2w4X2owRV9zdUVRVTJyVDd0U1RWOVVrWXlacXlfVEdaZ2l6aUtyZGc4Zm9RQlduR05VbktNRkJ4TG8xMTRubnJKRXFRb3psN2N2QjdhbDFydWdYdmUwZDhMSHI1NlJCU25oamNrSHQ0aUd6MTdseERYM0xLMlBTbzJjT1Zva2JIMnUzdGZaS3Z0NE82VkZrWmRxXzJhbXFwVGVfcU1kbGt1LUJIMUlsOXcxVTM0UkV6SQ?oc=5",
+      "source": "The New Indian Express",
+      "reader": "llm"
+    },
+    {
+      "headline": "New Year 2027: Andhra Pradesh Allows Liquor Sales Till Midnight, Bars Till 1 AM",
+      "measure": "regulation",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "consumer_retail_platforms",
+          "direction": "tailwind",
+          "because": "Liquor Sales Till Midnight"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeTlsN0lUQWZlallpWXdjSjgwdjkxZXVIMDRwSElqd0VDYmdNMXVIeVhTU0M4dlZQVWlSV0RMbU96Wkhha0wtdExiRXAzRTlNcU4tdmtWMXZMS3VpZWZsUzNCUWJ5bmRaQmF5ZU1Ra3M4Q1JlNWp1WUg3cTZOTUZXT3h1TzYzM0x1NzhEU014T3pOYnQwb0JrVGlKVDdXZTZpcUR6QXE5UlB4Z0gzZnfSAbMBQVVfeXFMUEhETTRMUVVqNklfZmNlcm45Q29FdmdpQy1NX2p3LWNJcWtpUUQ5VlhCWmF6cmVTYkJrZ2MwVU1fd3ZyQ2Q1dC03RFotYmNkRmNYalpLTlFTY3kzNElzUVViYk1jODJXVXh6QllnMTQ2ZU45SzU3VkVvVnBkWTMtb0x2MGFxa0htRDFvNnhkNTMzR0wyVUlhdHM0VC1XQnVuRHp0SFRtQkxKVXdPWUhQZHFoZzQ?oc=5",
+      "source": "Curly Tales",
+      "reader": "llm"
+    },
+    {
+      "headline": "India's electronics industry faces supply-chain risks amid China's export curbs",
+      "measure": "ban_or_restriction",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "manufacturing_electronics",
+          "direction": "headwind",
+          "because": "electronics industry"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ3FqZGFvQWF2TTZjVjVKVWVETUdQRHdvbUVxbnFKLW9scFBPbjVqSEk2cmVZbmFteTV1YVhhMTRIN3NkUkc4X3VGeVVKdVI1WlY1SXVPcmFLQkNSV3FBWm9SMzdNMFh1cGRUQmhWSVUtaTQyMGl5VjJSRUdmcTNVTHYtZHRxMzQwWXB6RWZ3WkYtb1h1ZFA0cTUwdnhEci1UMjFicGdJTGZlUmZ5NFRXcFFWSmNmbjZGc1g2ZG82MjF4QQ?oc=5",
+      "source": "NewsBytes",
+      "reader": "llm"
+    },
+    {
+      "headline": "How Maharashtra’s Open Access Reforms Can Change Renewable Project Economics",
+      "measure": "regulation",
+      "status": "in_force",
       "strength": "hard",
       "effects": [
         {
           "sector": "clean_energy",
           "direction": "tailwind",
-          "because": "green energy CoE"
+          "because": "Open Access Reforms"
         }
       ],
-      "state": "Odisha",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNV2E5Z1g0dk5RX3dBLXFvaTRJVUhHeGh5ZW42clI0eWUzX1BoUHhwMlVDS1NmVTZRNU45anp6UHdsa2d0M1JXZlM4LVZsLTNmemsxaFFMRmNoNDg3bmw1eGV4bzB4dVJ0a3pfX05VTkZjNFNCaHNacm02MUdSaV9MWkVmWHhiOXlaMk5yaWx6bmxSaWJXanhQclA4N3loTksxQnJpX1hR?oc=5",
-      "source": "Industry Odisha",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWRpLVdaLXdkVVJQemJsbmNEM2djQWlRenFJMk05OEhmcGI2M0xFcU14UFlLRHpKcnpENFdfZU1FUzFYNkFZYVcyNk1HM3dVc0RKTWk4aHhLSWxZQkdoTk1EczktSy1IY29JZ2I0VTdKZmhIbC1YQ3NRY0hYNjZRajRhN19FcmF0NWtRdnpURk9kZGRRVTlad3k1Ujc4ZV9BT1NuTDd3?oc=5",
+      "source": "Mercomindia.com",
       "reader": "llm"
     },
     {
-      "headline": "Odisha extends EV policy validity till December 31, 2026, to boost green mobility",
+      "headline": "Gujarat launches CBG Policy 2026 to boost green energy, rural economy",
       "measure": "incentive_scheme",
       "status": "in_force",
       "strength": "hard",
       "effects": [
         {
-          "sector": "auto_ev_components",
+          "sector": "clean_energy",
           "direction": "tailwind",
-          "because": "EV policy validity"
+          "because": "CBG Policy 2026 to boost green energy"
         }
       ],
-      "state": "Odisha",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOb1BOekVPU0ZHb3dQRWtrZnBqbUNDN0RNT3I0dkt1MUFfOWtVMjdwYTBuRVQxYVU3Q2czeURrVV9VYlg1cjRSQ0JUTlQtX2QxT1owdVVoOG9hbTJsMW9uZFA0ZmxWRFV5Z1BWQ0JHeTZEV0g1ZVNFMlhyX1ZLUjJpN19YV3p0akxCTnNUb3ZYYUtiSFVNNHpyLVlfTXJTb3o5YzUtbDhwcEVVQUQxNlhqbEl5TVQ0WFBwYVRfcXVmOHZRSFlkTExEMzgxdGdLbmJzNWtLb0ZvTEVIdm85V3fSAeMBQVVfeXFMTmNTZkttQWtWWlhuclRSeU9LYkZMbGJXQUtRNElVbEJFaFI5bFpiU0wtV1ZLTm1GUy1iVXFjWFFsWVZZUkw5bW9USWVybEswUEZzQmJVTDJDT2d0TVI3anZFaWhibERkYWY4LW9vMVpJLUY5dUNTRTY2M29Zc2FBTUJUVE83R1hmWkxSbWRPOTZkanZBX2ZMVFR5MGhteFFzZnRIbDRLUGN5eWdsNl9KN0RrcU80LWxhQ19UeGo2SmdHanBaVXBLSjZSdFhUM3kta0tQYTBaQWNndk4tSlhYNVFMYW8?oc=5",
-      "source": "ET Auto",
+      "state": "Gujarat",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWnR2Z1dzcURENU5jWUxrT0hCYUZlcFgzbk9sOW1XZnV4QWk1TmlDcGhMU3dhUzRVOUpYRXRscWtBVy0xSTVaRjVBekZVb2FrUkZIUmY2cGlfMjNQd0owYXA3Mnk3OTBCNVRuajBUZENzNmxqWnhvMWRtdFJJclZVWk1uRng2QURIQUU3MnpQSkl3NnJCMWwzbXBhTmlUODFYYnE3Slpha1QwUUNZay1tQUwtcnNuR0thT09YWUFmaDhPZFJXclAwRllzODh5Zw?oc=5",
+      "source": "ANI News",
       "reader": "llm"
     },
     {
-      "headline": "Karnataka government proposes wider commercial activity in residential areas",
-      "measure": "regulation",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "real_estate",
-          "direction": "tailwind",
-          "because": "wider commercial activity in residential areas"
-        }
-      ],
-      "state": "Karnataka",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMWNMVU1PcGszbnVqZWRybzhtRDhiUTdNYlFLbVBUZTJmMUNWMG15NUs2ci0wMG5ZMUdMTDFDYmh1aXhBUlRVRDdFRVZHcVpFaWRBeXRWRXpteGlNdWZjZXZYaWZPd2M2bWJiSGdRSnFVNWg0OExmZzJVWmwyMy1nOU9pbnFyUFBWc1NURGdiMFVwU252UzVLdldfMW4xeHU4d01ubUI1c0RLQnYyeGFYYkU4Z3ZSSlNSd1dzN3QzRkIzQ190dUVNVQ?oc=5",
-      "source": "Deccan Herald",
-      "reader": "llm"
-    },
-    {
-      "headline": "Government of Gujarat and InsideFPV Enter MoU for Defence Drone Manufacturing",
-      "measure": "procurement",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "aerospace_defence",
-          "direction": "tailwind",
-          "because": "Defence Drone Manufacturing"
-        }
-      ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTFhPdnVNSE9RY3MyMVFIb053UnhqM2tPd3p1YnkyMmQtNHRLeUo0ZkFEQ2xoNnpIZlByNnN3VWs0MFpGOVV4TXNoamRxcDJobVoxZzBHaVhIZm9vV21FSWdrQ2RiSWtqaktOcnhZSEZpaVUweGRuUVh2VW9MRWlIS3Vsal9lY0NEWHBTM1otYi1xMEFSODJLOWJsUW9EeUJQVS1oR3otajE0QQ?oc=5",
-      "source": "Bisinfotech",
-      "reader": "llm"
-    },
-    {
-      "headline": "Existing Data Centre Policy Well-Crafted to Spur Investment and Protect Residential Communities: Empower India Report Calls for Evidence-Led Framework for Sustainable Growth",
-      "measure": "regulation",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "data_center_support",
-          "direction": "tailwind",
-          "because": "Data Centre Policy"
-        }
-      ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPTFJnWmNVSWR6WEppdFg2RTVSXzAxRHBEYkx5dHdJQjNSMmpiOE5rYTM3T0RNWnlscUNVUXY0RlJPaDEwRUhlV3RaQmlYcjdEcXpybktJX1lZRHhFNVZaeUU5TjBwR2xTc1ZPc3pNVS1lazROQmg4Q3lsS2gtN3ZVUWphekp4MUhubTJHSFREbmpVR0FvaGZaVG5Oc1RQQmxycUUwRzM5eTQ0TFQ1UVpsbFBTcnpOSm1KUjdwd0p3Z0c2aHBrSlg1cWt2UVJTUEtFeE8xdWxYc0s5SGdVRDV3WjhDeGlHdEF4c0V1emFqM25Ja3l4TWJlY3pMOWNvQlotU1VpV3p1aTZONlBjMWMtQTJsVlZ5S0ZKaThoQWpBTE1KOVBaM3NGTm82WUh0MXZjWFdYWkN30gG7AkFVX3lxTE1EclpKOGxyVXljdEd4MHp1TUU5c0ZRS0pBenZsMWxfVmpFQ25WTTlSS3ZMX18xZzd2dktOcVpwMFhieFpHendZQ25uS2g5X0JVNTNKczNXWGNZRHpwWmJnVC1lTXJOTEZQc3k5V1VIT3B0Y0VKZlh1NGlrRERxN0Q3b2dGUVd2SlJfLTFxMS05RDdtOTdKR2NpeGFNODVhWUc4a0x1X2lfU0UwSHlCVXp1R0pkYVhHSXdEWXVoT0RGaHpWMndTdHdGaTZhZGpBNm5SUGFGb2NzZXFla2Z1Si1QOU5RaFZVWTB3Vk9tVE9kUERKUHBsSTZmaml4V24xb0VMVjI5VlllYkxxM3dqeFFrTUdHbDh3cFdnNUZrLXVlcDFFSG9EcDBMSEExVGpScHlyakFrWGJydTdoVQ?oc=5",
-      "source": "TheWire.in",
-      "reader": "llm"
-    },
-    {
-      "headline": "Electronics component scheme to generate ₹5.73 lakh crore in production, create over 81,700 jobs: JItin Pr..",
+      "headline": "Gujarat Plans Assured Market Access For Compressed Bio-Gas Producers",
       "measure": "incentive_scheme",
       "status": "proposed",
       "strength": "proposed",
       "effects": [
         {
-          "sector": "manufacturing_electronics",
+          "sector": "clean_energy",
           "direction": "tailwind",
-          "because": "Electronics component scheme"
+          "because": "Compressed Bio-Gas Producers"
         }
       ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNOXR3ZjNWV3VlRkxkMlJjT1VBZU4wdklFamF0ZXBWcjFCRmZHLURzTkN3N0RiN1Fpd2VtcVJncXFwLWh1dXpONV9pZk1ONklUWlVwUXhWQ3dmX2pmcTdIeml4dmxVT0M3eVNHcjAyeWpGUVNOd3RJVnpSQVgtOXkxZVAtMTc5TktrSEhfeDZNY0s0VXY3bzFTdC1Hb3FVTHRNZHVhdUNrZ01kaFNYOGJ2N0NUaWE2SjJBSzlQTzI1RENZU0hQUG82ZlhwcF9xbGNldi1RVGFYX0xkQWw3bEsxSUctYjd2LTZfWFJIREJxUUVXZ0plMHJjWkZ3aERsQm5JTmctelZyRHE3OFE1TzhjbTdhMnZoSHVmWkJn0gGgAkFVX3lxTE91MFYyRXZSZkVrSklhYjl3ek1hZVk1bG9zNGRqM0FNNjRRaWVGWlNVc1JiRTA5cklFS1ZveTZoeFlBdTRxWmtFY1pDZDZKdFBjZE9ZbEo3TXB1VW9JYU91WFd0YTFUTFBFRHRONHU0dmVZMDVTdjVPZGFKRWNhWS0yS3JSUVJ2QkVUaGZrdUo2T1ZrLVlDazk2RkttZHo0R0JCT3lycEFTMlpUVXhQNkEzbllTdFNjcHNMc3c3UDQxNHc1eV9BTElBNVN6RzFhN183UGhzWWNYRjJ2dGFxT0NjZkFjaWNfdzIxNEhtQ3JveUpRRXMwM0tRVGF0aWdvOXNZWU13OUdSMTlPd0ExY2ZzdEcxVmVKU1I3b2s5enFETA?oc=5",
-      "source": "electronics.economictimes.indiatimes.com",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWlpDTFJzMDN2TXF1OHk5SkF6NWx3WWdFME12OWRVYm9XQlBIR0NiNGdRWWlEMkdDRVdFZG43NTVFMmJPVW5VZXJYelptanBVZ1o5YndJUkFNcEtEakRGejRaNmR6a2lucmlkSXQ5a1FNTkFTOVhKbTF4aDd0OU9xWnRqSzN4QVJoSW44Q1NlbWdfMzFHSmtFTEhOSGUyZ3lRbHNHTGpreGZqS2xPdUtJbXo4aUM?oc=5",
+      "source": "KNN India",
       "reader": "llm"
     },
     {
-      "headline": "Data-centre regulation needs stronger water reporting",
-      "measure": "regulation",
-      "status": "proposed",
-      "strength": "proposed",
+      "headline": "Docus cleared for 3 textile parks under PPP model",
+      "measure": "approval",
+      "status": "approved",
+      "strength": "hard",
       "effects": [
         {
-          "sector": "data_center_support",
-          "direction": "headwind",
-          "because": "Data-centre regulation"
+          "sector": "textiles_apparel",
+          "direction": "tailwind",
+          "because": "textile parks"
         }
       ],
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBudnludEtTUE9vUk9UaU5aeEViX3N6OVZMU1VjY3JZYjU0YnhzMDlPaThRRFc5Qm96aHQ0QXhJM2p1MTlZMGV3QUMzUmpUeGlCQlhCZkRtck0tdVNRNVQxa0RjcVRRc1FicTFUQzR1Qzk0R05VNjdTVW9B?oc=5",
-      "source": "Urban Acres",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcmh0dkUwTnU0UFU2QlpWTVd6VDE4TkFEU0E2d09DUllQeUprQzRzcndGUEMtcFJuZjdsekpuQU5CeW9Ha0lRVFJESDUwdHJ5aXhWbGg3VFY0VmZDRDlyR2ZuR21ZUDZXVnVsbXVYMHlvOGM4VHdHc2UxMEtsWmpOaGNFbGxKcHN0YXNpTjZTbFRyNGhvbGhEOElEajR4eG9vb3pwelZvRjZTYktQVE12V2xMZV9RVEk3bGlpT0hSZ0t5d9IBxwFBVV95cUxPLURiWGFsNTIzZzNmY21MRWZKaHRCTWt0NHVuY1B3cUhOVkJsZWl0LTNzdnVjTUt3SWZPUlhiZTFyamdLVHZjdy00ZTRFLXlVNDBlbXU5WkxNSm5OenVNV2duVUFycjdsVHVnS0RxT1ozbjgxM1J3aS1TNVJrNXhHYWtxYmFkRDNsREFPR0hJbDB5UFRlaHpfR3VpdlhhdU0wcW5EbjFCRTVNTkNYZ1ppMUdxZ3hoNnhsRmlOMmR2YlBJYU9MR0xr?oc=5",
+      "source": "The Times of India",
       "reader": "llm"
     },
     {
-      "headline": "China Counters U.S. Semiconductor Curbs: Active Pharmaceutical Ingredients and Transformers Emerge as New Retaliation Cards",
+      "headline": "China’s Yttrium Could “Grind Much of the Semiconductor Supply Chain Down to a Halt.” Lam Research and TSMC Are Exposed",
       "measure": "ban_or_restriction",
       "status": "proposed",
       "strength": "proposed",
       "effects": [
         {
-          "sector": "pharma_cdmo_apis",
-          "direction": "mixed",
-          "because": "Active Pharmaceutical Ingredients"
-        },
+          "sector": "semiconductors_equipment",
+          "direction": "headwind",
+          "because": "Semiconductor Supply Chain"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPYkdEZGZ0TWprSHc3aW5jSFY1aGt6ZlluOUJWeFgyWDhPcDRtcWExSk5LNDZ6Zm5XZTNlZUlyWDV3VFBseTlMM2ZGMEdkMnpzdk9lZEtFN2dKSnFlc01PT1dfNnF5Tk5neVRNUG1td05vOVpibV9zUTRmQ2tHVTlYN0JNbkxwY2t3Z1FDS0FTeEk5YXhyek5xa1VxZWlMQmtvWjBkYUE2TUhGYzVwNTk1azYzbkNTMEEyTUlwTVVORGt0c2RubWxBSzdneTJMSDNUcUE0UkdFSDZfZERWWTN3R1NPR3V2Ylh3?oc=5",
+      "source": "TIKR.com",
+      "reader": "llm"
+    },
+    {
+      "headline": "Centre proposes rules for national industrial tribunals, dispute resolution",
+      "measure": "regulation",
+      "status": "proposed",
+      "strength": "proposed",
+      "effects": [
         {
-          "sector": "power_grid_transmission",
-          "direction": "mixed",
-          "because": "Transformers"
+          "sector": "big_cap_industries",
+          "direction": "tailwind",
+          "because": "national industrial tribunals, dispute resolution"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOX2s1cjFiZWNKSjlJS2V0clJGaXlqN0JicTU1bWs5Sk8tZS02WkQ4WGg4UENIenpXbFdzLXJWU2dMSHZIY1laUnY3bFVQRXZCa1B4bU5KTTA2NkpWWWtrRGNRemNfaTlMUER3QlpBb0d2RTJGMnJ1TGNiNXFGTGt2d0NaWTQtNXliTzcxaGRiUUFzQ3d6Q0pqM0Z3eWhYWWtabmZtUnpPcF9vZGthdmFtT2xxR1I4R2FaaVRTZVBza2RDMHVTamVzTnlmUjhUdHlZeWUweWliTE56Y0JDQ3AzVEMxODBXWVJQMEs0cFR4VTNzSnRIVFdLbEluaGtmNjR1VkpHSWhTU21sQdIBjwJBVV95cUxQaHdNQk91TXowTlY0MHk2a3JhejhlSXFWMS11eVR6UHVjdDRzMUlha1JmbmUtS2ZrV04zUmtsVXhLVzRIU3J5bnNDMDhGT2Vncmx0YzVKc1hvVzhJaTJXU2IyN1NLUDJDYVdLdnZhSDV5N3UyRHFWdGxCaFk5VmxvYXZaY1ZHLUNjYUxuZ1gwTmx6eDluWWJ4dGt4Wm9PQW92NVAtWEtrTXpOS3RtUkNPUFdDenpXbmpCOXNDT0gxT2ZSRFNnZEhsdUo3WEFLamk2dUZvN1g3OEZxN0cyMlVlNzZIeW1iV2lyeHNZUjBrMkFiZjFyZU1IZk1ZRlNWajlTbTlwd205YmRwTHRSMTBR?oc=5",
+      "source": "Business Standard",
+      "reader": "llm"
+    },
+    {
+      "headline": "Cabinet clears Rs 3,320 crore for upgradation of 154-km NH-160A corridor in Maharashtra",
+      "measure": "subsidy_or_funding",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "logistics_heavy_capital",
+          "direction": "tailwind",
+          "because": "upgradation of 154-km NH-160A corridor"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM3VTSVZmb1Z3UWFrelE3NElsVTZTNnlpbUR0dnBFaVk4a1NUdEU3NjBMaFdKWmx2Z3JJVi1MdFdOemJxeUh6a04xZlc4T0R3VnowNUx3MkNkdlkxb0pjX1dUVF82RFZlN0VrSjEzRnFvenFBYVUzMGN3U2psX2t2cmkyRzdXV0Y0ZUlXRmZ0WktlYUk1UTdTRzVvZ0lWS2NGTzZkWUhKT3U3Ym9xLUdQLUN3?oc=5",
+      "source": "DD News",
+      "reader": "llm"
+    },
+    {
+      "headline": "Assam approves ₹1,618-crore semiconductor wafer plant in Dibrugarh",
+      "measure": "approval",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "semiconductors_equipment",
+          "direction": "tailwind",
+          "because": "semiconductor wafer plant"
+        }
+      ],
+      "state": "Assam",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaF85VV9jWmhMMFJ5MGZUUW1vTm12TjB0RkpYSElPXzlVWmx0OG1tOFB5ejdXUDZKNVZIeVY4RW4yTnZnZ2JwRk1TYl9YQlNJQVJvamZhZjFQNVVmMGlrRHlwQm5GMlo1WDdNVXhYa0VIRVRnbHpjdXZRRHQ0b1V6SEJ3Mm50TU1xai1HbEJZa2luX2Nuazd4MW8yRHhlZFdLaklvVGZCVkJ4d2lMeE1DQnFDZlhGaUsxSVd1UTktdnJ4RGFfSTdYRERKUVg2dFI3QjkzcWVsdl8yd9IB3wFBVV95cUxOSUxyb1NjYTlPRjN0VU14RkdTM0tyNUFjSmtnWUxtV0x5djhtWWlGdUhGc1hNaGMtWC1Td3R0VzIxLTlCa3BWRUlWczVKaGt6UmdwWnk4NTNiWWduQkZFVXRBd3d2QnBUSzJZX3VJbHcwUDZxNUV0d05YQ3VnZ0JodVF3YzhNNUI4ckxyWTYteWFocm9jeEVrMURyVUJ1Wmdid2htOXR4bkV2LU1vU0lXa2pZVlRacFpOVWlJSG5XTFJwRmFqMkcxN0t5bjc1OGhTaHp3eUFCY0tPclZxTVR3?oc=5",
+      "source": "electronics.economictimes.indiatimes.com",
+      "reader": "llm"
+    },
+    {
+      "headline": "Ashwini Vaishnaw launches Semicon 2.0 portal, announces 12 more ECMS approvals worth Rs 7,503 crore",
+      "measure": "approval",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "semiconductors_equipment",
+          "direction": "tailwind",
+          "because": "Semicon 2.0 portal"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNemp6eHItZnpVZk9yaDByUnExTlB3WW14Qy1wVFRPVEh1WWZXQm1JV014STVFZlRZUV9xcjlDbmRxdkQtZDVsN2hwekVWMmxkY1Z0d0lpTzBtZHhNRGRoenZTX2RLWTl2djd0S0tJRi1IQzhVelZZMFdYaERpZ1JLekE1OGJmMHRCcFRkTTJ2d01zV2hDODQ1d3M2aDJhRVhIRXNLdExEQWdadU5YSHY0b3AwcnJBcjF4QzRQLWozcjY?oc=5",
+      "source": "DD News",
+      "reader": "llm"
+    },
+    {
+      "headline": "Andhra Pradesh plans quantum cybersecurity task force as India prepares for encryption threats",
+      "measure": "other",
+      "status": "proposed",
+      "strength": "proposed",
+      "effects": [
+        {
+          "sector": "cybersecurity",
+          "direction": "tailwind",
+          "because": "quantum cybersecurity task force"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQek5DSmZWZ3l2ZUNYNldOaW5nNnNyQ0dMYXl0bGZMSERFZTR6QlM1OW5zQVVXMkNjX2pKS2xTQXlqU1NKaHFkem5LM1ctTHZXT0VLSkFmWUxrWWJNcHFqeklRazdpMkpuUzV3Zk5LR3ltX3NWdU95bHlHVmxtVkQ3NV9jNHAwU0xvakF0WC10S2tPSU93azM3ZVc0X2RJZ1JiMDJFWXRHeG93aUdoRElpWmRvdUJxSzNaUUNRQVZlMWltR0FGUnVySUlBcEVPY3czZVdFcVRhNUJsMkc3Z3MxeDN6bWZmQ1E1clN3M9IB8gFBVV95cUxQMnNsRFV2SzlOZnRNMXBoR1pjQjJETTFLVno5NWlRWkxZcjR3UDVzelhMMkw2RGJiRzhqZXN1Y3ZPSV9jQWxmREVwNS1qNmpPcmtOZVpRX09pWjNndFV2YWt5eDdFa1VvY0NSeGZEa2c4bW1Jd1Z2OGFPbG9hbjV4YkhVdVBkbVR4S2k2MVM0U3ppSFVUWFNBcXEzQVFsbE9fd0lkNjdlSEVPSUlOeDQyNjEzOXB3SjVGNkI0ZlAyRUxuOUdWY1ZNVGVhNkFGV0ZIRU9oUDk2Z0poVEg2alIxM0NOay1lYmFWVFhDYzRZRGpYZw?oc=5",
+      "source": "Moneycontrol.com",
+      "reader": "llm"
+    },
+    {
+      "headline": "Andhra Pradesh government rules out bauxite mining in Scheduled Agency areas",
+      "measure": "ban_or_restriction",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "rare_earth_critical_minerals",
+          "direction": "headwind",
+          "because": "bauxite mining"
+        }
+      ],
+      "state": "Andhra Pradesh",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcEtiZFdKMUFZVTR5U2h3UnZCWW1ITWJFeEFUU1h6OEtaZjRHSUk4MjdtT3FPMlZwSENSaDl0VFFjMXlPcXVGYlFfTDlYaTYySVJPck1RcjE4OExhZUFVY0FCaFpwck11ZW5lblJjQzZQb0Z6WHA0TnVRQVctRzZnZ2VGMUtFbW1wR09XWHJYbzRCZzRnWWNpN2ViYzhfcXhVdnV2czJXQXppSXBrdlQ2M2lLNmZON0g0U2NfRGxlVnE4M2s5ZjZ1MjEzSnk2YnBzNFBoRldvUlFlSFHSAegBQVVfeXFMTlVVM0pLb0sxM2Q4S0FHcWFzMzdua0JfT0Q0UjNXc2pzTklvSUhfMFRRbHNmWTJBdzdTaTh2X2trT3A2SEZFRWR2Tjl5UFdqMF80RjA3MUtGekdtaWpwdXlTa09jMk5FU3lvdkJmbWtRa0dISVlkN1V1OS1ZOEtVb0FTNXZhV0thMHppTnBTZlMxbEZtaXVMU0RTWlFHSVJrY2w3Nm1oR1VoQS0ydDBJaUl2NnhQbERkZTh3cmJFcWI5TzZtc3hNcXh6SDN2dGF2cWlUdUNrRWxHZ1ZZUjNtSWZ4YUpIQ0ZDTw?oc=5",
+      "source": "The New Indian Express",
+      "reader": "llm"
+    },
+    {
+      "headline": "Andhra Pradesh approves two hyperscale data centre campuses in Anakapalli district",
+      "measure": "approval",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "data_center_support",
+          "direction": "tailwind",
+          "because": "data centre campuses"
+        }
+      ],
+      "state": "Andhra Pradesh",
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQelluOTlmd1NfVTZ0N0xCTGJ6bzRJSnNYNHVqZF9iZi1EZ01lX29WTzFRMnhJUU5rZEIyOThNZnlzcndrS0hRT0RraWpwWlpod2JHM0JzQjVvQV81ajRRNldGaXd6UlN1dmtjaVRBcno3UXg4cTMwUnJoeDU2VktGdlFEcndxMXZ5YlBZSnZoVE1EOHVfR3dNQWpJZnpVcWJuT1phaDhVVFdxckZjOXJYaHNNQkd5S214MkRKQVlXRWVtellCQlRMUTF1TnJSSTlNNVdrMHBKU3NCTE1ueGR3ZUMwMlAzVnRGWkNlRdIB8wFBVV95cUxNelNBSWp4Mlh5TFY4clJKaHhEMmtTNnRqcW5ReVpQUmkyQ2tPTVJKY1FUcVNJbWRFa3ZSNXF1UVBPYUdWVlp2Mnc3b1lXcDVDQXFZUUt6UHJPNWtMU2lpSF9aeDRZTUpYN0l2VWsyUHlNRjZZd0VRZHFsakVkX1NQMlpNUDRDdkVLSXRGc2NpYjdKcEVXc3pCNnA0NzRMOEhaVVdmRjJRdGFkMG9mQkNycWFyZ0VoOE1WZnE3YWhCTkg1S1Vmek9fampkeFRjaWZiSzJGX3NCT1Q2dmdpcXphOVJ3d3piSllJX0Fsa2U5WnEtcXc?oc=5",
+      "source": "The Hindu",
+      "reader": "llm"
+    },
+    {
+      "headline": "AP nods Rs 1.03 Lakh-cr AirTrunk data centre projects",
+      "measure": "approval",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "data_center_support",
+          "direction": "tailwind",
+          "because": "AirTrunk data centre projects"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORFk2QTZ4c21MbU5fclBaRXRERW5Rem9XazlPWUh3aGhrdWNYN3dDTTVUU0ZZSEtWeXJvNUJyT3FVZmJ6Q3phcnRjVjJYeGVIb2FycnZuMHBRTlk0eFM4RDdRc3lOVDZJN2hxeVhwVDRzT1NBbW5TUWFfTGo2OGdXbERiNi1rRnVsYUJWaVFES29kcDZ2dG5Ub2pfY0IwbkJiSGlhZjcwdUpyZDJ6SGVKddIBtgFBVV95cUxOUHJjQ0ZyNUkwQ3Fya25QSnNWQ0YtOGNfTnliQ0s5WTNBQ1JXcktaSXIwRlhSVmFBZ2VEVTM5ZFp0eDhXdXNudWg1TUF1ekYwUmVqVjNRTUpKU284eFNWd05DVFJVcUhjTW8tdmVHOHpTMUtmZkU2Y0RCZHpVYWllUmktdFc4TmFvOFRQVV9raXVFaTRTTUNuQVFsbThQbnZTbEpacWwtSGFqRVh6ODlidGM4NERhZw?oc=5",
+      "source": "The Hans India",
+      "reader": "llm"
+    },
+    {
+      "headline": "110 chip design startups, MSMEs receive support under semiconductor incentive scheme: Govt",
+      "measure": "incentive_scheme",
+      "status": "in_force",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "semiconductors_equipment",
+          "direction": "tailwind",
+          "because": "semiconductor incentive scheme"
+        }
+      ],
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPY1FkUkFuRlNNdUk5OVYxODh5cVdlaFEtcEI4ZVpHWjZPZEtNazZEaEFFS3ZIbFNLMVJaS1Mtb3hXUzZpR1l1R2g2aHBwMGJxTjdIYWpBS2pUTktQWkk1V3lnTnU1MkFOQVdnOWt6eGF0bGNYZXhzZ2ZIajhfMkFjc2RiQ2R0bURxQzhfOURqWmNrSDBUUW5BeU5VSlo3UVBfUWRYMWI2OVZDdXBBa3FHaWt6WHZfOTM0aHfSAccBQVVfeXFMT1J4THN2NzlVV0lhaFc1eE8taDRkNzFXWmZpcDgyendMMC01MlJEVUoyejhleUJWdW1EcmZjdTdlNkdDcHpjcWhFN3h0b3NpQl9DdkhCeEh5WERtdm84VlU5bFFPajY5c25lUjlhMWJSTjdaX2w3MFdRcHQwX2pfMTRGQzRwLU15WnBMV3NnZzlHc2RXelV1T0gyVHdzejZSdUREUkJFY00xaTQ1Zm02amJjWGIycEpXVmxKRUtBZHNRVktuV243bw?oc=5",
+      "source": "EdexLive",
+      "reader": "llm"
+    },
+    {
+      "headline": "Govt extends application deadline for textile PLI scheme till February 28, 2027",
+      "measure": "incentive_scheme",
+      "status": "approved",
+      "strength": "hard",
+      "effects": [
+        {
+          "sector": "textiles_apparel",
+          "direction": "tailwind",
+          "because": "textile PLI scheme"
         }
       ],
       "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vOUFsc05sdXNLZ19CRjNTdEJMTFFKQUhVRXAyQVRxUTBhRzJPS3ljNi1GMjFPREhycWlHNnB6Zld6SHBuTGhtLVpxNGhEQm9zRU9kTUgwTlJjMk9yMnI3MXQ3YkRCdDFRZmt5dVByam1tSmt6MHc?oc=5",
-      "source": "BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSWFPUnNBd2diV2JhVEVCZDJPbUZGWjFVSE94Q09hdHVNdFVEQkExSXNzcXJoTlRpLVRJeGMwM1BERjF3RTBDOTBIS0NXT2ZXNy1fcEctdmttQWg3TzhSRE9lWGlqaGF3NmF6ZDlMLUFBLTdNVXZCSjRPV3FsWGxJTndtY0gtNkRnTkluUm5Sa0xFeTVNN0ctWjUzd1BlcEdSVDNaTkY4SDBOTC1aclhUTUxRSEVxNE13OGt0dUZXdFVNMF9pampoa2N3?oc=5",
+      "source": "ANI News",
       "reader": "llm"
     },
     {
@@ -251,43 +478,25 @@
         }
       ],
       "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9mQ1IydklRWFhlZnhXV1RmOVVvbnFrTUtteU10MnFSbENSRmlqdDRDNHR2TWduaWNNdVhUU21teXlUOGpZM0dZMkphN204MnlPRlFlUHFWa04zMkEwSmxaMHBHZ1FCd3FCd1FKMU1pWktmX0NkNkxteGZ2NA?oc=5",
-      "source": "Press Information Bureau",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxQmlGd21udzhCX21xSWFsS3F4ZmZRZFFFWU1YZ1ZNN3htZmhFLTBuQWQwMXM0MlFIVXY5c2dvZFFCZXNISXVXd1NPY0lsbF9va3VSTmRZMXhPUWg3Nk1CRm9DSk5HOEI2RWdRcnpFSUtJdVlzTmRHVjBiNi1Gdw?oc=5",
+      "source": "www.pib.gov.in",
       "reader": "llm"
     },
     {
-      "headline": "Assam approves ₹1,618-crore semiconductor wafer plant in Dibrugarh",
-      "measure": "approval",
-      "status": "approved",
+      "headline": "Navin Fluorine International Gets Tax Demand Of 59.6 Million Rupees",
+      "measure": "tax",
+      "status": "in_force",
       "strength": "hard",
       "effects": [
         {
-          "sector": "semiconductors_equipment",
-          "direction": "tailwind",
-          "because": "semiconductor wafer plant"
-        }
-      ],
-      "state": "Assam",
-      "date": "2026-12-30",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaF85VV9jWmhMMFJ5MGZUUW1vTm12TjB0RkpYSElPXzlVWmx0OG1tOFB5ejdXUDZKNVZIeVY4RW4yTnZnZ2JwRk1TYl9YQlNJQVJvamZhZjFQNVVmMGlrRHlwQm5GMlo1WDdNVXhYa0VIRVRnbHpjdXZRRHQ0b1V6SEJ3Mm50TU1xai1HbEJZa2luX2Nuazd4MW8yRHhlZFdLaklvVGZCVkJ4d2lMeE1DQnFDZlhGaUsxSVd1UTktdnJ4RGFfSTdYRERKUVg2dFI3QjkzcWVsdl8yd9IB3wFBVV95cUxOSUxyb1NjYTlPRjN0VU14RkdTM0tyNUFjSmtnWUxtV0x5djhtWWlGdUhGc1hNaGMtWC1Td3R0VzIxLTlCa3BWRUlWczVKaGt6UmdwWnk4NTNiWWduQkZFVXRBd3d2QnBUSzJZX3VJbHcwUDZxNUV0d05YQ3VnZ0JodVF3YzhNNUI4ckxyWTYteWFocm9jeEVrMURyVUJ1Wmdid2htOXR4bkV2LU1vU0lXa2pZVlRacFpOVWlJSG5XTFJwRmFqMkcxN0t5bjc1OGhTaHp3eUFCY0tPclZxTVR3?oc=5",
-      "source": "electronics.economictimes.indiatimes.com",
-      "reader": "llm"
-    },
-    {
-      "headline": "India, Australia and Canada agree on action plan to boost cooperation in AI and semiconductor innovation",
-      "measure": "trade_agreement",
-      "status": "approved",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "semiconductors_equipment",
-          "direction": "tailwind",
-          "because": "semiconductor innovation"
+          "sector": "specialty_chemicals",
+          "direction": "headwind",
+          "because": "Navin Fluorine International Gets Tax Demand Of 59.6 Million Rupees"
         }
       ],
       "date": "2026-12-29",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZ253c1k2eUpjUmEzeXoxYm9ERmlxUG1wUlpxejE0VHoxMHItSllhcXAza25KWXRyUVpVeW5fRFdOeEc4cEMzRGgtZFdKRV9ZQjhiTEZoZGhrWlY3Q1p5MUpWWElpR3pJRTlnc3NGSmtUTXVUUXlWR191eDFucXFLOERkTnRIWFdtelRCdDJLTENILTlhVk5wemR3MVU1UEROUWJieGc3S0JrVno5ZVhtdFh0M2lYYnhnOUhoSGVPTHhaSVgwVzU4cw?oc=5",
-      "source": "News On AIR",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOX000SUdUQ25TcTRGQ1haVFFaU3VUWTMwandWVUk1UEJRWkItRFd5VFRUMkVfaDZWbjZvUVRNVGg1YjNGZzFmMXhkdXJhNzU4Y1dOOG5hYXhsQ0tmbEVfV1F1NnpiUnlSOUNUbXJpRkF5YWloOVNRVDNtWDRnckZWZVUyVDNwYnd1S1NSdDdLb2U0VllON3FSS29zLVNOaUM2c2F0VmR4UW9vQ3VaYjZCaFdSaEVRZnRySXNGeWQ2b0pYbUVGOHY4TkFOcjlGTnk4RG1R?oc=5",
+      "source": "TradingView",
       "reader": "llm"
     },
     {
@@ -308,225 +517,20 @@
       "reader": "llm"
     },
     {
-      "headline": "Govt working on new National Textile Policy, consultations underway: Giriraj Singh",
-      "measure": "other",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "textiles_apparel",
-          "direction": "tailwind",
-          "because": "National Textile Policy"
-        }
-      ],
-      "date": "2026-12-29",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNVGJMOC1haGE1RTY0cTZ4U3BkRGpJUF9pNVpHNEJnU3Q5LTZvQlNiWFdTQlhkSlYxMXkxcVg2SUhDR1dqS28yZ2RqeG9mUFZ4ajdBSDlpOFFuYW4tODNIZVdNOFhIM2x2dXVndXhtUGFQWlF1bWNneFNzTFY4bTZDZVpKeHFhRXZ0aVEyQlhad3JUOVdVcWhsOG9MUWRiUmZuSU1JMmNMTlE0aGFsOHlmalpGN0FUY0gxTUxvV2pZNmJIWlhkRFF5NW80dVc1eTE4UXkw0gHYAUFVX3lxTE5TdVFWdUhuZUV3WUd4aTNJWlpYb2JUUTEwcHpTZ2xSTW1hdGpkVUhnVHEwaVpCUzdTRjFyODNvaUtXNWtCb25IMXd3OWUzWXRuWVVlTXB5TF9FSUNaOHpMd19ZVmRfUE1oMG0za3FxU2F4WkxUaUZTRVJaMEp1aVZkUTdiZURNdmRaNk5SakNoRzZ0Q1hLbVpRMDFTWGs0cUJVc3VlRUZFc3ZRYjJyT3hmTkVqSzA5T0lJVl91LU1oNDBvTWlLVFhORWlvcG5Ta19OZmNHZ3lJMQ?oc=5",
-      "source": "Moneycontrol.com",
-      "reader": "llm"
-    },
-    {
-      "headline": "F&O trading: BSE to charge 15% additional exposure margin on 22 futures and options stocks from January 1 | List",
-      "measure": "regulation",
-      "status": "approved",
+      "headline": "How China’s machinery export curbs threaten India’s smartphone manufacturing ambitions: What it means for Dixon, Lava",
+      "measure": "ban_or_restriction",
+      "status": "in_force",
       "strength": "hard",
       "effects": [
         {
-          "sector": "capital_markets_insurance",
-          "direction": "mixed",
-          "because": "BSE to charge 15% additional exposure margin"
+          "sector": "manufacturing_electronics",
+          "direction": "headwind",
+          "because": "China’s machinery export curbs threaten India’s smartphone manufacturing"
         }
       ],
       "date": "2026-12-29",
-      "link": "https://www.livemint.com/market/stock-market-news/fo-trading-bse-to-charge-15-additional-exposure-margin-on-22-futures-and-options-stocks-from-january-1-list-11798535162376.html",
+      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNS0JhQ3ZnYVNsT0NoSnJGOUVyR2t3QXphMjF1US1ORWVlYVgzcUdHVUx1b2JiV3EtN0p4SmtzM2hzc2pkai1EaG1CYllZT2p3dzNBbnd6TWJ0Sm55UTJIRThVQUh4aktDd0VwemRUUWxzampMempJRTA2aGV6UzFKblR5RFJYaDh2ZFVFZEMzOGtNVG02LS1VQjRsdk5qTHZLSXdCMW9XdTdFd2d5ZFNUSlNGSElfd1ZrMU1XWFV4cE40cjh4MEY0ZzhzX01LMVgwYjRINEYzRWJ5YklIc1ZBRUNjNUxqc2pMWWhWZWU1M0lUdlJjd1A4NTRlY2lYTThI0gGGAkFVX3lxTFBwQUhFb05aWWM5eEhwZGdtMDFFakM1LVZqS3hMWFhZeGt4WlFqdmNOcWRNWHpNLXM5eFpRcjEycWlkTU9mejBoLWpCSXlGU1dEM3dWaW1ySmJSMkhabVZuTVctcjhuVzhPZUtid09MdkdZUjZpRVRpWVo0Sm12VjdvLTFMRWJoRVo5S20tX3NPU3B5MDlacXI2eklhY1BaTkd1cDZPQjdEdFJVSDM0ZHFzN2M1YlMtaUtFQ3hxaVJucW1SLUd6R0tyMEFYdlFRMlI0eXBUTFRoV2hKbDBmeTBkSzlsWFFlX2ZJS29fdVB2ZVhnak4zVHgwbzI4WmFQTjlxRkE2R2c?oc=5",
       "source": "Livemint",
-      "reader": "llm"
-    },
-    {
-      "headline": "CXMT wins a Pentagon reprieve, but US chip tool curbs threaten its DRAM expansion",
-      "measure": "ban_or_restriction",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "semiconductors_equipment",
-          "direction": "headwind",
-          "because": "US chip tool curbs threaten its DRAM expansion"
-        }
-      ],
-      "date": "2026-12-29",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcS1mTDl6UFhqV2o3a3NiRlYzdmlNQldVbm8zSm9HdUtHM2lTTXpxYWtPZVlOc1M3Z3ROc2k4S0pYd1NMMmhPZUZNYVFqTjVDNElCNGJuSGwteWFDbzBNZ214VFpLU3cySnF4UDlLaHI1dzAyQlUwR0xlb0Vsc1N3V3FibmtxemxZ?oc=5",
-      "source": "digitimes",
-      "reader": "llm"
-    },
-    {
-      "headline": "U.S. Department of Defense Removes CXMT From Military Companies List; Global Memory Stocks Fall Across the Board",
-      "measure": "other",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "semiconductors_equipment",
-          "direction": "tailwind",
-          "because": "Removes CXMT From Military Companies List"
-        }
-      ],
-      "date": "2026-12-28",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wQkdTRmRnNjB5V2dRYnpQRmVyQ1pqbXhRUThzRElYN1VxMFlfNmJJM3N6ZHRYcXFvTHdNR0NZUkhLbElXSkE0NWNmTm11SlQ1d0tpNzFvNFg2cVR5UTN5WXNEVFQybmpKRTVsaHpyTktBSjNGVGc?oc=5",
-      "source": "BigGo Finance",
-      "reader": "llm"
-    },
-    {
-      "headline": "Suzlon Energy, Inox Wind, Tenneco Clean Air Shares Rally Up To 7% As Centre Reviews 25 GW Wind Projects",
-      "measure": "other",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "clean_energy",
-          "direction": "tailwind",
-          "because": "25 GW Wind Projects"
-        }
-      ],
-      "date": "2026-12-28",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPY3dMVVNvaXlESXd5MkJSYk1mb3RST0p6MGZZVHB3WW1RSVVSZGhmdUxSSDhpSHhVQmtzaWhEWF9ZX2gwN2VEdTdzUk9US0RqY29fUFRSZXZDWnUxd1Bwc2w4NkUtdXJrVlpyaklEbzhIOUFyMGVpQTY2bzNlZ0FDUC1ZVWZXY0ZkUFNrcV85WTh3WHRGSWdraUpCd0hqdEJrbU9jdHRDZ3pYeTJ3YmxTNnViNGsxNTV2NF8xa2xoOHNfRjByMHNZSlU4T25iSHVabGxTSHhrQzVqaHdWeFZ6dQ?oc=5",
-      "source": "Kotak Neo",
-      "reader": "llm"
-    },
-    {
-      "headline": "Kaynes Semicon Participates in Viksit Gujarat Semiconductor Policy 2.0 for Resilient, Domestic Supply Chain",
-      "measure": "incentive_scheme",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "semiconductors_equipment",
-          "direction": "tailwind",
-          "because": "Viksit Gujarat Semiconductor Policy 2.0"
-        }
-      ],
-      "state": "Gujarat",
-      "date": "2026-12-28",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaE9nOTFVVm9jMFkzb0hKZEs4TlJPanlpYm5CU2J5V29VOFR1ZmNpYWNBZWhzSUw0QU5pQ19ScjV3c0hTN2pwdmpHSzZySDlFSWFfbkNuWFNLcVhrd3N5VU5xa1o1YkFycVF2M05pSW94MlJ6eDB6aVllbEZRbW85TThfSjZGUW9ORDQzdl9mQ3pHemcyWlNMYkk0RGtIa2hqdEtnX2dPd0RsUDJtRklqemFKenZaZHZOTjJJUk5DellsajA4cEtuTlVrR3RhbkJH?oc=5",
-      "source": "Bisinfotech",
-      "reader": "llm"
-    },
-    {
-      "headline": "Government strengthens measures to curb fraudulent digital lending applications and protect borrowers from exploitation",
-      "measure": "regulation",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "banking_financials",
-          "direction": "tailwind",
-          "because": "fraudulent digital lending applications"
-        }
-      ],
-      "date": "2026-12-28",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuVFJ5bmVJblRkMGQ1QnJoM09ZU2VnOHNacUxTMTZQMzBHU3RZUkhHUFZVRFlnWFlqUU9haDZnRXJCUDdEem9HaXFaSVlpaDJkRFRiOVFDM1MxUVVrekg3R0Q5czdQV085TkJv?oc=5",
-      "source": "Press Information Bureau",
-      "reader": "llm"
-    },
-    {
-      "headline": "SCHEME TO ENCOURAGE STEEL INDUSTRIES",
-      "measure": "incentive_scheme",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "specialty_steel_metals",
-          "direction": "tailwind",
-          "because": "SCHEME TO ENCOURAGE STEEL INDUSTRIES"
-        }
-      ],
-      "date": "2026-12-27",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1UZzlORTRXTG1WQ3UtcVM4NWJibnI4OGVUMnZ3WW5Ea0pQR3g0RVVpVU9MRFZZVGN0UE9XZWlNZGRud1lDdDM1WlhiMkZkeGpSaE5HcGVJQjJwSjBTc01NckRneFVWNU1nWGpnSlpsdFRqUW4wOEY2TEFfemJCQQ?oc=5",
-      "source": "Press Information Bureau",
-      "reader": "llm"
-    },
-    {
-      "headline": "DRDO asks Bharat Forge-led consortium to form SPV for ₹15,000 cr AMCA prototype deal",
-      "measure": "procurement",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "aerospace_defence",
-          "direction": "tailwind",
-          "because": "AMCA prototype deal"
-        }
-      ],
-      "date": "2026-12-25",
-      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdFVKUDd4UFBIMjM4UEZ1SjV6MW94R09OY3QyTjNveXdrdEhrRndHMzlHckluR3ZKbHRKTXZQVXJSbXo4djFOTzRTLWZHZ3RrTjhUUDJCTWNyQnpPbTZrTG5QblBQaW93akVvZFlxNUlXX2dKZmF0YUFtUUlKbGIwVnNQV21pdkN6S0RLdjFjbU96WnlCenctUjhQR0ZFUHAyc25PYWRJRXJDZ3R6dmlFdWpGRzBLV1dBQmU4U1Y0ejRpYnd6Y2x4alk3bmV6XzlON2tWQWhHM2hRb0prMi1Xb1FRYzBQTDE1NEpITDZB0gH0AUFVX3lxTE9WWko1UUtBWmpld2NhRlYwNUNVLXYtc05RYjRud3d2R3I5a2VlTkZMR0ZkZnFjMWFkS2diN0hjcVJscmp3YUYtMXkxMll0c1pSV21RM3NyUWdCYVExRlZORFFiYU4zbnBaOG9KVVBxM21RRGMwLWVNQlR3TFZrNUc3Sm0zTGJsWjVCQ1NRQ2pBNXdxT0p4Rzdvc2tsbnBQT1ZtR1NMOGlUcXo0WjNXVnhkMFI0OWZOalAwdUl2U040Z09URW1yOHBhNGhaeXZ1aDNJLUJYdnhQNjB5MldIc0lPODQ4Slp3Wi05SHluYWNsYmU2eHo?oc=5",
-      "source": "BusinessLine",
-      "reader": "llm"
-    },
-    {
-      "headline": "GMDC, KIOCL shares surge up to 20% as China weighs new rare earth export curbs over US chip bill",
-      "measure": "ban_or_restriction",
-      "status": "proposed",
-      "strength": "proposed",
-      "effects": [
-        {
-          "sector": "rare_earth_critical_minerals",
-          "direction": "headwind",
-          "because": "China weighs new rare earth export curbs"
-        }
-      ],
-      "date": "2026-12-24",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOTGdvSEZMVDFLX190Q21xMzZ2LXMwMmtNdjZBR0JSdkV1MlRFTzlYandJRnRpbGxlNXlBTWFjRkJFMThSTnNTRzBUY081YjFZSnUwVDlfc01OOThIOU90aHFwSWtOMC1EaUlCZjhISDBFRDlpTmpRb29Nb2dLZDNjNVM1NWJzeFM3eG5yN3NVOUQ3UjcyWDRpeE5xbEJXX21Pc29pa2xLTkJMNFlqNkoxVDBLOW15YWhlNVlPTllXSTFQWGxLMlRhMG0tSG1aS3FLSzY3dHBlTnZGdmJYOGpubjA5Z3g1OUcxcWFLQ9IB8gFBVV95cUxNV3NXSmpZNlZveklVYjl5dHJtUGt0OGtMQnlfaDRRdWE5eDJJc2ptTDFpeldOTkdyRi15NU9jT0cwZmR3aFZYSGhzcUx5bDhxQy0tSUZuTXRhR1lFN1R2bHYwR2Rvb3RjRHFSbUZoRXpKU0tMNUsyTnFuMmszSGpqT01UQW1oQzgyUzAyeWlpMjd0Nl9EcUVteDMxNGtTTGQwZTBjdkVyREpyeHlsTEVwRXRnN2N1N2VwdFJKNzNyVnEzQ3ptaV8ycUVqQmFzeG9TUklaWXN6eWJnRUNvQ3FzODBScHZ1UDhjR2w2enJKTG9LQQ?oc=5",
-      "source": "The Economic Times",
-      "reader": "llm"
-    },
-    {
-      "headline": "Bharat Forge, Dixon, Polycab And 20 Others: India-US Deal Gives Exporters A 17% Tariff Edge. Which Stocks Stand To Gain?",
-      "measure": "trade_agreement",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "industrial_manufacturing",
-          "direction": "tailwind",
-          "because": "Exporters A 17% Tariff Edge"
-        }
-      ],
-      "date": "2026-12-16",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQa2NYSUE3S090MEVpam8yV0RFYjUweU9CZ3lmcm1JYS1ZaUtxMkNuN21aMkk2bE55eVAzS2FqN2ZFRlBTVGI2dUhCWHFIYVpod2I5cG92X1hCTUwzV0lxeXFmYnJCNzB3a3NNR3h3RG12aTNUbFRDNUZraWttamE4Ni1mZExSRnJRVkMzak5tSnJ3b1NyWC1Xd1BNSUlIUjY4cmVMd1NNdkpwOUNXN0xfU1U5NWIzYThaUVJxVS1YNTlfV09IeUtoaXFkUWRmUkJnOUFMNi1CUGJLYTBXbkJVdDNmeDRxS2dXZnlya0ZueVJudjJOR0dwM1FEeEhXX1k2dFhIU0JwOFFUOHBYVnNpU3VvSVctemQ5YmNRX0dzSdIBpwJBVV95cUxQNDdoNEowNWFJLUVoSkNJZkNzOC1vMktzdkNsZmxqODljN29Od3VWLTg4c1JWeWdzc2VtOTg5Qy1IWGdwTmttMWVDYmtSN3pLNjNHMkRqMk9oUV92aUhmRllJamlYbzNaUTB6djhITWdRcFBXbzVydUJxWURkekRucl8yWEZpT2gyck01eTVPQU9pRkVHX2c2Q0dCUzdnYnpMeDlZMkxteWdINXZEY01USTdJMkhjVjg2QjZsaVVhelBObHRyVWpiRU9VX1ZaOHlxNUFXLXQyeG1Odndub2xpVVFQdEs1M0xPdTd3WmFIUGZ1N2psOWhkOWRBLS1ESDFXWm9hS1E3N29pdDZSRWVyUUZzOUJPRjZpcDFVTGs3YUhKbXE1ZkVr?oc=5",
-      "source": "NDTV Profit",
-      "reader": "llm"
-    },
-    {
-      "headline": "Gokaldas, Indo Count, Arvind zoom up to 8% on India-Canada trade deal",
-      "measure": "trade_agreement",
-      "status": "in_force",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "textiles_apparel",
-          "direction": "tailwind",
-          "because": "India-Canada trade deal"
-        }
-      ],
-      "date": "2026-12-14",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWGNFUmV6WXh4R1dLWkR0Z085clZzRHVlVktFaFNHdW5qNlVRcko5ZlVmeTRxbU13X2dtbnViNS1lSmpvaFE2VVE5WklpOWk0WE14eHdlMTZneS1TNjR2Y1B4aG5yTmttdWFQWGNJTkFMUU9MZk1QYlM3VTdEWXR0cEUzaVZUeEdvY3VNSVVST084Qk9PWVpOQUw0dUEyTzBndDVSc2pjTTFHd01Wc0pUbnFrUHpOZHplR3BVY3dQWDNJOXFPZ3g3dzFMTkhOZVY0OTdPdnM3S0FjaDU0RE83cEZR0gHnAUFVX3lxTE1fdTI3UFBIak90T1dLbXIycGgyYXJvQ3Y1Y1JWMXJFV0xnS1liZ1BsT2ZFU3g2ZENOLWxRejFBdXk5UnQzWTZhaGZ1WXBUemFEUTc2MU15Q3FHR0JMcm1wVGVVTGFNM0NJNzBtbWRVMjVyZk1LMjkydzBDWlFJWldHc1lFY29tRUdCS3hUbFpldlRGVEpOUHFkaVFSamlRVVZyNVhWRDlNWmdJTGJmZExldkJfMHQxM2hOSExfU3V5UEZRMU5ZclBxMkpSc29rdXB3clhkMHprSlctSUtnYTZLWHJlN3c3UQ?oc=5",
-      "source": "Business Standard",
-      "reader": "llm"
-    },
-    {
-      "headline": "Apollo Micro, MTAR Tech, Astra Microwave, HAL gain up to 6% after DAC clears Rs 2.12 lakh crore in defence proposals",
-      "measure": "procurement",
-      "status": "approved",
-      "strength": "hard",
-      "effects": [
-        {
-          "sector": "aerospace_defence",
-          "direction": "tailwind",
-          "because": "DAC clears Rs 2.12 lakh crore in defence proposals"
-        }
-      ],
-      "date": "2026-10-27",
-      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOYm54UERYa1E1eFY0S1hlQWZidWNOLWlxU0VQLUUyLWJBSDBUdzY5Zl9kbkdTLWFKUjljcGFwSkg0bVk2WGpWM0g2WXZUVE00ZHJpVHN3NkpQdjd5RzBrYk1IZnpsSXE3WWU4U05JRFZhV2t5LW5NVFU5YjZCMDctQ2lfLTFxcmx2ZjNxaFp5RjhNZTZ5dzY5SVVCaEp1MFdLeVVmN18xWjZCSHliU1diNzFyR0V4cTNoY1hMLWEtSU5HeXVtdWRZVG5wYTZVYkNZRkhPVGRFaWNPNjRyRVlneFJhUDlCOG55NTZJOGJiNDdvelRVOXBlREZobTJlNkRqLW5iMGp3?oc=5",
-      "source": "TradingView",
       "reader": "llm"
     }
   ]

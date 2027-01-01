@@ -1,20 +1,9 @@
 {
   "value": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "ahead_days": 45,
     "back_days": 14,
     "upcoming": [
-      {
-        "ticker": "RVNL",
-        "date": "2026-12-31",
-        "kind": "dividend",
-        "title": "Ex-date: Interim Dividend - Re 1 Per Share",
-        "detail": "record date 2026-12-31",
-        "source": "NSE corporate actions",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-        "name": "Rail Vikas Nigam",
-        "sector": "railways_metro_infra"
-      },
       {
         "ticker": "TARC",
         "date": "2027-01-02",
@@ -24,7 +13,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "TARC",
-        "sector": "real_estate"
+        "sector": "real_estate",
+        "carried": true
       },
       {
         "ticker": "TCS",
@@ -35,7 +25,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Tata Consultancy Services",
-        "sector": "cybersecurity"
+        "sector": "cybersecurity",
+        "carried": true
       },
       {
         "ticker": "HDFCAMC",
@@ -46,7 +37,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "HDFC Asset Management Company",
-        "sector": "capital_markets_insurance"
+        "sector": "capital_markets_insurance",
+        "carried": true
       },
       {
         "ticker": "AXISBANK",
@@ -57,7 +49,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Axis Bank",
-        "sector": "banking_financials"
+        "sector": "banking_financials",
+        "carried": true
       },
       {
         "ticker": "HDFCBANK",
@@ -68,7 +61,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "HDFC Bank",
-        "sector": "banking_financials"
+        "sector": "banking_financials",
+        "carried": true
       },
       {
         "ticker": "ICICIBANK",
@@ -79,7 +73,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "ICICI Bank",
-        "sector": "banking_financials"
+        "sector": "banking_financials",
+        "carried": true
       },
       {
         "ticker": "ADANIENSOL",
@@ -90,7 +85,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Adani Energy Solutions",
-        "sector": "big_cap_industries"
+        "sector": "big_cap_industries",
+        "carried": true
       },
       {
         "ticker": "ADANIPOWER",
@@ -101,7 +97,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Adani Power",
-        "sector": "big_cap_industries"
+        "sector": "big_cap_industries",
+        "carried": true
       },
       {
         "ticker": "MPHASIS",
@@ -112,7 +109,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Mphasis",
-        "sector": "midcap_it"
+        "sector": "midcap_it",
+        "carried": true
       },
       {
         "ticker": "CAMS",
@@ -123,7 +121,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Computer Age Management Services",
-        "sector": "capital_markets_insurance"
+        "sector": "capital_markets_insurance",
+        "carried": true
       },
       {
         "ticker": "MAHLOG",
@@ -134,7 +133,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Mahindra Logistics",
-        "sector": "logistics_heavy_capital"
+        "sector": "logistics_heavy_capital",
+        "carried": true
       },
       {
         "ticker": "NESTLEIND",
@@ -145,7 +145,8 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Nestle India",
-        "sector": "fmcg"
+        "sector": "fmcg",
+        "carried": true
       },
       {
         "ticker": "M&M",
@@ -156,55 +157,11 @@
         "source": "NSE event calendar",
         "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
         "name": "Mahindra & Mahindra",
-        "sector": "auto_ev_components"
-      },
-      {
-        "ticker": "FRACTAL",
-        "date": "2027-02-03",
-        "kind": "results",
-        "title": "Board meeting: Financial Results",
-        "detail": "To consider and approve unaudited standalone and consolidated financial results of the Company for the quarter and nine-months ending December 31, 2026.",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Fractal Analytics",
-        "sector": "midcap_it"
+        "sector": "auto_ev_components",
+        "carried": true
       }
     ],
-    "recent": [
-      {
-        "ticker": "VAML",
-        "date": "2026-12-29",
-        "kind": "buyback",
-        "title": "Ex-date: Buy Back",
-        "detail": "record date 2026-12-29",
-        "source": "NSE corporate actions",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-actions",
-        "name": "Vedanta Aluminium Metal",
-        "sector": "rare_earth_critical_minerals"
-      },
-      {
-        "ticker": "RVNL",
-        "date": "2026-12-24",
-        "kind": "dividend",
-        "title": "Board meeting: Dividend",
-        "detail": "To consider, approve and declare Interim Dividend for FY 2026-27",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Rail Vikas Nigam",
-        "sector": "railways_metro_infra"
-      },
-      {
-        "ticker": "VAML",
-        "date": "2026-12-22",
-        "kind": "buyback",
-        "title": "Board meeting: Buyback",
-        "detail": "To consider buyback for equity shares",
-        "source": "NSE event calendar",
-        "link": "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar",
-        "name": "Vedanta Aluminium Metal",
-        "sector": "rare_earth_critical_minerals"
-      }
-    ],
+    "recent": [],
     "macro": [],
     "next_results": {
       "TCS": "2027-01-12",
@@ -218,17 +175,15 @@
       "CAMS": "2027-01-25",
       "MAHLOG": "2027-01-25",
       "NESTLEIND": "2027-01-29",
-      "M&M": "2027-02-02",
-      "FRACTAL": "2027-02-03"
+      "M&M": "2027-02-02"
     },
     "sources": {
-      "nse": {
-        "event_calendar": 153,
-        "corporate_actions": 19
-      },
-      "nse_errors": [],
+      "nse": {},
+      "nse_errors": [
+        "NSE handshake yielded no cookies"
+      ],
       "filings": 1,
-      "carried": 0
+      "carried": 13
     }
   }
 }
