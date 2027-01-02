@@ -1,24 +1,436 @@
 {
   "value": [
     {
-      "id": "surveillance_security",
-      "name": "Surveillance & CCTV",
-      "stance_line": "6 new, 0 escalated",
-      "median_pe": 97.8,
+      "id": "big_cap_industries",
+      "name": "Big Cap Industries",
+      "stance_line": "4 new, 0 escalated",
+      "median_pe": 20.1,
       "vs_peers_pct": null,
       "counts": {
-        "new": 6,
+        "new": 4,
         "escalated": 0
       },
-      "delta": 12,
+      "delta": 9,
       "news": [
         {
-          "date": "30 Dec 2026",
-          "headline": "MHA 2026 Year Ender- Smart border management, security grid up",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVjA4a1owb2tlUGxwOVk5MjNwMmtKa1hkNHF2R0lxcy1oY3JWTWJySnQyQ09aQmp6WUJxbU1TZVloa2JzNXZPRThTdklTdGVBczJnOUFFMHoycERxdG5xZnVMOXhwMVZaQTBlc3phRkR5RnNmOFNQcWl2Ny1WWUNrWEFwckJEbURKV3RFYWtTMG5qalk0dzJCLW5Rbkhxam1LUW83cmxFeGI?oc=5",
-          "source": "BW Police World",
+          "date": "01 Jan 2027",
+          "headline": "Stocks to watch today, January 1: L&T, Ambuja Cements, Lupin, ICICI Bank, NCC, Petronet LNG, Adani Green and more",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOXZ1TFdEZ2liemhEWmh5c0tFdmRQNTVzeFhDd3JxY05HQndUTjRKaGktMmEyc1Z3YWZ4UXpwNWVyNXh2QlJmaDR6djMtc0gxM0Z2LUtHdkZJOTZlMldhRl9hTFdQcHZBT3JvWFQ4VmFQM3ZzTVRuRzBPXzFJZzdUQUtTV2FuRnpvai1JcTVUcFJ6LWZzOGx5cUFQSFZicHREZ1hSdjNVSmZYeUx4MWFRengwZEVRQU9FbEQyT1lPNl83NHA2WWxpT0hsUl8yR1lGN1lvTnpKeElmSlpEcXdxaXNEOUhZN20t?oc=5",
+          "source": "Business Upturn",
           "tags": [
-            "order_win"
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "The Railways (Amendment) Bill, 2026: Enabling Rail Infrastructure and Strengthening Passenger Security",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHZnJLSk9VVzYzRXlqWmdYVXluWjhtSHQ4eTZtR3RxWXhfUHhoc2ZNdW0zdVZXSWF5X2pLVC1xaDdKX1hRb0FKNW5pVG5FN0N3RjRKZnB5ckF5cGtFODkwZDg4V2lfcmxyVGlJS21qcDdIc3U5alNFR2hyYw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "regulation",
+            "status": "proposed",
+            "direction": null
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "Strengthening India’s Energy Security through Infrastructure and Innovation",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbGtFdUxVdndZRExkb3A3SjdRdl9ybFp4NWNFUzBhbjk4S0FXUmlKZnRmeE9saHF3RktsMGUxLXQ4ZERBUjl2YXk4RHhZOGlwc0lpSDBYLVVYR19MMWYxMFNYRXRnTTNYZ2FvQlNtNFdvVk41eWtoZWJVaFZRWlpyR3dWZ3ZHaFltVFlWWkVTSnUyMmFfMktsT1plRTJmd2p2NjJweHZB?oc=5",
+          "source": "static.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "New Paint Testing Laboratory at NTH Jaipur to Strengthen Quality Assurance and Support MSME Manufacturers Across Western and Northern India",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE03OHEteHFpN2kxTS1maUdkT0laMUFTanJRVkh1UXh6NjFERVQ3QUJHTzBpZEpmS1FycnBZZVl2THFVd3ZYS21wVXpRTFRCd2FyaS1kazA4Z1V6VTZKZ0R6V3VjazJ5bmdrT1hFR3lHUWhaNGdYX1Y5TzRVTEY?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "RELIANCE",
+          "score": 7,
+          "severity_weight": 3,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 45,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/RELIANCE/snapshot"
+        },
+        {
+          "ticker": "ADANIPOWER",
+          "score": 14,
+          "severity_weight": 3,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 37,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/ADANIPOWER/snapshot"
+        },
+        {
+          "ticker": "ADANIENSOL",
+          "score": -5,
+          "severity_weight": 3,
+          "primary_signal": "Promoter Selling",
+          "coverage_count": 4,
+          "pe_vs_peers": "103% above peers",
+          "deep_link": "#stock/ADANIENSOL/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Indian Oil Corporation",
+          "detail": "+42.0% revenue growth"
+        },
+        {
+          "name": "Bharat Petroleum Corporation",
+          "detail": "+42.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "specialty_steel_metals",
+      "name": "Specialty Steel & Alloys",
+      "stance_line": "2 new, 0 escalated",
+      "median_pe": 25.8,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 2,
+        "escalated": 0
+      },
+      "delta": 5,
+      "news": [
+        {
+          "date": "01 Jan 2027",
+          "headline": "Jindal Stainless Share Price - Live NSE: JSL Stock Price & Chart",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ucjBHTDRsNERTVlhDUV9SSzRySk40WkU1cGVNT25VNTR4US1Qa28taHNWMFBSOXREYkdHb2VoanhFbVgxVDhxallIUEtkQmkxZ1VwbEhSaWp0TzZ1NGcxSFdIMmpIcUo3T3cxR3E3ZjQ?oc=5",
+          "source": "Upstox",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "JSL"
+          ]
+        },
+        {
+          "date": "01 Jan 2027",
+          "headline": "APL Apollo Tubes Q3 Business Update: Shares fall as sales volume slips 18%",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPclZ3VWNIZU4xLTg2eU5DUEF0aEFIckhPYm9raTdMcU04TGZHZlE0YWt2dzNaYnZiTEZZT19ST2tCS01ES0xQMXVfenpUSW8zTHAxNFpJalRMaDVma3Jyd1ZZaWlEVHQwOWJ5b1BmaHZxQ296TGhKd1BfMG9haWhxWmQwTkJVazIwSVdiVEh4Tk5JZmFQV0Izano3UTFIdW9hT3ZEU1ByVy1UMjJnZDBvY19DaklfNjBDcnJjRktteTM0VEVMTHpZ0gHMAUFVX3lxTE16QlpSa0hpZTlTZVpYbkRteXpZVlpnc0hUcEN0TVdZUXJub3docGdWaFJ1eWRDcjVQME91SGlnaUY3X1JsYTM4Nlp4NjYzTFdlZnpKbVo0TDRKVEJzc0JnVEVZVWN1N2w1ZDYyWlU3YWE4YUFpejZlVXNnUFEtUTlXUTdHa3dIMXF4Rmg4Qm5Xa0NCQUh4VEtZVTJlbmN2V2dVYzVYTkdHbVc3MmNZZVUtQWJ3ampLNE8tcmJ1Mk54Zk9lcjd0azUzTmY3Wg?oc=5",
+          "source": "CNBC TV18",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "APLAPOLLO"
+          ]
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "Investment in Steel Sector",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1YMUtCdDNLelAyRlJxN205MmdyY1lKclFMYXhGUFRiNTZicWl5UTRMQzZKYmU0NVBEQ3AyTHE2dEwyZkkxa0t4VXVTeDIwcTJLT0Rnc0xMWURLLUpjVFJGel9Cbmk0bDZseU9N?oc=5",
+          "source": "Press Information Bureau",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "Ola Electric Shares Rally 7%, Meesho and Welspun Corp Gain as NSE Announces Seven New F&O Stocks From 27 January",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOX3lGejFWa1dnVFRqdlh6VWNWaXpGR2tJQ0tGXzdjZjFnS3FKU2R5Rl9nbTY4X3dPQjdaazVSc09EUnFfdXVHZm5MRUFMSzEtaGVpSFZzbzBfZ1hsUmQwelJDNmNpbkRIUEhZR1I2OG91SUJZY2xTV2Fya0tVcnRQMC1lcmlSXzB3UEpNWGV2Y1ZnYTRwU2V1X1M3d1VEb1BtN3VHRlZUNkQ4OUhIc1dKZHZBUXRFVGlteTNwaUdjalVIMHJYT3U2NlFLMDFKVWhNbk12cW50dFg3UDhSUDllckt0UDNWb0ZWcFFwcUpWV0hudw?oc=5",
+          "source": "Kotak Neo",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "WELCORP"
+          ]
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "WELCORP",
+          "score": 7,
+          "severity_weight": 4,
+          "primary_signal": "Promoter Exit",
+          "coverage_count": 2,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/WELCORP/snapshot"
+        },
+        {
+          "ticker": "SAIL",
+          "score": 5,
+          "severity_weight": 3,
+          "primary_signal": "Margin Compression",
+          "coverage_count": 4,
+          "pe_vs_peers": "62% below peers",
+          "deep_link": "#stock/SAIL/snapshot"
+        },
+        {
+          "ticker": "JSL",
+          "score": 2,
+          "severity_weight": 2,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 2,
+          "pe_vs_peers": "33% below peers",
+          "deep_link": "#stock/JSL/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Maharashtra Seamless",
+          "detail": "+10.0% revenue growth"
+        },
+        {
+          "name": "Man Industries",
+          "detail": "+45.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "hospitality_travel",
+      "name": "Hospitality & Travel",
+      "stance_line": "0 new, 2 escalated",
+      "median_pe": 34.6,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 0,
+        "escalated": 2
+      },
+      "delta": 4,
+      "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "India’s Services Sector",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBfUlBQNy1sblhXUlcyR2lBUEhJbFB3eUZ5dkpNVlBJeXNyWU5ZYzV1QkctY3NaT3pFWnBnSlplV2ZvX1ZMcGRVeW9ZVmt1bEM1aXBLSmV1QndYLWk2NTl3LWNCdDZvU2FVT2pGMlNoY0QzYlJuaGU1ZFFQRll1dw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "Indian Hotels CEO sees demand outpacing room supply in 2027",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPck1CVEEzZEd0VXVJQU9DRDBsMG13ZDhVVl9wMGNKQzdSeG9mQ0xaZzFlYnJsQWkwWlZkLTlFV3h1aUQwSE5jRklZR0xVX29IOXcwTkttQTFUSnZhVWxlRkl2UUlqSVQzdEFQLWZqOGtJaDRsclRTUzRCbVF2T3RhOWZRcEZBSFYxT0x4TF92SUFIbkk5dE54cmxBSURndjljTVJZR2R5TXJCRFVoRjhMenFPUHpGMmc2a2I0R19sbjl1ZkpBbFhFWFp5NXlPY0xM0gHWAUFVX3lxTE9fZ3A0b2I3d0lMOFZiMXp2X0VSc0NtQ0ZXRUpSUzFPR3RxOG5FYzZ4VWNrR3pKVlc2dGJzSUJCNVdFWko5eDNfeVRxeHdJeENiVDRTenB6N1VSMkJybU1ZNUctcHVYaDhpQUdVWWhmZC03NWNXOUxoTk5wWGIteWtiUzlFSnl5cTRySGlLY1BOa25XN0RKRGxIY0lyVGV4UXRpcUdKTHljOVgxVTB3c3libGc2TkdYeWVCS2c3a3BsdkpfUVY1dmFDTnZQV3VDSXY3eWJfUGc?oc=5",
+          "source": "CNBC TV18",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "INDHOTEL"
+          ]
+        },
+        {
+          "date": "29 Dec 2026",
+          "headline": "Video | Chalet Hotels Eyes Expansion With Rs 3,500-Crore Capex, Over 2,000 Keys In Pipeline",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOV0lYOF9FTkpjZWQzbW5lcWprVTlkYkFfRWc2bG8yRDNVVUZhdzJ6RktwbWI4RmdraTFxYWtZN1ZMUGhnTE93TVJDcFAxdTZybzRYdmpFWEYwWkJaWUtwUjdGc01OaEhHOXlGcEVFYjMxbUFRLUExRGtJMUVnQWNPSm92VjdjTlc0YXA0UVo5cmlDY0ZoMW9ra0RNM0t1c2V0RmNaVEUzVkE3ZWpiM1NDQzZvSzVMeEJPa2VNRkR6TVl1eWpoZUlTai1yVjU5UQ?oc=5",
+          "source": "NDTV Profit",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "CHALET"
+          ]
+        },
+        {
+          "date": "28 Dec 2026",
+          "headline": "Domestic demand cushions hospitality sector against global headwinds; industry eyes growth in 2027",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORmNiR0xjN3BtbHpTcFVzN3p5c013M1ZCQ0ctazVBcEFvcEdHWHlkYTFQa193eTFUNWt1ZTdWTTZHQm1fMUJ3TmJBRmRYMjFoRWxfUDJ0TTBWOTZTdy1EaFRsVUNEMjlYMGx4Qkxyd3A2a041RUhBS3kzZm1RWDFTQ3BLUlRNMXlnaTFNYlR6SmR6Z2E3cks1MDBnMXgwZGc5Z1hhN0dVaE1CR3VxUllJUWtBQXktTUtzM2JUdGNidE9DWTN3dGNlYVJSbEljYjMyeDJxZ1AtaTl3VlAxQWYyZGRR?oc=5",
+          "source": "Livemint",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "CHALET",
+          "score": 4,
+          "severity_weight": 3,
+          "primary_signal": "Revenue Contraction",
+          "coverage_count": 19,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/CHALET/snapshot"
+        },
+        {
+          "ticker": "LEMONTREE",
+          "score": 4,
+          "severity_weight": 3,
+          "primary_signal": "FII Selling",
+          "coverage_count": 19,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/LEMONTREE/snapshot"
+        },
+        {
+          "ticker": "ITCHOTELS",
+          "score": 5,
+          "severity_weight": 2,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 15,
+          "pe_vs_peers": "24% above peers",
+          "deep_link": "#stock/ITCHOTELS/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Leela Palaces Hotels",
+          "detail": "+33.0% revenue growth"
+        },
+        {
+          "name": "Ventive Hospitality",
+          "detail": "+13.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "auto_ev_components",
+      "name": "Auto, EV & Components",
+      "stance_line": "2 new, 0 escalated",
+      "median_pe": 20.6,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 2,
+        "escalated": 0
+      },
+      "delta": 3,
+      "news": [
+        {
+          "date": "01 Jan 2027",
+          "headline": "Trade deals open doors for auto parts makers in 2026, but can deals turn into export gains?",
+          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQODdHSWpBc2VrRXdsOEhjel8zOHJVYVh2S0Z5UEtnUFFUcl96bFdIdzY4cGNhNEt6R3dySk5CUGIxeFFtXzZfX2FGaVJKbzZBQnFyNlBUWDV5Ylh1Q2lBQVFBZ2QtWFJ3RkQzS1hiVThQUTFKN0I2a00tN2hGNFBES2RoQWc4aFRfV1laUUpGYWFMTTVCZzhCV1h6NDljVFhUTDBsVjAyWDgwbFF5b0ZjN2RBaF8wdi1EMkNZaFNqZWY4YVI0ME9JWTZhckFpRHJnV0pEWVRUS2ZwYTJ4MmRIbVVZZjl3REEwSWRvc1FTY1hCLWZT0gH6AUFVX3lxTFBMN0JoV2NGaWNxdElFU2NMMVptcnRad3BTQ29ZQjFzR0JhT1cxUGFtaG9MM0RjQzR2RXcycFUxcy1ldlJIQk1vcU5iblBfb2xEY0g5M1ZMRDJteTFmWGRjR183NnF4c05jRWgtTlRrS1AwT2pYalRhT3h1X3BjYjlrczljX0Fod2J5d0hpWTVOb2dUNjZ2ZU42aVc2aDU5LVAyN3FfWXVZV0RTMDliOEpLUzM1Wm5lbmZBSUdzTVU2TUoteE9Gc3E5ejlTZGozdDd0cXNWQTM3NXd1TFNpSGowckZXaXBCUlFXX1ZEU0p5alNsZlFiNmhodGc?oc=5",
+          "source": "ET Auto",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "trade_agreement",
+            "status": "proposed",
+            "direction": "tailwind"
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "India’s EV Battery Bottleneck: 4 GWh Installed Against 236 GWh Demand by 2032",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZnBLa3lrdWk1bmlwZnFxVWt3LWltLVEydDFsQ2R5N2ZfNXZnM25YTUQyaUU0ZlRhMUR2WWIyd1FqTFgta3BIRk0zcjVuNXJ3dEl0RmhPeXNBUFRxYUpBV0VFS3YyaXA3eDFiWFJfMGUwNXdzREdteFZ1YXhOQll4UU5nOGtjRFpjOHVwNmdTYmRpYnNqdV9yVUxwLTVYWFJucGFyRDBDeXNPUjVjckp4QXdGZ9IBuwFBVV95cUxOUUpxRkFmMnVmRm9Bb2xNLVRpUWx4NEdYMFdOQlFWUVhWd0xMM2JTREpVMEdRWG1VYkgxZDBTQ2xpSEd1a3dTWE56Rzd3a3p1Vm5HVWEzcHlmQWdWd0hGMVlqSEtpY2NIaTEzUjl3VEZoamlSN1RjZzl4OFVYM2hkX1NLUEQ2ZG1xU2MzVjAxUTdrUjE4TmVKTnRicGdkX2sxWWN2YVpKaWxOcDNyQnk5NEhNLThLak5wVTlZ?oc=5",
+          "source": "Autocar Professional",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "Year End Review 2026: Ministry of Panchayati Raj",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5TT3FEdDdvaE9fSjdKd094ZzBfS3RDVTNjZzhPRE01cG1seTNISW1sV3F0bkxOWDlUeW9GNkFtS0tNck85NndoVVB0ODBzMHNMS0FvcnoyNkIxZUNRZTBIVkQ4ZXltZkgx?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "Mahindra Beacon, Safari EV to Creta Hybrid & More | Biggest EV & Hybrid Car Launches of 2027",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQTJnMVJNTWlzYWlOOGozYkxGdUtoVF9kTUVibEoyYzJrV1lkVUozOVRGODgySjFnMFRTd21TSzJvVk0wcEtHWnFhNlZYWGpWcHlSN3F6R3NSOTk4Sk1fblhlTlU0QW1fWExXSzdJanpTS2x3dW1FSjNNQ1NkUkxqT2diemdYQkctVDVscHR4U0ZkLURrTV84YVZCeVNqOUtYRUpRLVF6ZXh3WmxTbVVYdzhMajJhOXhTLXAwZ3RkaEk0dw?oc=5",
+          "source": "CarWale",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "TMCV",
+          "score": 13,
+          "severity_weight": 3,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 9,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/TMCV/snapshot"
+        },
+        {
+          "ticker": "M&M",
+          "score": 11,
+          "severity_weight": 3,
+          "primary_signal": "FII Selling",
+          "coverage_count": 6,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/M&M/snapshot"
+        },
+        {
+          "ticker": "TMPV",
+          "score": 1,
+          "severity_weight": 3,
+          "primary_signal": "FII Selling",
+          "coverage_count": 3,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/TMPV/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Maruti Suzuki",
+          "detail": "+26.0% revenue growth"
+        },
+        {
+          "name": "Hyundai Motor India",
+          "detail": "+19.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "surveillance_security",
+      "name": "Surveillance & CCTV",
+      "stance_line": "1 new, 0 escalated",
+      "median_pe": 98.8,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 1,
+        "escalated": 0
+      },
+      "delta": 3,
+      "news": [
+        {
+          "date": "01 Jan 2027",
+          "headline": "Health for All in 2026",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9MSzc4LTdhUEVqS1hneTRqbEh1bHRKR3NmdzFfUHptaTRJQ3NqZEFmdXQ2eWNXaFVpQVZOcFlHR0JfSFoyZFN6N1AwMm04XzRaWHJseUZYclZSQVllT3U2NWtzVXdaTjlzemR0Zjc1UU1XRXBRVWxmZ0lDUmotUQ?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
           ],
           "confidence": "M",
           "affected_tickers": []
@@ -69,7 +481,7 @@
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
           "coverage_count": 33,
-          "pe_vs_peers": "40% above peers",
+          "pe_vs_peers": "36% above peers",
           "deep_link": "#stock/IDEAFORGE/snapshot"
         },
         {
@@ -87,7 +499,7 @@
           "severity_weight": 3,
           "primary_signal": "Promoter Selling",
           "coverage_count": 11,
-          "pe_vs_peers": "15% below peers",
+          "pe_vs_peers": "14% below peers",
           "deep_link": "#stock/OPTIEMUS/snapshot"
         }
       ],
@@ -104,133 +516,48 @@
       "suppressed": []
     },
     {
-      "id": "midcap_it",
-      "name": "Midcap IT",
-      "stance_line": "2 new, 0 escalated",
-      "median_pe": 21.9,
+      "id": "consumer_retail_platforms",
+      "name": "Consumer Retail & Platforms",
+      "stance_line": "1 new, 0 escalated",
+      "median_pe": 73.0,
       "vs_peers_pct": null,
       "counts": {
-        "new": 2,
+        "new": 1,
         "escalated": 0
       },
-      "delta": 5,
+      "delta": 2,
       "news": [
         {
-          "date": "29 Dec 2026",
-          "headline": "DoNER Minister Jyotiraditya M. Scindia Announces Strategic MoU to Connect Northeast Farmers with Global Fragrance, Flavours and Cosmetics Industry",
-          "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxNRzcwbU9JQlZXR21rTjdIWXB3YUVWQ0M1ZWticU1RVTdHeVg4Y1JJNGdHb1gxT28xcGNibG1NZmhndGtMTmppeWkxSHduQ3BFQ2dzcHZiSGxoWWZDVW1VcTlETjVtbkxfS21QamU0VDR0b0h2UXota2dJdDFBem9VWW9Dbk9PTnZFdzMwWEYxdXZ2OEdDY01hNmdOUWpQakNhVHdhaERnTjdoYWZwVG1FUDVZc09IZ2xOZUZBT0JDNDVPVDQzbl92Q0lqbl9XSFZNWjFuM0xRTE9jdUphSVRfSkl4XzlEb3N3SGRfVU5OU05uVWlOcVVlRmNoNW5lSVNQdGlEOHhmcmZwSEJoTFQ4dHVoelBvYk5KY2gxV0Z0NjNELXU4YVdRRzVPVjU3MUgtMTE5YnQ3TE8wUDB5SlhRRUNLOG9WallwVXBNYVJXUTUxZzRjYnBhcjhLV2RHN0xYY3NYZ0ZYc0ZLSm5mU2xIWFhwc010X3M5bTRR?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "tie_up"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "31 Dec 2026",
-          "headline": "India’s Services Sector",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1tdTZoQk9SSGRZU0wwZ3J1Mk91djczNlB5T1YzMzk4dVE1cTMwejA1VWtlUXQtWmY3MnR2SjVhYzcyRmdHOXZEX3gwRTNVaTJxdDk5RU5zS2hiWmlmdFJHc2RrM1pXVjhRWEpTa1U3UktlX2VpVzIyTThsS0c?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "31 Dec 2026",
-          "headline": "Best AI stocks to buy in India: Netweb, Persistent Systems, TCS, Anant Raj, Techno Electric, Hitachi Energy, Coforge",
-          "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNYVI5b19RWWxDRmxpdWpoVUVtTEJiOUtWZk9IV3BZTlRBQ1MyVURCSThaQ2hnZFhJTVJpeGR1b2hUOEU2UHgzcllGVzBCdkhXMExBOHJ5OUx2ZEpzSldCdk1MWjBOVGlIZ1k5cXR5anhqRk1ONVh4U1JnTVVSSV81VGxMeWw2ak9Nd3NyZXhmVm44WmhLVUpyUmpHQUJwbVNMOUlrVXItbVJvSFNPalhDelZmanB2dXREeklLN29sQ2thenBGdDZ3dnlCZ25xQ2lFZ1VVQkFfbHpGUkFoRkRPRXo3SC1pRjVjc1B6dUREM0pKbGJUa3dFMnI4ZWNUOEZmcnJ3cldSVVlHazDSAZACQVVfeXFMUEVDZWx4RnJEdmFYcXhqbWYwRzRTN0NwdXM2dkhqcmIxV0ZHYnRfd0hISkFtX0tuNnBUWlhscVBQLVhpUG1LMWJsQzB2V0dnVFZlZGZxeUVpQ2NZSE5zNXBWZHRkSk5sMUhNYnVucm5hb1JZMDlLNExuMVMtRk5WNEloWi11N0JHSVZsanpmQ20zRng3WkgtUG1IOW5RMEFHZUd3NXZJOUEzUkY0LTNtT29hQjNXbFVUcDVRUm8wcDB1OHRUbFVqV2JYWFcwWG1ENDFJYTF0UGxtRzVyc0dyT1A5OGM5YzRKTlE1bF9Ob0lKZTZlcU42OGQtVG15cVBUUXllcGtfZTA5X0dHNzV6aXg?oc=5",
-          "source": "Livemint",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "CAPILLARY",
-          "score": 1,
-          "severity_weight": 4,
-          "primary_signal": "Promoter Exit",
-          "coverage_count": 22,
-          "pe_vs_peers": "125% above peers",
-          "deep_link": "#stock/CAPILLARY/snapshot"
-        },
-        {
-          "ticker": "MPHASIS",
-          "score": 11,
-          "severity_weight": 3,
-          "primary_signal": "Market Share",
-          "coverage_count": 20,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/MPHASIS/snapshot"
-        },
-        {
-          "ticker": "IKS",
-          "score": 12,
-          "severity_weight": 3,
-          "primary_signal": "Margin Compression",
-          "coverage_count": 13,
-          "pe_vs_peers": "44% above peers",
-          "deep_link": "#stock/IKS/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "Fractal Analytics",
-          "detail": "+20.0% revenue growth"
-        },
-        {
-          "name": "Amagi Media Labs",
-          "detail": "+27.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
-      "id": "hospitality_travel",
-      "name": "Hospitality & Travel",
-      "stance_line": "0 new, 2 escalated",
-      "median_pe": 35.0,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 2
-      },
-      "delta": 4,
-      "news": [
-        {
-          "date": "29 Dec 2026",
-          "headline": "Domestic demand cushions hospitality sector against global headwinds; industry eyes growth in 2027",
-          "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPbWtmc3Y4WkJXakR1VU9Dd3A3NlUybGM4c2Ffb2daZ1EyS3dOOGR6Qm5udXBndkQ3STBTay1kTkNORGV6T1ZnQzBSeEwtdG1fNGM0dF9yWnhNa3BsaG5IamNBUlpVSzJxYnpfeDlVM3NsMEZ2T1R4NW5VNkNta3VKR3pIVXhISDNiNDF0LUdUUTZ5MzN3QThJaDNtdmpUekNfZExHQXFzaTVmak85Vk55d3lXVXhVZjFqX3V2NmZodTlfVVY4VEhuZUdiRjRDSzY0WXduUlB3T01yMUxTSlBXa2d4NzNCVjB6dWVuZlJkZHJsWXZfNXB1ZXdkbzNGcGwtWlFvQzZYbi1CeW56NTdIMjhDVWRYQdIBmwJBVV95cUxOX1kxNmV5QWxGUzQ4WkJSNk5DYXhqMlFobzNvZ0F3UVRvZ1lydjhZb3ZVT19SeDBuZ0MzOVBhVVBqNmgxeVllUWZvMXZkaGxhcER1bC1fandJRjI0am1QOUdmQjJVY3ltcnB5WDBjalpjajdxQ0M1MktpamI2MzV5VV9DNlByXzEyWTJ1Tm5SdENreWtmMS1pU3VidnVwemhXb2VmNzZhUDVZYUF4N1laWWhtT1ZHUmp6UXo0Rmt2a2NDdy1ieWJEbnQ0RkhYdXNGUHhwT3NvWS1EWDF1MUJNNzd4OWtUM3dCZ3Zvc0Exb292OFktT2NBZEhTRHVMQTczSmNDdEpWVEM2UnRBSUdKZzdQRjV2Qm51aGFV?oc=5",
-          "source": "ET TravelWorld",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Indian Hotels CEO sees demand outpacing room supply in 2027",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPck1CVEEzZEd0VXVJQU9DRDBsMG13ZDhVVl9wMGNKQzdSeG9mQ0xaZzFlYnJsQWkwWlZkLTlFV3h1aUQwSE5jRklZR0xVX29IOXcwTkttQTFUSnZhVWxlRkl2UUlqSVQzdEFQLWZqOGtJaDRsclRTUzRCbVF2T3RhOWZRcEZBSFYxT0x4TF92SUFIbkk5dE54cmxBSURndjljTVJZR2R5TXJCRFVoRjhMenFPUHpGMmc2a2I0R19sbjl1ZkpBbFhFWFp5NXlPY0xM0gHWAUFVX3lxTE9fZ3A0b2I3d0lMOFZiMXp2X0VSc0NtQ0ZXRUpSUzFPR3RxOG5FYzZ4VWNrR3pKVlc2dGJzSUJCNVdFWko5eDNfeVRxeHdJeENiVDRTenB6N1VSMkJybU1ZNUctcHVYaDhpQUdVWWhmZC03NWNXOUxoTk5wWGIteWtiUzlFSnl5cTRySGlLY1BOa25XN0RKRGxIY0lyVGV4UXRpcUdKTHljOVgxVTB3c3libGc2TkdYeWVCS2c3a3BsdkpfUVY1dmFDTnZQV3VDSXY3eWJfUGc?oc=5",
-          "source": "CNBC TV18",
+          "date": "01 Jan 2027",
+          "headline": "Eternal, Urban Company, Honasa shares rally up to 5%, scale fresh highs",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPN3VVcHlFZUFiQlhQYmV0SHNERjNfZUdvbVpFUks3TTZBblR5Xy1YdDlMVDR2OF81N3BMbHdSNTFqeFBJN3E0U2U3Y1dTazFCZUdLYjhoYUNiTkI4UGtodGZVY0hhUFZTMjNyY2ZkVVRCMk14VGlsRENGUEN3N3pJQzRzaVFCcXJNQzNZaXRNU0JJNXdEZldTejlXNnVWZk9ldmd3RXBER3pjREVsb3RaTFhLWW5aZk9RaW5hRUliamJURFBpSjdScHJNNUbSAdIBQVVfeXFMTjJ5ZDJDQjMxVm51c1pkNG5HWHI5bTFDanhvWlhya0hubHBhYkxYY0NULWdSSjluMk5BbkFHQmJ6Y2VqbnRpYzNjb0VPWm5QTE9ud1lkT1BKR3I1TzdLdDd6dEtWY1dacnlNVkhsVlFZYWxSUWhkbm9naFFlbkJwOElBdDN1ejVvaFZsNmFSUEtwQWpUUW1RTzVmbWZUTXYzbHlobHk5VlI3U2RqaVdZdEhiTEdLQ2NpSk5ZemV3cVRacGR2bFA0MVpUQlk2aEh1TF93?oc=5",
+          "source": "Business Standard",
           "tags": [
             "other"
           ],
           "confidence": "M",
           "affected_tickers": [
-            "INDHOTEL"
+            "ETERNAL"
           ]
         },
         {
-          "date": "28 Dec 2026",
-          "headline": "India’s Hotel Industry Is Forecast to Grow Revenue by 7% to 9% This Fiscal Year",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeWhlaVZwVF9SVjlrSUJLTXRDU3NtZTVwYXNmXy1jN1lnTGRCS0ZrNFk1ZGRWSThEQWhGZ2g1MnJoc0pKa3ltTnRVV0p5VFh1UndnS3RpN0M4WnNWbTd2Q3NvTU1tRURtVnNKVWFTQVA4QzF3eE96ZFlnRmVzNUJaLUZsQko2cE1tWm96dHptNU1hd1RqVm1VZHhMdHRfRF9wOVpXdERweElGTnRlRnZwajItdjhUSmhxNXI1NTA1UlXSAcYBQVVfeXFMTmtPaF9QYUUtZkhqb2ZuMnpaQXFkVS1VZjJpZk8yRHlvdXp3azNLc25XSEJTbTd6NldsUUdqTG1Bb3p0Vmotd0JLd0drSlItbjNDaTYyYWxwLVdlV1dWWktsWE1RaW1ldmQ4MnBBZUlNUl96dmQwMkVrRjlQQ1RvcnBmRFhDVjRvZ1l1VVppa1FPN0ZBbjFIUW4wWE1YVk44YnE3YVZQbExCTkRMbzlLRXNsNlJ1Q2p5REpRQ1Zmd0JMZERBWVBn?oc=5",
-          "source": "Vinetur",
+          "date": "01 Jan 2027",
+          "headline": "Titan, Kalyan Jewellers: UBS Sees 15-17% Store Growth in Q3 Earnings, Says Q4 May Trigger A Jewellery Stock Re-Rating",
+          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPMGlsbFAwNko4Y3dkcXFBa1ZoTkZ5cGJ2UFM2U0JfdW05a1YxdHlhU0JBNmI2a2R0Uk4wRTlaRXFxSjJCVjV0bzlzV0lQYUpUWG1BU19UZExQcUx6V3RhZGczNUhiVTltdUxFT3NMZDJVbFpoTEI4ZEpMenpXaFBpYUt0SFVSMEpMSWFHQ0VsTy05MnRhblJPMDMzUG4zQzVCRnBFZVRPVXlkbVRxNUtCS2FQTDhXX2RmUnFid2Z3eDhvRERjcHpYRDhHVkp2WkluRC1aMDI2VXZaaUJUUS0yNVZPUHRNZ2ZxLU5ZRVkybEZpVnZ5blB6Zy14dEs5ajQwQ05SQnRTVmpGSUFKaThTQkFYQkRqaFBua09ic245SdIBpwJBVV95cUxQNnRHdUNkblJ4ejJmZUItaFk5ZlFXTzA2VFVUR3B2TmxYdkh5NUZHWF8yaTVXaHVBZFA5eXlZR2dxWlBzalRiTlpHUnYyQ1FBZWwtM0FHa3N2MHo5aE1GN3lBM1BhVEFpTzBsdWFyeUNNTVd0V0hrcVNZMVNRdWJNQjN3Y0hMR21qTXFxZXhtNkdtX3pRZU1zY1g5YWp4ajM2TktnRjhhbWpiOHp0WEx6Vl9rdTFuaW5tQV9tM1l2MzlCWnFGeVRoUFZrSnlNTzVDZ2hJblg0N0JOSG1YRm5NZkNDT2Zub0xUbk9ZdlBUYjJLX0pyQ0o4SE00ek1jNjRhVjdscXFxU1lmRl9nWUVpRzhIWWZ4WGwwUFBIWm1zelhlMGFDcWFV?oc=5",
+          "source": "NDTV Profit",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "TITAN"
+          ]
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "Zavya raises ₹22.6 crore to expand omnichannel sterling silver jewellery retail",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRkdZRk1lWnJJcUxpcFpONUtCMlhTYnJ2R2c5MDFneXhfVWdxTExTb2FVM2VIVlBrNHN6c2Y0anpUd1puZWNIeEk3MC0zbnNFamt4LVVvOThTTno4RzhGaWZUUUk1Z0dxNXVRdGVva1pydmRZUVNPb3h5ZkNFU1RhaUVvNmJGQm13cjRoUXdEUExIT1VacWZwcWVhSnRla2lMdVRrNW8zS0FUd21WNkY3RlZSWGdtcmtKZi1zUg?oc=5",
+          "source": "The Retail Jeweller India",
           "tags": [
             "other"
           ],
@@ -238,9 +565,105 @@
           "affected_tickers": []
         },
         {
-          "date": "27 Dec 2026",
-          "headline": "Vice-President inaugurates Island Tourism Festival-Dweepotsav 2026 in Sri Vijaya Puram; highlights Andaman and Nicobar Islands’ tourism potential",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LZ3h4ODMwREFGWHoxWld0cWE1TC1aOHNCNWJ4VnltRlZaazhzYkMwbC1KRnJDdm1lMlFCb3JkRGUwSWNqMzBSS2xKNGx6bHJUOE11WGo1Z3hMZTlNWktSaWJSZ3dUTHJ5N2ZDQW1iU24?oc=5",
+          "date": "31 Dec 2026",
+          "headline": "Kalyan Jewellers Share Price Falls Nearly 4%, Titan Slips Over 2% as Gold Stocks Face Selling Pressure",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSXFpWXpzd2p0aDdONVltNmd2cGZqcDBDSW1lSE96QkhWWk0zTURtbVJTZndYNENoUFBuSWtRQWxWVGNKLVNMMzlQeGR0MkVJN0lMMGhrMTZKTXBMUmZRQnQ4TElyRTU4VVVDblhMNUtUbVE4MTR6cHRDRVlsNXBRdHFYb0NCeWo5NGhVOWxFUThxMlZlQ2pQWXhlSjFIZjZvbk45WXVJdDNqeV9vOVFEU0pLWU5HT01BTl9wMG1xMk1feHl1VFNfWUhvX3h0dG15ODJVOGVqWnoyLTlnVW9GR25NRF9sSE9zTnc?oc=5",
+          "source": "Kotak Neo",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "TITAN"
+          ]
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "TITAN",
+          "score": 10,
+          "severity_weight": 3,
+          "primary_signal": "Revenue Contraction",
+          "coverage_count": 7,
+          "pe_vs_peers": "19% below peers",
+          "deep_link": "#stock/TITAN/snapshot"
+        },
+        {
+          "ticker": "NYKAA",
+          "score": 9,
+          "severity_weight": 3,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 4,
+          "pe_vs_peers": "Extreme outlier (excluded from peer stats)",
+          "deep_link": "#stock/NYKAA/snapshot"
+        },
+        {
+          "ticker": "TRENT",
+          "score": 4,
+          "severity_weight": 3,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 0,
+          "pe_vs_peers": "31% above peers",
+          "deep_link": "#stock/TRENT/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Source",
+          "detail": "+11.0% revenue growth"
+        },
+        {
+          "name": "Source",
+          "detail": "+36.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "clean_energy",
+      "name": "Clean Energy",
+      "stance_line": "1 new, 0 escalated",
+      "median_pe": 18.8,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 1,
+        "escalated": 0
+      },
+      "delta": 2,
+      "news": [
+        {
+          "date": "01 Jan 2027",
+          "headline": "Government notifies Greenhouse Gas Emission Intensity Targets for Iron and Steel Sector, further aligning India's Industrial Growth with its Net-zero Pathway",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1CdFdQOHZ3bHZxZFhTOWhSdDhlLTBPS2IyaVRkUk1XeUQzX3FDMjN5YzNFTXVYdEZKdFNrSUl4cTBwalVyNXJLaFRlY00tNUlYelFia0tlc212TnlzVlJNTlZBMGxHYnI4V3RyRlJkZ2NXLWhUTjJRdkRPTTFKdw?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "regulation",
+            "status": "in_force",
+            "direction": null
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "01 Jan 2027",
+          "headline": "Adani Green Energy Limited Signs TotalEnergies Term Sheets for 7 GW | Market News & Analysis",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNaHpIRURSaGcyaXVBcFVoZHN6ZjV2R09yVFV6VFAyNHpJcGFPWFNleldxTUJ0MkpaVE9OWEswdXpDaVRSdzJ6cWQyS2R4MmRLZXJUNk52RGtVS3REOThfN05BQ294UC1Vb1MyWW9UN1dKSzFkelVsWkZRZWRPUTBlN1NsdHBZNDFqeHE1Sw?oc=5",
+          "source": "Multibagg AI",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "ADANIGREEN"
+          ]
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "YEAR END REVIEW 2026: Ministry of Corporate Affairs",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBkajBTWGhUMjlvUlVkbDdtN2xLN2YtYlpPSnlEb0M5Q2VPS216QnJ5R2JIWXNfRlZoNHN2d0ZteVc0R0VNWkFCRG1LUTQ5bUVUQnZTbnlXTWpBV2Z2aUN6R3E0cmcyQmtzd0NqUTc1Zll6QktKaktLaUFR?oc=5",
           "source": "www.pib.gov.in",
           "tags": [
             "other"
@@ -251,159 +674,50 @@
       ],
       "focus_stocks": [
         {
-          "ticker": "LEMONTREE",
-          "score": 4,
-          "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 20,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/LEMONTREE/snapshot"
-        },
-        {
-          "ticker": "CHALET",
-          "score": 4,
+          "ticker": "ADANIGREEN",
+          "score": 3,
           "severity_weight": 3,
           "primary_signal": "Revenue Contraction",
-          "coverage_count": 19,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/CHALET/snapshot"
+          "coverage_count": 15,
+          "pe_vs_peers": "377% above peers",
+          "deep_link": "#stock/ADANIGREEN/snapshot"
         },
         {
-          "ticker": "ITCHOTELS",
+          "ticker": "UTLSOLAR",
           "score": 5,
+          "severity_weight": 3,
+          "primary_signal": "Revenue Contraction",
+          "coverage_count": 11,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/UTLSOLAR/snapshot"
+        },
+        {
+          "ticker": "SUZLON",
+          "score": 10,
           "severity_weight": 2,
           "primary_signal": "Valuation Stretch",
-          "coverage_count": 14,
-          "pe_vs_peers": "21% above peers",
-          "deep_link": "#stock/ITCHOTELS/snapshot"
+          "coverage_count": 40,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/SUZLON/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Leela Palaces Hotels",
-          "detail": "+33.0% revenue growth"
+          "name": "Inox Wind",
+          "detail": "+21.0% revenue growth"
         },
         {
-          "name": "Ventive Hospitality",
-          "detail": "+13.0% revenue growth"
+          "name": "Inox Green",
+          "detail": "+8.0% revenue growth"
         }
       ],
       "suppressed": []
     },
     {
-      "id": "telecom_spacetech",
-      "name": "Telecom & SpaceTech",
-      "stance_line": "2 new, 0 escalated",
-      "median_pe": 37.7,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 2,
-        "escalated": 0
-      },
-      "delta": 3,
-      "news": [
-        {
-          "date": "31 Dec 2026",
-          "headline": "Tejas Networks shares jump 6% in lacklustre market on $77 million order win",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMHBKUzNuTHVoZVdVdE43V1JYNGQzbGM0dHNmdFVOcjJOVHNicFEyWGFfYjdnYWVEYzVURTB5REV0X1BUS0RWQUpyOE13OEpZYWhWQjFHZjd5bzZpN1FoWGNmMWQ0VDI4UUdZWVF1UmJueHlRRTJZcmk0TWFiSERMcS1LTE1ob1lENS1uUTRBVllsdXQxRGY2N3dnVXBKZnM1cUxoWlUwc3JDOTR2YlhjR2NHUWs2NUZ0ZFFsWXNrQ0t0NFHSAcgBQVVfeXFMUFNGakx4VVNLRGkxWWptaDE2NE5kaVNKLWN2YjdocEIybW9idnZlUHdNc3lpcUJ2eFBBRS13MDdEcElFYjZfalNGamR1UHlDT3ZfZWdJaU92TmI5V0lINm4xOU9PVVdQdG9haUVXTGVPZndseGtlTk5zSXdjaFNBcmxDNHBPWi02dWpqdjRFY0RBc3EyTXRpTk1zLW1rRzMwMDB6YTU5eE1CMktGTV9uOE82ZkNSMUI5a05kdlBUS2xrZGlsVnVtMVU?oc=5",
-          "source": "Business Standard",
-          "tags": [
-            "order_win"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "TEJASNET"
-          ]
-        },
-        {
-          "date": "31 Dec 2026",
-          "headline": "Our capacity limited, private entities needed in space sector to meet growing demands: ISRO chief",
-          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOd3dwX1pJMDNhVkp0R2lXa25mYkZ5T2tSblBEbTktSDZlN25aSWw5TFVyak1iems0SDdLcnpzZlVpWlg4NFlzdjZpTUxIZlBLQ1lLMU0yanFIUTNaTUNWTzB0ZTRDaWt3clZCY0dkSmM0WDlhOHNkRnN0N2FNV05PRExDQ1kwTkcxdEdJN2RSX2paSVdRclNxNkRldmNXWU5PX04tcF9IZFlHMmRxWTNLUnRTTUpUZnpEMGN5WUJWZ3VOeS1YRThkc0Z0UlIwbHZmdmQ2V3JBaE05WGc3R3hGRk90SVB0UkV1YU9YdUwyOXlETTZ1US1EWXF30gH6AUFVX3lxTE53d3BfWkkwM2FWSnRHaVdrbmZiRnlPa1JuUERtOS1INmU3blpJbDlMVXJqTWJ6azRIN0tyenNmVWlaWDg0WXN2NmlNTEhmUEtDWUsxTTJqcUhRM1pNQ1ZPMHRlNENpa3dyVkJjR2RKYzRYOWE4c2RGc3Q3YU1XTk9ETENDWTBORzF0R0k3ZFJfalpJV1FyU3E2RGV2Y1dZTk9fTi1wX0hkWUcyZHFZM0tSdFNNSlRmekQwY3lZQlZndU55LVhFOGRzRnRSUjBsdmZ2ZDZXckFoTTlYZzdHeEZGT3RJUHRSRXVhT1h1TDI5eURNNnVRLURZcXc?oc=5",
-          "source": "ET Telecom",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "31 Dec 2026",
-          "headline": "Starlink Has India Licence, So Why Wait?",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SQUMwS3B5UE14UU56SFd0OEFjd2RZR1FsTVJUcE9fZl9oRG9ZQ0FDd3lqOVNuWjU3YjI1NkZydDREVzYzTDhmQlIxZnRtODhxUnY5OC1iODc5M2Q2bmZ6Ql9nbm91M0Z3Y1lMR1BUUjY3THlBT1o0SEN0UUw?oc=5",
-          "source": "TelecomTalk",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "policy": {
-            "measure": "approval",
-            "status": "approved",
-            "direction": null
-          },
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "Paras Defence Plans ₹10 Crore Fund for Young Tech Startups",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZy1WRS1EX2gxSzFIaS1IQnAwdWhrSEt6aFZRT0xKNGhocDZKMDlPYTBoNDZsMlZadTJOblFzUENlRHUwT1ROV3haQ2dWT1QxZTYxcE8ySEJaYjlUZFlOWlVrdzBXRnBjdV9OWm1lXy1nc2kzUzFYcS1hZUk1a2lxU3g3WDNPSDNfck4tdjdqWTc4Uy1ZRnlqTm5YSEg?oc=5",
-          "source": "Equitypandit",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "PARAS"
-          ]
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "BHARTIARTL",
-          "score": 3,
-          "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 2,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/BHARTIARTL/snapshot"
-        },
-        {
-          "ticker": "INDUSTOWER",
-          "score": 3,
-          "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 0,
-          "pe_vs_peers": "65% below peers",
-          "deep_link": "#stock/INDUSTOWER/snapshot"
-        },
-        {
-          "ticker": "TEJASNET",
-          "score": 6,
-          "severity_weight": 2,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 5,
-          "pe_vs_peers": null,
-          "deep_link": "#stock/TEJASNET/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "Jio Platforms",
-          "detail": "+11.0% revenue growth"
-        },
-        {
-          "name": "Vodafone Idea",
-          "detail": "+6.0% revenue growth"
-        }
-      ],
-      "suppressed": [
-        "TEJASNET"
-      ]
-    },
-    {
-      "id": "aerospace_defence",
-      "name": "Aerospace & Defence",
+      "id": "specialty_chemicals",
+      "name": "Specialty Chemicals",
       "stance_line": "1 new, 0 escalated",
-      "median_pe": 80.4,
+      "median_pe": 26.0,
       "vs_peers_pct": null,
       "counts": {
         "new": 1,
@@ -412,23 +726,26 @@
       "delta": 2,
       "news": [
         {
-          "date": "31 Dec 2026",
-          "headline": "Beyond HAL & BEL: 2 defence stocks with Rs 4,211 cr in orders. One’s Q2 profit jumped 59.6%",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRVVFbGppbXZSUTlnMXVPTWd3Ym5Obkg0dTJ3b0xzOEFZZWVfTHJrLW94MWhWRWtOTENzd1g2dFZGM1kxSjg2MUw5ZnFOY29uelRDT3BMMmdnVElVSWRVSDdlR2dhSGJCU0Y3Z1B1cEtkN0tqRHA4RzRHOF91R3AyOVVzSDF5ZURjdGdjeEtwQVUwV2RIMmtnSzhmMUlURWFrZE1ZMDZxamMydS1QZEgtMXBXNHNQQ0tWVFFtckJJam0tSUtHUkx4YXNYang4US1GcWdueWNnbkhqTFNBZ3FyYmZwakw3UdIB7AFBVV95cUxORXFESXBWZHJSdDF5Zzg5VGs3c2hwZEVGUW5ZOGVPX0dXZDdIQlFwVERjbE5IS182MmltQnBkOVk3SnBFZmFFR25LdzV2NG0xbVBLZUxtbDhrLXpsQlhFc2cyMElTSGpzQWpNOU1lS1NwUjBjSGN2UjZSMHZCTG9zX1hyb0trVXhXQWtDbmotRG13dW1ZVTVxSFRvU3RvbmxIWWI2UHNyS3RKWlA0UGxNa1ZCLWhpSnpfeGdHLVRjM3FJRlktR0hyLUh0UEFTWERaWjlETEtuQ1RESl9UR3dYc0YxbEViMkVvYlNxNg?oc=5",
-          "source": "The Financial Express",
+          "date": "01 Jan 2027",
+          "headline": "Government notifies Greenhouse Gas Emission Intensity Targets for Iron and Steel Sector, further aligning India's Industrial Growth with its Net-zero Pathway",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1CdFdQOHZ3bHZxZFhTOWhSdDhlLTBPS2IyaVRkUk1XeUQzX3FDMjN5YzNFTXVYdEZKdFNrSUl4cTBwalVyNXJLaFRlY00tNUlYelFia0tlc212TnlzVlJNTlZBMGxHYnI4V3RyRlJkZ2NXLWhUTjJRdkRPTTFKdw?oc=5",
+          "source": "pib.gov.in",
           "tags": [
-            "order_win"
+            "policy"
           ],
           "confidence": "M",
-          "affected_tickers": [
-            "BEL"
-          ]
+          "policy": {
+            "measure": "regulation",
+            "status": "in_force",
+            "direction": null
+          },
+          "affected_tickers": []
         },
         {
           "date": "31 Dec 2026",
-          "headline": "Three Indian Defence Companies in Global Top 100: No Room for Complacency",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZjZBamdrcmUzeEtzeGJDVW9sNXVLY3Ezc21yZnh6aFpjeVRod3hpM1JCM1p3S1pOVlZ0OTBjT3o2U0c1VjNjYkd6TU45UVJiNXlyVjdGaG5pSjhzb1J3a0RBSnVOOWpHeENna3NZWnV6N3I2d0xmMkZTdGl4YzhWbTItM09pd3J1YTVYY1Vkb1FhdVN3NUxyLWJ4NDV4T3BxRGfSAbQBQVVfeXFMTzlyclgxcWdxUTJyUTFMWlRoZ0RicUx4X3Ruc0VHQTJ2b2ExWGk3ekFMb1hWQTRqWkRnWmFfU2pIbWVSWjF6STZybmxNNmZrOGNJbXd2aUxQQ1dhZ29yYnJvbGx4X1ZESXRaMjZMMkE4WmhieGZjWm91bW1Zb3ZtdkhMcXZkTDA2amhlcFBvbm8weWUwWnlRRHlMWlBlWFVOd1BJaElhdjY1enZ2aW1QZzBJd3M1?oc=5",
-          "source": "TheWire.in",
+          "headline": "Ten Years of Pradhan Mantri Matru Vandana Yojana",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE50NS1sNWM2dnVNaHhpQTR2R2tYTzVyRG5hUTgtU3piamlMUXZWRTJIeFAzOThrWU45TWM5cTNEY0loU0NJVjYxc0tzT0xvMjFwZjJTUElMOUoxTmZEcVVwcFk3a0xOWjhzZTZYcVV2Y3hFY0lTYTBDcGhQa3p6dw?oc=5",
+          "source": "pib.gov.in",
           "tags": [
             "other"
           ],
@@ -437,76 +754,74 @@
         },
         {
           "date": "30 Dec 2026",
-          "headline": "Top defence picks ahead of Budget 2027: PL Capital favours Bharat Electronics, Solar Industries",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbHpTUEd3Tno2ZWEwaWJqNFJzLTl3N1BDalVRS2lrdEFHendST2xIQmN2T0hmQk1YUjIyWDFfb2xpWUtycXJLSkdNS3ljWkhfbEdBX2tqOTRXRmQ4WFYxM0dyQV9zRk84QjFOaEVYTURieUdSSFVLcVl5ZEJSSkZONmI0SnJTTEJhV0lMQTl4dnRLc0hfX2F1MzQwZDNqdnU4VTBJX0JpeGZBQjlsY25qOGVLdjNIWHZkQ2lvRllFdmRLTXA0dnluSzE0Z0pVRkhGdi04YnpvNnI5UkN3Q0JGRDBDdzd6RXPSAewBQVVfeXFMTnJINlZlVng4YjRNU1NZb3NWeUlPUlpsUE9rYmR0NVF1QWxoY21qZnZnTW9nRDVLVXRHdGRrVHFmV19TS3pBOXRacC04ZnVwdWRkdmVuV1pVM3pyY3VvOWtCQ2JfTHNrU2VPc3hSSHpMNUN1dVVkNktaNFI3Q2tnc2VtNkl0WWFxeHRPRVB2dVR0T1dtXzYyR0ROOUxOeFFUemRKSEw2NXZRLXc0Y3VDUHB3RkhpLXBKbUFZV01CQVpkMFZiaDc2X3hHNmIxZzhSNDljcjE2azVvQUpndHZ4TGMxdmpEWnJsQmR0SGM?oc=5",
-          "source": "CNBC TV18",
+          "headline": "Winter Session of Parliament Adjourns Sine-Die",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtUVE4WHdRREpraXN2T1dlclVFaU9aZ19Pbks5SWtFclB2WlZfSl80bVVlV2ZScHluMlJUUWpoMGZILVYzSEVpNldLU1NOSUltd3QwRUYyUlFJRTQtX2RiYy0xS1FhMGk4N0pGZV8yUGI0cGdmcXFkaVpB?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
           "confidence": "M",
-          "affected_tickers": [
-            "BEL"
-          ]
+          "affected_tickers": []
         }
       ],
       "focus_stocks": [
         {
-          "ticker": "BEL",
-          "score": 11,
+          "ticker": "PIIND",
+          "score": -3,
           "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 24,
-          "pe_vs_peers": "42% below peers",
-          "deep_link": "#stock/BEL/snapshot"
+          "primary_signal": "Margin Compression",
+          "coverage_count": 3,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/PIIND/snapshot"
         },
         {
-          "ticker": "APOLLO",
-          "score": 7,
+          "ticker": "SRF",
+          "score": -1,
           "severity_weight": 3,
-          "primary_signal": "Promoter Selling",
-          "coverage_count": 17,
-          "pe_vs_peers": "36% above peers",
-          "deep_link": "#stock/APOLLO/snapshot"
+          "primary_signal": "Revenue Contraction",
+          "coverage_count": 3,
+          "pe_vs_peers": "20% above peers",
+          "deep_link": "#stock/SRF/snapshot"
         },
         {
-          "ticker": "GRSE",
-          "score": 12,
+          "ticker": "JUBLINGREA",
+          "score": 1,
           "severity_weight": 3,
-          "primary_signal": "New Entrant",
-          "coverage_count": 17,
-          "pe_vs_peers": "63% below peers",
-          "deep_link": "#stock/GRSE/snapshot"
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 0,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/JUBLINGREA/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Titagarh",
-          "detail": "new entrant"
+          "name": "Gujarat Fluorochemicals",
+          "detail": "+45.0% revenue growth"
         },
         {
-          "name": "Hindustan Aeronautics",
-          "detail": "+15.0% revenue growth"
+          "name": "Navin Fluorine International",
+          "detail": "+57.0% revenue growth"
         }
       ],
       "suppressed": []
     },
     {
-      "id": "auto_ev_components",
-      "name": "Auto, EV & Components",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 20.0,
+      "id": "railways_metro_infra",
+      "name": "Railways & Metro Infra",
+      "stance_line": "1 new, 0 escalated",
+      "median_pe": 44.3,
       "vs_peers_pct": null,
       "counts": {
-        "new": 0,
+        "new": 1,
         "escalated": 0
       },
-      "delta": 0,
+      "delta": 1,
       "news": [
         {
           "date": "30 Dec 2026",
-          "headline": "Mahindra Beacon, Safari EV to Creta Hybrid & More | Biggest EV & Hybrid Car Launches of 2027",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQTJnMVJNTWlzYWlOOGozYkxGdUtoVF9kTUVibEoyYzJrV1lkVUozOVRGODgySjFnMFRTd21TSzJvVk0wcEtHWnFhNlZYWGpWcHlSN3F6R3NSOTk4Sk1fblhlTlU0QW1fWExXSzdJanpTS2x3dW1FSjNNQ1NkUkxqT2diemdYQkctVDVscHR4U0ZkLURrTV84YVZCeVNqOUtYRUpRLVF6ZXh3WmxTbVVYdzhMajJhOXhTLXAwZ3RkaEk0dw?oc=5",
-          "source": "CarWale",
+          "headline": "Testing of Indigenous Hydrogen Train Completed on Sonipat-Delhi Section; Train Set to Connect Delhi with Jind Following CRS Inspection: Sh. Ashwini Vaishnaw",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lZlFCNFdCQ3FUN1dldzVsREFkOTJXY2laaUgyMUdWUjZxbmw3ZVpnTmx3UHloTndpdzd5UXVfcXpoRkstZGw0OUNZTGxHZjEzWVhXbTBjT0JXZmtSVkVvZkdKWG9ZSC1QYU95aDN0bkNrQUFrLXMtVG1FRQ?oc=5",
+          "source": "Press Information Bureau",
           "tags": [
             "other"
           ],
@@ -515,31 +830,25 @@
         },
         {
           "date": "30 Dec 2026",
-          "headline": "Tata Sierra EV vs Tata Curvv EV vs Mahindra BE 6: Best EV Under Rs 22 Lakh?",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbXNrSjBhSFJyTTZjRmJMcTF4OTRMc0kwb3dOejcwY0tGZExDbmVpaWtZR3NVLWpuUnNxbTh2eDFqVFlzYlM5THFlQ0FZTkNPa3ZHV0NJT2FYdUdsd0ZQWDVPUnR0dmxkRWlSbzRRMmE1eDhfMUppTXMydFFmSzdvVWE1d1VWdU5IbVBFaUdqMDZqR1BmczNRTHRqOUZfdU5DeXNjaFBSNFFybkMzdENud2c2RVJFUWJ10gHAAUFVX3lxTFB1Zm83WG1fZmhrR0pQWkxNV3c5akdEWVhYaWpRMVg1NmN5S2NsOFVZc0tXREFiR1F5bEQ2VlphbW1QOFgybnNPTEdGYnVMZGcxQTM1OTlmdUxOOTRxYVpXUS1tMUROOWJSdDFjc184RW44WWx6cnNzVXFpRHZNTm9BQkl4cmliOGNpVjNJMUtrUzVzdy1wUEwyRDFUY0E2SDlIZXhJV2dyUFhTNjN5VGtYVlJVaHVCQnM2MFZ2NVFsZA?oc=5",
-          "source": "CarAndBike",
+          "headline": "The Railways (Amendment) Bill, 2026: Enabling Rail Infrastructure and Strengthening Passenger Security",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHZnJLSk9VVzYzRXlqWmdYVXluWjhtSHQ4eTZtR3RxWXhfUHhoc2ZNdW0zdVZXSWF5X2pLVC1xaDdKX1hRb0FKNW5pVG5FN0N3RjRKZnB5ckF5cGtFODkwZDg4V2lfcmxyVGlJS21qcDdIc3U5alNFR2hyYw?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
           "confidence": "M",
+          "policy": {
+            "measure": "regulation",
+            "status": "proposed",
+            "direction": "tailwind"
+          },
           "affected_tickers": []
         },
         {
           "date": "29 Dec 2026",
-          "headline": "India's EV push runs into component localisation challenges",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeERPWEVCVVh2UHpfMzhIUVRQQ1MweUdqUkdqaktlU2dvSi1WQ3hVOEwzVC1zeEJyekRJYlhDUlZIbjQ5SElEYThEajFtLU1DMTNSWnNmQ1JDejZvZjZHNTlMMlJMX21JdmtKOGlkXzZuUXVGYVYwNTlBVzdZVlhldG5hX3p0dDRTSUVv0gGQAUFVX3lxTFBmNHhkeXJCU0c5LUlfNnRzckdma3psSFdHRmU4OC1YeXFXWXN4V1RCeTN2Ri1jeFY0U01yOVQweXdwVUZ6ZUVxczVLOHBUUGFwRkZqNzhDSkxlYTB0alg2WHBUWmREeVFwY09MaWh6QXZfWTNLWnNqc1F4M1luVlV0WmxZdTJaSy1FZHhtMmU3Zw?oc=5",
-          "source": "Team-BHP",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Cost Competitiveness Will Follow as India Builds Domestic EV Component Capabilities: ACMA's President-Designate Singh",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPSnVTNXhLMHRXVk1JRmxnTEVjQmxaZnhMZy1UZHJPT29ZeEN6WUxHWmRXcVZzOXJneWpqRzZSc0FCM1dsTXJobFlCdzF1a1BWN1lnNzl3Y1lqX29KNzBwSlZjMDBNci1ydXRvLTlhd2M2UmhaWmJGN2c0eXdDTnJaVTRSSmZMRDhXeGdNWXVMQW4xS1NBRkYyVTNsV05aOTB4OVR0VVlvYzhZVG8zajUtUS1NeThqM3RpYmg3c3dFbm41Ukx4VlhfMlhDZ205ZlNXVkdlajFqSkVtMnhuajRSRU1LamhZTm5G0gHwAUFVX3lxTE5Ucm1QWjNqYzJtUjl6dFo5YUpWRklRcEoxS0FXbzVwNEFTbGtiNHBSWWhhWWdGZ01NZDhlYlhYODRqUF9pZ3REb3o1NHg0dVJuNm1TQWkwbEJhaDlObHIwY3ZPNWJvbDB4SnE4bVJ6T2VLYlI0R0ktaXhpaTVWWVV5NXVXVFRiZTFfTGJIU1JUZ01EZ1VkcXhYNGs3ZWhuT0RmN3RTZnJnM0RjeFdiRkREUkJQcXN5Slh4TW9OVnMzVEtoUVh4NkFmTTRraDF1WGI4M1V1dFhCODM2Y291V1lkUElWTHhKWkhsYmhZZ2pmTA?oc=5",
-          "source": "Autocar Professional",
+          "headline": "​​​​​​​Affordable and Modern Rail Travel for Poor and Middle-Class Families Remains Top Priority of Indian Railways: Shri Ashwini Vaishnaw",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5sUlU0ZVN2T1YyMVAxXy1JR0szVXhLWS1aaU5tNGN1eHBDalN1VVd6UmoxczZ4eDBBMHVscElzX19jXzZTMDNZeEdRMFNRYTZsTVU0dy1GU3hoYUZMb09abEhfQmV4b3Nt?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -549,41 +858,41 @@
       ],
       "focus_stocks": [
         {
-          "ticker": "TMCV",
-          "score": 13,
+          "ticker": "TITAGARH",
+          "score": 3,
           "severity_weight": 3,
           "primary_signal": "Valuation Stretch",
-          "coverage_count": 9,
+          "coverage_count": 12,
           "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/TMCV/snapshot"
+          "deep_link": "#stock/TITAGARH/snapshot"
         },
         {
-          "ticker": "M&M",
-          "score": 4,
+          "ticker": "BEML",
+          "score": 2,
           "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 4,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/M&M/snapshot"
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 6,
+          "pe_vs_peers": "191% above peers",
+          "deep_link": "#stock/BEML/snapshot"
         },
         {
-          "ticker": "TMPV",
-          "score": 1,
-          "severity_weight": 3,
-          "primary_signal": "FII Selling",
-          "coverage_count": 3,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/TMPV/snapshot"
+          "ticker": "RVNL",
+          "score": -5,
+          "severity_weight": 2,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 6,
+          "pe_vs_peers": "11% below peers",
+          "deep_link": "#stock/RVNL/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Maruti Suzuki",
-          "detail": "+26.0% revenue growth"
+          "name": "Kernex Microsystems",
+          "detail": "+1052.0% revenue growth"
         },
         {
-          "name": "Hyundai Motor India",
-          "detail": "+19.0% revenue growth"
+          "name": "Concord Control",
+          "detail": "+95.0% revenue growth"
         }
       ],
       "suppressed": []
@@ -592,7 +901,7 @@
       "id": "banking_financials",
       "name": "Banking & Financials",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 16.3,
+      "median_pe": 16.2,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -600,6 +909,41 @@
       },
       "delta": 0,
       "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "Raksha Mantri highlights Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03eEF3cmZtQXE5b3laZ0xCaGFBQkNBT2k1OFBZYXRrSUMweGRDdmNJV1lQUXNUNlhqVHdjcXA4V2lkTkFKa1c3Mks3MnJyTzgyNmkwQVFCYkpjU2JyU0xvaVpMVXhucXB2?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "SBI continues to command one-fourth of active debit cards in Nov; HDFC leads credit cards",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOMFY3TThzclIwcFZTay1ZRGZhQ0RXel9JRm9fTkx2RW1PQnQ3RjhFRVdYT09Rd1ZGeThnaWE4dUF0V0dHQW43Nmw3Z043OXR4VDJKTWdzeC1TS2dxM3QySEhLR1JyY2Vid2R0dmdsa1NsOW1JV0pDdXNLUUNHRW5OOGs2X2xJRnduaWdkRE1LRUt1QWNDVGQzSllXaVlJdmlIRC1KdWdRejZCNy15bTNuVmtId0dySVNMUWhJTGR4UlhOZDJsMVp2MktZeTlZbEJYMkZhUGEyNTYzcTZqNW92VzJMb9IB6AFBVV95cUxOX1cyVERDUlFvQ0xGX3BxRTNMa05idGc1V19PX242SHVINWp2djA4QlNiOTl1ZC1USjdVVUFmbDNsd0xXSlU2Y1VRQndYa1lJZ1lQVXlMSGFDcHZXNzdtTFJjdW0xMmdlLWtOVGhfOHFScFZZRzV2Y0lZT0FzUjRMb25tYU42Y2Z4SzdYSmkzM3pETS14bnlxX21iT2dYaUNtWUpTdlhtNlVQYmxMSzVXUlp5cTRTYTRLX29GTVdWUTkyZm1HT21KWmNlcTdlSFl5a21hcDF0WW1uVVU3RFFwR09ucV92c1h2?oc=5",
+          "source": "bfsi.economictimes.indiatimes.com",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "HDFC Bank reports superannuation of DMD Kaizad Bharucha on Dec 31, 2026",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdzNjb1dHekxsSVdDZ2VYX2ticW04T3J5aW1ZYV9TT18yMHhvVXpycHgybzU4Z0tmYUc2MHV6MWFTbnFZU0J3Z2kyR0FzT3lhUGFDSmVLYmZmam84ZFE1b3hrc0s0NVJSMC1QTk9xdkJBcUlxY2gxSWVmMkNGalN2RmZXSkJmTHA1cXh2VDRQY3VFRWx5ZGxNclJGMG1INll2dzZ6TVh1MTczSWRKMjlGMGdJUkJybFVyUW1nZ1BR?oc=5",
+          "source": "scanx.trade",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "HDFCBANK"
+          ]
+        },
         {
           "date": "30 Dec 2026",
           "headline": "MoRTH Cautions Citizens Against Fake e-Challan SMS and Fraudulent Payment Links",
@@ -610,48 +954,15 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "Winter Session of Parliament Adjourns Sine-Die",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9NZlBwb0Q0dFZwLTJPbUl4NEdQcFJjNFZTU3BudDZYUzJXSnEtWWR4VHhvazlYdnRTRy1IMGNVZC1XVkdCajJaTnR4em8tU2RSRlEtbkE0S3dpX3JhOUROQl9WczJUZjZwYllTSDdmMHJnQ0VpcWxKRC1ZT08?oc=5",
-          "source": "www.pib.gov.in",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "India's banks are strong, but RBI warns against complacency as gold loan stress builds",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZ0prdzlsejJBaDBhR0RoRC1GQjk2Y1I5eFlUTTV3QllTSmQwLXpiU0JJSk9wanIweWxEc1BnQUxMX3gwTmo1Y0QzeWdOMTJyaURIdEdTdXZ3RmlVSlBJQXRMY004Z05vTTllLXd0cHlYOHhXQTVETWdhazB3V1pvRkxKX1cyREs3d0k3SGgwd00yTkpzVTVIYkNHLU4xLTYzdXdvZWhydUVBNHFzb2ljaUVzRGpSU19LaW5rcFZkbndrRm9qMTgzN2k1cF9Nb0h1Q3VhT9IB4gFBVV95cUxPWTNZTHFuTFBLcXJzanlYbzMzMEg4V0RJQlhsZ2lqNTY2R2VuckhnVHY3VmV3UmpsVGZ1clNZLXdPckkyemI1anJqZk44TllGYUlEVWhEd0pLX3hMVkVZeUhodmwtbkZVU3ItRE1LYzF1R3hMUEtmUjh0NVFqczRVdE1kUXBvRDJ0SUFSSURIcUtxeFBaY1RFdXdKRlZqYmhMVXMyZkJrenhWR053bUR5TXFFQnE5Y19KU1VkWTlnOXdTRU44R1VkVWNpdkM1N191R0F4MFltRGxpel9paFdDZUlR?oc=5",
-          "source": "The New Indian Express",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "SBI continues to command one-fourth of active debit cards in Nov; HDFC leads credit cards",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOMFY3TThzclIwcFZTay1ZRGZhQ0RXel9JRm9fTkx2RW1PQnQ3RjhFRVdYT09Rd1ZGeThnaWE4dUF0V0dHQW43Nmw3Z043OXR4VDJKTWdzeC1TS2dxM3QySEhLR1JyY2Vid2R0dmdsa1NsOW1JV0pDdXNLUUNHRW5OOGs2X2xJRnduaWdkRE1LRUt1QWNDVGQzSllXaVlJdmlIRC1KdWdRejZCNy15bTNuVmtId0dySVNMUWhJTGR4UlhOZDJsMVp2MktZeTlZbEJYMkZhUGEyNTYzcTZqNW92VzJMb9IB6AFBVV95cUxOX1cyVERDUlFvQ0xGX3BxRTNMa05idGc1V19PX242SHVINWp2djA4QlNiOTl1ZC1USjdVVUFmbDNsd0xXSlU2Y1VRQndYa1lJZ1lQVXlMSGFDcHZXNzdtTFJjdW0xMmdlLWtOVGhfOHFScFZZRzV2Y0lZT0FzUjRMb25tYU42Y2Z4SzdYSmkzM3pETS14bnlxX21iT2dYaUNtWUpTdlhtNlVQYmxMSzVXUlp5cTRTYTRLX29GTVdWUTkyZm1HT21KWmNlcTdlSFl5a21hcDF0WW1uVVU3RFFwR09ucV92c1h2?oc=5",
-          "source": "bfsi.economictimes.indiatimes.com",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
         {
           "ticker": "HDFCBANK",
-          "score": 10,
+          "score": 8,
           "severity_weight": 3,
           "primary_signal": "FII Selling",
-          "coverage_count": 47,
+          "coverage_count": 48,
           "pe_vs_peers": "In line with peers",
           "deep_link": "#stock/HDFCBANK/snapshot"
         },
@@ -661,7 +972,7 @@
           "severity_weight": 3,
           "primary_signal": "FII Selling",
           "coverage_count": 11,
-          "pe_vs_peers": "10% below peers",
+          "pe_vs_peers": "In line with peers",
           "deep_link": "#stock/AXISBANK/snapshot"
         },
         {
@@ -687,113 +998,10 @@
       "suppressed": []
     },
     {
-      "id": "big_cap_industries",
-      "name": "Big Cap Industries",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 22.1,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 0
-      },
-      "delta": 0,
-      "news": [
-        {
-          "date": "29 Dec 2026",
-          "headline": "4 EPC Stocks With International Order Books Worth Over ₹10,000 Cr: How Much of Their Business Comes From Overseas Markets?",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNWdNR2h6eXZsbVFXVlVuN0wtejl4UlZ5aTd4UERKbml2a1R6b0lKSkNZLXg3MzNWbzFVSGlfSl9qY2JFc1JlUzYwanc1bHd6YmtVVGI2UG9ZTmRVQzBXejBobjRVb0VNYl9xR2JMLWJ0b2hEdDZlVkRMeW5YTzJhY3AtS3VZU0hwb3NTRlR0bVBOT1BqNFZsYWpzUV9HSzZTU0NUakM5VjhJcEM4bFg2NWRLYjJWcFpGR0NDMUdSYjMxZXVFOTh0OUl0ZWxfSHhVdGYxV2FncFlOd1BRTllfeUp1bnhRa0c3VktleXdzMmJ0STR6QTNseA?oc=5",
-          "source": "Trade Brains",
-          "tags": [
-            "order_win"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Strengthening India’s Energy Security through Infrastructure and Innovation",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xOHRqUHJ6dkxUdjNPNkNmTzVDNjVZYlpSOGZkSXZlNnNMMjZYRXRRNmpFZHFaVGcwaFZtWjFjRHNsR3ZTQmRvbUVXTGk0UGpjSEZlTTRXSEJSSGNCMk5LbC1iYWdFSjNq?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "New Paint Testing Laboratory at NTH Jaipur to Strengthen Quality Assurance and Support MSME Manufacturers Across Western and Northern India",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE03OHEteHFpN2kxTS1maUdkT0laMUFTanJRVkh1UXh6NjFERVQ3QUJHTzBpZEpmS1FycnBZZVl2THFVd3ZYS21wVXpRTFRCd2FyaS1kazA4Z1V6VTZKZ0R6V3VjazJ5bmdrT1hFR3lHUWhaNGdYX1Y5TzRVTEY?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "India Opens Nuclear Power Sector to Private Companies",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0zT3VVcktNVUk5YmFnZ09MZkZzSGdnY0VoQ3FVd0JMYWdNYjRQOXU4NkVCWDhzUVVEd3VCemNYS3psblY2UndqaVdybXlWX1lLWEJ5clpnOVRzODVzbjJ3Vl9ETDdxRnN1akdQX2EwSGJsN3dOTDdOMUhFblY?oc=5",
-          "source": "Telangana NavaNirmana Sena",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "policy": {
-            "measure": "other",
-            "status": "approved",
-            "direction": null
-          },
-          "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "RELIANCE",
-          "score": 7,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 45,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/RELIANCE/snapshot"
-        },
-        {
-          "ticker": "ADANIPOWER",
-          "score": 14,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 38,
-          "pe_vs_peers": "10% below peers",
-          "deep_link": "#stock/ADANIPOWER/snapshot"
-        },
-        {
-          "ticker": "TATAPOWER",
-          "score": 7,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 15,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/TATAPOWER/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "O N G C",
-          "detail": "+26.0% revenue growth"
-        },
-        {
-          "name": "Indian Oil Corporation",
-          "detail": "+42.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
       "id": "capital_markets_insurance",
       "name": "Capital Markets & Insurance",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 54.9,
+      "median_pe": 55.2,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -802,41 +1010,26 @@
       "delta": 0,
       "news": [
         {
-          "date": "31 Dec 2026",
-          "headline": "Stock Market Holiday 2027: Will NSE and BSE Remain Open on 1 January? Check the Full Trading Calendar",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYUpHWDBlZXNpQWZhNjk2MEduY3hYUERPNWowamZKSURmN3JDcDBkZEVlSFFWRjVuUmYyclE1aTNKbE1LV1ZRQjFZSFBnUTNTaXp5eDZmTm41WmtmTV9pa1YybjRJQmFESjdPWWRydjJCZTNla1pXZ1lMM3hHUjM3TmVTQVBpMGZBUWV5YjBtOUxDb0xXYWxrcVpGNHA1RFlGb0RjV3k3WVVqY3ZjVnVfdHo4OEVIb0xmZkhULVlwdEMycDhwWG1yb0R0ZWV5VGJ2Y1J3aFVTODhkUQ?oc=5",
-          "source": "Kotak Neo",
+          "date": "01 Jan 2027",
+          "headline": "Health for All in 2026",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9MSzc4LTdhUEVqS1hneTRqbEh1bHRKR3NmdzFfUHptaTRJQ3NqZEFmdXQ2eWNXaFVpQVZOcFlHR0JfSFoyZFN6N1AwMm04XzRaWHJseUZYclZSQVllT3U2NWtzVXdaTjlzemR0Zjc1UU1XRXBRVWxmZ0lDUmotUQ?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
-            "linked_to_critical"
+            "other"
           ],
           "confidence": "M",
           "affected_tickers": []
         },
         {
-          "date": "30 Dec 2026",
-          "headline": "BSE shares plunge 4% to one-week low, but remain on track for fourth annual gain, up 55% in 2026: What drove the rally?",
-          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNeXJDUnlta0xMV3FtM2ZidFpkc1NveEctMnZMekRSaDVOdUg5NkxzaWRfSkxVRnhxXzlrcWxSblJRMy1jZUttam13b3l3d3RZdTVyQ2ZnS2hlaTJPUmFDVEg0cWxxSEFZd0F5QWVFVDJtUDlVVldnNnZORFM2a09XVTBrOHJkWUtNbzZGR200OVo0TVd5UTJ3R2xYWEJvZUE1RGU3M01Za1I4TjQ2MGpXSjdxMXlpUl9IV3B3MTRjVVFqaUg2MWUwUHB6Mk1rX25JQVNBNDBtd19MVUEwN2dOcTVWOGZNckRyZXdKR1FqeXBTVkxENEFKdEtsWXFia0wtbFNnLUNQRGdUVTE3dE9MUtIBlgJBVV95cUxQWVpONlFOWkowV09nQkhkdUYtTUhKTU1pSThqUkk5dWlvLVh0S3lGdFV4Mmg2LXBqSklkcXZfWFZlU1N6blhabmVJOGJJZlVGdWdYSXNUTVVjLTEzd21UQ0owdUtyc1d5akNZOGNLalJHSjd3SUs3UXRrc3hVdS1PQUhkemROc1pfc0Y3Q3lKMzNfWVR3Y2VyWnBrUEJZeFRLV2k4eWx2OFdqMHBDT2o3VU51NkdKY1ZvNjNXWHBnVERvUURQVW5heWFaazFsTGFVTDJZcVloY2hWNUxhZnNuX0FwY3lwVzRuV0M0T0gxakprb3pSbllyU0xza1NlbllraWtSSGJocnMtVDluRnk1WmhpWThuUQ?oc=5",
-          "source": "Livemint",
+          "date": "31 Dec 2026",
+          "headline": "YEAR END REVIEW 2026: Ministry of Corporate Affairs",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBkajBTWGhUMjlvUlVkbDdtN2xLN2YtYlpPSnlEb0M5Q2VPS216QnJ5R2JIWXNfRlZoNHN2d0ZteVc0R0VNWkFCRG1LUTQ5bUVUQnZTbnlXTWpBV2Z2aUN6R3E0cmcyQmtzd0NqUTc1Zll6QktKaktLaUFR?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
-            "linked_to_critical"
+            "other"
           ],
           "confidence": "M",
-          "affected_tickers": [
-            "BSE"
-          ]
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "BSE 15% Additional Margin From Jan 1: Full List of 22 F&O Stocks Affected",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPX2pYUmx4bUI5UzhVLUdhM1pKckxtRE1rWExzSlcybnY5a3kxbEJBNm53WTI2d3hkTG02b0tMOHlpRnphNF9DVEF3ZkpXWkhVdE82cXFCYkJ3M2RPZUlqQ2doSFdFTjVja2FRM2JIR25hTjFWQjhDMDkydnFIbzlOTlhURUw?oc=5",
-          "source": "NiftyTrader",
-          "tags": [
-            "linked_to_critical"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "BSE"
-          ]
+          "affected_tickers": []
         },
         {
           "date": "31 Dec 2026",
@@ -853,6 +1046,17 @@
             "direction": "mixed"
           },
           "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "India’s Agriculture Growth Surpasses Green Revolution, Rice Production Overtakes China: Shri Shivraj Singh Chouhan",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBwdnh4UVlmM2hEMXBybmljaTFXNVRPWENPM3hjZTNxRko5d0Fpa0ItY1ZGeFluam54YXNhZ3ZFaGk2YWFZb1RLMndfNWZyZWUyWGJrU1dacm81aVlaSERKaVZMSVV1eUx3X25icHZvdjNuZjdtczJlaXd3?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -861,7 +1065,7 @@
           "score": 10,
           "severity_weight": 4,
           "primary_signal": "FII Outflow",
-          "coverage_count": 36,
+          "coverage_count": 35,
           "pe_vs_peers": "In line with peers",
           "deep_link": "#stock/BSE/snapshot"
         },
@@ -880,7 +1084,7 @@
           "severity_weight": 3,
           "primary_signal": "Revenue Contraction",
           "coverage_count": 0,
-          "pe_vs_peers": "12% above peers",
+          "pe_vs_peers": "11% above peers",
           "deep_link": "#stock/HDFCLIFE/snapshot"
         }
       ],
@@ -897,10 +1101,10 @@
       "suppressed": []
     },
     {
-      "id": "consumer_retail_platforms",
-      "name": "Consumer Retail & Platforms",
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 72.8,
+      "median_pe": 16.6,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -909,36 +1113,12 @@
       "delta": 0,
       "news": [
         {
-          "date": "31 Dec 2026",
-          "headline": "Zavya raises ₹22.6 crore to expand omnichannel sterling silver jewellery retail",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRkdZRk1lWnJJcUxpcFpONUtCMlhTYnJ2R2c5MDFneXhfVWdxTExTb2FVM2VIVlBrNHN6c2Y0anpUd1puZWNIeEk3MC0zbnNFamt4LVVvOThTTno4RzhGaWZUUUk1Z0dxNXVRdGVva1pydmRZUVNPb3h5ZkNFU1RhaUVvNmJGQm13cjRoUXdEUExIT1VacWZwcWVhSnRla2lMdVRrNW8zS0FUd21WNkY3RlZSWGdtcmtKZi1zUg?oc=5",
-          "source": "The Retail Jeweller India",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "31 Dec 2026",
-          "headline": "Kalyan Jewellers Share Price Falls Nearly 4%, Titan Slips Over 2% as Gold Stocks Face Selling Pressure",
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSXFpWXpzd2p0aDdONVltNmd2cGZqcDBDSW1lSE96QkhWWk0zTURtbVJTZndYNENoUFBuSWtRQWxWVGNKLVNMMzlQeGR0MkVJN0lMMGhrMTZKTXBMUmZRQnQ4TElyRTU4VVVDblhMNUtUbVE4MTR6cHRDRVlsNXBRdHFYb0NCeWo5NGhVOWxFUThxMlZlQ2pQWXhlSjFIZjZvbk45WXVJdDNqeV9vOVFEU0pLWU5HT01BTl9wMG1xMk1feHl1VFNfWUhvX3h0dG15ODJVOGVqWnoyLTlnVW9GR25NRF9sSE9zTnc?oc=5",
-          "source": "Kotak Neo",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "TITAN"
-          ]
-        },
-        {
           "date": "30 Dec 2026",
-          "headline": "BIS Introduces IS 20328:2026 to Strengthen Farm-to-Fork Traceability in Milk and Milk Products",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxQmlGd21udzhCX21xSWFsS3F4ZmZRZFFFWU1YZ1ZNN3htZmhFLTBuQWQwMXM0MlFIVXY5c2dvZFFCZXNISXVXd1NPY0lsbF9va3VSTmRZMXhPUWg3Nk1CRm9DSk5HOEI2RWdRcnpFSUtJdVlzTmRHVjBiNi1Gdw?oc=5",
-          "source": "www.pib.gov.in",
+          "headline": "Has your bank faced a cyberattack? Government reveals RBI rules on customer protection rights",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNRWtLMXJyVHBHck53c2o5YzZMVEhEc09jaFhDTEhJU3NObWhpOFdyaXBtLVIwOVJBUWhxR2ZJRGhvbU5Kc1htcUdZQkFsX2s3UG9OdWpqemN2R09lb3RadklwS01TX05iRWhRbVN3Z1RMT3g2NXFWTnc4SVV6UGtvN1ZEbGZMczZxRGRsR0JjeDRqZnV6cmpWc1cybEdwaG1KZGZvd1VueXd2RHJTR2lvMWdDNGpveWxBRkpQZUY1VEV2ZWd4ZjI1TTEzSE02TE1xdHVCMXNVQkM1WkFNV2VoMDFJc2liNEdscnloaEdTRdIB9AFBVV95cUxNNk4yaWlvMFc5R1dSWXZjVEhwb3hkOWxyRzhxZEZYWExtMm1LOExIVUpuaXo4b0xzTC1adFg5WTRRTHA5NVoyZ0tYdlB4N3VIa182ZmhJU2lHUVVTN1pYZllnODhmcFJWZVJreS1LR0NMZ09IckpMV29NU1JncWxwRHo1Z3RNQTFaVXF5dHkxU2hqeWN3Mmdla2RxWS1zZ2pXZXNkdVpqNkhjVzN3YklnTGFfNU5xbU80dHFvZnNWcXdoLXRERS1TWXRPWW5mTG94SlVlOWlQRXpOZDY1VWtkZ19HMkNaa2xQVGFPZXB1bWt5TElC?oc=5",
+          "source": "The Economic Times",
           "tags": [
-            "other"
+            "policy"
           ],
           "confidence": "M",
           "policy": {
@@ -949,75 +1129,10 @@
           "affected_tickers": []
         },
         {
-          "date": "30 Dec 2026",
-          "headline": "POSTAL LOGISTICS NETWORK AND THE MAIL PARCEL OPTIMISATION PROJECT",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5fbDJGMWRXYzFrMkJSTEhscjhjbXE1dHdVT0lCYmQtMENFLWh5aENuZ3ZIME5PaFhyV0lzY0IxZ1FOYlk1eDN2LVYtU3BWQktrODVPR2hPLUZOU2VlcjhPa0RJTVhhSEwy?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "TITAN",
-          "score": 10,
-          "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 6,
-          "pe_vs_peers": "19% below peers",
-          "deep_link": "#stock/TITAN/snapshot"
-        },
-        {
-          "ticker": "NYKAA",
-          "score": 9,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 4,
-          "pe_vs_peers": "Extreme outlier (excluded from peer stats)",
-          "deep_link": "#stock/NYKAA/snapshot"
-        },
-        {
-          "ticker": "TRENT",
-          "score": 4,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 0,
-          "pe_vs_peers": "29% above peers",
-          "deep_link": "#stock/TRENT/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "Source",
-          "detail": "+11.0% revenue growth"
-        },
-        {
-          "name": "Source",
-          "detail": "+36.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
-      "id": "cybersecurity",
-      "name": "Cybersecurity",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 16.7,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 0
-      },
-      "delta": 0,
-      "news": [
-        {
-          "date": "30 Dec 2026",
-          "headline": "2026 IN REVIEW | Cyberattacks on India's Financial Firms Doubled. Why Did Losses Increase More Than Fivefold?",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPd01hTk9kQXNSTmVXRmZZSXg3eUtlSzRISHJaUlJsNEZPaTdSNW1SeVBZcTJTTXJwSVdmOV94elJmdHF4N1N1bENCX3NPNDBjTk1ydjhfcVRFYzJjdWh0dGh5MjJScUpETFJZZjcyX29oQXphY05FSnc4ZkVYaWhoRy1HenNTVk9VaGlieGpZaVVRYmlSVUpKYzhnX1N4dVNCMWlfdWIwUFVHcXNmUnNZWFFWMEJsOW5Pa29DVjl5TUF4enhIMDZHMDlkeUpDRmY0YmlGZWNNbE8?oc=5",
-          "source": "Open Magazine",
+          "date": "02 Jan 2027",
+          "headline": "Ten ways banks are strengthening cybersecurity to keep attacks at bay",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOd01WQ0doaF9lWm44SC1ncV9OUWhScWR4U3dReE9SSXBNN2RjOW1uZkhKOGRRZXJ4MDI4Vl8zWkFJaFZuWW1mZGgycGhYY3VTclRsUFZLWnIyS05qa0EzQWNGRWFxbmxVSmdJYVpaZkdjMjdhc3dMZHpIX185ZDB1OGViZHFXOFNTOVZ6N0Y1X19rZ1EyU1U0a2hLTm1aU0xSZjNBLXdKMFMtMHVGWjNaZ3h5OTIycFRFakVjakxYb3pVbTctMmhYbGxn0gHPAUFVX3lxTE1Ma19wUUV2R2hfS29jbjdKaGVnSDJ2YXF1dXhoUWN3ODcxMlR1emdlQTRNVFZDYmdtUHlWZTlNdGwxUGt6bEl0bkhPbFpZdFZMR2FDYW1PRG9aYWt2S2lCSl81Smlma0UyUGlPZEl1MzZuX0Z5czJyQmg3SXdlcTJBWU01eUlwdGdRR3RyLTZLU0hqT2RhTnM2Z2JINDUxSnljRjFDenR1dlZRODJWdHRrLUNIajk1QWwxYk9JRUpncEU1ekdyc29kb3ZzeVJrbw?oc=5",
+          "source": "bfsi.economictimes.indiatimes.com",
           "tags": [
             "other"
           ],
@@ -1025,10 +1140,10 @@
           "affected_tickers": []
         },
         {
-          "date": "30 Dec 2026",
-          "headline": "India’s information security spending to hit $3.4 billion in 2026 amid AI threats",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVlFuQ0prM3lpeUFsUDh6cmx6SDlMV2VwNGhwMUY3NmJMSnlMV0laZkhkT1NoU29CajRlVF9oaDJIV0FwOXFpdnUyYnpZUnJxcjhBY1JEazZDNFlKX3JqalFVZ0ZNNHM4TUdzR0FzZEJlYXBPdGVJeXNrRnAtWDh6dGJGdHRMeEV5LXBQOTFVZmdjUFdxOThWQ2ZNZ3RWMGRoY0FURzVpVm8?oc=5",
-          "source": "DD News",
+          "date": "01 Jan 2027",
+          "headline": "Investors Should Have Cybersecurity Stocks on Their Watchlist",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOb3E1b21DOFZWeDk1Y1NVdkpMTFdMR3JvaVBVRVUxUEZfVTZqalRreTllY2VjQkRBaURtMmRtQW5SdjQ2NVNFamI3eFB2WmF3Rkp4M1BhdTl0Z05qdS1YLTk0QlczRDhZdS1hQ0NqbVZhY3JHMWtmWWJjVzlXUXlwOWR2cno1bzNFcGt4YnFLOWJsdG5BcEVfaVNxZ0JvLWJXTmw2VEk1QmU4MTVHZXJRaXV6WC1ub3pRSzZBS3RTTHFpY0HSAcoBQVVfeXFMUDVDZ1R0VFVmVHEtZUc0dXVtSmRKUi0zeG9sSndvUzNYR3NjWWpzbzFYYmswZ2F3V0N4RlpfRkJlSGZyOGZHbll0MUtUZ2hwLVQ4MnlVMWw5a0RSc2hmLURfeGlHRDVvUi1CVnkzaV9LUUtxU3U0RmZmd3dmUTBYRFRnZWR4ZEZUQm9sOGRpeGhfdmw2VFJOa0xERWx4ZExGTnV2cEk0UDhXd0JyRU1oY2dVeTVabmhMcmR6aWxvM1JSTlZCSFBYeXRyZw?oc=5",
+          "source": "The Financial Express",
           "tags": [
             "other"
           ],
@@ -1036,21 +1151,10 @@
           "affected_tickers": []
         },
         {
-          "date": "28 Dec 2026",
-          "headline": "Secretary, DFS, Reviews Performance and Preparedness of Public Sector Banks",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE52NVByVENUOERnUk5pa0RDVHZaRUdmajVfdUMwcENUVDNHZE90aWU0WWtQbWdlSG84X01maDR0MDhjd3o0aE5IMWxZZjYyNWpteFVnYnJRMFpWMlFOZ1FPMWpVQnVoaFBZUEUyQ1NjZ25zRXp4cEF1cEhXNWpVUQ?oc=5",
-          "source": "pib.gov.in",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "Can India's digital banks withstand cyberattacks through vendors and shared cloud services?",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOaVNmSU15NHJfMmV0a1o5M3ZiSVlyQzI1endDVG50TURGaWFBdWNkN29la0JVSnJ2OTBjTVZqV3N0VGxqTllOUEVpbzJteHI2R0VIRkZQN2tQeUs5ZDd5TWNQem1GSGdmeHN1bVd0RUdGWnlqeGRZcHVhVTZlbU1ldjMzd19DQ2YwQmhpWXlqb0ZRR1lRQlVwcG5CZWJnc19CVnF6ZnZRTEhYZDJ1ckgxaEJXVlprQXJIc0JwWW53WDN2VjFNeVVZNUdvTzdIblNDMkdrQTVPRl9DLUhfY0dRRThDRWp2VFnSAewBQVVfeXFMUERXekNxNlJvOFFuUC1IdW0zMW5oYkFYamZDRHVTc2h1QTdhZ1p0Z1Rld0tfOVNFZmUzS0hhbXBsOUF5MGFoa29mNjUxQjFJS0R6bDhIZVV4R3BjdVZoSEJUN1MwUlYwbVFjX05IaWRSV284cWNzdHd2akRBSkJzYVQ2RkJibFk0dC1zUno2SlB1UGRkc3pDSGNtREQ1dEZOMUc3R3A5Z0gyTy00MGc4OVJFUkdtWDg5V0ZpT2VOVWc0OEh6em9UdU9XdGJFTjBuTFpYTGpIZ24wNTM4NExhUGQtdUhxLTJFaFpjaFA?oc=5",
-          "source": "ET Government",
+          "date": "31 Dec 2026",
+          "headline": "YEAR END REVIEW 2026: MINISTRY OF DEFENCE",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wT1dRUjFNbTFlamMwbXRackFobk5JVFpFN2h4TzA2bk0xdlk4R3dITGpRaXZnR3JMYmdQWE5rUS1JTWxGTnVia1JCTFp0WUJvRTdqZWZrSkVGLVV5a0pyWGpUdUltQU1j?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -1064,13 +1168,13 @@
           "score": 10,
           "severity_weight": 2,
           "primary_signal": "Valuation Stretch",
-          "coverage_count": 66,
+          "coverage_count": 67,
           "pe_vs_peers": "Only 1 priced holding",
           "deep_link": "#stock/TCS/snapshot"
         },
         {
           "ticker": "QUICKHEAL",
-          "score": 1,
+          "score": 0,
           "severity_weight": 2,
           "primary_signal": "Valuation Stretch",
           "coverage_count": 5,
@@ -1096,7 +1200,7 @@
       "id": "data_center_support",
       "name": "Data Center Support",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 29.0,
+      "median_pe": 28.9,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1107,8 +1211,30 @@
         {
           "date": "31 Dec 2026",
           "headline": "India’s Services Sector",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1tdTZoQk9SSGRZU0wwZ3J1Mk91djczNlB5T1YzMzk4dVE1cTMwejA1VWtlUXQtWmY3MnR2SjVhYzcyRmdHOXZEX3gwRTNVaTJxdDk5RU5zS2hiWmlmdFJHc2RrM1pXVjhRWEpTa1U3UktlX2VpVzIyTThsS0c?oc=5",
-          "source": "Press Information Bureau",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBfUlBQNy1sblhXUlcyR2lBUEhJbFB3eUZ5dkpNVlBJeXNyWU5ZYzV1QkctY3NaT3pFWnBnSlplV2ZvX1ZMcGRVeW9ZVmt1bEM1aXBLSmV1QndYLWk2NTl3LWNCdDZvU2FVT2pGMlNoY0QzYlJuaGU1ZFFQRll1dw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "Digital India Drives Inclusive Growth: Aadhaar, UPI and DigiLocker Transform Citizen-Centric Governance Across the Country",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZFhHc3hGV2ZHTXBTMTNjSTZkck9XN19YdFg1eURBY3VpalZYQXpBMkZGR2wxNzR0dXVOMUJQRWVWVWN4X3FMeThqRHJXbm1XLWR5Rm94T1NIcERyclhmUjNZNG4wMkx2b3k3d0hpQnpDTE5Xbi1SNEtWVzIybGZwYmFTaw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "India’s data centre market to more than double to reach $22 billion by 2030",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTWRPRzlFa1VZMWZyQkpBYlNLREQ0TnFoV1NPMW5DNkk3a1plVy1ERGE0RmFkZkV4cU8wTmgxajg5VFdjeHdFTm8tNTdmQjE0Sm9DLUgwN21DcGRfNXhEd01qY3Q5RC1UaWF5bkxQLVNLWWgydGpfMXdiR05zUnVNcl93Z3pfWDhfelN1UFZzYU41b2p2UmdhMW40RGF5NUEz?oc=5",
+          "source": "DD News",
           "tags": [
             "other"
           ],
@@ -1125,28 +1251,6 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "India’s DC capacity to expand to 3.9 GW by March 2029, attract up to ₹1.7 lakh crore in investments: ICR..",
-          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPQkZlUTQyUFo5cDZTT2ZzVEtTMHJQcGFDUzJyREJWYkJ2Vi1naEZYcWdzY2hsWTdYVHZYQlNtckxvSEFkeHlpaW5XVmNDdVd0bzQ3eVphT1QtY05hSUdWd3pVS0Z2d25wRXlLMTZsTnJ3TmZkRkFLTkVuWC1TVVpfQzdSUFZJbEFKaENvbXVKLW9MNkJ3SXAzTElzYU83d19XcEMwc1kwSDY5SDJGaDNCMl9vVjVzcjduMnJfLXJPbTZnTEVSQ1FlcHpUQ1didHJrZHpwVGw1T2tPdmM5ZFhMMUhUeFdaN2NwZ2xORjdaMk8tdnNTVTdqa1VFTkZ3SVnSAYQCQVVfeXFMTko3bE5NTTUyVU5zLXl6bS1Fb0V2bE1kSldTVVNOSnRpMjZHbG9qTjU2RXg0NnhsRGpfM1JfWlZ3UTVxdVNqYXpKTjdMZW5BTG13MkFwS2RvOVJ0V0s2cmdDVkgtZkRHSXp1RFRycUFxalNwNGtfSlFCZUhnTlVxVVdXVkMyQ19EemlmSzBUVDBoQXpZQ3B5M29aYWhEYnVhTFNFRlloTjRWMXlYb2ROR08ycHo4THJDRllvM2x6TTJRUFRTdHhsWXlwaWUtQ1UyNC1GRFBaVEFWX1ZhSVVTczZJM2pwRExSUUZXOENlOGFPVTNVcVZDX1M1ZVBNR0x6WW5mNXA?oc=5",
-          "source": "ET Telecom",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "India’s data centre capacity to more than double to 3.9 GW by March 2029: ICRA",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYTNEXzR5YzVsQVF3NWVKUkZJb1lVVUhvYllZS1c3anc2VEJ0RUZaQV8tRDVlNmVmMGdLNEdoODRHbkNLb2RyRHlPMV9xQ3VOc1VuT2ctSHc5bEI4bGNIeXZNaVdIMmk4VXFBWnRXNzJ4QW93QlFaVlNpZ09FemlWR1dMMUozYmo2c3o1YXZBNE0wZVRkdXBzOENZUjc5cEFmZThUcw?oc=5",
-          "source": "DD News",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -1156,7 +1260,7 @@
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
           "coverage_count": 14,
-          "pe_vs_peers": "188% above peers",
+          "pe_vs_peers": "180% above peers",
           "deep_link": "#stock/DIACABS/snapshot"
         },
         {
@@ -1165,7 +1269,7 @@
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
           "coverage_count": 9,
-          "pe_vs_peers": "39% above peers",
+          "pe_vs_peers": "37% above peers",
           "deep_link": "#stock/STLTECH/snapshot"
         },
         {
@@ -1174,7 +1278,7 @@
           "severity_weight": 3,
           "primary_signal": "Valuation Stretch",
           "coverage_count": 14,
-          "pe_vs_peers": "20% below peers",
+          "pe_vs_peers": "19% below peers",
           "deep_link": "#stock/ANANTRAJ/snapshot"
         }
       ],
@@ -1194,7 +1298,7 @@
       "id": "fmcg",
       "name": "FMCG & Consumption",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 47.0,
+      "median_pe": 47.6,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1203,10 +1307,32 @@
       "delta": 0,
       "news": [
         {
+          "date": "01 Jan 2027",
+          "headline": "FMCG grows at its best in seven quarters; last quarter remains",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbC02Vmk2Q3psTDUtVjVIZ2xjSV9GaWxkZ2VvbXdoS2R4QThtaFNMbFN6RkRUa0I3LUdZdFA2TUYySG4wZHppZlU3MDRmbjhwMGUzWXNqWTU3cng0OVgtX3RhS2xXRUVYQS1QMUs5ZjlCWnEtWG9TcHY3TVlpdndZVEZmVXhXd0lsLU9VYlBFOF9BM0RuNGJvSmt5T2VPM2R6bWdYQ2JWRC11dXR1aXVJZEw2TUZNM3pUcEJIbEl6WUVOMExZYzdHcGJtNFBlYy1UaVF2T01CY1h6djTSAeABQVVfeXFMTlNDdmx0MkIzdEdDVGNFUV9WWHdIbVJiSlBUMmVQMmVNbkpIRTNqOUM4cFVXM3NHNnpiWENSTWRZb0VaSldaWlhFSWlZaG40bk9Vb0hGTWpEQ190ZV9pSkVFTVFiQXRQMFExZkJnZFZqclBYYzhqT2ZqNS1hSzA4eFlUaktwVGp2VFV2SVlPSUlzbzNRZl9yUHZ6YUdwMnRjWUtKRUtPcUxYUkZxS1FoRnNROEpta2VYeG5RbUk0Q0cxUWdJSzNGTUpoTjFaMlJmZVljNEUwNEFmWC1jbWpISWY?oc=5",
+          "source": "The Economic Times",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
           "date": "31 Dec 2026",
           "headline": "Press Release",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ONzlmTnZwNGwwd0ZaaUU2U0haYUZhWE1VSG03LVBlb3FHcFQtR1lXNmN1QUVQUnM0dXp0Zlo1NTIyQUVRNjZwaldTVHRZem5pY3ZVRmF2bWVETFJRaGZJdzQtMjJJallKdmVIQ0w4bWtxRlpsNVZBYm5VTDU3QQ?oc=5",
           "source": "Press Information Bureau",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "India’s Agriculture Growth Surpasses Green Revolution, Rice Production Overtakes China: Shri Shivraj Singh Chouhan",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBwdnh4UVlmM2hEMXBybmljaTFXNVRPWENPM3hjZTNxRko5d0Fpa0ItY1ZGeFluam54YXNhZ3ZFaGk2YWFZb1RLMndfNWZyZWUyWGJrU1dacm81aVlaSERKaVZMSVV1eUx3X25icHZvdjNuZjdtczJlaXd3?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -1223,28 +1349,6 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "ITC, Dabur, Patanjali Foods down up to 46% in 2026: Are beaten-down FMCG stocks worth buying for 2027?",
-          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQVjZaS3dfVDhGSng1TXRuUmQtWWFlTFo1YWx3ZzNyVWo4cERkX19BTVlBaHJOQ1JTUWNNZVZNUDhsRmRldjluRktINUQxbnc0NUpSRmRGVFV2Uk5xbUs5Zl9RamdydldCaHEzcjA3TlYybUt1cXBuRW5tVk5adXFlaEFaalRGUFdIZEIyb2hmM2V0czBWNF90SlNEMUZOYVg4aXFlajZiOFhRWkstVlRLSmRxUlRTWVRZeU5yX0loOXg5NllxVXlvUnhfc2tPR3JjOTNpVGhMOHhqaTNuVTNQSGwtelp4T0dVX29UZ1Q2UjF5VkJaZldmU2hFMnVaTk1Z0gGGAkFVX3lxTE1QSW9FbW40bC0tazhzVzNYNFR5Nlp2ZVVibzdrN2lkSVNJSFhSOVVCZ2x1NENObTByeHNYTTlsSmxFY3lnRVpTa29qUXRJVWRNTkdTUkZqTTB0QjQ2ZGx0cmpNdUJGMng2b2dGb2p3clVqMXM4QkJYakJwbExUeDhES05oaUU0T1ZCbnQ4bU9kRTdLWU9GSmlONUtFM2M1azdpcmc2ZF91cEpoTGZUTkx6al9QUmdWaGtxMGN2SEpkQUcwUV81azFoWTY3bU96UEs1all1WXRrR3pqX081MkZCTzBMRkVCcWcyMDZGaWVJSEtKQkcxS3otUDUtX0dUcGZISlp0Vnc?oc=5",
-          "source": "The Economic Times",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "Prime Minister Shri Narendra Modi interacts with Rashtriya Bal Puraskar awardees",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04TjEtUlhuZzdCc0xJcGhkejRDdWt3X0kwaUdBbjR1Tk9mSGpMVzByeDJLaTVKWll6aGpYcFJwYUpwUExoOE1WSUJFRWdTenBBYkhnLTlocmh4dUttSUtuVEVRUUJXVl9N?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -1254,7 +1358,7 @@
           "severity_weight": 4,
           "primary_signal": "Margin Compression",
           "coverage_count": 0,
-          "pe_vs_peers": "14% above peers",
+          "pe_vs_peers": "17% above peers",
           "deep_link": "#stock/ZYDUSWELL/snapshot"
         },
         {
@@ -1263,7 +1367,7 @@
           "severity_weight": 3,
           "primary_signal": "FII Selling",
           "coverage_count": 12,
-          "pe_vs_peers": "14% below peers",
+          "pe_vs_peers": "17% below peers",
           "deep_link": "#stock/VBL/snapshot"
         },
         {
@@ -1294,7 +1398,7 @@
       "id": "healthcare_hospitals",
       "name": "Healthcare & Hospitals",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 64.0,
+      "median_pe": 64.3,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1303,10 +1407,32 @@
       "delta": 0,
       "news": [
         {
+          "date": "01 Jan 2027",
+          "headline": "Press Note Details: Press Information Bureau",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1LN3doUGt5YkpxenhtVjdJcEU2aUZHRE1xRnFLN1hOV1FZdG1Mc0tWbkNfeV9pRUtHcDFyUGladW56bmZWcDRsWkJPc0cyeVp1UmxEYkI5bWZEX1E5TzgtajlKalVuUnBONEd0MWhOVHhta1lDUW5sMA?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "01 Jan 2027",
+          "headline": "Union Minister Dr. Virendra Kumar Emphasises Safety, Dignity and Empowerment of SafaiMitras at ‘SafaiMitra Suraksha Evam Samman Programme’ at Ludhiana in Punjab",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PMGJlNnJkbXlvUHZ4b2k2UWtCbjVFVVhxQkZmUGFzV0J1OXFMWDBZbVVZU00yTlZLT2VZbEJ4UExNZmZjeEhNaENKTFpVMFlfd0FyY2FSdnJWV1pMNkcxNkdOZmJQdVdk?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
           "date": "31 Dec 2026",
-          "headline": "India’s Services Sector",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1tdTZoQk9SSGRZU0wwZ3J1Mk91djczNlB5T1YzMzk4dVE1cTMwejA1VWtlUXQtWmY3MnR2SjVhYzcyRmdHOXZEX3gwRTNVaTJxdDk5RU5zS2hiWmlmdFJHc2RrM1pXVjhRWEpTa1U3UktlX2VpVzIyTThsS0c?oc=5",
-          "source": "Press Information Bureau",
+          "headline": "Raksha Mantri highlights Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03eEF3cmZtQXE5b3laZ0xCaGFBQkNBT2k1OFBZYXRrSUMweGRDdmNJV1lQUXNUNlhqVHdjcXA4V2lkTkFKa1c3Mks3MnJyTzgyNmkwQVFCYkpjU2JyU0xvaVpMVXhucXB2?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -1323,30 +1449,6 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "Fortis Healthcare releases Q2FY27 earnings call transcript with margin details",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd0tLY0hqS3dYMFZwSUlfbmtwa1NqeHNOTTNqUmk0Vmh5WktBbjhFR01XWEh6aVc2Q2lJRjMxQnVEaTVzZWpaZVlRbzZINXVJcG45ejhQS0lNajFKT2pjX1hHOGU0WThVNHNMOUhkQVRwSUJadEVjQXNGVm5KNFljbDV1V1pKN3htUnBSOHF6Qkgxc0VNLWsxMkZxeEZ1YVVSdVdGcm55clpnZGZtR1E?oc=5",
-          "source": "scanx.trade",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "FORTIS"
-          ]
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "From Financial Uncertainty to Renewed Health",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5rU3N2OG9NMDZINHZ4clA5b1hfeW1kLWlXT3RLN3lzWndDSVVSc3ZUekZ0MlpNaTRwOElRZlNTNnU4QkVreXIyaDBMbnM5aVZ4eTFWbkRiMFVGRng5QlFLMUVzbjJxN3Y3?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -1355,7 +1457,7 @@
           "score": 4,
           "severity_weight": 3,
           "primary_signal": "FII Selling",
-          "coverage_count": 33,
+          "coverage_count": 32,
           "pe_vs_peers": "In line with peers",
           "deep_link": "#stock/FORTIS/snapshot"
         },
@@ -1394,7 +1496,7 @@
       "id": "industrial_manufacturing",
       "name": "Industrial Manufacturing",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 53.6,
+      "median_pe": 52.0,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1402,6 +1504,17 @@
       },
       "delta": 0,
       "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "Year End Review 2026-Ministry of Skill Development and Entrepreneurship",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Ca3lyQWJXaHpkQmc1bUJFejRsNFN3b3d6TU14MU92a1BMM3hyY0ZlTUdiZnJnM3ZjRTEya09iMDVua05GQkFTZ3BPeGRWUGNrRWRrNXVkaW1VbXltLTVtcWQyYTRXT0dtZUZQXzAyNm54Z3ZCU0VFRUVnNXc?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
         {
           "date": "31 Dec 2026",
           "headline": "The India–Europe Economic Compact: Industrial Power and Strategic Autonomy in an Age of Localisation",
@@ -1415,8 +1528,8 @@
         },
         {
           "date": "30 Dec 2026",
-          "headline": "Ministry of Finance",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcGNpWjEyQXpHSzFHUVptMHJjeDlpM0ZhZHBKRlZZdlR1cmlDakUxeXAyNUNqWFBveVpOZkJKU2R3OEpOeUVIeFFCcWdUUnE1ZkMzTVZxNHc0MENPenpYNUlSRVlQRmw2Q3dXSnZoVFZPLWVsbkpFak56UnA0WnlPb1NFanJabHBFUHc?oc=5",
+          "headline": "Capital Goods: Powering India’s Industrial Growth",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Selp5QW9pRHpvMjVJNFNzamktOGlPSlc5XzBQNEJsWElOeGdKMG5jc1JLbVBTakdhOVFHakxlZXpTQlI4azJfRnlXdkduNkVvMzBLd0pyczZCZ0plbE9tUWp4NDgzZnFXVEFQR1lqSE5HcGU0c2JV?oc=5",
           "source": "Press Information Bureau",
           "tags": [
             "other"
@@ -1434,17 +1547,6 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Kirloskar Brothers Limited Celebrates 100 Years of Pump Manufacturing",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRzNUXzhGZXFydmhTc2V5a1RGRS04ZzI0SlNhR29keG5LOUtkTzhKWTJGTHphcHpHdEVZTzRmQU1xTjcxbkpHOHRXQmQyX0J5M0VZTVMxdF9ROW40b3JhMVBsaGFlTVRKYi14VThTZ3JQLWlWR1hlNXJnT2hERmwzZV9xY3BIUG54RWNZa1luai1IVTYwMFFCREt4NXlHc2pfTWVlbVZhX2M?oc=5",
-          "source": "Cityairnews",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -1454,7 +1556,7 @@
           "severity_weight": 4,
           "primary_signal": "FII Outflow",
           "coverage_count": 8,
-          "pe_vs_peers": "202% above peers",
+          "pe_vs_peers": "208% above peers",
           "deep_link": "#stock/MTARTECH/snapshot"
         },
         {
@@ -1463,7 +1565,7 @@
           "severity_weight": 3,
           "primary_signal": "FII Selling",
           "coverage_count": 8,
-          "pe_vs_peers": "34% below peers",
+          "pe_vs_peers": "32% below peers",
           "deep_link": "#stock/ELGIEQUIP/snapshot"
         },
         {
@@ -1492,7 +1594,7 @@
       "id": "logistics_heavy_capital",
       "name": "Logistics & Capital Goods",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 43.2,
+      "median_pe": 43.6,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1501,10 +1603,10 @@
       "delta": 0,
       "news": [
         {
-          "date": "31 Dec 2026",
-          "headline": "GIFT Nifty down 32 pts; Tejas Networks, Zydus Lifesciences, IRFC, BHEL among stocks in focus",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQVlM3TWFRUFJrS01JVnAzbGk4RDZaSWoxMFhFWEVVMTlDNlg3UU5aYkt2ZnRhbllQaFZYRl9lTlpsLXFiLU5wMnhrTFY1OUJWYnhRRE1IdWphXzc1andVVW0wMkROMjRFNDNWUS1yWlJFZ1N6NHMxdlFLdGp2UkdwZ0cyczR1bUxRTG9QM3lITXJKX1N6LVlTMjc4U2lDaVN0X3hQM2w0cldUS0pLZS1qNDBpSy1Za2RNNUN3YkllaGlTamxEaTdDemlsNlFROWxIRkF3T1NKSW83U2pnb2VKWW9wMW5OaXpaYnRtQ1VDcmZnRGFWSXhiV9IB_gFBVV95cUxOUzNqN1dEWW9EZVhoc2c4Mmtlb2dhQXVoam9TVjVjQm1oeVJoOTN6MVVtd1RIc0JJbThxMGNiWUhSTFRfRGs2cG9wZVAzVU0xOGJaUXlxTkRVczBlZTdRUUpvQzNTVlRxRHdTM3RUdVVCSDE0RDlqX0ZwbXpYZTNVajR4d19WWWZLbGNBQWZUdzRzWlItbENKMUwyd2dkRTlzQnlra2YxUkpqbElzdkRXdWdBLWVqQ0hQcGx0ZU9EQ0R5Z0F0ejZTdjE2SElPdHV6Z3V0STFCUjZuY0tpU3A1SlNNS3VnZHo3eS13cE9uMjNzcVREdWE0ZEpWQUJhQQ?oc=5",
-          "source": "Business Today",
+          "date": "01 Jan 2027",
+          "headline": "DFCCIL, CONCOR explore collaboration to strengthen rail freight and logistics connectivity",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaThHMDE2cGVFOTRhLTVTWmo1MXl2UkdfUzVNaUZsN0p5NlpTWjJ2MEVuSjdlLXBNWk5aX1pFNWI3RlcyZEZqZnJaQnpkNHZ1UFFvWml5S2dHYjZTZjFzSGhEOUk2LXVGYlBfNnF2bEdZNE5jdmlHYmY3Rm8wM1Zfd2ZIWTBzOHJERWY3ckJmblpZR3ZNd2dvWVVWRV9BSWRfN3hySk95SjhDZ3lxRWQ5RXJoNFNSVkdiTzNab1hJcklWVUlHWFVV?oc=5",
+          "source": "Bureaucrats India",
           "tags": [
             "other"
           ],
@@ -1513,9 +1615,9 @@
         },
         {
           "date": "31 Dec 2026",
-          "headline": "Stocks to Watch Today: Gallantt Ispat, JSW Energy, Tejas Networks, Stove Kraft, Zydus Lifesciences,...",
-          "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxQMjl0ZzZ2QWM0Q3BMTkJTTnpWcG9SclR3SkMxOHlySWZLb2IxS29UTUlkLUpfMXhIQ1VlNW13WndyZkIwVXBKSEJkTjJMS3JtWDhPdXRrZWpBWDZWeV80WHdqdTg0akdFVm1XWHp1MzlZTy03amgxRUhXV0lZYk9KaWtRenlvcWV4QVVZZk9FU2huN3FtYU0yZVNTdGoyMGhtYW1pUlNBRkFYVDFBT2Rvbkg4WGJjelczRENmZHZDaXBVMGZFaTJObHJQZjBfUld2czRNV0JCR0R5R0Y2cVNfY2pxZS1PaTQxSGVyYXEwWGlzOWpEWjNrbGdVYzdtUjdveEhTVDhMa3hPc29fbWRhZklPWVhpMUtsNnZfaG5oZ1Y3UEpJQ29pbHR5SkEyMXpuRGxqd2RndFRPVHEwa0xRVFV2TkZ6UE1tbkxB0gHLAkFVX3lxTFAyOXRnNnZBYzRDcExOQlNOelZwb1JyVHdKQzE4eXJJZktvYjFLb1RNSWQtSl8xeEhDVWU1bXdad3JmQjBVcEpIQmROMkxLcm1YOE91dGtlakFYNlZ5XzRYd2p1ODRqR0VWbVdYenUzOVlPLTdqaDFFSFdXSVliT0ppa1F6eW9xZXhBVVlmT0VTaG43cW1hTTJlU1N0ajIwaG1hbWlSU0FGQVhUMUFPZG9uSDhYYmN6VzNEQ2ZkdkNpcFUwZkVpMk5sclBmMF9SV3ZzNE1XQkJHRHlHRjZxU19janFlLU9pNDFIZXJhcTBYaXM5akRaM2tsZ1VjN21SN294SFNUOExreE9zb19tZGFmSU9ZWGkxS2w2dl9obmhnVjdQSklDb2lsdHlKQTIxem5EbGp3ZGd0VE9UcTBrTFFUVXZORnpQTW1uTEE?oc=5",
-          "source": "Moneycontrol.com",
+          "headline": "GIFT Nifty down 32 pts; Adani Power, Tejas Networks, Zydus Lifesciences, IRFC, BHEL among stocks in focus",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQVlM3TWFRUFJrS01JVnAzbGk4RDZaSWoxMFhFWEVVMTlDNlg3UU5aYkt2ZnRhbllQaFZYRl9lTlpsLXFiLU5wMnhrTFY1OUJWYnhRRE1IdWphXzc1andVVW0wMkROMjRFNDNWUS1yWlJFZ1N6NHMxdlFLdGp2UkdwZ0cyczR1bUxRTG9QM3lITXJKX1N6LVlTMjc4U2lDaVN0X3hQM2w0cldUS0pLZS1qNDBpSy1Za2RNNUN3YkllaGlTamxEaTdDemlsNlFROWxIRkF3T1NKSW83U2pnb2VKWW9wMW5OaXpaYnRtQ1VDcmZnRGFWSXhiV9IB_gFBVV95cUxOUzNqN1dEWW9EZVhoc2c4Mmtlb2dhQXVoam9TVjVjQm1oeVJoOTN6MVVtd1RIc0JJbThxMGNiWUhSTFRfRGs2cG9wZVAzVU0xOGJaUXlxTkRVczBlZTdRUUpvQzNTVlRxRHdTM3RUdVVCSDE0RDlqX0ZwbXpYZTNVajR4d19WWWZLbGNBQWZUdzRzWlItbENKMUwyd2dkRTlzQnlra2YxUkpqbElzdkRXdWdBLWVqQ0hQcGx0ZU9EQ0R5Z0F0ejZTdjE2SElPdHV6Z3V0STFCUjZuY0tpU3A1SlNNS3VnZHo3eS13cE9uMjNzcVREdWE0ZEpWQUJhQQ?oc=5",
+          "source": "Business Today",
           "tags": [
             "other"
           ],
@@ -1552,7 +1654,7 @@
           "severity_weight": 3,
           "primary_signal": "FII Selling",
           "coverage_count": 8,
-          "pe_vs_peers": "16% above peers",
+          "pe_vs_peers": "15% above peers",
           "deep_link": "#stock/CUMMINSIND/snapshot"
         },
         {
@@ -1561,7 +1663,7 @@
           "severity_weight": 3,
           "primary_signal": "Valuation Stretch",
           "coverage_count": 6,
-          "pe_vs_peers": "15% above peers",
+          "pe_vs_peers": "14% above peers",
           "deep_link": "#stock/TVSSCS/snapshot"
         },
         {
@@ -1570,7 +1672,7 @@
           "severity_weight": 2,
           "primary_signal": "Valuation Stretch",
           "coverage_count": 6,
-          "pe_vs_peers": "28% below peers",
+          "pe_vs_peers": "30% below peers",
           "deep_link": "#stock/BLUEDART/snapshot"
         }
       ],
@@ -1590,7 +1692,7 @@
       "id": "manufacturing_electronics",
       "name": "Manufacturing & Electronics",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 68.5,
+      "median_pe": 67.6,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1598,6 +1700,33 @@
       },
       "delta": 0,
       "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "PLI SCHEME FOR TEXTILES",
+          "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxNRTgtVWtnMjVVZEdSbnZRQVpwTC1hNHp0YlhnVWN6dS1pSThDRkxLaDd0aDFCcExiWXNsSnYtaUIwNlhhTUlYWVUwMlNNSWJhLVhnNUttZXI2aGtBTFNpOFJxU0RsR1VyblNkTmFJSkpsaGQwSVdwTTJKdzZyYTAtUHE1RDNrWVNJODdMa0hHVWswTy1sWmJST3RjLUhvQ3Z2WEhGckRpeTNvYzZ1NjhwVW92UjJFODJyaDFDUWlzT1VZRGRQR0tCNk5aQkVLVTByWV9Fa1VHM09sc3V5RUpySmN6VnJGZHhXVlNzR2xONkY5dmwwQkg5ZC1VVWUyOXVTcGttX1VPNkFrdEdZUDdoelE3Sks4UXNXajZyTEM1cEMxV3RrWnhEaUR3WFJyRjl2ay1HMlpHQ0dkYUJUR2dib3RHTlZiS0d4TWNqQ2FKYkNubWQ1VGF0TkRjcG5ULTdNVG5zbzc3b2pOQ1lXWmhYNmpVUVgxeGRxOERV?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "30 Dec 2026",
+          "headline": "Government extends deadline for submission of fresh applications under PLI Scheme for Textiles till 28th February, 2027",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1UMTRPSlVIVFEwZHlLT2NpYS1OLVRQVkxUMW11cjB3ekM1Wm92SV80MkluWXZJcGlkc3JGOHBKbTdXOVl2Y1hBN1ozOE1GNjd6bElCWk1vZFpmaF93SWdONkVVamNrOEVLcjhvTVFmVkdSU1V1U2ZLa0JyUFl3UQ?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "incentive_scheme",
+            "status": "in_force",
+            "direction": null
+          },
+          "affected_tickers": []
+        },
         {
           "date": "31 Dec 2026",
           "headline": "Assam approves ₹1,618-crore semiconductor wafer plant in Dibrugarh",
@@ -1616,36 +1745,9 @@
         },
         {
           "date": "30 Dec 2026",
-          "headline": "India’s Electronics Exports Surge to ₹4.24 Lakh Crore in 2025-26",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1IdzZfVUdKaFdQSFdRRk9Pa2FkRzd6SjZsVmNlY2F2TGxXcVBkTVF4QW1Cd0tXU1FkWl9UYUlpT003UmExcHluX19aZTlmbmNxd2lja3BNc0pqQ19rQXBsYVVvdXloZzR5cXZVX0VMZThib09xY3NtVGtiTGo?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "Under The Current IT Rules, 2021 Framework, OTT Platforms are Governed by Age-Based Classification, A Code of Ethics, and A Three-Tier Grievance Redressal System",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9wZWtKeGRFdm9qNVhkSjRmcm9zWE91dkRyclVsOTlwRzNiMXplSzFNaHVWaWY2bkNhaGRVS0lZaXBUTnhhTE5RZDQ5U0d4NXRIQURta0k1aTc3aEhsRVFfV1QwQlJQZ2JEMk9FZ01ackxkWXE5OW5NSnNpelFJZw?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "policy": {
-            "measure": "regulation",
-            "status": "in_force",
-            "direction": null
-          },
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "NHAI Successfully Launches Multi-Lane Free Flow Tolling System at Badarpur Toll Plaza on Delhi-Agra Section of NH-44",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE52TzRvV2pvQmx1X180YmtpZkwwQ3hrd1R2Mkh3Tm5mT3lXcEtuUWI2Um4zU24zVGZXellpZ2R0RkU1S0xtSHdMdUc1bXJJTGpsOG81MHhtT2FJX1g2MEsyUTEzZUEyMFNtWG5xZ3BubDNXVm5EUEg1OGNxMXlKdw?oc=5",
-          "source": "Press Information Bureau",
+          "headline": "ECMS builds India’s electronics backbone, deepens domestic component manufacturing",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd3BpamV1SWt0dlNJeFhBSnM2LU5pZERTSEVjSVpYX3otUEVGNUVrU2h3R1BFcDFGWDA0ajhvbFZOSTFNai1pTmFPNkxCbVhyQnViOTZrUnItdjJiUU51SjR3X0Z4czBsMVZzd3A1eVl1aWM2bnM3TjNqT0ROWEVwU1JZTnluMUpOUVRMSWpUMVE3cVJUQUpvOVM5MExRa3cwSUwxdXdUNml6QQ?oc=5",
+          "source": "DD News",
           "tags": [
             "other"
           ],
@@ -1660,7 +1762,7 @@
           "severity_weight": 3,
           "primary_signal": "Valuation Stretch",
           "coverage_count": 35,
-          "pe_vs_peers": "33% below peers",
+          "pe_vs_peers": "32% below peers",
           "deep_link": "#stock/DIXON/snapshot"
         },
         {
@@ -1668,7 +1770,7 @@
           "score": 8,
           "severity_weight": 3,
           "primary_signal": "Valuation Stretch",
-          "coverage_count": 28,
+          "coverage_count": 24,
           "pe_vs_peers": "In line with peers",
           "deep_link": "#stock/SYRMA/snapshot"
         },
@@ -1678,7 +1780,7 @@
           "severity_weight": 3,
           "primary_signal": "Margin Compression",
           "coverage_count": 19,
-          "pe_vs_peers": "15% below peers",
+          "pe_vs_peers": "12% below peers",
           "deep_link": "#stock/KAYNES/snapshot"
         }
       ],
@@ -1695,10 +1797,10 @@
       "suppressed": []
     },
     {
-      "id": "pharma_cdmo_apis",
-      "name": "Pharma, CDMO & MedTech",
+      "id": "midcap_it",
+      "name": "Midcap IT",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 63.2,
+      "median_pe": 21.8,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1706,6 +1808,115 @@
       },
       "delta": 0,
       "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "DoNER Minister Jyotiraditya M. Scindia Announces Strategic MoU to Connect Northeast Farmers with Global Fragrance, Flavours and Cosmetics Industry",
+          "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxNRzcwbU9JQlZXR21rTjdIWXB3YUVWQ0M1ZWticU1RVTdHeVg4Y1JJNGdHb1gxT28xcGNibG1NZmhndGtMTmppeWkxSHduQ3BFQ2dzcHZiSGxoWWZDVW1VcTlETjVtbkxfS21QamU0VDR0b0h2UXota2dJdDFBem9VWW9Dbk9PTnZFdzMwWEYxdXZ2OEdDY01hNmdOUWpQakNhVHdhaERnTjdoYWZwVG1FUDVZc09IZ2xOZUZBT0JDNDVPVDQzbl92Q0lqbl9XSFZNWjFuM0xRTE9jdUphSVRfSkl4XzlEb3N3SGRfVU5OU05uVWlOcVVlRmNoNW5lSVNQdGlEOHhmcmZwSEJoTFQ4dHVoelBvYk5KY2gxV0Z0NjNELXU4YVdRRzVPVjU3MUgtMTE5YnQ3TE8wUDB5SlhRRUNLOG9WallwVXBNYVJXUTUxZzRjYnBhcjhLV2RHN0xYY3NYZ0ZYc0ZLSm5mU2xIWFhwc010X3M5bTRR?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "tie_up"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "02 Jan 2027",
+          "headline": "LTTS bags USD 68.6 mn five-year deal from global enterprise software firm",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPcFhRUVZMMXFmUTd2NGlMbnFfMnJLMTlJUktRaU80WENyd0NvblNsUWRKUERPQksta05xR0oxSmdOSVBmN1pnY3dETS1xbXIzMUlxRVVhdzFXclc0aWdQN3dVYUpKNDRFMDVhNDg2QXl1V3AyRXZPUTNjd1RMVmxvbG1rZnpDc241YUFaRThWdk5Xc25DYWNRR1EwY2pLNTI0MTc1ZE83TXNBcmNKNDM5dE5naDhrbW93SDNHSDNQVndaQ3hkMHF3ZVBNeWdwYnE5NDhpd3NvNlg?oc=5",
+          "source": "ET CIO",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "01 Jan 2027",
+          "headline": "L&T Technology Services Bags $68.62 Million Five-Year Deal for Industrial Technology Solutions",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTXlJd1RGZDl5d1Z1V01pYzhSSHUzS1hmV05RVnEwSXl1MFpkTU9rWDZiLVU3UzhSRWNLbFZ6NEE2RzYxLWFrYW5NOHE5VzhqVGJxRHBhejBfaXNjMVE2WGdpcEpTQXYyRXRNN1pxTWQ4am10dUs5eGwyWDdvVVItTnNYc1dqZXBxSGhXR2tGSC1HUEhQUWNfLURaRFgtRW5sWnMwdXlaR0U5RUdQbUNiWGhLMWxyNDVhNHdPTmxmZEVaUGZGRk5FUjctX2x1bC1S?oc=5",
+          "source": "Kotak Neo",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "India’s Services Sector",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBfUlBQNy1sblhXUlcyR2lBUEhJbFB3eUZ5dkpNVlBJeXNyWU5ZYzV1QkctY3NaT3pFWnBnSlplV2ZvX1ZMcGRVeW9ZVmt1bEM1aXBLSmV1QndYLWk2NTl3LWNCdDZvU2FVT2pGMlNoY0QzYlJuaGU1ZFFQRll1dw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "CAPILLARY",
+          "score": 1,
+          "severity_weight": 4,
+          "primary_signal": "Promoter Exit",
+          "coverage_count": 22,
+          "pe_vs_peers": "128% above peers",
+          "deep_link": "#stock/CAPILLARY/snapshot"
+        },
+        {
+          "ticker": "MPHASIS",
+          "score": 11,
+          "severity_weight": 3,
+          "primary_signal": "Market Share",
+          "coverage_count": 19,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/MPHASIS/snapshot"
+        },
+        {
+          "ticker": "IKS",
+          "score": 12,
+          "severity_weight": 3,
+          "primary_signal": "Margin Compression",
+          "coverage_count": 13,
+          "pe_vs_peers": "44% above peers",
+          "deep_link": "#stock/IKS/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "Fractal Analytics",
+          "detail": "+20.0% revenue growth"
+        },
+        {
+          "name": "Amagi Media Labs",
+          "detail": "+27.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "pharma_cdmo_apis",
+      "name": "Pharma, CDMO & MedTech",
+      "stance_line": "No change this cycle; carrying news only",
+      "median_pe": 65.1,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 0,
+        "escalated": 0
+      },
+      "delta": 0,
+      "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "Union Health Minister Shri J.P. Nadda Reviews Progress under Vision Document on Narcotics Control 2026–29 During Visit to NDDTC (AIIMS), Ghaziabad",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAtQ2hGTmYzTkd5TnlCTFgzQTF5MTFqQUZEd0hCclY1YVdXdkFOWERfU3JFNG5ZYkdXLUdqSVBjSWxVRlMtUS1aaVNidUtELVBpRlJtUDRLM1VnRnFwa2JkTHJ6SWt2YXJUMlIzNk9qUVBILUpYOGNkTVZ3?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
         {
           "date": "31 Dec 2026",
           "headline": "Union Health Minister Shri J.P. Nadda's Sustained Push for Nasha Mukt Bharat by 2029: Health Ministry Directs States/UTs to Strengthen Drug Regulatory Enforcement",
@@ -1743,17 +1954,6 @@
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Pharma Stocks Rally Over 35% in 2026; Outperform Nifty as Divi's Labs, Laurus Labs and Gland Pharma Lead Gains",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQMkNtdjE5LUduUGN1Q21PVzNPY0RoZFlmUTdRZTRzVFJxNUptQm1VOE5OQ3VITkNYUURxV0ZGdERBbWNHU0hKWFVZOFpXMlVOZkIzT2ZoS2tRZHAwRG14Z1BJZzRxSmVVVEp2cXBTbXZXWnZSTk8zcmtsbDZkN0FfQ1YzWXk3Q0FqNVRMemd4UkRwX2tLbW9WUVJlN0l5TUprSFlYZHR6MFBFYWRHUWxLX1BWYjRjT1dBUnprelBtM3hrM2hOMnBONTBodWV2LUxNSUJlYVEtSHZUNXU5aTFhTXBxWEp0Ylhv?oc=5",
-          "source": "Kotak Neo",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
@@ -1772,7 +1972,7 @@
           "severity_weight": 3,
           "primary_signal": "Promoter Selling",
           "coverage_count": 1,
-          "pe_vs_peers": "34% below peers",
+          "pe_vs_peers": "36% below peers",
           "deep_link": "#stock/SUNPHARMA/snapshot"
         },
         {
@@ -1801,7 +2001,7 @@
       "id": "power_grid_transmission",
       "name": "Power Grid & Transmission",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 25.9,
+      "median_pe": 26.9,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1810,12 +2010,12 @@
       "delta": 0,
       "news": [
         {
-          "date": "31 Dec 2026",
-          "headline": "Broker’s call: Genus Power (Buy)",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcUJFdW1MTnNJVXVVNDVUcE9uQlgtRjhIX0h4X29PUi12aFc3RzNYNEZIZy1xRmFRYUFLaGNuSFpYN0R2SV9LakpaLXRxRkF0ZVVpMnE5N1FsalRoTWdnd3EwX256OXVteDZvYTJHZ2J5emlMRFlvTllqZkJOLXBja2JIWW5RZGZ1OVJkekJ3NUhCbWxUMTVJetIBnwFBVV95cUxOTmd2S3dtYU84eGVJRndORVNhUlFEQVNySHFNc3JkMzc4UVdSRDlYbE9BQzhvQjJTYXgzMnBQWERzQ0hSWjVucjFUYVVTdWl0U0s2NkJHOG1KRkdZdU1CVktaYi03YVpFU0VPS2UtUnhER2xxMlBBem04d2kwQ09NdXdQWEFWVl9QRlpONUpSa0NxTHVob2N2Wi1icVY2eVU?oc=5",
-          "source": "BusinessLine",
+          "date": "29 Dec 2026",
+          "headline": "SPML Infra bags ₹532 crore Power Grid order for Gujarat substation",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNN3lkell3YjVhWENrVTNVaTV5Zzg4clpkOHhqeVJBMnBScnlLTlFRQ0VSVWV1dUJtSnhLaTRoNThnRnRkY1RxM09pR3VLaDZ5bm1TZ3VQRFNnSXR0bE1PVFRuSFBVX1dkcVNTY2g1aDlFa2tvZ2hMYjZ0Wk5HdFZlU2I1djhWUlhCVmtGX1RpMUdXLXZ6dWZIeDNvMHlKclZfLXdHTUVubzlhc2F6QU5MU0diMUhBYmVqa09XM1ZLUUhjeXlmRW85SjBn0gHPAUFVX3lxTE5ROXEyWXJ6WUM0a1daOGlJd1pkM3J3T2VkX2pHdG5weDdCdWZrbGR2b0VWajUxaV8xN0FPRlFwU3ljcHRiV2RjLTkySlhZUlB2Q0FZZ2ZmOF9PaVdJa2FIclNYZzRVMEFxMndCYkE1LWxWdllETzY2RGxEaktpYm1kSGN4OEw2bTE5d213SHF4eDN1bGZEbzhMamRzQUFJXzV5aHR2M05ucGFiaDVJRHJGdDdxTTM5SjZua2s2UnQwaWh5dnp3ZE4wRWswNTE1RQ?oc=5",
+          "source": "ET EnergyWorld",
           "tags": [
-            "other"
+            "order_win"
           ],
           "confidence": "M",
           "affected_tickers": []
@@ -1850,8 +2050,8 @@
         {
           "date": "29 Dec 2026",
           "headline": "Strengthening India’s Energy Security through Infrastructure and Innovation",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xOHRqUHJ6dkxUdjNPNkNmTzVDNjVZYlpSOGZkSXZlNnNMMjZYRXRRNmpFZHFaVGcwaFZtWjFjRHNsR3ZTQmRvbUVXTGk0UGpjSEZlTTRXSEJSSGNCMk5LbC1iYWdFSjNq?oc=5",
-          "source": "Press Information Bureau",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbGtFdUxVdndZRExkb3A3SjdRdl9ybFp4NWNFUzBhbjk4S0FXUmlKZnRmeE9saHF3RktsMGUxLXQ4ZERBUjl2YXk4RHhZOGlwc0lpSDBYLVVYR19MMWYxMFNYRXRnTTNYZ2FvQlNtNFdvVk41eWtoZWJVaFZRWlpyR3dWZ3ZHaFltVFlWWkVTSnUyMmFfMktsT1plRTJmd2p2NjJweHZB?oc=5",
+          "source": "static.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -1866,7 +2066,7 @@
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
           "coverage_count": 0,
-          "pe_vs_peers": "67% above peers",
+          "pe_vs_peers": "61% above peers",
           "deep_link": "#stock/APARINDS/snapshot"
         },
         {
@@ -1874,8 +2074,8 @@
           "score": 6,
           "severity_weight": 3,
           "primary_signal": "Market Share",
-          "coverage_count": 6,
-          "pe_vs_peers": "39% below peers",
+          "coverage_count": 7,
+          "pe_vs_peers": "42% below peers",
           "deep_link": "#stock/POWERGRID/snapshot"
         },
         {
@@ -1895,7 +2095,7 @@
       "id": "rare_earth_critical_minerals",
       "name": "Rare Earth & Critical Minerals",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 18.4,
+      "median_pe": 18.1,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -1905,32 +2105,8 @@
       "news": [
         {
           "date": "31 Dec 2026",
-          "headline": "Hindustan Copper plans to take over Chile mines, eyes tripling of ore output by FY30",
-          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNMDJJcVdMVEhPalAtR0hKcU9oX21nOGFLZWNGWEVuQnhZMnVqS1lWNU9LNUhpNkpEYi05NFNJOUdidzcxeV8zZ0oySzVsUG5lYTV4cG5EcThYRHZocmhhdkM3dHlxNHRmNHZRcnFvXy1STkI2WE9FQlJjbWNSRmJCTkp5cUNrMWQzOW1mOGgtbDdtUmhtVElLVW9IUlBPdTBIRmVMRTIxbFNJVkdNT0JWQmN0UmstZEN3eW5aMndmb2hubHIxNnlMc1dIY0ZYR2Q3Q2drbkhfOHV1Sk1sXzRLZHhsRzhsRGRlOF92bGhfdnVtcEJXTjVEOGd4ZzdvRW1pVWpnM0ZB0gGLAkFVX3lxTE9tLUxIVDFNeG9XM3hnUm9rb3Q4TElqQkpFajlrNkxsZjZRQUcza19JUGROTmh2RDYyd19FSlJ3WW9kaGxzTW52dU81RWdWaUhldFVQSENkOHBOdlpVbWtWTG05RlJGdWZEbk9kYzdneVppNllaeWhmcUh6TjhiOEFJNFRwTWM0el9xRXZTRTZFTXFvSHIxWmpGTF9mQ0NEdXhzU1NCTW5UcV9CQk0wU0xpLS1JUEYybjU1UTMzb3VWYUEzd01pVGNBUXg5b0VxUWhaTmtINnhyampmZGdoYWVTZUgyWm5nUXBWbExiQ0Zza2Nkc1JLX3lvbDVVbnpfNUx2bWZwdkVOVlNfTQ?oc=5",
-          "source": "The Economic Times",
-          "tags": [
-            "policy"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "HINDCOPPER"
-          ]
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "India's Index of industrial production records growth of 2.8% in November 2026",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CY0Vsd0cyTzhNTHI5NFN2eFU1TVdxbVN6WGxYeFptT2ZWY2NGTWQyMXFQMi1Db1ZiM3FLeVR4LXRVaTE0U19FWjdXLVdsb2JRblc5cmxBVmlHUUtoX29jVFN6V0NpWEFL?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "27 Dec 2026",
-          "headline": "Press Note Details: Press Information Bureau",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeml6MEtValBGbWpMbEp4d2c3S1VaZUJuRk5xOFhFVm1LbmhubnhRX0kyMjQ5ZmtjUDBsN3pMQ0J6Yko2Zmp5UDB3YU16ZFB1T3Ixd0pqRWZsUnBza1h0c1prMGRETmVvWElVV3RHYXh1a0E5djJQTEtQUnBoVy1qLThabXhMbmhXX0E?oc=5",
+          "headline": "Year End Review 2026-Ministry of Skill Development and Entrepreneurship",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Ca3lyQWJXaHpkQmc1bUJFejRsNFN3b3d6TU14MU92a1BMM3hyY0ZlTUdiZnJnM3ZjRTEya09iMDVua05GQkFTZ3BPeGRWUGNrRWRrNXVkaW1VbXltLTVtcWQyYTRXT0dtZUZQXzAyNm54Z3ZCU0VFRUVnNXc?oc=5",
           "source": "www.pib.gov.in",
           "tags": [
             "other"
@@ -1939,10 +2115,37 @@
           "affected_tickers": []
         },
         {
+          "date": "31 Dec 2026",
+          "headline": "Gujarat Mineral Dev Corp In Focus As China Considers Limiting Rare Earth Exports",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYzdOSlV4ZlNFV0xycDRGOW0ybnl1OUZ1ZkEwTnZfQUl4YVFVQ1Bhd1U4YThLb3BQbXlQM0VaamtLc3M2SFNqb1RzbE02NGRkbTZPdjg3bDBOeC1UWVZfQ2RDVW9wY2VJbEctSEhpLVRrZndDSVF3V29OMFJ5RjBUeXl5ak16Q05sRnZDZW54akxhLW9mdG5iazNHYkUzeXhabG05RG1GSnpvQQ?oc=5",
+          "source": "Sahi",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "ban_or_restriction",
+            "status": "proposed",
+            "direction": "headwind"
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "28 Dec 2026",
+          "headline": "India's Index of industrial production records growth of 2.8% in November 2026",
+          "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxQcE9MRTk2ZER6eHZWSHoxX0tFZXZWX05xRFBPZTB0QnN5Q19ZVmlhd3dGMjFkc2FncC0zYUh3UTl2cUJpcHJVS1BYaEF2NkRnQWJfdHVlRVlxYWFZaTF6RzEtMzVjUWs3S2hzLUx6ZDlyRXpNa2MzOTBKRDRKR0JQZG5QVUh4NzRtLUdtdkJ4N0l5QXI0ZFlIakpOdEJFSFVhOVlzLW5UbklFQTJqOVJoUkxPQkxlcVlXeWI0cVdlTFhpYUJXcmdPTVl4cUpjbENNTTl1NVRMaDlCcFdGeTJtajNaRlZMRVh1TUZDMlY3dktvSHVOLVJGemhrWEJISEUtaklSNDBNSzNDYkMxaEJFeW9yajczZ3NWT0cySERkdzNRc0EyVlNuSXg2WmJ4TGhZQTdpcWVQUGJxc0NhVVJUWHFEXzlKZk9DZGhzdVd3cGFNR3dKRTRFcVpyeWIwSFBCdS1sQlJtTl9xcnRZMW1Sd3ZldHM4bkg5d080Yg?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
           "date": "27 Dec 2026",
-          "headline": "IIT Gandhinagar Takes Lead in Building India's Critical Minerals Expertise",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE85cExheFJ0RjdlT05hbzZ1ZU9kVDBNdlQ4Q213WmFRVTlpWTQ4TEhXbXpfZTkyVkFjdVhrMUN6dXRBR3J2ZHZyeWNpblVtVldzRGNXUWRhRm9GOHFtejFZdXl4ZjJzd1N0VUJqYmg0RWsxdTJ3V05tVGtB?oc=5",
-          "source": "Press Information Bureau",
+          "headline": "India’s Export Journey 2026",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMTlMT2ZCczFBUkRCWGVweVBFTEVrdzNsNjhpQVZlRjYtczRySVFnOG5iaWFfaXlidkhicUVjNEt3NExmVHJmMmVXb19EZUlLeUszRllOT2xYdXZmTnpsTTlnQXZ3YWNzNmZfdnJ6azVmcXozdGUxV3dSWXl6bVpTbFQzVnBxQQ?oc=5",
+          "source": "www.pib.gov.in",
           "tags": [
             "other"
           ],
@@ -1953,11 +2156,11 @@
       "focus_stocks": [
         {
           "ticker": "HINDCOPPER",
-          "score": 9,
+          "score": 7,
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
-          "coverage_count": 2,
-          "pe_vs_peers": "27% above peers",
+          "coverage_count": 3,
+          "pe_vs_peers": "30% above peers",
           "deep_link": "#stock/HINDCOPPER/snapshot"
         },
         {
@@ -1966,7 +2169,7 @@
           "severity_weight": 3,
           "primary_signal": "FII Selling",
           "coverage_count": 5,
-          "pe_vs_peers": "51% below peers",
+          "pe_vs_peers": "50% below peers",
           "deep_link": "#stock/VAML/snapshot"
         },
         {
@@ -1992,10 +2195,113 @@
       "suppressed": []
     },
     {
-      "id": "specialty_chemicals",
-      "name": "Specialty Chemicals",
+      "id": "real_estate",
+      "name": "Real Estate",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 26.2,
+      "median_pe": 26.9,
+      "vs_peers_pct": null,
+      "counts": {
+        "new": 0,
+        "escalated": 0
+      },
+      "delta": 0,
+      "news": [
+        {
+          "date": "02 Jan 2027",
+          "headline": "BM Property",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYXBTWXJrTmdyVDNfSXdKdDVIMElHNk9SMFpTTHNVYU5KNGgyVzk4ejQ4QlRqajFoelVucFVaSkZoSk9PM3ppamhlc2h0eklrcUIzNWNrTU9IdGxsVlNORlRfNGZnMmozaWpoV2hZc25hUzh0SUpuNXVVS0QwdFV2MWZaT1owdGdueFpYR0wxVlhreGZxX05adNIBngFBVV95cUxOWFFfMmF4YnEyVE9HdF9teWtjRWNSSl9CbjdwNUZQa2ZvWTRIWHdXNHAwX1ljX3hJcWhGNHU4ZS15RWplS1pLLXZrOXFiMGxTd3g1RW5ZenlzYkQ4RTRyOHNjRFhTREhIWEwydm5hLUdEYm5LY21LNEVBLWlJeHpZMlRGOGhuMFVKaTlJeHljSllfRldZVDRyX3NxM19rZw?oc=5",
+          "source": "Bangalore Mirror",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "NLMC issues RFP for e-auction of 17 residential properties in prime locations of New Delhi and Mumbai",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3bmhna2Jid0NpclUxY2ZyYm9SYnA4Tmdnb2puc0U3WW43MVhvTG94eXJCM3YzTGJrT05KaHJNSXNYYmF5QzJuc196RzdGNkNsSVZmSU9ZR0p1TjBBam1IQ0ZVRk0xbG1w?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "procurement",
+            "status": "proposed",
+            "direction": null
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "Raksha Mantri highlights Ministry of Defence’s contribution to poverty alleviation, employment generation and socio-economic development",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03eEF3cmZtQXE5b3laZ0xCaGFBQkNBT2k1OFBZYXRrSUMweGRDdmNJV1lQUXNUNlhqVHdjcXA4V2lkTkFKa1c3Mks3MnJyTzgyNmkwQVFCYkpjU2JyU0xvaVpMVXhucXB2?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "India’s Services Sector",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBfUlBQNy1sblhXUlcyR2lBUEhJbFB3eUZ5dkpNVlBJeXNyWU5ZYzV1QkctY3NaT3pFWnBnSlplV2ZvX1ZMcGRVeW9ZVmt1bEM1aXBLSmV1QndYLWk2NTl3LWNCdDZvU2FVT2pGMlNoY0QzYlJuaGU1ZFFQRll1dw?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        }
+      ],
+      "focus_stocks": [
+        {
+          "ticker": "KOLTEPATIL",
+          "score": 0,
+          "severity_weight": 4,
+          "primary_signal": "Margin Compression",
+          "coverage_count": 0,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/KOLTEPATIL/snapshot"
+        },
+        {
+          "ticker": "TARC",
+          "score": -3,
+          "severity_weight": 4,
+          "primary_signal": "Margin Compression",
+          "coverage_count": 0,
+          "pe_vs_peers": "Extreme outlier (excluded from peer stats)",
+          "deep_link": "#stock/TARC/snapshot"
+        },
+        {
+          "ticker": "LODHA",
+          "score": 9,
+          "severity_weight": 3,
+          "primary_signal": "Revenue Contraction",
+          "coverage_count": 16,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/LODHA/snapshot"
+        }
+      ],
+      "threats": [
+        {
+          "name": "DLF",
+          "detail": "-23.0% revenue growth"
+        },
+        {
+          "name": "Prestige Estates",
+          "detail": "-15.0% revenue growth"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "id": "semiconductors_equipment",
+      "name": "Semiconductors & Equipment",
+      "stance_line": "No change this cycle; carrying news only",
+      "median_pe": 93.0,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -2005,9 +2311,25 @@
       "news": [
         {
           "date": "31 Dec 2026",
-          "headline": "YEAR-END REVIEW 2026: KEY INITIATIVES AND ENGAGEMENTS OF LOK SABHA SPEAKER",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9YVEZ2SS1KZ2ZBOWtNd0wwNExqX3hJWXhyNkJrZFVnUVZqU0FKYmdjRTJqaE0zbWk5N19MeFM2WGtSZWxPX0FDa0NhSUN3dnBHOUdtOE02eTdGMXhNdWNzcXNsQUdaREJyUnJFU19NbmNSWkNhanVocjZQMmc1dw?oc=5",
-          "source": "Press Information Bureau",
+          "headline": "Government of India taking steps to encourage domestic manufacturing of semiconductors & promote country's digital transformation and self-reliance",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42V0l0ZUxnZ1JOdGlING1hbjFQVkljY1FaeUp1T0hVc3lVcGY5S2Ixa1RaeUFOeUZHaVNPZGx3clloMDUyU2VlbWYzRHFHeG1na2xXd3ZtejhlVmM4T0Y2a3o3Nlh2aEp6RGIxUWF3MWQ4SDZXbW11OTVJc3E3UQ?oc=5",
+          "source": "www.pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "policy": {
+            "measure": "incentive_scheme",
+            "status": "in_force",
+            "direction": "tailwind"
+          },
+          "affected_tickers": []
+        },
+        {
+          "date": "01 Jan 2027",
+          "headline": "India's tech ambitions get a 2027 boost: Homegrown phone brand, Tata's mega chip plant on the horizon",
+          "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxObEVIbHhydXpFVTdnNkF1MWszOXRQMjFqWEFyWGFROFpoV1I5UHYzZG16UDAzcG5GMEY3Y2E0YWIxYUJUWFNadDlZdzBOLTZQYjBZUDlHWWZjYm9mc0EyWXhPZDY0MFlJY0FvYi1YYmlaX29xYUpoTzFmRU1ieXZyYmZ3Z2RUTVhoTkJpa0J1bGJrTHp3WnFKbnBVN1VxWmlHMTVzdks1QTNPUGJYdmV3eGpQYThucGJWSFNiV2M0Z2JJTEF5bWRRbEJ4b0NwRGtJcEt2alZlVnJ4aTNENkxoSFhKQUEyUEJCWjNZaHRkaXF3by1YOGN0b3J5ZzI0eTdEV0NwUFlpQVJKdFZSLWZ6YkFtYXDSAZoCQVVfeXFMT3d0ekZOMXd5NjkySUxJV1dFZ09VTkZsVEZtbG9pM3hLMW9Ea0J4eGNuS2VyMHAyMG1uLUJ0OG1kQnNPSDVOU1AxVzdZY2FwQ05BWER3TG9CTjUtZmhYMkJVSW5KNHYzdXA2V1FLdFdsVmVSd0lEcV9mN2lxZ1Jib1VlX0hVcVhRYmJzak9haDVZNDUyZEtiQlNHb0RQNXo1TlZZUHFEVUduaUhkUzJ2ZkhvWUFPRG9ISVI3RW1GSlU1WjR3TWRIamRkcUY3ekdFMERydWlnSUg5WGNrSUU1NTUxUkQ3Z00xTllJYkNIZzNXajR0aS1WcE04STZRamlaT0k4RVZaalZKVjhWcnRyVGtkam9xUnYzdmxB?oc=5",
+          "source": "The Economic Times",
           "tags": [
             "other"
           ],
@@ -2015,183 +2337,70 @@
           "affected_tickers": []
         },
         {
-          "date": "30 Dec 2026",
-          "headline": "Gujarat Fluorochemicals Stock Bounces Back With 6% Jump",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbkxuRU01YnkwTUlzSEtfSFg3bkpfai1qS0g5OFNjYzlpUHQ3WFlHTGIxMjJWUGtaRmltQXh0Z0hFWTdXTExzaXp6aVZRRTVrNUVKSUFzQTlPazR6WFplRFlmdVlFMjdITTRpVDF0OXlXZ3BTaWZDWEN0cUtZeWpxcmhOZ1BKOUxHVE1pYQ?oc=5",
-          "source": "Equitypandit",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "Gujarat Fluorochemicals shares jump 7%, eye biggest single-day gain in 8 months: What triggered the surge?",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQVU1WQjFUdTRiaVlxTWdNZmpvdWdXMkpPUTEtNGUycVQyTFc5RGN1ZWVOeHZUWF9hMWo1bGR3ZWVKRUVDMUxQMmdNWEVXZVRucjktVS1aTFp1N0JBRTBzMlVRV3lOVlRJU2lPZUdpNXMwZEhXZnJKRTFweG15SmdkWnN1aGp6M2w4YnZjVHpYSjV0eTZmOGY4UVk3RE5pNDA0ZzFieV9sMFQwamgzT2RkWXdsSmc1SGJGNU5obWpNU1loNmxVSlRXeWxIcFZ4ZmJyTzgtWG42THJYNFFrZjI2NzV2cmZJUVFmUlc3WTBWdXlnXzVYSkNySmVCNnYwSk02enfSAYcCQVVfeXFMTU9qMDc0VzZ5aU9kYUlzMFM0bkhDbG4zTlhkSFV4VTV5cm9QeHBlQ0lsOGJGR09sSzVXUE1EbmQ3eDVxTGRjenk1OVQwc3BGb05oOEo4cS1weGI0aTRtQi01b2g2bFJrYzIzV2Njbl9LYU95RHFVWmY2OFpfaFhhdTRQcVZNNWFFOTZrY01lUTUxN01POEItaXhqTmpWYmFJeU1SdkFvNy1heTFHMHhRNExYcXBIUXpld3NYVV8wWWJnQTFOYWdsMl9Fb1M1ZHpRMjVuRjhXMXdQcjhreExZZGt4QkQzOFNnQWR1TmFIaFdwS3psVG1RVDlZSjRCOHh2VHlyQnd5TWM?oc=5",
-          "source": "Livemint",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Navin Fluorine International Gets Tax Demand Of 59.6 Million Rupees",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOX000SUdUQ25TcTRGQ1haVFFaU3VUWTMwandWVUk1UEJRWkItRFd5VFRUMkVfaDZWbjZvUVRNVGg1YjNGZzFmMXhkdXJhNzU4Y1dOOG5hYXhsQ0tmbEVfV1F1NnpiUnlSOUNUbXJpRkF5YWloOVNRVDNtWDRnckZWZVUyVDNwYnd1S1NSdDdLb2U0VllON3FSS29zLVNOaUM2c2F0VmR4UW9vQ3VaYjZCaFdSaEVRZnRySXNGeWQ2b0pYbUVGOHY4TkFOcjlGTnk4RG1R?oc=5",
-          "source": "TradingView",
+          "date": "31 Dec 2026",
+          "headline": "Ashwini Vaishnaw launches Semicon 2.0 portal, announces 12 more ECMS approvals worth Rs 7,503 crore",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNemp6eHItZnpVZk9yaDByUnExTlB3WW14Qy1wVFRPVEh1WWZXQm1JV014STVFZlRZUV9xcjlDbmRxdkQtZDVsN2hwekVWMmxkY1Z0d0lpTzBtZHhNRGRoenZTX2RLWTl2djd0S0tJRi1IQzhVelZZMFdYaERpZ1JLekE1OGJmMHRCcFRkTTJ2d01zV2hDODQ1d3M2aDJhRVhIRXNLdExEQWdadU5YSHY0b3AwcnJBcjF4QzRQLWozcjY?oc=5",
+          "source": "DD News",
           "tags": [
             "other"
           ],
           "confidence": "M",
           "policy": {
-            "measure": "tax",
-            "status": "in_force",
-            "direction": "headwind"
+            "measure": "approval",
+            "status": "approved",
+            "direction": "tailwind"
           },
           "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "PIIND",
-          "score": -3,
-          "severity_weight": 3,
-          "primary_signal": "Margin Compression",
-          "coverage_count": 3,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/PIIND/snapshot"
-        },
-        {
-          "ticker": "SRF",
-          "score": -1,
-          "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 3,
-          "pe_vs_peers": "19% above peers",
-          "deep_link": "#stock/SRF/snapshot"
-        },
-        {
-          "ticker": "JUBLINGREA",
-          "score": 1,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 0,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/JUBLINGREA/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "Gujarat Fluorochemicals",
-          "detail": "+45.0% revenue growth"
-        },
-        {
-          "name": "Navin Fluorine International",
-          "detail": "+57.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
-      "id": "specialty_steel_metals",
-      "name": "Specialty Steel & Alloys",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 26.1,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 0
-      },
-      "delta": 0,
-      "news": [
-        {
-          "date": "30 Dec 2026",
-          "headline": "Welspun Corp Share Price - Live NSE: WELCORP Stock Price & Chart",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QWDljeVFsV3dZNnNXaUNCaFlyUjJ4bFVoQ25MX21uRW1nYUM5dk1ZLVg0MDNyUm51RkktSHdIQ2tiTEViUVd6S0EwVi1CV2xEc3NLU1B3SUN2dThZTzJXZGJOeGFLWDZOWEE4?oc=5",
-          "source": "Upstox",
-          "tags": [
-            "linked_to_critical"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "WELCORP"
-          ]
         },
         {
           "date": "30 Dec 2026",
-          "headline": "Tata Steel to Jindal Steel: 3 reasons why Nomura is bullish on India’s steel sector",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNaG0ySHhYTlZwLUNZdjlkclVFajR6RjhjNm5odHBxb3RENVo3UzBKMUpkcWJyeWxUNFByM0ViVk9udXpRQUdKT0FPbGNRNmZJSGRDZHZVeEZKOFlrMDV3MC1xaVN2U25XenRjNzFvTTJOQl83WWR4SHJ0WUQ4SWg4QUVkaU9IcEdZM2tLQ0pWdGF0LUl0YzdDWEtQRU9IblZaTFp0RjdZdnFrSW5KN2lKZGlmOVNEYUl6eHFITFRZMGM1VExsRnVfVC1OeVotSWlZZHNKVjdyNGLSAd8BQVVfeXFMTjF4blpKbmZqTzNKLVIzcC1KckZJa25lM0xRRVUxOWJndGd1TUJHUk0zaHcwTmRGTlhzeXlQdG1GeG4yUWxYbjJzaktDQmFET3h1SzdjaURZNUw0bTk3RHdJWHFncExzT2lsR0kzQ3JGVDlvejN6S3pXYWVTNExINmNMN3duZExvWjV1NnU0QkdScGZ0RTRHNGpvbW02ckJOWWdFY3I4N3pYQk5kQ0hVQkUyR0wtMDNFRDFNc25fN212Ty1Lcm1MMDM0ZmxxRktCcFZTSjg0bDJCVTdUZHJKUQ?oc=5",
-          "source": "The Financial Express",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Investment in Steel Sector",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1YMUtCdDNLelAyRlJxN205MmdyY1lKclFMYXhGUFRiNTZicWl5UTRMQzZKYmU0NVBEQ3AyTHE2dEwyZkkxa0t4VXVTeDIwcTJLT0Rnc0xMWURLLUpjVFJGel9Cbmk0bDZseU9N?oc=5",
+          "headline": "PM chairs Semiconductor Roundtable with leading CEOs",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNHNlSWhhd0oweFRNZG1PT2pRRlRqSXgxVVFkWjc1aWtBYVpZZTdWOGxfMk1PUkROTDNmVDNHb0RrVUk1cXo2ZTNlYmNhTlR4enFzcy1HaDZNaVBlMkxXQU1QdjBaZ1BaSk1QdERUZlNFdTdpWVY1YW9paDYzbVd0Z3NJYw?oc=5",
           "source": "Press Information Bureau",
           "tags": [
             "other"
           ],
           "confidence": "M",
           "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Ola Electric Shares Rally 7%, Meesho and Welspun Corp Gain as NSE Announces Seven New F&O Stocks From 27 January",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOX3lGejFWa1dnVFRqdlh6VWNWaXpGR2tJQ0tGXzdjZjFnS3FKU2R5Rl9nbTY4X3dPQjdaazVSc09EUnFfdXVHZm5MRUFMSzEtaGVpSFZzbzBfZ1hsUmQwelJDNmNpbkRIUEhZR1I2OG91SUJZY2xTV2Fya0tVcnRQMC1lcmlSXzB3UEpNWGV2Y1ZnYTRwU2V1X1M3d1VEb1BtN3VHRlZUNkQ4OUhIc1dKZHZBUXRFVGlteTNwaUdjalVIMHJYT3U2NlFLMDFKVWhNbk12cW50dFg3UDhSUDllckt0UDNWb0ZWcFFwcUpWV0hudw?oc=5",
-          "source": "Kotak Neo",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "WELCORP"
-          ]
         }
       ],
       "focus_stocks": [
         {
-          "ticker": "WELCORP",
+          "ticker": "AVALON",
           "score": 7,
           "severity_weight": 4,
           "primary_signal": "Promoter Exit",
-          "coverage_count": 3,
+          "coverage_count": 12,
           "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/WELCORP/snapshot"
+          "deep_link": "#stock/AVALON/snapshot"
         },
         {
-          "ticker": "SAIL",
-          "score": 0,
-          "severity_weight": 2,
-          "primary_signal": "Margin Compression",
-          "coverage_count": 3,
-          "pe_vs_peers": "62% below peers",
-          "deep_link": "#stock/SAIL/snapshot"
-        },
-        {
-          "ticker": "JSL",
+          "ticker": "ASMTEC",
           "score": 2,
-          "severity_weight": 2,
-          "primary_signal": "Valuation Stretch",
+          "severity_weight": 4,
+          "primary_signal": "Promoter Exit",
+          "coverage_count": 0,
+          "pe_vs_peers": "42% above peers",
+          "deep_link": "#stock/ASMTEC/snapshot"
+        },
+        {
+          "ticker": "SASKEN",
+          "score": 0,
+          "severity_weight": 3,
+          "primary_signal": "Revenue Contraction",
           "coverage_count": 1,
-          "pe_vs_peers": "33% below peers",
-          "deep_link": "#stock/JSL/snapshot"
+          "pe_vs_peers": "58% below peers",
+          "deep_link": "#stock/SASKEN/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Maharashtra Seamless",
-          "detail": "+10.0% revenue growth"
+          "name": "Cyient",
+          "detail": "+25.0% revenue growth"
         },
         {
-          "name": "Man Industries",
-          "detail": "+45.0% revenue growth"
+          "name": "Tata Elxsi",
+          "detail": "+15.0% revenue growth"
         }
       ],
       "suppressed": []
@@ -2200,7 +2409,7 @@
       "id": "sports_athleisure",
       "name": "Sports & Athleisure",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 41.0,
+      "median_pe": 40.6,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -2208,6 +2417,28 @@
       },
       "delta": 0,
       "news": [
+        {
+          "date": "31 Dec 2026",
+          "headline": "PLI SCHEME FOR TEXTILES",
+          "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxNRTgtVWtnMjVVZEdSbnZRQVpwTC1hNHp0YlhnVWN6dS1pSThDRkxLaDd0aDFCcExiWXNsSnYtaUIwNlhhTUlYWVUwMlNNSWJhLVhnNUttZXI2aGtBTFNpOFJxU0RsR1VyblNkTmFJSkpsaGQwSVdwTTJKdzZyYTAtUHE1RDNrWVNJODdMa0hHVWswTy1sWmJST3RjLUhvQ3Z2WEhGckRpeTNvYzZ1NjhwVW92UjJFODJyaDFDUWlzT1VZRGRQR0tCNk5aQkVLVTByWV9Fa1VHM09sc3V5RUpySmN6VnJGZHhXVlNzR2xONkY5dmwwQkg5ZC1VVWUyOXVTcGttX1VPNkFrdEdZUDdoelE3Sks4UXNXajZyTEM1cEMxV3RrWnhEaUR3WFJyRjl2ay1HMlpHQ0dkYUJUR2dib3RHTlZiS0d4TWNqQ2FKYkNubWQ1VGF0TkRjcG5ULTdNVG5zbzc3b2pOQ1lXWmhYNmpVUVgxeGRxOERV?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "IIMC Announces PhD Admissions for Academic Session 2026-27; Applications will Open on January 1",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8wOWVKVDJ1ZkFmOEo1enE0YnY3WHlzWXJqUWFrLWFRbk5SZ0V5RHlyZEh0czZ3eDhpc3h4RTVGbVBkNkt5M1JCX3Z3SWR4cDctV284RVRmb0ZFbU1NS1FhWWJKYWUxQ2REdTJaR3hTWXdkbzN2c3FVQjBNUFo?oc=5",
+          "source": "pib.gov.in",
+          "tags": [
+            "policy"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
         {
           "date": "30 Dec 2026",
           "headline": "Campus Activewear’s 2026 playbook: From mass footwear to a lifestyle-first brand",
@@ -2233,40 +2464,16 @@
           "affected_tickers": [
             "CAMPUS"
           ]
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Campus Activewear widens its play with apparel and premium pricing",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTDk2dXpCbm1LaDdWZmhSb3p6SVVIUnhpTTUyeHZRY21wNlZ4Y2wwOF9PWWJqVFREU1RSRFRJOHFldHpWbVBxb3Z6Z2lPYzVNWjQ3bkdtN2lqdmw4SFRBb1BnRWZacElST04zZkw4MkJqbmgteE8xY0FnYWZyZGZCSXd1dWZDYVN6am5xQW41WkZjaHljUG1IcWdtdWlOOE9kRjFaaGZ3T1JVbWR5VnZwTFNTQUJYU0NaeFJlbjN4YU01RmhieEllMkZ5X05vZmFNTTBiYVVkemtaZ9IB3wFBVV95cUxOMXdqNU1PUXkwTFY5ajFZQXdvdkI2cnJEclBQT0tXblZWZzg2V0NxVUZjZFRxU0FvMUo0WU96VXVwNHFJU2xTQjhFR25KaENtUVBROUJBYkdrb3B2OXZnQUhlQ2toeFdyRTlDb0p6UFdNSk84N2U3X0JFU3kzTW82V2hIb2poakdHdDRyVW53VUF2NkhyZ3JNenliWC1zN2hKQXI4NnBMeWRpaWFCbGpQRXV4bXI2UXE5UU9CRmJHR280LUZOVVFmQ2VtWERqV05sVHFDdWR0VzdhTDk5VVp3?oc=5",
-          "source": "sports.economictimes.indiatimes.com",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": [
-            "CAMPUS"
-          ]
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "Prime Minister Shri Narendra Modi interacts with Rashtriya Bal Puraskar awardees",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04TjEtUlhuZzdCc0xJcGhkejRDdWt3X0kwaUdBbjR1Tk9mSGpMVzByeDJLaTVKWll6aGpYcFJwYUpwUExoOE1WSUJFRWdTenBBYkhnLTlocmh4dUttSUtuVEVRUUJXVl9N?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
         }
       ],
       "focus_stocks": [
         {
           "ticker": "RELAXO",
-          "score": 1,
+          "score": 0,
           "severity_weight": 3,
           "primary_signal": "Revenue Contraction",
           "coverage_count": 32,
-          "pe_vs_peers": "20% below peers",
+          "pe_vs_peers": "19% below peers",
           "deep_link": "#stock/RELAXO/snapshot"
         },
         {
@@ -2284,7 +2491,7 @@
           "severity_weight": 3,
           "primary_signal": "Margin Compression",
           "coverage_count": 4,
-          "pe_vs_peers": "29% above peers",
+          "pe_vs_peers": "31% above peers",
           "deep_link": "#stock/METROBRAND/snapshot"
         }
       ],
@@ -2304,7 +2511,7 @@
       "id": "textiles_apparel",
       "name": "Textiles & Apparel",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 31.6,
+      "median_pe": 32.4,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -2345,10 +2552,10 @@
           "affected_tickers": []
         },
         {
-          "date": "28 Dec 2026",
-          "headline": "Gokaldas Exports Allots 46.53 Lakh Shares Under BRFL Merger",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPby1fZDN6dTNlbjhSWi1NZEZJSlJrUEJTaGxoQXdrLWFSTWl2Q2UxQnk2RWhWZnpTSm9DSzRzWnI1c3gzcUhBVVMyZVFibExJTElfcWgwR0pZTy1NV05iU01JTGF5X09wX1g4WGE3UGRMVnZULV80d09pQ29xaHFQVVd6UUdNSWhMckpJUw?oc=5",
-          "source": "Multibagg AI",
+          "date": "29 Dec 2026",
+          "headline": "Textile makers look beyond traditional hubs, invest in local worker pipelines",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNN0R0UGU3Y0dUeXlBV080RnVNck9zdTVKbXhjLXV4elpTdG9IRkhHTHBXaXQ3Z0lnTkpJOTdXV0xkT25UeU0ycnYxbnl2aXhZU3RuMlhKWnlBSWNOTGpIMm1DczBndXBTdVhVSTVQX19kaGVnX3NteTl2UUlFaEZTNE1CWWlHVEc2NEV4Nnp1Zk9YYTgxZ1FZajd6R1R4SzJhZktBYTNfTFcxWWozQmZQM1h5SVJlQ0h4Y2RwZ2ptSjg1MEkwbWJpcmV4T3JvcklsRVctUtIB2gFBVV95cUxPNUJYc3VEdWo2MlRwWG45VGFLa29WRk9kWmV2clVHeUJkOGVIM21oWGRsbEU1U0tVYTROTEl5enJKd05tRzRwcW9PMUdpU2FScENKTDN2eTI3TkgxRFZUcE1USEx3bTZ6dVhKTV9mTDhKRERjaUxfSWl0WElpckQ5SWJ4Y01DakVISm9pVzBWenZ5ODNSTTdDSk5PZ1NGNVhNbFItam93ZUlqM0xxbkFYNHdLaXdSYU03eGtoUTBaZlgwMVROeWFvRmU3QXhpUm8zMWxiUGZZM1VqUQ?oc=5",
+          "source": "ETHRWorld",
           "tags": [
             "other"
           ],
@@ -2356,10 +2563,10 @@
           "affected_tickers": []
         },
         {
-          "date": "27 Dec 2026",
-          "headline": "Photo Album",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1SWmkxdDZ3eFk0cS1ZQi1HVzcxMkpQNHRjYldQclJGLW9tVWZXc2xXTkZVNTEyc0VDeU9zM2RpVHd1T01qeEZLbE1sZUsxbmg4UG9qbUNQVFBkcDhnNGhycUx3MUI1WXphN1FNQWFEcWVyT3c?oc=5",
-          "source": "Press Information Bureau",
+          "date": "28 Dec 2026",
+          "headline": "Gokaldas Exports Allots 46.53 Lakh Shares Under BRFL Merger",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPby1fZDN6dTNlbjhSWi1NZEZJSlJrUEJTaGxoQXdrLWFSTWl2Q2UxQnk2RWhWZnpTSm9DSzRzWnI1c3gzcUhBVVMyZVFibExJTElfcWgwR0pZTy1NV05iU01JTGF5X09wX1g4WGE3UGRMVnZULV80d09pQ29xaHFQVVd6UUdNSWhMckpJUw?oc=5",
+          "source": "Multibagg AI",
           "tags": [
             "other"
           ],
@@ -2383,7 +2590,7 @@
           "severity_weight": 3,
           "primary_signal": "Margin Compression",
           "coverage_count": 11,
-          "pe_vs_peers": "36% above peers",
+          "pe_vs_peers": "32% above peers",
           "deep_link": "#stock/KUSUMGAR/snapshot"
         },
         {
@@ -2392,7 +2599,7 @@
           "severity_weight": 3,
           "primary_signal": "Revenue Contraction",
           "coverage_count": 1,
-          "pe_vs_peers": "13% below peers",
+          "pe_vs_peers": "15% below peers",
           "deep_link": "#stock/GARFIBRES/snapshot"
         }
       ],
@@ -2409,10 +2616,10 @@
       "suppressed": []
     },
     {
-      "id": "clean_energy",
-      "name": "Clean Energy",
+      "id": "aerospace_defence",
+      "name": "Aerospace & Defence",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 18.6,
+      "median_pe": 80.1,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -2421,85 +2628,89 @@
       "delta": 0,
       "news": [
         {
+          "date": "31 Dec 2026",
+          "headline": "Beyond HAL & BEL: 2 defence stocks with Rs 4,211 cr in orders. One’s Q2 profit jumped 59.6%",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRVVFbGppbXZSUTlnMXVPTWd3Ym5Obkg0dTJ3b0xzOEFZZWVfTHJrLW94MWhWRWtOTENzd1g2dFZGM1kxSjg2MUw5ZnFOY29uelRDT3BMMmdnVElVSWRVSDdlR2dhSGJCU0Y3Z1B1cEtkN0tqRHA4RzRHOF91R3AyOVVzSDF5ZURjdGdjeEtwQVUwV2RIMmtnSzhmMUlURWFrZE1ZMDZxamMydS1QZEgtMXBXNHNQQ0tWVFFtckJJam0tSUtHUkx4YXNYang4US1GcWdueWNnbkhqTFNBZ3FyYmZwakw3UdIB7AFBVV95cUxORXFESXBWZHJSdDF5Zzg5VGs3c2hwZEVGUW5ZOGVPX0dXZDdIQlFwVERjbE5IS182MmltQnBkOVk3SnBFZmFFR25LdzV2NG0xbVBLZUxtbDhrLXpsQlhFc2cyMElTSGpzQWpNOU1lS1NwUjBjSGN2UjZSMHZCTG9zX1hyb0trVXhXQWtDbmotRG13dW1ZVTVxSFRvU3RvbmxIWWI2UHNyS3RKWlA0UGxNa1ZCLWhpSnpfeGdHLVRjM3FJRlktR0hyLUh0UEFTWERaWjlETEtuQ1RESl9UR3dYc0YxbEViMkVvYlNxNg?oc=5",
+          "source": "The Financial Express",
+          "tags": [
+            "order_win"
+          ],
+          "confidence": "M",
+          "affected_tickers": [
+            "BEL"
+          ]
+        },
+        {
+          "date": "31 Dec 2026",
+          "headline": "Three Indian Defence Companies in Global Top 100: No Room for Complacency",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQODZrNXNuV1IwLXpXVk5hR05Zd0RMSUc3blRLTDVjcE4yQ3FzcHl0Q0dYMjlYMFdjd0t6UDFGZWc3SXpPLXJfWmkyd2g3NFRfcmJnUkU0R1RGYjJaYVVDQnZGU01LU2xBVzlySF9fU2VyOWxfX1ROUm5VdGpVZ0gxSnU2YTR2S2d0Yml2WEd4VFl3UDZfTnRueGQtM05yTEpsS2MwYklZenVXTVFxOVlJ0gG0AUFVX3lxTE85cnJYMXFncVEyclExTFpUaGdEYnFMeF90bnNFR0Eydm9hMVhpN3pBTG9YVkE0alpEZ1phX1NqSG1lUloxekk2cm5sTTZmazhjSW13dmlMUENXYWdvcmJyb2xseF9WREl0WjI2TDJBOFpoYnhmY1pvdW1tWW92bXZITHF2ZEwwNmpoZXBQb25vMHllMFp5UUR5TFpQZVhVTndQSWhJYXY2NXp2dmltUGcwSXdzNQ?oc=5",
+          "source": "TheWire.in",
+          "tags": [
+            "other"
+          ],
+          "confidence": "M",
+          "affected_tickers": []
+        },
+        {
           "date": "30 Dec 2026",
-          "headline": "India becomes World’s third-largest renewable energy capacity holder: Pralhad Joshi",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVy1JYWJIalpkSV8tUlBSUHN6Z0JSQWpQTm85YXRhaDVTcUQ2TWJYYmc3VkJqQkN0ODZ6amMtRnoyTnh4RW1JVDZTV055WnhRRm4zd0EyVzNXMXRPREtsbDB0aW9PbHZNM3dmZXQ2WHVCTVpDTDMtZ0hQb1pPYlRvUVdETnJuUHhFZWZmbUtqTGd0a2Z3eWNoUEI0cHhBV2dySHdGZ2xzc08tU00?oc=5",
-          "source": "DD News",
+          "headline": "Top defence picks ahead of Budget 2027: PL Capital favours Bharat Electronics, Solar Industries",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbHpTUEd3Tno2ZWEwaWJqNFJzLTl3N1BDalVRS2lrdEFHendST2xIQmN2T0hmQk1YUjIyWDFfb2xpWUtycXJLSkdNS3ljWkhfbEdBX2tqOTRXRmQ4WFYxM0dyQV9zRk84QjFOaEVYTURieUdSSFVLcVl5ZEJSSkZONmI0SnJTTEJhV0lMQTl4dnRLc0hfX2F1MzQwZDNqdnU4VTBJX0JpeGZBQjlsY25qOGVLdjNIWHZkQ2lvRllFdmRLTXA0dnluSzE0Z0pVRkhGdi04YnpvNnI5UkN3Q0JGRDBDdzd6RXPSAewBQVVfeXFMTnJINlZlVng4YjRNU1NZb3NWeUlPUlpsUE9rYmR0NVF1QWxoY21qZnZnTW9nRDVLVXRHdGRrVHFmV19TS3pBOXRacC04ZnVwdWRkdmVuV1pVM3pyY3VvOWtCQ2JfTHNrU2VPc3hSSHpMNUN1dVVkNktaNFI3Q2tnc2VtNkl0WWFxeHRPRVB2dVR0T1dtXzYyR0ROOUxOeFFUemRKSEw2NXZRLXc0Y3VDUHB3RkhpLXBKbUFZV01CQVpkMFZiaDc2X3hHNmIxZzhSNDljcjE2azVvQUpndHZ4TGMxdmpEWnJsQmR0SGM?oc=5",
+          "source": "CNBC TV18",
           "tags": [
             "other"
           ],
           "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Strengthening India’s Energy Security through Infrastructure and Innovation",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xOHRqUHJ6dkxUdjNPNkNmTzVDNjVZYlpSOGZkSXZlNnNMMjZYRXRRNmpFZHFaVGcwaFZtWjFjRHNsR3ZTQmRvbUVXTGk0UGpjSEZlTTRXSEJSSGNCMk5LbC1iYWdFSjNq?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "28 Dec 2026",
-          "headline": "India's Index of industrial production records growth of 2.8% in November 2026",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CY0Vsd0cyTzhNTHI5NFN2eFU1TVdxbVN6WGxYeFptT2ZWY2NGTWQyMXFQMi1Db1ZiM3FLeVR4LXRVaTE0U19FWjdXLVdsb2JRblc5cmxBVmlHUUtoX29jVFN6V0NpWEFL?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
+          "affected_tickers": [
+            "BEL"
+          ]
         }
       ],
       "focus_stocks": [
         {
-          "ticker": "ADANIGREEN",
-          "score": 4,
+          "ticker": "BEL",
+          "score": 11,
           "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 11,
-          "pe_vs_peers": "381% above peers",
-          "deep_link": "#stock/ADANIGREEN/snapshot"
+          "primary_signal": "FII Selling",
+          "coverage_count": 24,
+          "pe_vs_peers": "42% below peers",
+          "deep_link": "#stock/BEL/snapshot"
         },
         {
-          "ticker": "UTLSOLAR",
-          "score": 5,
+          "ticker": "APOLLO",
+          "score": 7,
           "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 11,
-          "pe_vs_peers": "13% above peers",
-          "deep_link": "#stock/UTLSOLAR/snapshot"
+          "primary_signal": "Promoter Selling",
+          "coverage_count": 17,
+          "pe_vs_peers": "34% above peers",
+          "deep_link": "#stock/APOLLO/snapshot"
         },
         {
-          "ticker": "SUZLON",
-          "score": 10,
-          "severity_weight": 2,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 39,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/SUZLON/snapshot"
+          "ticker": "GRSE",
+          "score": 12,
+          "severity_weight": 3,
+          "primary_signal": "New Entrant",
+          "coverage_count": 17,
+          "pe_vs_peers": "63% below peers",
+          "deep_link": "#stock/GRSE/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Inox Wind",
-          "detail": "+21.0% revenue growth"
+          "name": "Titagarh",
+          "detail": "new entrant"
         },
         {
-          "name": "Inox Green",
-          "detail": "+8.0% revenue growth"
+          "name": "Hindustan Aeronautics",
+          "detail": "+15.0% revenue growth"
         }
       ],
       "suppressed": []
     },
     {
-      "id": "railways_metro_infra",
-      "name": "Railways & Metro Infra",
+      "id": "telecom_spacetech",
+      "name": "Telecom & SpaceTech",
       "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 44.1,
+      "median_pe": 38.1,
       "vs_peers_pct": null,
       "counts": {
         "new": 0,
@@ -2508,184 +2719,39 @@
       "delta": 0,
       "news": [
         {
-          "date": "30 Dec 2026",
-          "headline": "Testing of Indigenous Hydrogen Train Completed on Sonipat-Delhi Section; Train Set to Connect Delhi with Jind Following CRS Inspection: Sh. Ashwini Vaishnaw",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lZlFCNFdCQ3FUN1dldzVsREFkOTJXY2laaUgyMUdWUjZxbmw3ZVpnTmx3UHloTndpdzd5UXVfcXpoRkstZGw0OUNZTGxHZjEzWVhXbTBjT0JXZmtSVkVvZkdKWG9ZSC1QYU95aDN0bkNrQUFrLXMtVG1FRQ?oc=5",
-          "source": "Press Information Bureau",
+          "date": "31 Dec 2026",
+          "headline": "Tejas Networks shares jump 6% in lacklustre market on $77 million order win",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMHBKUzNuTHVoZVdVdE43V1JYNGQzbGM0dHNmdFVOcjJOVHNicFEyWGFfYjdnYWVEYzVURTB5REV0X1BUS0RWQUpyOE13OEpZYWhWQjFHZjd5bzZpN1FoWGNmMWQ0VDI4UUdZWVF1UmJueHlRRTJZcmk0TWFiSERMcS1LTE1ob1lENS1uUTRBVllsdXQxRGY2N3dnVXBKZnM1cUxoWlUwc3JDOTR2YlhjR2NHUWs2NUZ0ZFFsWXNrQ0t0NFHSAcgBQVVfeXFMUFNGakx4VVNLRGkxWWptaDE2NE5kaVNKLWN2YjdocEIybW9idnZlUHdNc3lpcUJ2eFBBRS13MDdEcElFYjZfalNGamR1UHlDT3ZfZWdJaU92TmI5V0lINm4xOU9PVVdQdG9haUVXTGVPZndseGtlTk5zSXdjaFNBcmxDNHBPWi02dWpqdjRFY0RBc3EyTXRpTk1zLW1rRzMwMDB6YTU5eE1CMktGTV9uOE82ZkNSMUI5a05kdlBUS2xrZGlsVnVtMVU?oc=5",
+          "source": "Business Standard",
           "tags": [
-            "other"
+            "order_win"
           ],
           "confidence": "M",
-          "affected_tickers": []
+          "affected_tickers": [
+            "TEJASNET"
+          ]
         },
         {
-          "date": "29 Dec 2026",
-          "headline": "​​​​​​​Affordable and Modern Rail Travel for Poor and Middle-Class Families Remains Top Priority of Indian Railways: Shri Ashwini Vaishnaw",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5sUlU0ZVN2T1YyMVAxXy1JR0szVXhLWS1aaU5tNGN1eHBDalN1VVd6UmoxczZ4eDBBMHVscElzX19jXzZTMDNZeEdRMFNRYTZsTVU0dy1GU3hoYUZMb09abEhfQmV4b3Nt?oc=5",
+          "date": "01 Jan 2027",
+          "headline": "Government Notifies the Telecommunications (Television, Radio and Associated Services) Rules 2026",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9jM2JtVXVpUlFRZFRJNzdweGtsWGNpdVg3VUZSa3QtNXpQN0JlbGctcUlSTHlNSXVFN1A3cjBzU1B1d203MWp3S1VlZjdLUFVfWGJZMFZVV1dJNVlFNm5UbUlfcFk3WHhF?oc=5",
           "source": "www.pib.gov.in",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Atal Pension Yojana Crosses Historic Milestone with Gross Enrolments Surpassing 10 Crore",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1pNFFHZW1XUjNxNUhwdGlOclA0MUkzak51emp4Z0R0OERXZmRrWlAxSDJyXzhXTlozeUduYnV5NzQ0Zmh3dHp6VkhiLV81SXJrem1wNEhia3NBNkRFajNyVW5FdDN4el9tRFV2QzlpSGR0OVhxenNRczBB?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "TITAGARH",
-          "score": 3,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 9,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/TITAGARH/snapshot"
-        },
-        {
-          "ticker": "BEML",
-          "score": 2,
-          "severity_weight": 3,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 6,
-          "pe_vs_peers": "174% above peers",
-          "deep_link": "#stock/BEML/snapshot"
-        },
-        {
-          "ticker": "RVNL",
-          "score": -5,
-          "severity_weight": 2,
-          "primary_signal": "Valuation Stretch",
-          "coverage_count": 5,
-          "pe_vs_peers": "10% below peers",
-          "deep_link": "#stock/RVNL/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "Kernex Microsystems",
-          "detail": "+1052.0% revenue growth"
-        },
-        {
-          "name": "Concord Control",
-          "detail": "+95.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
-      "id": "real_estate",
-      "name": "Real Estate",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 26.9,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 0
-      },
-      "delta": 0,
-      "news": [
-        {
-          "date": "28 Dec 2026",
-          "headline": "GOVERNMENT OF INDIA MINISTRY OF STATISTICS AND PROGRAMME IMPLEMENTATION New Delhi Dated: Dec 28th, 2026 Monthly Flash Report on",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMWtybEJuaTZZQkhuWEdTcHFoVGo4U3J5SVM2aW1EVUhCSkpvZGRRbXpaOHFGMEwwdkpSLXVTaHpTOTd3akZlbFh1bEhNMEdLV1d5cTQ0VzFKNElIWlBpb0dBS2VfLXBKeXZocG5oWG9JT19JRnNRTjdESGZZNVEzMkd1Z2pINHRrbDRDWlhwSXltZ0dHZ2t4Q1NNLXgtckpqUlZYM2hR?oc=5",
-          "source": "Press Information Bureau",
           "tags": [
             "policy"
           ],
           "confidence": "M",
+          "policy": {
+            "measure": "regulation",
+            "status": "in_force",
+            "direction": "tailwind"
+          },
           "affected_tickers": []
         },
         {
           "date": "31 Dec 2026",
-          "headline": "India’s Services Sector",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1tdTZoQk9SSGRZU0wwZ3J1Mk91djczNlB5T1YzMzk4dVE1cTMwejA1VWtlUXQtWmY3MnR2SjVhYzcyRmdHOXZEX3gwRTNVaTJxdDk5RU5zS2hiWmlmdFJHc2RrM1pXVjhRWEpTa1U3UktlX2VpVzIyTThsS0c?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "29 Dec 2026",
-          "headline": "Housing sales in top 7 cities rise just 1 per cent to 3.99 lakh units in 2026 even as launches hit record 4.7 lakh units; value up 2 per cent: Anarock",
-          "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNUmM2cUdGbFZlRWdzRnRUbUtaYktsZGhaWUFLRjFkYXNXX0RnbWdEVlp5TUxNMVVSMWdsSk1HZ3pRQU1tcXdMbGlzdFozNklNRkhIVWZ3U1hlVjlubmVNTWJXaUh0enRma3BGUmpNZUtNY0VuU0pjRDBuNUZ0WGJ1allhXzYxOUh3Z1praXpGWkZEMElmdjh1RXJTSmYyd2JabnI4bm1LcnhoN09RVmhUeHZ5TjY3VTkxQlZRQVl0Umh5cmpWUnhrVGpnQWhMME9YeUpLaUctTUk0ZGI2aW5nR2ZHVEdYVS1mdWk4VmlrMFNMRTNNT3BUd0pjWHhtcUNjdlFld3lsR3N4QV9qVFRfTVRVM3dWTGZQbTBDRkdvRHBRQWJ1Y1Jn?oc=5",
-          "source": "PropNewsTime",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        }
-      ],
-      "focus_stocks": [
-        {
-          "ticker": "KOLTEPATIL",
-          "score": 0,
-          "severity_weight": 4,
-          "primary_signal": "Margin Compression",
-          "coverage_count": 0,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/KOLTEPATIL/snapshot"
-        },
-        {
-          "ticker": "TARC",
-          "score": -3,
-          "severity_weight": 4,
-          "primary_signal": "Margin Compression",
-          "coverage_count": 0,
-          "pe_vs_peers": "Extreme outlier (excluded from peer stats)",
-          "deep_link": "#stock/TARC/snapshot"
-        },
-        {
-          "ticker": "LODHA",
-          "score": 12,
-          "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 16,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/LODHA/snapshot"
-        }
-      ],
-      "threats": [
-        {
-          "name": "DLF",
-          "detail": "-23.0% revenue growth"
-        },
-        {
-          "name": "Prestige Estates",
-          "detail": "-15.0% revenue growth"
-        }
-      ],
-      "suppressed": []
-    },
-    {
-      "id": "semiconductors_equipment",
-      "name": "Semiconductors & Equipment",
-      "stance_line": "No change this cycle; carrying news only",
-      "median_pe": 94.5,
-      "vs_peers_pct": null,
-      "counts": {
-        "new": 0,
-        "escalated": 0
-      },
-      "delta": 0,
-      "news": [
-        {
-          "date": "31 Dec 2026",
-          "headline": "Assam approves ₹1,618-crore semiconductor wafer plant in Dibrugarh",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaF85VV9jWmhMMFJ5MGZUUW1vTm12TjB0RkpYSElPXzlVWmx0OG1tOFB5ejdXUDZKNVZIeVY4RW4yTnZnZ2JwRk1TYl9YQlNJQVJvamZhZjFQNVVmMGlrRHlwQm5GMlo1WDdNVXhYa0VIRVRnbHpjdXZRRHQ0b1V6SEJ3Mm50TU1xai1HbEJZa2luX2Nuazd4MW8yRHhlZFdLaklvVGZCVkJ4d2lMeE1DQnFDZlhGaUsxSVd1UTktdnJ4RGFfSTdYRERKUVg2dFI3QjkzcWVsdl8yd9IB3wFBVV95cUxOSUxyb1NjYTlPRjN0VU14RkdTM0tyNUFjSmtnWUxtV0x5djhtWWlGdUhGc1hNaGMtWC1Td3R0VzIxLTlCa3BWRUlWczVKaGt6UmdwWnk4NTNiWWduQkZFVXRBd3d2QnBUSzJZX3VJbHcwUDZxNUV0d05YQ3VnZ0JodVF3YzhNNUI4ckxyWTYteWFocm9jeEVrMURyVUJ1Wmdid2htOXR4bkV2LU1vU0lXa2pZVlRacFpOVWlJSG5XTFJwRmFqMkcxN0t5bjc1OGhTaHp3eUFCY0tPclZxTVR3?oc=5",
-          "source": "electronics.economictimes.indiatimes.com",
+          "headline": "Starlink Has India Licence, So Why Wait?",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1SQUMwS3B5UE14UU56SFd0OEFjd2RZR1FsTVJUcE9fZl9oRG9ZQ0FDd3lqOVNuWjU3YjI1NkZydDREVzYzTDhmQlIxZnRtODhxUnY5OC1iODc5M2Q2bmZ6Ql9nbm91M0Z3Y1lMR1BUUjY3THlBT1o0SEN0UUw?oc=5",
+          "source": "TelecomTalk",
           "tags": [
             "other"
           ],
@@ -2693,73 +2759,53 @@
           "policy": {
             "measure": "approval",
             "status": "approved",
-            "direction": "tailwind"
+            "direction": null
           },
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "PM chairs Semiconductor Roundtable with leading CEOs",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNHNlSWhhd0oweFRNZG1PT2pRRlRqSXgxVVFkWjc1aWtBYVpZZTdWOGxfMk1PUkROTDNmVDNHb0RrVUk1cXo2ZTNlYmNhTlR4enFzcy1HaDZNaVBlMkxXQU1QdjBaZ1BaSk1QdERUZlNFdTdpWVY1YW9paDYzbVd0Z3NJYw?oc=5",
-          "source": "Press Information Bureau",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
-          "affected_tickers": []
-        },
-        {
-          "date": "30 Dec 2026",
-          "headline": "SPEL Semiconductor Completes Sale Of 1.81 Acres Land For 140.3 Million Rupees",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYUFkZVpZSWZDS295eUNpMXlYV3hzRzRpT0N6RzlySEFaYWlNVDZEUjY0UXZ4al9INzlfRnBpclBza0gyZGFxT25fOGF2dDhtQVQwbURTWFY1TlNrNDVpUk9JblZaMjRiTDdtLWk5UHRMTzlhd3lnX212cFJfSGxDZ2QzMnd5V3lmYTZZeGlKWnN0NzMtS25BMm1XMVRnazE0MWxyeXF4SnB5dFA3TTlTMFRwWEVzQW5zRjA0WXRBSTZVUF9KV3JVdFN4ODJCNTRHR0tsV3FYM21lZC1yYUZDZw?oc=5",
-          "source": "TradingView",
-          "tags": [
-            "other"
-          ],
-          "confidence": "M",
           "affected_tickers": []
         }
       ],
       "focus_stocks": [
         {
-          "ticker": "AVALON",
-          "score": 7,
-          "severity_weight": 4,
-          "primary_signal": "Promoter Exit",
-          "coverage_count": 12,
-          "pe_vs_peers": "In line with peers",
-          "deep_link": "#stock/AVALON/snapshot"
-        },
-        {
-          "ticker": "ASMTEC",
-          "score": 2,
-          "severity_weight": 4,
-          "primary_signal": "Promoter Exit",
-          "coverage_count": 0,
-          "pe_vs_peers": "34% above peers",
-          "deep_link": "#stock/ASMTEC/snapshot"
-        },
-        {
-          "ticker": "SASKEN",
-          "score": 0,
+          "ticker": "BHARTIARTL",
+          "score": 3,
           "severity_weight": 3,
-          "primary_signal": "Revenue Contraction",
-          "coverage_count": 1,
-          "pe_vs_peers": "60% below peers",
-          "deep_link": "#stock/SASKEN/snapshot"
+          "primary_signal": "FII Selling",
+          "coverage_count": 3,
+          "pe_vs_peers": "In line with peers",
+          "deep_link": "#stock/BHARTIARTL/snapshot"
+        },
+        {
+          "ticker": "INDUSTOWER",
+          "score": 3,
+          "severity_weight": 3,
+          "primary_signal": "FII Selling",
+          "coverage_count": 0,
+          "pe_vs_peers": "65% below peers",
+          "deep_link": "#stock/INDUSTOWER/snapshot"
+        },
+        {
+          "ticker": "TEJASNET",
+          "score": 5,
+          "severity_weight": 2,
+          "primary_signal": "Valuation Stretch",
+          "coverage_count": 5,
+          "pe_vs_peers": null,
+          "deep_link": "#stock/TEJASNET/snapshot"
         }
       ],
       "threats": [
         {
-          "name": "Cyient",
-          "detail": "+25.0% revenue growth"
+          "name": "Jio Platforms",
+          "detail": "+11.0% revenue growth"
         },
         {
-          "name": "Tata Elxsi",
-          "detail": "+15.0% revenue growth"
+          "name": "Vodafone Idea",
+          "detail": "+6.0% revenue growth"
         }
       ],
-      "suppressed": []
+      "suppressed": [
+        "TEJASNET"
+      ]
     }
   ]
 }
